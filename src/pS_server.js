@@ -688,7 +688,7 @@ function vCatchup() { // cartes « Jeux à rattraper » de l'accueil
 function vBoost() {
   const b = srvOn() && SRV.boost; if (!b) return "";
   if (b.active_today) return `<p class="boostnote on" role="status"><span aria-hidden="true">⚡</span> Boost actif : ton score d'aujourd'hui compte ×1,5.</p>`;
-  if (b.can_use) return `<button class="boostbtn" data-act="boostask"><span class="boltic" aria-hidden="true">⚡</span><span class="stack">Activer mon boost<small>1 par saison et par groupe · ton score de ce jeu compte ×1,5</small></span><span class="boostx" aria-hidden="true">×1,5</span></button>`;
+  if (b.can_use) return `<button class="btn boostbtn" data-act="boostask"><span class="stack"><span><span aria-hidden="true">⚡</span> Activer mon boost</span><small>Score ×1,5 · une fois par saison</small></span></button>`;
   return "";
 }
 async function srvUseBoost() {

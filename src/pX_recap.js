@@ -90,7 +90,7 @@ function vRecap() { // aperçu avec données de démonstration
 }
 // courbes cumulées de la saison : series = [{ c: couleur, pts: [...] }]
 function rcChart(series) {
-  const W = 320, H = 250, N = Math.max(1, series[0].pts.length - 1), mx = Math.max(1, ...series.map(s => s.pts[s.pts.length - 1]));
+  const W = 320, H = 300, N = Math.max(1, series[0].pts.length - 1), mx = Math.max(1, ...series.map(s => s.pts[s.pts.length - 1]));
   const xy = (d, v) => [(d / N * W).toFixed(1), (H - v / mx * (H - 16) - 6).toFixed(1)];
   const paths = series.map(s => `<polyline fill="none" stroke="${s.c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="${s.pts.map((v, d) => xy(d, v).join(",")).join(" ")}"/><circle cx="${xy(N, s.pts[N])[0]}" cy="${xy(N, s.pts[N])[1]}" r="6.5" fill="${s.c}" stroke="${RC_INK}" stroke-width="2.5"/>`).join("");
   const grid = [0, 1, 2, 3].map(i => `<line x1="0" x2="${W}" y1="${(i * H / 3).toFixed(1)}" y2="${(i * H / 3).toFixed(1)}" stroke="rgba(255,255,255,.16)" stroke-dasharray="2 6" stroke-linecap="round"/>`).join("") + [0, 7, 14, 21].filter(d => d <= N).map(d => `<line y1="0" y2="${H}" x1="${d / N * W}" x2="${d / N * W}" stroke="rgba(255,255,255,.1)"/>`).join("");
@@ -103,6 +103,7 @@ function rcRealSlides(c) {
   const petOf = p => (p.id === uid && store.profile && store.profile.pet) || p.pet || defaultPet("renard");
   const av = (p, sz = "xl") => petAv(petOf(p), sz, p.name);
   const nm = p => (p.id === uid ? "Toi" : esc(p.name));
+  const longName = p => (p.id !== uid && String(p.name).length > 9 ? ` class="long"` : ""); // un pseudo long tient dans sa colonne
   const mine = A.mine.filter(r => r.n > 1), fix1 = x => (Math.round(x * 10) / 10).toString().replace(".", ",");
   const days = []; for (let k = d.d1; k <= d.d2; k = addDays(k, 1)) days.push(k);
   const cum = id => { const g = {}; R.filter(r => r.u === id).forEach(r => { g[r.d] = (g[r.d] || 0) + r.g; }); let t = 0; return [0, ...days.map(k => (t += g[k] || 0))]; };
@@ -118,13 +119,14 @@ function rcRealSlides(c) {
   /* 2 · la route (toi et les deux plus proches) */
   if (me && P.length >= 2) {
     const near = P.filter(p => p.id !== uid).sort((a, b) => Math.abs(a.total - me.total) - Math.abs(b.total - me.total) || a.rank - b.rank).slice(0, 2);
-    const pal = ["#FF9C8A", "#FFD66B", "#8DE0C0"], grp = [me, ...near], ser = grp.map((p, k) => ({ c: pal[k], pts: cum(p.id), p }));
+    const pal = ["#FFD66B", "#FF9C8A", "#8DE0C0"], grp = [me, ...near], full = grp.map((p, k) => ({ c: pal[k], pts: cum(p.id), p })); // toi en doré
+    const from = Math.max(0, full[0].pts.findIndex((_, i) => full.some(s => s.pts[i] > 0)) - 1), ser = full.map(s => ({ ...s, pts: s.pts.slice(from) })); // le long plat avant les premiers points ne dit rien
     const tight = near[0] && Math.abs(near[0].total - me.total) <= Math.max(60, me.total * .05);
-    S.push({ bg: "linear-gradient(165deg,#1B2A55,#15102E 78%)", html: `<div class="rctop"><h2>${tight ? "C'était serré" : "Ta route"}</h2><p class="rcsub">Toi${near.length > 1 ? " et les deux voyageurs les plus proches" : " et ton plus proche voyageur"}</p></div><div class="rcmid">${rcChart(ser)}<div class="rcends"><span>Départ</span><span>Arrivée</span></div><div class="rcleg">${ser.map(s => `<span>${av(s.p, "md")}<b>${fmtNum(s.p.total)}</b>${I.compass(14)}</span>`).join("")}</div></div>` });
+    S.push({ bg: "linear-gradient(165deg,#1B2A55,#15102E 78%)", html: `<div class="rctop"><h2>${tight ? "C'était serré" : "Ta route"}</h2><p class="rcsub">Toi${near.length > 1 ? " et les deux voyageurs les plus proches" : " et ton plus proche voyageur"}</p></div><div class="rcmid">${rcChart(ser.slice().reverse())}<div class="rcends"><span>Départ</span><span>Arrivée</span></div><div class="rcleg" style="--n:${ser.length}">${ser.map(s => `<span style="--c:${s.c}">${av(s.p, "lg")}<em${longName(s.p)}>${nm(s.p)}</em><span class="rcg">${I.compass(14)}${fmtNum(s.p.total)}</span></span>`).join("")}</div></div>` });
   }
   /* 3 · rival */
   if (A.rival) {
-    const rv = A.rival, verdict = rv.together === 0 ? "Vous ne vous êtes jamais croisés sur un même jeu." : rv.ahead > rv.behind ? "Dans le face-à-face, tu l'emportes." : rv.ahead < rv.behind ? "Dans le face-à-face, c'est lui qui l'emporte." : "Duel parfaitement équilibré.";
+    const rv = A.rival, verdict = rv.together === 0 ? "Vous ne vous êtes jamais croisés sur un même jeu." : rv.ahead > rv.behind ? "Dans le face-à-face, tu l'emportes." : rv.ahead < rv.behind ? `Dans le face-à-face, ${esc(rv.p.name)} l'emporte.` : "Duel parfaitement équilibré.";
     S.push({ bg: "linear-gradient(165deg,#E8685F,#8E2F66 82%)", html: `<div class="rctop"><div class="rckick">Ton rival de route</div></div><div class="rcmid"><div class="rcduel">${av(me)}<span class="rcneedle" aria-hidden="true">${I.compass(46)}</span>${av(rv.p)}</div><p class="rcsub"><b>Toi</b> face à <b>${esc(rv.p.name)}</b></p>
       <div class="rctiles three"><div><b class="num">${rv.ahead}</b><span>${rv.ahead > 1 ? "victoires" : "victoire"}</span></div><div><b class="num">${rv.tie}</b><span>${rv.tie > 1 ? "égalités" : "égalité"}</span></div><div><b class="num">${rv.behind}</b><span>${rv.behind > 1 ? "défaites" : "défaite"}</span></div></div><p class="rcnote">${rv.together ? `Sur ${cnt(rv.together, "jeu joué", "jeux joués")} tous les deux. ` : ""}${verdict}</p></div>` });
   }
@@ -167,9 +169,9 @@ function rcRealSlides(c) {
   /* 8 · arrivée : podium et récompense */
   {
     const top = P.slice(0, 3), by = k => top[k], order = [by(1), by(0), by(2)].filter(Boolean);
-    const pod = p => `<div class="rcpod p${Math.min(p.rank, 3)} ${p.id === uid ? "me" : ""}">${p.rank === 1 ? `<span class="rcflag" aria-hidden="true">⚑</span>` : ""}<span class="rcpodpet">${av(p)}</span><b>${nm(p)}</b><span class="rcg">${I.compass(16)}${fmtNum(p.total)}</span><span class="rcstep"><i>${p.rank}</i></span></div>`;
-    const aw = me && me.award ? `<p class="rcnote">+${fmtNum(me.award)} boussoles de récompense, déjà dans ton portefeuille.${me.rank === 1 ? " Fond de familier « Or de champion » débloqué." : me.rank <= 3 ? " Fond de familier « Podium » débloqué." : ""}</p>` : "";
-    S.push({ bg: "linear-gradient(165deg,#3A2C8C,#15102E 72%)", html: `<div class="rctop"><div class="rckick">Arrivée</div><h2>${P[0] ? `${nm(P[0])} remporte la saison` : `Saison ${d.season}`}</h2></div><div class="rcmid"><div class="rcpodium">${order.map(pod).join("")}</div>${aw}</div><div class="rcfoot"><button class="btn" data-act="cershare">Partager ma saison</button><button class="smallbtn ghost rcfin" data-act="cerclose">Fermer</button></div>` });
+    const pod = p => `<div class="rcpod p${Math.min(p.rank, 3)} ${p.id === uid ? "me" : ""}">${p.rank === 1 ? `<span class="rcflag" aria-hidden="true">⚑</span>` : ""}<span class="rcpodpet">${av(p)}</span><b${longName(p)}>${nm(p)}</b><span class="rcg">${I.compass(16)}${fmtNum(p.total)}</span><span class="rcstep"><i>${p.rank}</i></span></div>`;
+    const aw = me && me.award ? `<p class="rcnote">+${fmtNum(me.award)} boussoles de récompense, déjà dans ton portefeuille.${me.rank === 1 ? " Fond de familier «\u00a0Or\u00a0de\u00a0champion\u00a0» débloqué." : me.rank <= 3 ? " Fond de familier «\u00a0Podium\u00a0» débloqué." : ""}</p>` : "";
+    S.push({ bg: "linear-gradient(165deg,#3A2C8C,#15102E 72%)", html: `<div class="rctop"><div class="rckick">Arrivée</div><h2>${P[0] ? (P[0].id === uid ? "Tu remportes la saison" : `${nm(P[0])} remporte la saison`) : `Saison ${d.season}`}</h2></div><div class="rcmid"><div class="rcpodium">${order.map(pod).join("")}</div>${aw}</div><div class="rcfoot"><button class="btn" data-act="cershare">Partager ma saison</button><button class="smallbtn ghost rcfin" data-act="cerclose">Fermer</button></div>` });
   }
   return S;
 }

@@ -303,6 +303,22 @@ if (NEWPETS_ON) {
   ITEMS.species.list = Object.entries(SPECIES).map(([id, S]) => ({ id, label: S.names[0], need: S.need })); // le choix du familier connaît les nouveaux
 }
 
+// v104 : ce contrôle était fait dans pA_core.js, avant l'ajout des 9 nouveaux familiers : qui jouait l'un d'eux le perdait à chaque
+// ouverture et retombait sur « Choisis ton familier ». Un profil resté sans familier reprend le dernier avec lequel il a joué.
+function petCheck() {
+  const P = store.profile; if (!P) return;
+  if (P.pet && !(P.pet.species in SPECIES)) P.pet = null; // familier qui n'existe plus
+  if (P.pet) return;
+  const last = x => (x.days || []).reduce((m, d) => (d > m ? d : m), "");
+  const book = Object.entries(P.petBook || {}).filter(([sp, x]) => sp in SPECIES && x && x.games > 0)
+    .sort((a, b) => last(b[1]).localeCompare(last(a[1])) || b[1].games - a[1].games);
+  if (!book.length) return;
+  const [sp, x] = book[0];
+  P.pet = { species: sp, stage: x.stage || (x.games >= EVO_NEED[2].v ? "3" : x.games >= EVO_NEED[1].v ? "2" : "1"), shiny: x.shiny || "normal", bg: x.bg || "type" };
+  save();
+}
+petCheck();
+
 /* ---------- galerie : tous les familiers, trois stades et la variante chromatique (adresse ?galerie) ---------- */
 function vGalerie() {
   const raw = Object.keys(SPECIES), keys = []; raw.filter(k => !SPECIES[k].refonte).forEach(k => { keys.push(k); raw.filter(x => SPECIES[x].refonte === k).forEach(x => keys.push(x)); });

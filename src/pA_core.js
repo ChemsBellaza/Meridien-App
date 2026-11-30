@@ -89,7 +89,7 @@ function loadStore() {
   return emptyStore();
 }
 let store = loadStore();
-if (store.profile && store.profile.pet && !(store.profile.pet.species in SPECIES)) store.profile.pet = null; // anciens familiers
+// le familier enregistré est contrôlé dans pP2_newpets.js, une fois TOUS les familiers chargés (v104)
 let saveFailed = false;
 function save() {
   try { localStorage.setItem(LS_KEY, JSON.stringify(store)); if (saveFailed) { saveFailed = false; showSaveWarn(false); } }

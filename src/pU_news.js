@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v104", date: "30 nov.", title: "Ton familier ne s’efface plus", text: "Neuf familiers s’effaçaient à chaque ouverture, et l’appli redemandait d’en choisir un. C’est corrigé\u00a0: si ça t’est arrivé, vérifie sur sa fiche que c’est le bon, avec ses couleurs. La fin de cérémonie affiche mieux le podium et les noms sur la courbe, et le bouton boost a la taille du bouton Jouer." },
   { id: "v103", date: "30 nov.", title: "La cérémonie de fin de saison", text: "Elle arrive dès la fin de la saison, à 14 h 30, heure de Barcelone. Si une partie lancée juste avant est encore en cours, elle attend son score, au plus tard jusqu’à 15 h 30. Garde l’appli ouverte, elle se lance toute seule. On a corrigé un défaut\u00a0: une simple erreur du serveur pouvait la faire disparaître pour toujours." },
   { id: "v102", date: "30 nov.", title: "Le chat revient dans le groupe", text: "L’onglet Discussion disparaît\u00a0: Chat et Scores sont de nouveau sous le jeu du jour, comme avant. Un point jaune signale un message à lire. On a aussi corrigé deux défauts\u00a0: la barre de message passait derrière les onglets, et la grille du Mot du jour s’affichait en minuscule." },
   { id: "v101", date: "30 nov.", title: "La Frise s’agrandit", text: "144 événements de plus dans La Frise, soit le double. Ils arrivent à partir du jeu du 3 décembre. Si une date te paraît fausse, signale-la depuis l’écran de correction." },
