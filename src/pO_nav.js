@@ -11,7 +11,6 @@ function navIco(id) {
     today: `<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>`,
     scores: `<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5c0 3 1.5 4.5 3.9 4.8M16 6h3.5c0 3-1.5 4.5-3.9 4.8"/><path d="M12 13v4M8 20h8M9.5 20l.5-3h4l.5 3"/>`,
     people: `<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.4-3.2 2.6-5 5.5-5s5.1 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.4-.2 4 1.3 4.4 4.2"/>`,
-    chat: `<path d="M20 12a7.5 7.5 0 0 1-10.9 6.7L4 20l1.4-4.6A7.5 7.5 0 1 1 20 12z"/>`
   };
   return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[id]}</svg>`;
 }
@@ -32,9 +31,9 @@ function chatMarkSeen() {
 
 function vTabbar() {
   if (!navReady() || !["group", "me", "hub", "pet", "profile", "carnet", "trophees"].includes(ui.view)) return "";
-  const cur = ui.view === "group" ? ui.tab : ui.view === "hub" ? "hub" : "me", unread = cur !== "chat" && chatUnread();
-  const tab = (id, ic, label) => `<button class="tab ${cur === id ? "on" : ""}" data-act="nav" data-v="${id}" ${cur === id ? 'aria-current="page"' : ""}><span class="tic">${ic}${id === "chat" && unread ? `<i class="tdot"></i>` : ""}</span><span>${label}</span>${id === "chat" && unread ? `<span class="sr">, nouveaux messages</span>` : ""}</button>`;
-  return `<nav class="tabbar ${srvOn() ? "five" : ""}" aria-label="Navigation principale">${srvOn() ? tab("hub", navIco("hub"), "Accueil") : ""}${tab("today", navIco("today"), "Aujourd'hui")}${tab("scores", navIco("scores"), "Classement")}${tab("chat", navIco("chat"), "Discussion")}${tab("me", `<span class="tabpet">${petSVG(store.profile.pet, { head: true, plain: true })}</span>`, "Moi")}</nav>`;
+  const cur = ui.view === "group" ? ui.tab : ui.view === "hub" ? "hub" : "me", unread = cur !== "today" && chatUnread(); // point jaune : messages non lus du groupe affiché
+  const tab = (id, ic, label) => `<button class="tab ${cur === id ? "on" : ""}" data-act="nav" data-v="${id}" ${cur === id ? 'aria-current="page"' : ""}><span class="tic">${ic}${id === "today" && unread ? `<i class="tdot"></i>` : ""}</span><span>${label}</span>${id === "today" && unread ? `<span class="sr">, nouveaux messages</span>` : ""}</button>`;
+  return `<nav class="tabbar ${srvOn() ? "" : "three"}" aria-label="Navigation principale">${srvOn() ? tab("hub", navIco("hub"), "Accueil") : ""}${tab("today", navIco("today"), "Aujourd'hui")}${tab("scores", navIco("scores"), "Classement")}${tab("me", `<span class="tabpet">${petSVG(store.profile.pet, { head: true, plain: true })}</span>`, "Moi")}</nav>`;
 }
 
 /* ---------- en-tête commun et choix du groupe ---------- */
@@ -53,15 +52,16 @@ function vGroupBar() {
     return `<button data-act="gchip" data-v="${esc(g.id)}" aria-pressed="${on}">${esc(g.name)}${due ? `<i class="gdot" aria-hidden="true"></i><span class="sr">, à jouer</span>` : ""}</button>`; }).join("")}</div>`;
 }
 
-/* ---------- Aujourd'hui ---------- */
-function vPlayedToday(k) {
-  const res = dayResults(k);
-  if (!res.played.length) return `<button class="whoplayed" data-act="nav" data-v="chat"><span class="kicker">Aujourd'hui dans le groupe</span><span class="note">Personne n'a encore joué.</span></button>`;
-  const row = r => `<span class="wrow"><b class="num">${r.pos}</b>${avatar(r, "sm")}<span class="nm">${esc(r.name)}${r.me ? toi : ""}</span><b class="num">${fmtNum(r.best)} pts</b></span>`;
-  const top = res.played.slice(0, 3), mine = res.played.find(r => r.me);
-  if (mine && !top.includes(mine)) top.push(mine);
-  const w = res.waiting.length;
-  return `<button class="whoplayed" data-act="dayrank" aria-label="Voir le classement du jour"><span class="kicker">Ils ont joué</span>${top.map(row).join("")}<span class="note">${w ? `${w} joueur${w > 1 ? "s n'ont" : " n'a"} pas encore joué.` : "Tout le groupe a joué."} Voir le classement ›</span></button>`;
+/* ---------- Aujourd'hui : le groupe, avec « Chat | Scores » en bas de page ---------- */
+const chatShown = () => ui.view === "group" && ui.tab === "today" && ui.seg !== "scores";
+function vComposer() {
+  return `<div class="composer">${ui.chatMsg ? `<p class="chatmsg" id="chatmsg" role="status">${esc(ui.chatMsg)}</p>` : ""}${ui.stickers ? stickerPanel() : ""}<form id="msgForm"><button type="button" class="stkopen" data-act="stkopen" aria-label="Autocollants" aria-expanded="${!!ui.stickers && ui.stkMode !== "gif"}">😀</button>${gifOn() ? `<button type="button" class="stkopen gifopen" data-act="gifopen" aria-label="GIF" aria-expanded="${!!ui.stickers && ui.stkMode === "gif"}">GIF</button>` : ""}<input id="msg" maxlength="200" placeholder="Écrire un message…" autocomplete="off" aria-label="Message au groupe"><button type="submit" class="sendbtn" aria-label="Envoyer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form></div>`;
+}
+function vChatScores(k) {
+  const chat = ui.seg !== "scores", unread = !chat && chatUnread();
+  if (chat) chatMarkSeen();
+  return `<div class="seg light" role="group" aria-label="Affichage"><button data-act="seg" data-v="chat" aria-pressed="${chat}">Chat${unread ? `<i class="sdot" aria-hidden="true"></i><span class="sr">, nouveaux messages</span>` : ""}</button><button data-act="seg" data-v="scores" aria-pressed="${!chat}">Scores</button></div>
+  ${chat ? `${vFeed(k)}${vComposer()}` : vRanking(k)}`;
 }
 function vToday() {
   const k = today(), fmt = fmtOf(k), F = FORMATS[fmt], mans = manchesOf(k, fmt);
@@ -73,6 +73,7 @@ function vToday() {
   else btn = `<button class="btn" disabled><span class="stack">Jeu terminé<small>Ton meilleur score : ${fmtNum(mt.best)} pts</small></span></button>`;
   const hello = mt.used ? (left > 0 ? petLine(pet.species, "mid", k) : petLine(pet.species, mt.best >= 400 ? "good" : "mid", k + "d")) : petLine(pet.species, "hello", k);
   const notice = groupNotice(), news = notice.includes('data-act="news"') ? "" : vNewsCard();
+  const extras = srvOn() ? "" : `${vMust()}${news}`; // en ligne, ces cartes sont sur l'accueil
   return `${vNavHead("Aujourd'hui", `Jeu n°${issueNo(k)} · ${longDate(k)}`)}
   ${vGroupBar()}
   ${firstRun() && left === triesOf(k) ? coach("Voici ton jeu du jour. Touche « Jouer » 👇") : ""}
@@ -93,10 +94,10 @@ function vToday() {
     ${pill(I.compass(26), fmtNum(me.total), "season", `${fmtNum(me.total)} boussoles`)}
     ${pill(I.trophy(26), "#" + me.rank, "season", `Classement de saison : rang ${me.rank} sur ${st.list.length}`, "Classement")}
   </div>
-  ${vPlayedToday(k)}
   ${streakStrip()}
   <button class="petline" data-act="pet" aria-label="Mon familier. ${esc(petDesc(pet))}">${petAv(pet, "md", petName(pet))}<span><b>${esc(petName(pet))}</b> ${fr(hello)}</span></button>
-  ${vMust()}${news}`;
+  ${extras}
+  ${vChatScores(k)}`;
 }
 
 /* ---------- Classement : la saison ou le jour ---------- */
@@ -112,21 +113,11 @@ function vRankTab() {
   </div>`;
 }
 
-/* ---------- Discussion ---------- */
-function vChatTab() {
-  const k = today();
-  chatMarkSeen();
-  return `${vNavHead("Discussion", "Les messages et les scores du jour")}
-  ${vGroupBar()}
-  ${vFeed(k)}
-  <div class="composer">${ui.chatMsg ? `<p class="chatmsg" id="chatmsg" role="status">${esc(ui.chatMsg)}</p>` : ""}${ui.stickers ? stickerPanel() : ""}<form id="msgForm"><button type="button" class="stkopen" data-act="stkopen" aria-label="Autocollants" aria-expanded="${!!ui.stickers && ui.stkMode !== "gif"}">😀</button>${gifOn() ? `<button type="button" class="stkopen gifopen" data-act="gifopen" aria-label="GIF" aria-expanded="${!!ui.stickers && ui.stkMode === "gif"}">GIF</button>` : ""}<input id="msg" maxlength="200" placeholder="Écrire un message…" autocomplete="off" aria-label="Message au groupe"><button type="submit" class="sendbtn" aria-label="Envoyer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form></div>`;
-}
-
 // l'écran du groupe affiché : selon l'onglet
 function vGroup() {
   // en ligne, tant que le groupe n'est pas chargé, on n'affiche aucun jeu : il dépend du groupe
   if (srvOn() && !SRV.group) return `${vNavHead("Aujourd'hui", "")}${onlineNotice()}<p class="note center">Chargement de ton groupe… Il faut une connexion.</p>`;
-  return ui.tab === "chat" ? vChatTab() : ui.tab === "scores" ? vRankTab() : vToday();
+  return ui.tab === "scores" ? vRankTab() : vToday();
 }
 
 /* ---------- Moi ---------- */
@@ -157,12 +148,11 @@ function vMe() {
 }
 
 /* ---------- changement d'onglet ---------- */
-function chatToEnd() { if (ui.view === "group" && ui.tab === "chat" && !game && !ui.sheet) window.scrollTo(0, document.body.scrollHeight); }
+function chatToEnd() { if (chatShown() && !game && !ui.sheet) window.scrollTo(0, document.body.scrollHeight); }
 function navTo(v) {
   ui.sheet = false; ui.stickers = false;
   if (v === "me") go("me");
   else if (v === "hub") { go("hub"); srvLoadHub(); }
   else { ui.tab = v; go("group"); }
-  if (v === "chat") chatToEnd();
-  if (srvOn()) Promise.resolve(srvSync()).then(() => { if (v === "chat" && document.activeElement?.id !== "msg") chatToEnd(); });
+  if (srvOn()) srvSync();
 }

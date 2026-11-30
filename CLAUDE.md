@@ -74,7 +74,7 @@ Fichiers statiques dans `public/` (manifeste, `sw.js`, `icons/`), copiés dans `
 - Bouton retour : `syncBack()` est appelé à la fin de `render()` et `renderGame()`. Tout nouvel « écran » ou fenêtre doit faire partie de `backDepth()` et être refermable par le bouton retour dans le gestionnaire `popstate`.
 - Retour tactile : `buzz(ms)` (Android seulement, réglable). Pas de survol (`:hover`) comme seule indication.
 - `pM_mobile.js` est placé juste après `pA_core.js` dans `order.json` (même raison que `pT_tuto.js`).
-- **Navigation (v95, `pO_nav.js`)** : quatre onglets en bas, sans menu ☰. Aujourd'hui, Classement et Discussion = `ui.view "group"` avec `ui.tab` `today` / `scores` / `chat` (`ui.rsub` `season` / `day`) ; Moi = `ui.view "me"`. `hub` = onglet Accueil (v99, profils en ligne) : les groupes en cartes. Toute nouvelle entrée de menu va dans Moi. La barre d'onglets et la barre de message se calent sur `--vvb` et la barre d'onglets se retire pendant la saisie (`html.kbopen`, `html.typing`).
+- **Navigation (v102, `pO_nav.js`)** : onglets Accueil (`ui.view "hub"`, profils en ligne), Aujourd'hui (`ui.view "group"`, `ui.tab "today"` : jeu du jour puis « Chat | Scores », `ui.seg`), Classement (`ui.tab "scores"`, `ui.rsub`) et Moi. Pas d'onglet Discussion ni de menu ☰ : le chat reste dans le groupe (demande du propriétaire). La classe `hastabs` place la barre de message au-dessus des onglets ; la tester en compte EN LIGNE. Avant d'ajouter une classe CSS, vérifier qu'elle n'existe pas déjà dans `head.html`.
 
 ## Accessibilité : acquis à ne pas casser
 - Texte violet : `var(--purple-t)` (≥ 4,5:1 clair et sombre), jamais `var(--purple)` pour du texte.

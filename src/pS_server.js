@@ -129,7 +129,7 @@ async function srvLoadHub() {
   if (mem.ok && Array.isArray(mem.data)) mem.data.forEach(m => { (members[m.group_id] = members[m.group_id] || []).push(m); });
   if (!Array.isArray(ov) && !mem.ok && SRV.hub) return; // hors connexion : on garde les cartes déjà chargées
   SRV.hub = { rows, members };
-  if ((ui.view === "hub" || (ui.view === "group" && ui.tab === "today")) && !game && !ui.sheet) render();
+  if ((ui.view === "hub" || (ui.view === "group" && ui.tab === "today")) && !game && !ui.sheet && document.activeElement?.id !== "msg") render();
   let changed = false; const uid = myUid(); // photos des 8 premiers membres de chaque groupe (téléchargées seulement si leur version a changé)
   for (const gid of Object.keys(members)) for (const m of members[gid].slice(0, 8)) {
     if (m.user_id === uid) continue;
@@ -138,7 +138,7 @@ async function srvLoadHub() {
     const r = await srvGet("/rest/v1/profiles?select=photo&id=eq." + m.user_id);
     if (r.ok && Array.isArray(r.data) && r.data[0] && r.data[0].photo) { SRV.photos[m.user_id] = { v, d: r.data[0].photo }; changed = true; }
   }
-  if (changed) { savePhotos(); if ((ui.view === "hub" || (ui.view === "group" && ui.tab === "today")) && !game && !ui.sheet) render(); }
+  if (changed) { savePhotos(); if ((ui.view === "hub" || (ui.view === "group" && ui.tab === "today")) && !game && !ui.sheet && document.activeElement?.id !== "msg") render(); }
 }
 // image par défaut du jeu du jour tant qu'il n'est pas révélé : carte du monde et point d'interrogation
 function artMystery() {
@@ -567,7 +567,7 @@ async function srvLoadChat() {
   const sig = SRV.msgs.map(x => x.id).join() + "|" + SRV.reacts.map(x => x.target_id + x.emoji + x.user_id).join();
   const changed = sig !== SRV.chatSig; SRV.chatSig = sig; return changed;
 }
-const chatOpen = () => srvOn() && !srvLost() && !document.hidden && typeof game !== "undefined" && !game && ui.view === "group" && ui.tab === "chat" && !ui.sheet && !ui.confirm && !ui.evo;
+const chatOpen = () => srvOn() && !srvLost() && !document.hidden && typeof game !== "undefined" && !game && ui.view === "group" && ui.tab === "today" && ui.seg !== "scores" && !ui.sheet && !ui.confirm && !ui.evo;
 function srvRepaintFeed() { // met à jour le fil sans toucher au champ de saisie
   const f = document.querySelector(".feed"); if (!f) return render();
   const t = document.createElement("div"); t.innerHTML = vFeed(today()); f.replaceWith(t.firstElementChild);

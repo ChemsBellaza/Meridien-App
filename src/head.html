@@ -1240,9 +1240,6 @@ html.hasvv .composer{bottom:auto;top:var(--vvb,100%);transform:translateY(-100%)
 .tic{position:relative;display:grid;place-items:center;height:28px}
 .tab .tabpet,.tab .tabpet svg{border-radius:50%;overflow:hidden}
 .tdot{position:absolute;top:0;right:-6px;width:11px;height:11px;border-radius:50%;background:#FFC24A;border:2px solid var(--card)}
-.whoplayed{display:flex;flex-direction:column;gap:9px;width:100%;flex:none;text-align:left;background:var(--card);border-radius:22px;padding:14px 16px;box-shadow:0 4px 0 var(--lip);color:var(--ink)}
-.wrow{display:flex;align-items:center;gap:10px;font-weight:800}
-.wrow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .melist{display:flex;flex-direction:column;gap:10px}
 .hrow.merow{flex:none;width:100%;min-height:54px}
 .hrow.merow .grow{flex:1;min-width:0}
@@ -1271,9 +1268,6 @@ html.hasvv.kbopen .app.hastabs .composer,html.hasvv.typing .app.hastabs .compose
 .seg.capopen small{font-size:12px;font-weight:800;color:var(--ink-2)}
 .seg.capopen b{font-family:var(--fd);font-size:17px;line-height:1.2}
 .capnote{margin:-6px 0 0}
-.tabbar.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:min(460px,calc(100% - 12px));padding:5px}
-.tabbar.five .tab{font-size:11px;letter-spacing:-.01em;padding:0;white-space:nowrap}
-@media (max-width:350px){.tabbar.five .tab{font-size:10px}}
 /* ---------- « Signaler cette question » ---------- */
 .rpbox{display:flex;flex-direction:column;align-items:center}
 .rpbox .rplink{min-height:44px;font-size:13.5px;color:var(--ink-2)}
@@ -1283,6 +1277,8 @@ html.hasvv.kbopen .app.hastabs .composer,html.hasvv.typing .app.hastabs .compose
 .rpreasons button[aria-pressed="true"]{border-color:var(--purple-t);color:var(--purple-t)}
 .rpbox label{font-size:12.5px;font-weight:800;color:var(--ink-2)}
 .rpbox input{box-sizing:border-box;min-height:44px;font-size:16px;border-radius:12px;border:2px solid var(--line);background:var(--card-2);color:var(--ink);padding:8px 12px;width:100%}
+.tabbar.three{grid-template-columns:repeat(3,1fr)}
+.sdot{display:inline-block;width:10px;height:10px;margin-left:7px;border-radius:50%;background:#FFC24A;vertical-align:1px}
 </style>
 </head>
 <body>

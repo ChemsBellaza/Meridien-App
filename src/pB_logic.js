@@ -70,7 +70,7 @@ function exitGame() {
   if (game.tuto) tutoDone();
   stopTimer();
   game = null; ui.confirm = null;
-  ui.view = "group"; if (!wasPractice) { ui.tab = "scores"; ui.rsub = "day"; }
+  ui.view = "group"; if (!wasPractice) { ui.tab = "today"; ui.seg = "scores"; }
   window.scrollTo(0, 0); render();
 }
 

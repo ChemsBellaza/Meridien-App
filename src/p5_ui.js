@@ -1,5 +1,5 @@
 /* ---------- état de l'interface ---------- */
-const ui = { view: store.profile ? (store.profile.srv ? "hub" : "group") : "onboard", tab: "today", rsub: "season", sheet: false, onbTab: "create", onbStep: "welcome", petTab: "species", dayKey: null, confirm: null, toast: "", draftPet: "renard", draftName: "", draftGroup: "Les Cartographes", draftCode: "", draftPhoto: null, prevView: "group" };
+const ui = { view: store.profile ? (store.profile.srv ? "hub" : "group") : "onboard", tab: "today", seg: "chat", rsub: "season", sheet: false, onbTab: "create", onbStep: "welcome", petTab: "species", dayKey: null, confirm: null, toast: "", draftPet: "renard", draftName: "", draftGroup: "Les Cartographes", draftCode: "", draftPhoto: null, prevView: "group" };
 let game = null;
 // lien d'invitation (…/?code=ABC123) : le code est prérempli (inscription) ou proposé dans « Rejoindre un groupe » (profil existant)
 try { const c = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); if (c.length >= 4) { ui.draftCode = c; ui.onbTab = "join"; ui.joinLink = c; history.replaceState(null, "", location.pathname); } } catch (e) {}
@@ -51,7 +51,7 @@ function render() {
   if (ui.confirm) html += vConfirm();
   if (ui.evo) html += vEvo();
   setAppHTML(html);
-  $app.className = "app" + (html.includes('class="tabbar"') ? " hastabs" : "") + (ui.view === "group" && ui.tab === "chat" ? " chatview" : "") + (ui.view === "group" && ui.tab === "scores" && ui.rsub !== "day" && store.profile ? " dotted" : "");
+  $app.className = "app" + (/<nav class="tabbar[ "]/.test(html) ? " hastabs" : "") + (chatShown() ? " chatview" : "") + (ui.view === "group" && ui.tab === "scores" && ui.rsub !== "day" && store.profile ? " dotted" : "");
   bindAfterRender();
   syncBack();
 }
@@ -476,9 +476,9 @@ document.addEventListener("click", e => {
     case "rename": ui.sheet = "rename"; ui.renameMsg = ""; render(); break;
     case "hub": ui.sheet = false; go("hub"); srvLoadHub(); break;
     case "nav": navTo(v); break;
-    case "gchip": if (v !== SRV.gid) { ui.homeMsg = ""; ui.stickers = false; ui.rankAll = false; ui.seasonAll = false; ui.chartSel = null; ui.raceDay = null; srvSwitchGroup(v).then(chatToEnd); } break;
+    case "gchip": if (v !== SRV.gid) { ui.homeMsg = ""; ui.stickers = false; ui.rankAll = false; ui.seasonAll = false; ui.chartSel = null; ui.raceDay = null; srvSwitchGroup(v); } break;
+    case "seg": ui.seg = v === "scores" ? "scores" : "chat"; ui.stickers = false; render(); break;
     case "rsub": ui.rsub = v; render(); break;
-    case "dayrank": ui.tab = "scores"; ui.rsub = "day"; go("group"); break;
     case "gopen": ui.view = "group"; ui.tab = "today"; window.scrollTo(0, 0); srvSwitchGroup(v); break;
     case "hubnew": case "hubjoin": ui.sheet = "groups"; ui.gadd = { mode: a === "hubnew" ? "create" : "join", msg: "" }; render(); break;
     case "groups": ui.sheet = "groups"; ui.gadd = null; render(); srvLoadGroups().then(() => { if (ui.sheet === "groups" && !game) render(); }); break;
