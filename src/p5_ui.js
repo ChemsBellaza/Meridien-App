@@ -66,7 +66,7 @@ function vOnboard() {
   if (ui.onbStep === "welcome") return `<div class="onb welcome">
     <div class="whero"><span class="brand">${logoMark(88)}</span><h1 class="display">Méridien</h1><p class="wtag">Une énigme par jour, la même pour tous tes amis.</p></div>
     <ol class="wsteps">
-      <li><span class="wic" aria-hidden="true">🌍</span><div><b>Un jeu par jour</b><span>Un seul jeu de culture générale, une surprise chaque matin. 3 manches, 2 essais.</span></div></li>
+      <li><span class="wic" aria-hidden="true">🌍</span><div><b>Un jeu par jour</b><span>Un seul jeu de culture générale, une nouvelle surprise chaque jour à 14&nbsp;h&nbsp;30, heure de Barcelone. 3 manches, 2 essais.</span></div></li>
       <li><span class="wic" aria-hidden="true">👥</span><div><b>Un groupe d'amis</b><span>Crée ton groupe ou rejoins celui d'un ami avec son code. Même jeu, même classement.</span></div></li>
       <li><span class="wic" aria-hidden="true">🧭</span><div><b>Des boussoles à gagner</b><span>Ta place et ton score t'en rapportent, et plus la saison avance, plus elles valent.</span></div></li>
       <li><span class="wic" aria-hidden="true">🦊</span><div><b>Un familier à faire grandir</b><span>Il évolue à chaque partie, réagit à tes scores et se débloque en jouant.</span></div></li>

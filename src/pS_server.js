@@ -707,6 +707,7 @@ async function srvTrySubmit(job) {
   if (r && r.ok) { const row = (SRV.attempts[job.day] || []).find(a => a.try_idx === job.try); if (row) row.score = r.score; return { state: "ok", score: r.score }; }
   const retry = !r || ["offline", "server", "session"].includes(r.error);
   if (retry) return { state: "retry", error: r && r.error };
+  if (r.error !== "already_submitted") logError("score refusé", `${r.error} · ${(job.rounds || []).map(x => `${x.diff}:${x.pts}`).join(" ")}`); // le serveur le garde aussi (submit_rejects)
   return { state: r.error === "already_submitted" ? "ok" : "drop", error: r.error };
 }
 function srvSubmit(g) {

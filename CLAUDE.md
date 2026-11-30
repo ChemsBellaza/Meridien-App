@@ -27,6 +27,11 @@ Quatre documents dans `docs/` gardent TOUT en mémoire : `HISTORIQUE.md` (journa
 ## Architecture (voir docs/ARCHITECTURE.md)
 Tout est dans `src/` : `p*` = programme, `d*` = données. Moteurs de jeux = objet `ENG` (`build/start/view/act/type/onTap/after/joker`) ; formats déclarés dans `FORMATS` (`p1_config.js`).
 
+## Fiabilité (v93, voir docs/FIABILITE.md)
+- Avant chaque envoi qui touche aux jeux ou aux points : `tests/formats.navigateur.js` (les 42 jeux) doit rendre `ok: true`.
+- Toute nouvelle migration s'essaie d'abord sur la base `meridien-test` (quand le propriétaire l'aura créée), puis en production ; contrôle hebdomadaire : `supabase/sante.sql` (ses barèmes sont à tenir à jour).
+- **Règles gelées pendant la saison 3 (30 novembre au 20 décembre 2026)** : ni points, ni boussoles, ni boost, ni classements, sauf bug qui fausse ou perd des scores.
+
 ## Avant de dire « c'est fini »
 1. le build sans erreur ; 2. `npm test` vert **ou**, sans Node, la vérification manuelle (console sans erreur JavaScript, clair et sombre) ; 3. si l'interface a changé, regarder une capture (`tests/out/`) ; 4. commit en français, un lot = un commit.
 

@@ -1,6 +1,7 @@
 [
   "d0_data.js",
   "p1_config.js",
+  "pL_log.js",
   "d1_countries.js",
   "d2_content.js",
   "d3_bank.js",
