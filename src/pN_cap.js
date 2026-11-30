@@ -115,7 +115,7 @@ const CAP_DATA = {
 };
 
 // ouvertures : demi-largeur en part de l'échelle, et part des points de la question
-const CAP_OPEN = [{ label: "Large", half: .15, gain: .35 }, { label: "Moyenne", half: .07, gain: .65 }, { label: "Serrée", half: .025, gain: 1 }];
+const CAP_OPEN = [{ label: "Large", half: .11, gain: .35 }, { label: "Moyenne", half: .05, gain: .65 }, { label: "Serrée", half: .018, gain: 1 }]; // v98 : marges resserrées (avant : .15, .07, .025)
 const capNum = (v, unit) => (unit === "an" ? String(v) : fmtNum(v));
 const capVal = (v, unit) => capNum(v, unit) + (unit && unit !== "an" ? " " + unit : "");
 function capBounds(q, guess, open) {
@@ -162,7 +162,8 @@ ENG.cap = {
       <input type="range" id="capr" min="${q.min}" max="${q.max}" step="${q.step}" value="${st.cap}" aria-label="Ton cap">
       <div class="yearctl two"><button data-g="cap" data-v="-1" aria-label="Moins">−${fmtNum(q.step)}</button><button data-g="cap" data-v="1" aria-label="Plus">+${fmtNum(q.step)}</button></div>
       <p class="note center" id="captext" aria-live="polite">Ton cap : ${r.text}.</p>
-      <div class="seg light three capopen" role="group" aria-label="Ouverture du cap">${CAP_OPEN.map((o, i) => `<button data-g="capopen" data-v="${i}" aria-pressed="${st.open === i}">${o.label}<small>${Math.round(unitOf(g) * o.gain * CONFIG.mult[g.diffs[g.round]])} pts</small></button>`).join("")}</div>
+      <div class="seg light three capopen" role="group" aria-label="Ouverture du cap">${CAP_OPEN.map((o, i) => `<button data-g="capopen" data-v="${i}" aria-pressed="${st.open === i}">${o.label}<b class="num">${Math.round(o.gain * 100)}\u00a0%</b><small>${Math.round(unitOf(g) * o.gain * CONFIG.mult[g.diffs[g.round]])} pts</small></button>`).join("")}</div>
+      <p class="note center capnote">Le pourcentage : la part des points de la question que tu gagnes si la réponse est dans ton cap.</p>
       <button class="btn stickybtn" data-g="capok">Fixer le cap</button>`;
   },
   act(g, a, v) {
