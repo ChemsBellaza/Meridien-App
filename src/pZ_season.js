@@ -2,6 +2,7 @@
    Les données viennent du serveur (season_recap, season_hall, my_trophies) ; les titres, forts / faibles et le rival se calculent ici,
    à partir des mêmes données pour tout le monde. Uniquement des fonctions déclarées (hoisting) : fichier chargé avant pB_logic. */
 SRV.trophies = []; SRV.hall = {}; SRV.cerBusy = false;
+const CER_READY = "15 h 30"; // le serveur attend 1 h après la fin du dernier jour (14 h 30) : une partie lancée juste avant peut encore arriver
 const CER_STEPS = ["intro", "podium", "bilan", "forts", "rival", "titres", "prix"];
 
 /* ---------- chargement ---------- */
@@ -26,7 +27,7 @@ async function srvCheckCeremony() {
       const last = cur - 1; if ((cerSeen()[g.id] || 0) >= last) continue;
       const r = await srvRpc("season_recap", { p_group: g.id, p_season: last });
       if (!r || r.error === "not_final" || r.error === "offline") continue; // on réessaiera
-      if (!r.ok || game || ui.sheet) { if (r.ok === false) cerMarkSeen(g.id, last); continue; }
+      if (!r.ok || game || ui.sheet) continue; // refus ou erreur passagère : jamais marquée comme vue, on réessaiera (avant : une simple erreur la faisait disparaître)
       const me = (r.players || []).find(p => p.id === myUid());
       if (!me || (r.players || []).length < 2) { cerMarkSeen(g.id, last); continue; } // pas joué cette saison, ou joué seul : pas de cérémonie
       cerMarkSeen(g.id, last); cerShow(r); await srvLoadTrophies(); break;
@@ -35,7 +36,11 @@ async function srvCheckCeremony() {
 }
 async function cerOpen(gid, season) {
   ui.toast = ""; const r = await srvRpc("season_recap", { p_group: gid, p_season: +season });
-  if (!r || !r.ok) { ui.hallMsg = "Cette cérémonie n'est pas disponible pour le moment."; if (ui.sheet === "hall") render(); return; }
+  if (!r || !r.ok) {
+    ui.hallMsg = r && r.error === "not_final" ? `La cérémonie sera prête vers ${CER_READY}, heure de Barcelone : on attend les dernières parties.` : r && r.error === "offline" ? "Pas de connexion. Réessaie dans un instant." : "Cette cérémonie n'est pas disponible pour le moment.";
+    if (ui.sheet !== "hall") { ui.sheet = "hall"; if (gid) srvLoadHall(gid); } // sans fenêtre ouverte, le message restait invisible
+    render(); return;
+  }
   cerShow(r);
 }
 function cerShow(r) { ui.cer = { step: 0, d: r, a: cerAnalyse(r, myUid()) }; ui.sheet = "cer"; render(); }
@@ -220,7 +225,7 @@ function seasonLeft(k) { return CONFIG.seasonDays - dayInSeason(k); }
 // v91 : le classement reste visible jusqu'au bout (le masquage des 3 derniers jours a été retiré à la demande du propriétaire)
 function seasonBanner() {
   const k = today(), left = seasonLeft(k), n = seasonOf(k).n; if (!store.profile || !store.profile.pet) return "";
-  if (left === 0) return `<div class="sbanner gold" role="note"><b>🏁 Dernier jour de la saison ${n}</b><span>Bonus à +100 % : chaque place compte double. Le classement final est dévoilé demain à 14 h 30.</span></div>`;
+  if (left === 0) return `<div class="sbanner gold" role="note"><b>🏁 Dernier jour de la saison ${n}</b><span>Bonus à +100 % : chaque place compte double. Le classement final et la cérémonie arrivent demain vers ${CER_READY}.</span></div>`;
   if (left <= 2) return `<div class="sbanner" role="note"><b>⏳ Plus que ${left + 1} jours</b><span>Les derniers jours rapportent le plus de boussoles : tout peut encore bouger.</span></div>`;
   if (dayInSeason(k) === 1 && n > 1) {
     const g = srvOn() && SRV.group, has = g && (SRV.hall[g.id] || []).some(h => h.season === n - 1);

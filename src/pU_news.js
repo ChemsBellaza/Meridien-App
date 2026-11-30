@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v103", date: "30 nov.", title: "La cérémonie de fin de saison", text: "Elle arrive vers 15 h 30, heure de Barcelone, une heure après la fin du dernier jour\u00a0: les parties lancées juste avant doivent encore arriver. Ouvre ou garde l’appli ouverte, elle se lance toute seule. On a corrigé un défaut\u00a0: une simple erreur du serveur pouvait la faire disparaître pour toujours." },
   { id: "v102", date: "30 nov.", title: "Le chat revient dans le groupe", text: "L’onglet Discussion disparaît\u00a0: Chat et Scores sont de nouveau sous le jeu du jour, comme avant. Un point jaune signale un message à lire. On a aussi corrigé deux défauts\u00a0: la barre de message passait derrière les onglets, et la grille du Mot du jour s’affichait en minuscule." },
   { id: "v101", date: "30 nov.", title: "La Frise s’agrandit", text: "144 événements de plus dans La Frise, soit le double. Ils arrivent à partir du jeu du 3 décembre. Si une date te paraît fausse, signale-la depuis l’écran de correction." },
   { id: "v100", date: "30 nov.", title: "Signaler une question", text: "Une réponse te paraît fausse, ou deux réponses se défendent\u00a0? Sur l’écran de correction, touche Signaler cette question et choisis la raison. Le signalement garde la question jouée et ton compte, et sert seulement à la corriger. Les points ne changent pas." },
