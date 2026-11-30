@@ -58,7 +58,11 @@ function startQuestion() {
 function award(base, o = {}) {
   const g = game; if (g.phase !== "q") return;
   stopTimer();
-  const d = g.diffs[g.round], pts = Math.round(base * CONFIG.mult[d]);
+  const d = g.diffs[g.round];
+  // v92 : une manche ne dépasse jamais le maximum accepté par le serveur. Plusieurs arrondis au supérieur pouvaient donner 1 point de trop
+  // (Classement parfait en Moyen : 188 + 188 = 376 pour 375) et le serveur refusait alors TOUTE la partie.
+  const room = Math.max(0, Math.ceil(FORMATS[g.fmt].max * CONFIG.mult[d]) - g.roundPts[g.round]);
+  const pts = Math.min(Math.round(base * CONFIG.mult[d]), room);
   g.score += pts; g.roundPts[g.round] += pts;
   (o.learn || []).forEach(l => g.learned.push(l));
   (o.stamps || []).forEach(id => { if (!g.stamps.includes(id)) g.stamps.push(id); });

@@ -61,7 +61,7 @@ const FORMATS = {
   capitales:  { name: "Sprint Capitales", color: "#C2417A", eng: "capitales", max: 300, secs: 60, man: "conts", conts: ["af", "eu", "as", "am"],
                 sub: "Écris la capitale de chaque pays. Le plus possible en 60 secondes." },
   petitbac:   { name: "Le Petit Bac", color: "#D99A12", eng: "petitbac", max: 300, secs: 60, man: "slots", slot: "Lettre",
-                sub: "Une lettre, 6 à 10 catégories, 60 secondes. Une réponse que personne d'autre n'a trouvée rapporte plus." },
+                sub: "Une lettre, 6 à 10 catégories, 60 secondes. Chaque réponse valide rapporte des points." },
   plusmoins:  { name: "Plus ou moins", color: "#2E8FC6", eng: "plusmoins", max: 300, man: "stats", stats: ["pop", "area", "alt", "len"],
                 sub: "Le second est-il plus ou moins grand que le premier ? La série s'arrête à la première erreur." },
   drapeaux:   { name: "Drapeaux", color: "#D9483B", eng: "mcq", per: 5, max: 300, secs: 10, man: "conts", conts: ["af", "eu", "as", "am"],

@@ -448,9 +448,9 @@ ENG.petitbac = {
   start(g) { g.st = { vals: {} }; startTimer(FORMATS.petitbac.secs, pbEnd); },
   view(g) {
     const q = g.qs[0], st = g.st, rev = g.phase === "reveal";
-    if (rev) return `<div class="pbhead"><span class="bigletter">${q.L}</span><span class="qsub">Tes réponses et celles du groupe.</span></div>
+    if (rev) return `<div class="pbhead"><span class="bigletter">${q.L}</span><span class="qsub">${srvOn() ? "Tes réponses." : "Tes réponses et celles du groupe."}</span></div>
       <div class="pbres">${st.res.map(r => `<div class="pbrow ${r.pts ? (r.half ? "half" : "ok") : "miss"}"><div class="pbtop"><span class="mono">${esc(PB_CATS[r.cat].label)}</span><span class="pbpts num">${r.pts ? "+" + r.pts : r.val ? "✗" : "—"}</span></div>
-        <b>${r.val ? esc(r.val) : "<span class='muted'>Rien</span>"}${r.val && !r.valid ? ` <small class="muted">${esc(r.why)}</small>` : r.pts ? ` <small class="muted">${r.same ? `aussi trouvé par ${r.same}` : "personne d'autre !"}</small>` : ""}</b>
+        <b>${r.val ? esc(r.val) : "<span class='muted'>Rien</span>"}${r.val && !r.valid ? ` <small class="muted">${esc(r.why)}</small>` : r.pts && !srvOn() ? ` <small class="muted">${r.same ? `aussi trouvé par ${r.same}` : "personne d'autre !"}</small>` : ""}</b>
         ${r.bots.length ? `<div class="pbbots">${r.bots.map(b => `<span class="pchip"><i style="background:${b.color}"></i>${esc(b.name)} : ${esc(b.ans)}</span>`).join("")}</div>` : ""}</div>`).join("")}</div>`;
     return `<div class="pbhead sticky"><span class="bigletter">${q.L}</span><div class="grow">${timerHTML(true)}<span class="note">${q.cats.length} catégories · tout en ${q.L}</span></div></div>
       <div class="pbrows">${q.cats.map((c, i) => `<label class="pbl"><span>${esc(PB_CATS[c].label)}</span><input id="pb${i}" data-cat="${c}" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="${i === q.cats.length - 1 ? "done" : "next"}" placeholder="${q.L}…" value="${esc(st.vals[c] || "")}"></label>`).join("")}</div>
@@ -467,7 +467,7 @@ function pbEnd() {
   st.res = q.cats.map(cat => {
     const list = D[cat].map((e, i) => ({ e, i })).filter(x => !x.e.x && startsWith(x.e, L));
     const bots = [];
-    BOTS.forEach(b => { if (r() < b.skill * .92 && list.length) { const x = list[Math.floor(Math.pow(r(), 2.2) * Math.min(14, list.length))]; bots.push({ name: b.name, color: b.color, idx: x.i, ans: pbAnswerOf(x.e, L) }); } });
+    if (!srvOn()) BOTS.forEach(b => { if (r() < b.skill * .92 && list.length) { const x = list[Math.floor(Math.pow(r(), 2.2) * Math.min(14, list.length))]; bots.push({ name: b.name, color: b.color, idx: x.i, ans: pbAnswerOf(x.e, L) }); } });
     const val = (st.vals[cat] || "").trim(), x = norm(val);
     let valid = false, half = false, why = "", idx = -1;
     if (val) {
@@ -495,7 +495,7 @@ function pbEnd() {
   const nOk = st.res.filter(r0 => r0.valid).length, missed = st.res.filter(r0 => !r0.valid);
   award(base, {
     ans: `${nOk} réponse${nOk > 1 ? "s" : ""} valide${nOk > 1 ? "s" : ""} sur ${q.cats.length}.`,
-    fact: "Une réponse que personne d'autre n'a trouvée vaut tous les points de la case, 70 % si un autre l'a eue, 45 % au-delà. Les mots inventés ne rapportent rien : nos listes s'appuient sur le Wiktionnaire.",
+    fact: (srvOn() ? "Chaque réponse valide vaut tous les points de sa case." : "Une réponse que personne d'autre n'a trouvée vaut tous les points de la case, 70 % si un autre l'a eue, 45 % au-delà.") + " Les mots inventés ne rapportent rien : nos listes s'appuient sur le Wiktionnaire.",
     learn: missed.slice(0, 3).map(r0 => ({ t: `${PB_CATS[r0.cat].label} en ${q.L}`, f: r0.ex.join(", ") }))
   });
 }
