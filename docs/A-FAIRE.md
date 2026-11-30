@@ -56,7 +56,7 @@
 - [ ] **v101** : publier avant le jeu du 3 décembre ; dates à recouper (ou attendre les signalements). La Frise est à 16 par case.
 - [ ] **Contenu, suite** : Carte et « Qui suis-je » (8 → 24), Frise (16 → 24), Citations (→ 24), Rébus (12 → 30), Connexions, Top 10 et Voisins (14 → 40), les 13 jeux de culture (16 → 40). Bouton « Signaler cette question » avant les gros volumes. Toujours dater l'arrivée des ajouts (`CONTENT_FROM`, à avancer à chaque lot).
 - [ ] **v100** : migration `20261208000000_question_reports.sql` appliquée et code publié (30 nov.). Reste à vérifier : signaler une question, la retrouver à la rubrique 5 de `sante.sql`. Page de confidentialité : y mentionner les signalements.
-- [ ] **v103 (Chems)** : coller `supabase/migrations/20261209000000_ceremony_now.sql` dans le SQL Editor, puis Push.
+- [x] **v103** : migration `20261209000000_ceremony_now.sql` appliquée et code publié (30 nov., 14 h 37) ; cérémonie de la saison 2 confirmée sur le téléphone du propriétaire.
 - [ ] **Le Cap (v96)** : à essayer par `?essai=cap` et à valider. Avant son arrivée au calendrier (saison 4 au plus tôt) : un second jeu (Itinéraire) pour atteindre 43, migration `formats` avec bascule datée, 24 questions par case, faits recoupés.
 - [ ] **Familiers (v97)** : chapitres 4 et 5 à relire par le propriétaire. Restent de l'audit : souvenirs, relations en groupe, chapitre de saison.
 - [x] **Navigation (v95)** : maquette validée puis codée (Aujourd'hui, Classement, Discussion, Moi). « Le Faux Savoir » est abandonné.
