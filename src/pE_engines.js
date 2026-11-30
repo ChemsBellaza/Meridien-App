@@ -26,7 +26,7 @@ ENG.mcq = {
   build(g, m, d) {
     const F = FORMATS[g.fmt], r = roundRng(g), per = F.per;
     if (g.fmt === "quiz") return fromPool(g, DATA.quiz[m.key][d], per, `quiz|${m.key}|${d}`).map(q => ({ kind: "text", prompt: q[0], opts: q[1], fact: q[2], learn: { t: q[1][0], f: q[2] } }));
-    if (g.fmt === "intrus") return fromPool(g, INTRUS[m.key][d], per, `intrus|${m.key}|${d}`).map(q => ({ kind: "text", prompt: "Trouve l'intrus.", opts: q.slice(0, 4), fact: q[4], learn: { t: "Intrus : " + q[0], f: q[4] } }));
+    if (g.fmt === "intrus") return fromPool(g, intrusPool(m.key, d, g.k), per, `intrus|${m.key}|${d}`).map(q => ({ kind: "text", prompt: "Trouve l'intrus.", opts: q.slice(0, 4), fact: q[4], learn: { t: "Intrus : " + q[0], f: q[4] } }));
     if (g.fmt === "rebus") return fromPool(g, REBUS[m.key][d], per, `rebus|${m.key}|${d}`).map(q => ({ kind: "emoji", big: q[0], prompt: m.key === "cine" ? "Quel film ?" : m.key === "geo" ? "Quel lieu ?" : "Quelle expression ?", opts: q[1], fact: q[2], learn: { t: `${q[0]} ${q[1][0]}`, f: q[2] } }));
     if (g.fmt === "citations") return fromPool(g, QUOTES[m.key][d], per, `quote|${m.key}|${d}`).map(q => ({ kind: "quote", quote: q[0], prompt: "Qui a dit ça ?", opts: q[1], fact: q[2], learn: { t: `« ${q[0]} »`, f: `${q[1][0]}. ${q[2]}` } }));
     if (g.fmt === "sigles") return fromPool(g, SIGLES[m.key][d], per, `sig|${m.key}|${d}`).map(q => ({ kind: "sigle", big: q[0], opts: q.slice(1, 5), fact: q[5], learn: { t: q[0], f: q[1] } }));
@@ -754,7 +754,7 @@ function wordleEval(guess, word) {
 ENG.wordle = {
   stepWord: "Mot",
   diffHint: ["Mots de 5 lettres", "Mots de 6 lettres", "Mots de 7 lettres"],
-  build(g, m, d) { const W = fromPool(g, WORDS[d], 1, `wd|${d}`, true)[0]; g.mlabel[g.round] = `Mot de ${W[0].length} lettres`; return [{ word: W[0], hint: W[1], fact: W[2] }]; },
+  build(g, m, d) { const W = fromPool(g, wordsPool(d, g.k), 1, `wd|${d}`, true)[0]; g.mlabel[g.round] = `Mot de ${W[0].length} lettres`; return [{ word: W[0], hint: W[1], fact: W[2] }]; },
   start(g) { g.st = { rows: [], cur: "", keys: {}, hint: null }; },
   view(g) {
     const q = g.qs[0], st = g.st, L = q.word.length, rev = g.phase === "reveal";
