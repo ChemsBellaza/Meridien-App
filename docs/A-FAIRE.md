@@ -53,7 +53,7 @@
 - [ ] **v86 : coller `supabase/a_appliquer.sql` dans le SQL Editor** (remplace l'application séparée de 20261202, 20261203, 20261204 et 20261205), puis Push. Prévenir le groupe : la saison en cours est recalculée.
 - [ ] **v93** : migration `20261207000000_journal.sql` appliquée et vérifiée (30 nov.) ; reste le Push ; lancer `supabase/sante.sql` chaque semaine ; base `meridien-test` : le propriétaire la créera plus tard (docs/FIABILITE.md). Règles gelées jusqu'au 20 décembre. Barème des jeux de rapidité : à décider avant la saison 4.
 - [ ] **v94** : Push avant le jeu du 1er décembre (14 h 30, heure de Barcelone) idéalement ; les nouvelles questions comptent à partir de ce jour.
-- [ ] **v101** : publier avant le jeu du 3 décembre ; dates à recouper (ou attendre les signalements). La Frise est à 16 par case.
+- [x] **v101** : publiée ; les 144 années recoupées avec Wikipédia (30 nov.), aucune correction. La Frise est à 16 par case ; explications non vérifiées une à une.
 - [ ] **Contenu, suite** : Carte et « Qui suis-je » (8 → 24), Frise (16 → 24), Citations (→ 24), Rébus (12 → 30), Connexions, Top 10 et Voisins (14 → 40), les 13 jeux de culture (16 → 40). Bouton « Signaler cette question » avant les gros volumes. Toujours dater l'arrivée des ajouts (`CONTENT_FROM`, à avancer à chaque lot).
 - [ ] **v100** : migration `20261208000000_question_reports.sql` appliquée et code publié (30 nov.). Reste à vérifier : signaler une question, la retrouver à la rubrique 5 de `sante.sql`. Page de confidentialité : y mentionner les signalements.
 - [x] **v103** : migration `20261209000000_ceremony_now.sql` appliquée et code publié (30 nov., 14 h 37) ; cérémonie de la saison 2 confirmée sur le téléphone du propriétaire.
