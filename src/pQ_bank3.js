@@ -16,7 +16,7 @@ const WORDS_MORE = [
     ["RHONE", "Un fleuve", "Il prend sa source en Suisse et traverse le lac Léman."],
     ["LILLE", "Une ville française", "C'est la grande ville des Hauts-de-France."],
     ["NIMES", "Une ville du sud de la France", "Ses arènes romaines accueillent encore des spectacles."],
-    ["REIMS", "Une ville française", "La plupart des rois de France ont été sacrés dans sa cathédrale."],
+    ["REIMS", "Une ville française", "Une trentaine de rois de France ont été sacrés dans cette ville."],
     ["BREST", "Une ville portuaire", "Son port militaire est l'un des plus importants de France."],
     ["CAIRE", "Une capitale africaine (sans l'article)", "Les pyramides de Gizeh sont aux portes de la ville."],
     ["HANOI", "Une capitale d'Asie", "C'est la capitale du Viêt Nam."],
@@ -101,7 +101,7 @@ const WORDS_MORE = [
     ["GIRAFE", "Un animal", "C'est le plus grand animal terrestre en hauteur."],
     ["REQUIN", "Un poisson", "Son squelette est fait de cartilage."],
     ["CASTOR", "Un rongeur", "Il construit des barrages sur les cours d'eau."],
-    ["FAUCON", "Un rapace", "Le faucon pèlerin dépasse 300 km/h en piqué."],
+    ["FAUCON", "Un rapace", "En piqué, le faucon pèlerin passe pour l'animal le plus rapide du monde."],
     ["SAFRAN", "Une épice", "Il vient des pistils d'un crocus."],
     ["SPHINX", "Une créature légendaire", "À Gizeh, il a un corps de lion et une tête humaine."],
     ["PAGODE", "Un monument d'Asie", "C'est souvent une tour à plusieurs toits superposés."],
@@ -202,7 +202,7 @@ const INTRUS_MORE = {
       ["Londres", "Marseille", "Lyon", "Toulouse", "Marseille, Lyon et Toulouse sont des villes françaises."],
       ["La Seine", "Les Alpes", "Les Pyrénées", "Le Jura", "Les Alpes, les Pyrénées et le Jura sont des montagnes. La Seine est un fleuve."],
       ["Le Canada", "Le Pérou", "L'Argentine", "L'Uruguay", "Le Pérou, l'Argentine et l'Uruguay sont en Amérique du Sud. Le Canada est en Amérique du Nord."],
-      ["La Belgique", "La Sicile", "L'Islande", "Chypre", "La Sicile, l'Islande et Chypre sont des îles. La Belgique est sur le continent."],
+      ["La Belgique", "L'Islande", "Chypre", "Madagascar", "L'Islande, Chypre et Madagascar sont des États insulaires. La Belgique est sur le continent."],
       ["La mer Rouge", "Le Nil", "L'Amazone", "Le Danube", "Le Nil, l'Amazone et le Danube sont des fleuves."],
       ["Le Maroc", "La Chine", "L'Inde", "Le Japon", "La Chine, l'Inde et le Japon sont en Asie. Le Maroc est en Afrique."],
       ["Le Rhône", "Le lac Léman", "Le lac d'Annecy", "Le lac du Bourget", "Le Léman, le lac d'Annecy et le lac du Bourget sont des lacs. Le Rhône est un fleuve."]
@@ -210,7 +210,7 @@ const INTRUS_MORE = {
     [
       ["Istanbul", "Ankara", "Athènes", "Sofia", "Ankara, Athènes et Sofia sont des capitales. Istanbul n'est pas celle de la Turquie."],
       ["L'Autriche", "La Norvège", "La Suède", "La Finlande", "La Norvège, la Suède et la Finlande sont des pays nordiques."],
-      ["Le Portugal", "L'Espagne", "La Suède", "La Norvège", "L'Espagne, la Suède et la Norvège sont des monarchies. Le Portugal est une république."],
+      ["Le Portugal", "L'Espagne", "La Belgique", "Les Pays-Bas", "L'Espagne, la Belgique et les Pays-Bas sont des monarchies. Le Portugal est une république."],
       ["La Tamise", "Le Rhin", "La Meuse", "La Moselle", "Le Rhin, la Meuse et la Moselle passent en France. La Tamise coule en Angleterre."],
       ["Cuba", "Madagascar", "Maurice", "Les Comores", "Madagascar, Maurice et les Comores sont dans l'océan Indien. Cuba est dans les Caraïbes."],
       ["La Bretagne", "La Toscane", "La Lombardie", "La Sicile", "La Toscane, la Lombardie et la Sicile sont des régions d'Italie."],
@@ -219,12 +219,12 @@ const INTRUS_MORE = {
     ],
     [
       ["La Thaïlande", "Le Chili", "L'Équateur", "La Colombie", "Le Chili, l'Équateur et la Colombie bordent l'océan Pacifique en Amérique du Sud."],
-      ["L'Ouzbékistan", "Le Kazakhstan", "Le Turkménistan", "L'Azerbaïdjan", "Le Kazakhstan, le Turkménistan et l'Azerbaïdjan bordent la mer Caspienne."],
+      ["La Géorgie", "La Russie", "Le Kazakhstan", "Le Turkménistan", "La Russie, le Kazakhstan et le Turkménistan bordent la mer Caspienne. La Géorgie, non."],
       ["Le Portugal", "L'Albanie", "La Croatie", "Le Monténégro", "L'Albanie, la Croatie et le Monténégro bordent la mer Adriatique."],
       ["Lagos", "Abuja", "Accra", "Dakar", "Abuja, Accra et Dakar sont des capitales. Lagos n'est plus celle du Nigeria."],
       ["Le lac Léman", "Le lac Ontario", "Le lac Érié", "Le lac Huron", "Ontario, Érié et Huron font partie des Grands Lacs d'Amérique du Nord."],
       ["La Jordanie", "Le Koweït", "Le Qatar", "Bahreïn", "Le Koweït, le Qatar et Bahreïn bordent le golfe Persique. La Jordanie, non."],
-      ["La Suède", "La Finlande", "L'Estonie", "La Slovénie", "La Finlande, l'Estonie et la Slovénie ont adopté l'euro. La Suède a gardé sa couronne."],
+      ["La Pologne", "L'Irlande", "La Grèce", "Le Portugal", "L'Irlande, la Grèce et le Portugal ont adopté l'euro. La Pologne a gardé le zloty."],
       ["Le Mexique", "Le Gabon", "Le Kenya", "L'Indonésie", "Le Gabon, le Kenya et l'Indonésie sont traversés par l'équateur."]
     ]
   ],
