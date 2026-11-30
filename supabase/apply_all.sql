@@ -2,7 +2,7 @@
 -- Méridien : schéma COMPLET à jour (reconstruction d'une base VIDE). GÉNÉRÉ par scripts/gen-apply-all.ps1 : ne pas modifier à la main.
 -- À coller dans Supabase > SQL Editor d'un projet NEUF, puis Run. NE JAMAIS le lancer sur une base qui contient déjà des données :
 -- les tables existent déjà (erreur) et les réglages seraient remis à zéro.
--- Contenu, dans l'ordre : 20261112, 20261113, 20261114, 20261115, 20261116, 20261117, 20261118, 20261119, 20261120, 20261121, 20261122, 20261123, 20261124, 20261125, 20261126, 20261127, 20261128, 20261129, 20261130, 20261202, 20261203, 20261204, 20261205 (réglages et liste des jeux insérés juste après la première).
+-- Contenu, dans l'ordre : 20261112, 20261113, 20261114, 20261115, 20261116, 20261117, 20261118, 20261119, 20261120, 20261121, 20261122, 20261123, 20261124, 20261125, 20261126, 20261127, 20261128, 20261129, 20261130, 20261202, 20261203, 20261204, 20261205, 20261206 (réglages et liste des jeux insérés juste après la première).
 -- Après l'exécution : Authentication > Providers > activer « Anonymous sign-ins » ; régler les modèles d'e-mail (voir CLAUDE.md).
 -- =====================================================================================
 
@@ -2899,4 +2899,44 @@ from (
 ) x
 cross join lateral public._group_scores(x.group_id, x.day, x.day) s
 on conflict (user_id, day, (coalesce(group_id, '00000000-0000-0000-0000-000000000000'::uuid))) do update set amount = excluded.amount;
+
+-- ######## 20261206000000_boost_per_group.sql ########
+-- Boost : une fois par saison ET par groupe (v91).
+-- Avant : un seul boost par saison pour le joueur, tous groupes confondus (clé : joueur + début de saison).
+-- Maintenant : un boost par saison dans CHAQUE groupe (clé : joueur + groupe + début de saison).
+-- Les boosts déjà utilisés restent comptés dans leur groupe : aucune donnée n'est effacée. À appliquer avant de publier le code v91.
+alter table public.boosts drop constraint if exists boosts_pkey;
+alter table public.boosts add constraint boosts_pkey primary key (user_id, group_id, season_start);
+
+create or replace function public.my_boost(p_group uuid default null) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare
+  uid uuid := auth.uid(); gid uuid := public._pick_group(p_group); d date := game_day(); c record; s0 date; b record; started boolean;
+begin
+  if uid is null then raise exception 'not_authenticated' using errcode = '28000'; end if;
+  select public._season_anchor(gid) as season_anchor, season_days into c from app_config where id = 1;
+  s0 := c.season_anchor + (((d - c.season_anchor) / c.season_days) * c.season_days);
+  select * into b from boosts where user_id = uid and group_id = gid and season_start = s0;
+  select exists (select 1 from attempts a where a.user_id = uid and a.group_id is not distinct from gid and a.day = d) into started;
+  return jsonb_build_object('season_start', s0, 'season_end', s0 + c.season_days - 1,
+    'used', b.user_id is not null, 'used_day', b.day, 'used_group', b.group_id,
+    'active_today', b.user_id is not null and b.day = d,
+    'can_use', gid is not null and b.user_id is null and not started);
+end $$;
+
+create or replace function public.use_boost(p_group uuid default null) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  uid uuid := auth.uid(); gid uuid := public._pick_group(p_group); d date := game_day(); c record; s0 date;
+begin
+  if uid is null then raise exception 'not_authenticated' using errcode = '28000'; end if;
+  if gid is null then return jsonb_build_object('ok', false, 'error', 'not_in_group'); end if;
+  perform pg_advisory_xact_lock(hashtext('boost:' || uid::text));
+  select public._season_anchor(gid) as season_anchor, season_days into c from app_config where id = 1;
+  s0 := c.season_anchor + (((d - c.season_anchor) / c.season_days) * c.season_days);
+  if exists (select 1 from boosts where user_id = uid and group_id = gid and season_start = s0) then return jsonb_build_object('ok', false, 'error', 'boost_already_used'); end if;
+  if exists (select 1 from attempts a where a.user_id = uid and a.group_id = gid and a.day = d) then return jsonb_build_object('ok', false, 'error', 'already_started'); end if;
+  insert into boosts (user_id, group_id, day, season_start) values (uid, gid, d, s0);
+  return jsonb_build_object('ok', true, 'day', d, 'group_id', gid);
+end $$;
 

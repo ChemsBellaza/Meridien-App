@@ -282,15 +282,14 @@ function vSeason() {
   <div class="shead">${backBtn()}<div class="stitle">${I.laurel()}<div><h1>Saison ${st.S.n}</h1><p>${leftDays === 0 ? "dernier jour" : `encore ${leftDays} jour${leftDays > 1 ? "s" : ""}`}</p></div>${I.laurel(true)}</div><span class="roundbtn" aria-hidden="true">${I.compass(26)}</span></div>
   <div class="datepill">${shortDate(st.S.start)} – ${shortDate(st.S.end)}</div>
   ${seasonBanner()}
-  ${seasonMasked(k) ? `<div class="chartbox masked"><p class="note center">🔒 Classement masqué jusqu'à la fin de la saison. Seul ton résultat reste visible.</p></div>` : `<div class="chartbox">${chart}</div>`}
-  <div class="spanel">${(seasonMasked(k) ? st.list.slice().sort((a, b) => (a.me ? -1 : b.me ? 1 : a.name.localeCompare(b.name))) : (ui.seasonAll || st.list.length <= 6 ? st.list : st.list.filter((r, i) => i < 5 || r.me))).map(r => {
-    if (seasonMasked(k)) return `<div class="srow" style="--c:${r.color}">${avatar(r, "lg")}<div class="info"><div class="rk num">${r.me ? "#" + r.rank + toi : "#?"}</div><b>${esc(r.name)}</b><span>${r.me ? `${r.wins} jeu${r.wins > 1 ? "x" : ""} gagné${r.wins > 1 ? "s" : ""}` : "classement caché"}</span></div><div class="tot">${I.compass(34)}<b class="num">${r.me ? fmtNum(r.total) : "•••"}</b></div></div>`;
+  <div class="chartbox">${chart}</div>
+  <div class="spanel">${(ui.seasonAll || st.list.length <= 6 ? st.list : st.list.filter((r, i) => i < 5 || r.me)).map(r => {
     const pr = prev && prev.list.find(x => x.id === r.id);
     const mv = pr ? (pr.rank > r.rank ? `<span class="up" aria-label="monte">↑</span>` : pr.rank < r.rank ? `<span class="down" aria-label="descend">↓</span>` : "") : "";
     const on = CHART_STYLE === "modes" ? chartOn(r, st.list) : true;
     return `<${CHART_STYLE === "modes" ? `button type="button" data-act="chartpick" data-v="${esc(r.id)}" aria-pressed="${on}" aria-label="${esc(r.name)} : ${on ? "masquer du" : "afficher sur le"} graphique"` : "div"} class="srow ${on ? "" : "off"}" style="--c:${r.color}">${avatar(r, "lg")}<div class="info"><div class="rk num">#${r.rank} ${mv}${r.me ? toi : ""}</div><b>${esc(r.name)}</b><span>${r.wins} jeu${r.wins > 1 ? "x" : ""} gagné${r.wins > 1 ? "s" : ""} (sur ${r.played})</span></div><div class="tot">${I.compass(34)}<b class="num">${fmtNum(r.total)}</b></div></${CHART_STYLE === "modes" ? "button" : "div"}>`;
   }).join("")}
-  ${st.list.length > 6 && !seasonMasked(k) ? `<button class="smallbtn ghost rkall" data-act="seasonall">${ui.seasonAll ? "Voir le top 5" : `Voir les ${st.list.length - st.list.filter((r, i) => i < 5 || r.me).length} autres`}</button>` : ""}
+  ${st.list.length > 6 ? `<button class="smallbtn ghost rkall" data-act="seasonall">${ui.seasonAll ? "Voir le top 5" : `Voir les ${st.list.length - st.list.filter((r, i) => i < 5 || r.me).length} autres`}</button>` : ""}
   <p class="note center light">Le total additionne tes boussoles de chaque jour : la moitié vient de ta place, l'autre de ton score, avec +5 % par jour de saison${srvOn() ? ". Les boussoles du jour sont provisoires jusqu'à la fin de la journée." : ". Les jours précédant ton arrivée sont simulés pour la démo."}</p>
   ${pointsLink()}</div>`;
 }
@@ -500,7 +499,7 @@ document.addEventListener("click", e => {
     case "goprofile": ui.sheet = false; go("profile"); break;
     case "ginfo": ui.sheet = "ginfo"; ui.toast = ""; render(); srvRefreshGroup(); break;
     case "gshare": inviteShare(); break;
-    case "boostask": ui.confirm = { title: "Activer ton boost ?", text: `Une seule fois par saison. Ton score de ce jeu dans « ${(SRV.group && SRV.group.name) || "ce groupe"} » comptera ×1,5 dans le classement. Impossible de l'annuler, et à faire avant ton premier essai.`, yes: "Activer le boost", no: "Plus tard", run: () => srvUseBoost() }; render(); break;
+    case "boostask": ui.confirm = { title: "Activer ton boost ?", text: `Une seule fois par saison dans ce groupe. Ton score de ce jeu dans « ${(SRV.group && SRV.group.name) || "ce groupe"} » comptera ×1,5 dans le classement. Impossible de l'annuler, et à faire avant ton premier essai.`, yes: "Activer le boost", no: "Plus tard", run: () => srvUseBoost() }; render(); break;
     case "recap": ui.sheet = "recap"; render(); break;
     case "news": openNews(); break;
     case "must": ui.sheet = "must"; render(); break;

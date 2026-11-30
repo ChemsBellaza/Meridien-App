@@ -172,7 +172,7 @@ function vPointsSheet() {
       "Un jeu compte 3 manches. Tu choisis la difficulté avant chacune.",
       `Chaque manche est multipliée selon la difficulté : <b>${coef(now)}</b>.${k < MULT_FROM ? ` À partir du ${shortDate(MULT_FROM)} : ${coef(MULT_NEW)}.` : ""}`,
       "Tu as 2 essais : le meilleur compte. (Méga-quiz du dimanche : 1 essai.)",
-      "Boost (une fois par saison, à activer avant de jouer) : ton score du jour compte ×1,5."
+      "Boost (une fois par saison dans chaque groupe, à activer avant de jouer) : ton score du jour compte ×1,5."
     ])}
     ${sec(`2. Les boussoles du jeu (jusqu'à ${CONFIG.gemsMax})`, [
       `<b>Ta place, jusqu'à ${half}</b> : le 1er a tout, le dernier 0, quel que soit le nombre de joueurs. Ex æquo : même place.`,
@@ -189,7 +189,7 @@ function vPointsSheet() {
     ])}
     ${sec("4. Le classement de la saison", [
       "C'est <b>l'addition de tes boussoles</b> sur les 21 jours. Une victoire ne rapporte rien de plus que ses boussoles : la régularité compte autant.",
-      "Les 3 derniers jours, le classement général est masqué.",
+      "Le classement reste visible jusqu'au dernier jour.",
       "En fin de saison : +150, +100 et +60 boussoles pour le podium, et +20 à partir de 14 jours joués (pour ton portefeuille).",
       "Les boussoles dépensées en jokers ne font pas reculer au classement.",
       "Pour les succès et les familiers, une victoire ne compte qu'une fois le jour terminé."
@@ -217,11 +217,11 @@ function trophyBlock() {
 
 /* ---------- bandeaux de saison (dernier jour, nouvelle saison) ---------- */
 function seasonLeft(k) { return CONFIG.seasonDays - dayInSeason(k); }
-const seasonMasked = k => seasonLeft(k) <= 2 && dayInSeason(k) >= 19; // les 3 derniers jours : le classement général est masqué
+// v91 : le classement reste visible jusqu'au bout (le masquage des 3 derniers jours a été retiré à la demande du propriétaire)
 function seasonBanner() {
   const k = today(), left = seasonLeft(k), n = seasonOf(k).n; if (!store.profile || !store.profile.pet) return "";
   if (left === 0) return `<div class="sbanner gold" role="note"><b>🏁 Dernier jour de la saison ${n}</b><span>Bonus à +100 % : chaque place compte double. Le classement final est dévoilé demain à 14 h 30.</span></div>`;
-  if (left <= 2) return `<div class="sbanner" role="note"><b>⏳ Plus que ${left + 1} jours</b><span>Le classement général est masqué jusqu'à la fin de la saison : suspense jusqu'au bout !</span></div>`;
+  if (left <= 2) return `<div class="sbanner" role="note"><b>⏳ Plus que ${left + 1} jours</b><span>Les derniers jours rapportent le plus de boussoles : tout peut encore bouger.</span></div>`;
   if (dayInSeason(k) === 1 && n > 1) {
     const g = srvOn() && SRV.group, has = g && (SRV.hall[g.id] || []).some(h => h.season === n - 1);
     return `<div class="sbanner" role="note"><b>🌱 Nouvelle saison : la saison ${n}</b><span>Les compteurs repartent à zéro, le bonus aussi. Revanche pour tout le monde !${has ? "" : ""}</span>${g ? `<button class="smallbtn ghost" data-act="ceropen" data-v="${esc(g.id)}|${n - 1}">Revoir la cérémonie de la saison ${n - 1}</button>` : ""}</div>`;

@@ -127,21 +127,31 @@ Deno.serve(async (req) => {
       const game = a.catchup ? "le jeu de la veille" : "le jeu du jour";
       const recordTxt = pick([`${who} a établi un nouveau record sur ${game} : ${n} pts`, `Nouveau record ! ${who} fait ${n} pts sur ${game}`, `${who} vient de battre le record de ${game} (${n} pts)`]);
       const both = pick([`${who} a établi un nouveau record et t'a dépassé 😮`, `${who} t'a dépassé et bat le record de ${game} 😮`]);
-      const passTxt = pick([`${who} t'a dépassé 😮`, `${who} vient de passer devant toi. Tu ripostes ?`, `Aïe, ${who} t'a dépassé`]);
+      const passTxt = pick([`${who} t'a dépassé 😮`, `${who} vient de passer devant toi`, `Aïe, ${who} t'a dépassé`]);
+      const replyTxt = pick([`${who} t'a dépassé 😮 Tu ripostes ?`, `${who} vient de passer devant toi. Tu ripostes ?`]);
+      // « Tu ripostes ? » seulement à ceux qui PEUVENT encore le faire : jeu du jour encore ouvert et un essai non utilisé
+      const now = madrid(), gameDay = now.minutes >= 870 ? now.day : new Date(Date.parse(now.day + "T00:00:00Z") - 864e5).toISOString().slice(0, 10);
+      const canReply = new Set<string>();
+      if (a.day === gameDay && passed.size) {
+        const max = a.fmt === "megaquiz" ? 1 : 2; // le Méga-quiz du dimanche n'a qu'un essai
+        const { data: used } = await sb.from("attempts").select("user_id").eq("group_id", a.group_id).eq("day", a.day).in("user_id", [...passed]);
+        for (const u of passed) if ((used ?? []).filter((x) => x.user_id === u).length < max) canReply.add(u);
+      }
       const playTxt = a.catchup ? `${who} rattrape le jeu de la veille : ${n} pts` : a.try_idx > 0 ? `${who} retente sa chance : ${n} pts` : pick([`${who} vient de jouer : ${n} pts`, `${who} a fait son essai : ${n} pts`, `${who} a joué : ${n} pts`]);
       // une notification par personne, la plus importante d'abord : record (et dépassé), dépassé, sinon essai
-      const plays: Sub[] = [], bothS: Sub[] = [], recS: Sub[] = [], passS: Sub[] = [];
+      const plays: Sub[] = [], bothS: Sub[] = [], recS: Sub[] = [], passS: Sub[] = [], replyS: Sub[] = [];
       for (const s of subs ?? []) {
         const hit = passed.has(s.user_id);
         if (record && hit && s.rivals) bothS.push(s);
         else if (record && s.rivals) recS.push(s);
-        else if (hit && s.rivals) passS.push(s);
+        else if (hit && s.rivals) (canReply.has(s.user_id) ? replyS : passS).push(s);
         else if (s.plays) plays.push(s);
       }
       const out = await Promise.all([
         sendAll(bothS, { title, body: both, tag: "rival-" + a.id, url }),
         sendAll(recS, { title, body: recordTxt, tag: "record-" + a.group_id, url }),
         sendAll(passS, { title, body: passTxt, tag: "pass-" + a.id, url }),
+        sendAll(replyS, { title, body: replyTxt, tag: "pass-" + a.id, url }),
         sendAll(plays, { title, body: playTxt, tag: "plays-" + a.group_id, url }), // même étiquette : les « X a joué » se remplacent au lieu de s'empiler
       ]);
       return reply({ ok: true, record, passed: passed.size, sent: out.reduce((t, x) => t + x.sent, 0) });

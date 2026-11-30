@@ -425,7 +425,10 @@ function pbDict() {
 }
 // une entrée vaut pour la lettre si l'un de ses noms commence par elle (prénom ou nom pour les personnes)
 const startsWith = (e, L) => e.keys.some(k => k[0] === L);
-const pbLetterOk = (val, L, cat) => { const w = norm(val).split(" "); return w[0][0] === L || ((cat === "celeb" || cat === "chanteur") && w.slice(1).some(x => !PB_PART.has(x) && x[0] === L)); };
+// premier caractère tel qu'écrit (accents retirés) : pour une marque, l'article fait partie du nom (« L'Oréal » vaut en L, « La Redoute » aussi)
+const pbRawFirst = val => String(val).trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").charAt(0);
+const pbFlat = s => s.replace(/ /g, "");
+const pbLetterOk = (val, L, cat) => { const w = norm(val).split(" "); return (cat === "marque" && pbRawFirst(val) === L) || w[0][0] === L ||((cat === "celeb" || cat === "chanteur") && w.slice(1).some(x => !PB_PART.has(x) && x[0] === L)); };
 const pbPlausible = x => x.replace(/ /g, "").length >= 3 && /[aeiouy]/.test(x) && !/(.)\1\1/.test(x);
 const pbAnswerOf = (e, L) => e.al.find(a => norm(a)[0] === L) || e.al.find(a => norm(a).split(" ").some(w => w[0] === L)) || e.label;
 ENG.petitbac = {
@@ -474,6 +477,7 @@ function pbEnd() {
         // 1) mot exact de la catégorie ; 2) mot exact d'une autre catégorie → refusé ; 3) faute de frappe tolérée sur nos listes courantes
         const other = PB_ANY.get(x), o = other && !other.has(cat) && [...other].find(k => !(cat === "celeb" && k === "chanteur"));
         let hit = D[cat].findIndex(e => e.keys.includes(x));
+        if (hit < 0) { const fx = pbFlat(x); hit = D[cat].findIndex(e => e.keys.some(k => pbFlat(k) === fx)); } // espaces et traits d'union ignorés (« Coca Cola », « Blabla car »)
         if (hit < 0 && !o) hit = D[cat].findIndex(e => !e.x && matchKeys(val, e.keys));
         if (hit >= 0) { valid = true; idx = hit; }
         else {

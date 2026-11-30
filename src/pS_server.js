@@ -684,16 +684,16 @@ function vCatchup() { // cartes « Jeux à rattraper » de l'accueil
   const list = SRV.catchup || []; if (!list.length || !srvOn()) return "";
   return `<section class="catchup" aria-label="Jeux à rattraper"><div class="cuhead"><span class="cubadge" aria-hidden="true">${list.length}</span><span class="cutx"><b>Jeux à rattraper</b><small>1 seul essai chacun</small></span></div><p class="note">Tu as manqué un jeu ? Rattrape-le (hier, ou les derniers avant ton arrivée, jusqu'à 3) : un seul essai chacun. Ton score entre dans le même classement que les autres : s'il est meilleur, ils reculent.</p><div class="cgrid">${list.map(x => { const F = FORMATS[x.fmt]; if (!F) return ""; return `<button class="hcard sq" data-act="catchup" data-v="${x.day}" aria-label="Rattraper ${esc(F.name)}, ${longDate(x.day)}">${art(x.fmt, x.day)}${labels(`${shortDate(x.day)} · à rattraper`, F.name)}</button>`; }).join("")}</div></section>`;
 }
-// boost : une fois par saison, ×1,5 sur le score d'un jeu ; à activer avant le premier essai du jour dans ce groupe
+// boost : une fois par saison dans chaque groupe, ×1,5 sur le score d'un jeu ; à activer avant le premier essai du jour dans ce groupe
 function vBoost() {
   const b = srvOn() && SRV.boost; if (!b) return "";
   if (b.active_today) return `<p class="boostnote on" role="status"><span aria-hidden="true">⚡</span> Boost actif : ton score d'aujourd'hui compte ×1,5.</p>`;
-  if (b.can_use) return `<button class="boostbtn" data-act="boostask"><span aria-hidden="true">⚡</span><span class="stack">Activer mon boost<small>1 par saison · ton score de ce jeu compte ×1,5</small></span></button>`;
+  if (b.can_use) return `<button class="boostbtn" data-act="boostask"><span class="boltic" aria-hidden="true">⚡</span><span class="stack">Activer mon boost<small>1 par saison et par groupe · ton score de ce jeu compte ×1,5</small></span><span class="boostx" aria-hidden="true">×1,5</span></button>`;
   return "";
 }
 async function srvUseBoost() {
   const r = await srvRpc("use_boost", { p_group: SRV.gid || null });
-  if (!r || !r.ok) { srvHomeMsg(r && r.error === "already_started" ? "Trop tard : tu as déjà commencé ce jeu aujourd'hui." : r && r.error === "boost_already_used" ? "Tu as déjà utilisé ton boost cette saison." : srvMsg(r && r.error)); }
+  if (!r || !r.ok) { srvHomeMsg(r && r.error === "already_started" ? "Trop tard : tu as déjà commencé ce jeu aujourd'hui." : r && r.error === "boost_already_used" ? "Tu as déjà utilisé ton boost cette saison dans ce groupe." : srvMsg(r && r.error)); }
   else srvHomeMsg("Boost activé : ton score d'aujourd'hui comptera ×1,5 !");
   await srvSync(true);
 }
