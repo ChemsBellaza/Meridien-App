@@ -21,6 +21,14 @@ order by r.created_at desc limit 20;
 
 Ce que le journal d'erreurs contient : le message technique, la version, le type d'appareil (ios, android, ordinateur) et l'écran. Pas de pseudo, pas d'e-mail, pas de message du chat. Les refus sont liés à l'essai du joueur, pour pouvoir le corriger ; ils sont effacés après 90 jours, les erreurs après 60 jours.
 
+### Les questions signalées
+Elles apparaissent dans la rubrique 5 du contrôle de santé. Détail complet, avec la question telle qu'elle a été jouée :
+```sql
+select q.created_at, p.pseudo, q.fmt, q.day, q.diff, q.reason, q.note, q.shown, q.question
+from public.question_reports q left join public.profiles p on p.id = q.user_id
+order by q.created_at desc limit 30;
+```
+
 ## 2. Avant chaque envoi : le test de tous les jeux
 Il joue les 42 jeux aux 3 difficultés et vérifie qu'aucune manche ne dépasse le maximum accepté.
 

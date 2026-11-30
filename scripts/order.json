@@ -38,6 +38,7 @@
   "pR_retention.js",
   "pJ_game.js",
   "pG_gameviews.js",
+  "pG2_report.js",
   "pE_engines.js",
   "pN_engines.js",
   "pN_cap.js",

@@ -79,6 +79,7 @@ function revealBox() {
     ${a.extra || ""}
     ${a.fact ? `<div class="fact"><div class="mono">Le saviez-vous ?</div><p>${fr(a.fact)}</p></div>` : ""}
     <button class="btn" data-g="next">${last ? (g.round === (g.tuto ? 0 : 2) ? "Voir mon score" : "Manche suivante") : (E().nextWord || "Question suivante")}</button>
+    ${vReport()}
   </div>`;
 }
 
