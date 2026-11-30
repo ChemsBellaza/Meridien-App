@@ -1,5 +1,5 @@
 /* ---------- état de l'interface ---------- */
-const ui = { view: store.profile ? "group" : "onboard", tab: "today", rsub: "season", sheet: false, onbTab: "create", onbStep: "welcome", petTab: "species", dayKey: null, confirm: null, toast: "", draftPet: "renard", draftName: "", draftGroup: "Les Cartographes", draftCode: "", draftPhoto: null, prevView: "group" };
+const ui = { view: store.profile ? (store.profile.srv ? "hub" : "group") : "onboard", tab: "today", rsub: "season", sheet: false, onbTab: "create", onbStep: "welcome", petTab: "species", dayKey: null, confirm: null, toast: "", draftPet: "renard", draftName: "", draftGroup: "Les Cartographes", draftCode: "", draftPhoto: null, prevView: "group" };
 let game = null;
 // lien d'invitation (…/?code=ABC123) : le code est prérempli (inscription) ou proposé dans « Rejoindre un groupe » (profil existant)
 try { const c = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); if (c.length >= 4) { ui.draftCode = c; ui.onbTab = "join"; ui.joinLink = c; history.replaceState(null, "", location.pathname); } } catch (e) {}
