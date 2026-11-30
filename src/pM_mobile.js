@@ -36,7 +36,7 @@
 
 /* ---------- 2) bouton retour ---------- */
 let backPushed = false, backIgnore = false, backWant = false;
-const isRootView = () => ["hub", "onboard", "welcome", "emailcode"].includes(ui.view) || (ui.view === "group" && (ui.tab === "today" || !(store.profile && store.profile.pet && tutoState().done)));
+const isRootView = () => ["hub", "onboard", "welcome", "emailcode"].includes(ui.view) || (ui.view === "group" && !(store.profile && store.profile.srv && tutoState().done));
 const backDepth = () => !!(typeof game !== "undefined" && game) || !!ui.sheet || !!ui.confirm || ui.view === "recover" || !!(store.profile && !isRootView());
 function pushBack() { try { history.pushState({ meridien: 1 }, ""); backPushed = true; } catch (e) { backPushed = false; } }
 function syncBack() {
@@ -52,7 +52,7 @@ window.addEventListener("popstate", () => {
   else if (game) { const q = document.querySelector('[data-g="quit"]'); if (q) q.click(); else exitGame(); }
   else if (ui.sheet) { ui.sheet = false; render(); }
   else if (ui.view === "recover") { ui.rec = null; ui.view = store.profile ? "group" : "onboard"; render(); }
-  else if (store.profile && !isRootView()) { const b = document.querySelector('[data-act="back"]'); if (b) b.click(); else { ui.tab = "today"; go("group"); } }
+  else if (store.profile && !isRootView()) { const b = document.querySelector('[data-act="back"]'); if (b) b.click(); else if (ui.view === "group" && ui.tab === "today" && srvOn()) go("hub"); else { ui.tab = "today"; go("group"); } }
   syncBack();
 });
 

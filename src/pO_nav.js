@@ -1,4 +1,5 @@
 /* =================== NAVIGATION (v95) : Aujourd'hui · Classement · Discussion · Moi ===================
+   v99 : en ligne, un 5e onglet en tête, « Accueil » : l'écran des groupes à cartes (vHub, pS_server.js).
    Une seule barre en bas, partout sauf pendant une partie et dans les pages plein écran (historique).
    Les trois premiers onglets sont l'écran « group » du groupe affiché (ui.tab = "today" | "scores" | "chat") : le groupe choisi
    en haut reste le même d'un onglet à l'autre. « Moi » (ui.view = "me") réunit familier, profil, historique, groupes et réglages.
@@ -6,6 +7,7 @@
 const navReady = () => !!(store.profile && store.profile.pet && tutoState().done);
 function navIco(id) {
   const paths = {
+    hub: `<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>`,
     today: `<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>`,
     scores: `<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5c0 3 1.5 4.5 3.9 4.8M16 6h3.5c0 3-1.5 4.5-3.9 4.8"/><path d="M12 13v4M8 20h8M9.5 20l.5-3h4l.5 3"/>`,
     people: `<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.4-3.2 2.6-5 5.5-5s5.1 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.4-.2 4 1.3 4.4 4.2"/>`,
@@ -30,9 +32,9 @@ function chatMarkSeen() {
 
 function vTabbar() {
   if (!navReady() || !["group", "me", "hub", "pet", "profile", "carnet", "trophees"].includes(ui.view)) return "";
-  const cur = ui.view === "group" ? ui.tab : ui.view === "hub" ? "today" : "me", unread = cur !== "chat" && chatUnread();
+  const cur = ui.view === "group" ? ui.tab : ui.view === "hub" ? "hub" : "me", unread = cur !== "chat" && chatUnread();
   const tab = (id, ic, label) => `<button class="tab ${cur === id ? "on" : ""}" data-act="nav" data-v="${id}" ${cur === id ? 'aria-current="page"' : ""}><span class="tic">${ic}${id === "chat" && unread ? `<i class="tdot"></i>` : ""}</span><span>${label}</span>${id === "chat" && unread ? `<span class="sr">, nouveaux messages</span>` : ""}</button>`;
-  return `<nav class="tabbar" aria-label="Navigation principale">${tab("today", navIco("today"), "Aujourd'hui")}${tab("scores", navIco("scores"), "Classement")}${tab("chat", navIco("chat"), "Discussion")}${tab("me", `<span class="tabpet">${petSVG(store.profile.pet, { head: true, plain: true })}</span>`, "Moi")}</nav>`;
+  return `<nav class="tabbar ${srvOn() ? "five" : ""}" aria-label="Navigation principale">${srvOn() ? tab("hub", navIco("hub"), "Accueil") : ""}${tab("today", navIco("today"), "Aujourd'hui")}${tab("scores", navIco("scores"), "Classement")}${tab("chat", navIco("chat"), "Discussion")}${tab("me", `<span class="tabpet">${petSVG(store.profile.pet, { head: true, plain: true })}</span>`, "Moi")}</nav>`;
 }
 
 /* ---------- en-tête commun et choix du groupe ---------- */
@@ -159,6 +161,7 @@ function chatToEnd() { if (ui.view === "group" && ui.tab === "chat" && !game && 
 function navTo(v) {
   ui.sheet = false; ui.stickers = false;
   if (v === "me") go("me");
+  else if (v === "hub") { go("hub"); srvLoadHub(); }
   else { ui.tab = v; go("group"); }
   if (v === "chat") chatToEnd();
   if (srvOn()) Promise.resolve(srvSync()).then(() => { if (v === "chat" && document.activeElement?.id !== "msg") chatToEnd(); });

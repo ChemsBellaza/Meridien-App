@@ -24,9 +24,9 @@ function render() {
   if (store.profile && store.profile.pet && !store.profile.pet.stage) { // anciens familiers : on garde l'espèce, on calcule l'évolution
     const pp = progress(); Object.assign(store.profile.pet, { stage: String(ITEMS.stage.list.filter(it => isUnlocked(it, pp)).length), shiny: "normal", bg: "type" }); save();
   }
-  // v95 : « hub » n'est plus que l'écran « aucun groupe » ; « season » est devenu l'onglet Classement
+  // v99 : « hub » est l'accueil (mes groupes) ; « season » est devenu l'onglet Classement
   if (ui.view === "season") Object.assign(ui, { view: "group", tab: "scores", rsub: "season" });
-  if (ui.view === "hub" && store.profile && (!srvOn() || !tutoState().done || SRV.groups.length || !SRV.syncedAt)) ui.view = "group";
+  if (ui.view === "hub" && store.profile && (!srvOn() || !tutoState().done)) ui.view = "group";
   if (ui.view === "group" && navReady() && srvOn() && SRV.syncedAt && !SRV.groups.length && !srvLost()) ui.view = "hub";
   if (ui.joinLink && navReady() && srvOn() && !ui.sheet && ["group", "hub"].includes(ui.view)) { ui.sheet = "groups"; ui.gadd = { mode: "join", msg: "", value: ui.joinLink }; ui.joinLink = null; } // lien d'invitation ouvert : on propose de rejoindre
   revealCheck();
@@ -474,12 +474,12 @@ document.addEventListener("click", e => {
     case "recapclose": if (store.profile) { store.profile.recapSeen = weekKeyOf(today()); save(); } render(); break;
     case "remindics": { const el2 = document.getElementById("remindTime"); remindICS(el2 ? el2.value : "08:00"); ui.remindMsg = "Fichier envoyé : ouvre-le pour l'ajouter à ton calendrier (sur iPhone, touche « Ajouter »)."; render(); break; }
     case "rename": ui.sheet = "rename"; ui.renameMsg = ""; render(); break;
-    case "hub": ui.sheet = false; ui.tab = "today"; go("group"); break;
+    case "hub": ui.sheet = false; go("hub"); srvLoadHub(); break;
     case "nav": navTo(v); break;
     case "gchip": if (v !== SRV.gid) { ui.homeMsg = ""; ui.stickers = false; ui.rankAll = false; ui.seasonAll = false; ui.chartSel = null; ui.raceDay = null; srvSwitchGroup(v).then(chatToEnd); } break;
     case "rsub": ui.rsub = v; render(); break;
     case "dayrank": ui.tab = "scores"; ui.rsub = "day"; go("group"); break;
-    case "gopen": ui.view = "group"; window.scrollTo(0, 0); srvSwitchGroup(v); break;
+    case "gopen": ui.view = "group"; ui.tab = "today"; window.scrollTo(0, 0); srvSwitchGroup(v); break;
     case "hubnew": case "hubjoin": ui.sheet = "groups"; ui.gadd = { mode: a === "hubnew" ? "create" : "join", msg: "" }; render(); break;
     case "groups": ui.sheet = "groups"; ui.gadd = null; render(); srvLoadGroups().then(() => { if (ui.sheet === "groups" && !game) render(); }); break;
     case "gswitch": srvSwitchGroup(v); break;
@@ -539,7 +539,7 @@ document.addEventListener("click", e => {
     }
     case "back": { const sub = ["pet", "profile", "carnet", "trophees"];
       if (sub.includes(ui.view)) go(ui.prevView && ui.prevView !== ui.view && !sub.includes(ui.prevView) ? ui.prevView : "me");
-      else go(ui.view === "history" && ui.histFrom === "me" ? "me" : "group");
+      else go(ui.view === "history" && ["me", "hub"].includes(ui.histFrom) ? ui.histFrom : "group");
       break; }
     case "day": go("day", { dayKey: v }); break;
     case "histsel": ui.histSel = v; render(); break;

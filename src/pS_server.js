@@ -127,6 +127,7 @@ async function srvLoadHub() {
   const rows = {}, members = {};
   if (Array.isArray(ov)) ov.forEach(r => { rows[r.group_id] = r; });
   if (mem.ok && Array.isArray(mem.data)) mem.data.forEach(m => { (members[m.group_id] = members[m.group_id] || []).push(m); });
+  if (!Array.isArray(ov) && !mem.ok && SRV.hub) return; // hors connexion : on garde les cartes déjà chargées
   SRV.hub = { rows, members };
   if ((ui.view === "hub" || (ui.view === "group" && ui.tab === "today")) && !game && !ui.sheet) render();
   let changed = false; const uid = myUid(); // photos des 8 premiers membres de chaque groupe (téléchargées seulement si leur version a changé)
@@ -144,11 +145,26 @@ function artMystery() {
   const map = typeof MAP !== "undefined" && MAP.ready ? countriesSVG([-170, 180, -56, 78], "", null, () => "", "") : "";
   return `<span class="mysart" aria-hidden="true">${map}<b>?</b></span>`;
 }
-function vHub() { // en ligne, sans aucun groupe : créer ou rejoindre
-  return `${vNavHead("Aujourd'hui", "")}
-  ${onlineNotice()}
-  <p class="note center">Tu n'es dans aucun groupe pour l'instant. Crée-en un ou rejoins celui d'un ami avec son code.</p>
-  <button class="btn gold" data-act="hubnew">+ Nouveau groupe</button><button class="linkbtn plainlink" data-act="hubjoin">Rejoindre un groupe</button>`;
+function vHub() {
+ const k = today(), prog = progress(), h = SRV.hub, groups = SRV.groups, uid = myUid();
+  const loading = !groups.length && !SRV.syncedAt;
+  const cards = groups.map(g => {
+    const f = fmtOfFor(k, g), F = FORMATS[f], r = h && h.rows[g.id], mem = (h && h.members[g.id]) || [], played = !!(r && r.played_today);
+    // tant que le joueur n'a pas ouvert ce groupe (animation de révélation), le nouveau jeu reste une surprise : image par défaut, pas de nom
+    const mystery = !played && tutoState().done && (store.profile.revealSeen || {})[g.id] !== k;
+    const av = mem.slice(0, 8).map(m => avatar({ id: m.user_id, name: m.profiles ? m.profiles.pseudo : "Joueur", color: colorOf(m.user_id), pet: (m.profiles && m.profiles.pet) || defaultPet("renard"), photo: m.user_id === uid ? store.profile.photo : (SRV.photos[m.user_id] || {}).d }, "md")).join("");
+    const more = mem.length > 8 ? `<span class="avmore num">+${mem.length - 8}</span>` : "";
+    return `<button class="gcard" data-act="gopen" data-v="${esc(g.id)}" aria-label="${esc(g.name)}, ${mystery ? "nouveau jeu surprise" : esc(F ? F.name : "")}, ${played ? "déjà joué aujourd'hui" : "à jouer aujourd'hui"}${r && r.my_rank ? ", rang " + r.my_rank : ""}">
+      <span class="gcover">${mystery ? artMystery() : F ? art(f, k) : ""}<span class="gstat ${played ? "done" : ""}">${played ? `✓ Joué · ${fmtNum(r.best_today)} pts` : "À jouer"}</span></span>
+      <span class="gavs">${av}${more}</span>
+      <span class="gbody"><span class="gtxt"><b>${esc(g.name)}</b><small>${mystery ? "Nouveau jeu · surprise" : esc(F ? F.name : "")}${mem.length ? ` · ${mem.length} joueur${mem.length > 1 ? "s" : ""}` : ""}</small></span>
+      <span class="gbadges"><i class="num">${prog.streak} ${I.fire(14)}</i>${r && r.my_rank ? `<i class="num">#${r.my_rank} ${I.trophy(14)}</i>` : ""}</span></span></button>`;
+  }).join("");
+  return `<header class="top hubhead"><span class="hubbrand">${logoMark(34)}<b>Méridien</b></span><span class="hubicons"><button class="plain hist" data-act="history" aria-label="Historique de mes jeux">${I.history}<small>Historique</small></button></span></header>
+  ${vMust()}${vNewsCard()}${onlineNotice()}${recapCard()}
+  <h1 class="sr">Mes groupes</h1>${firstRun() && groups.length ? coach("Touche ton groupe pour voir le jeu du jour 👇") : ""}
+  ${loading ? `<p class="note center">Chargement de tes groupes…</p>` : cards || `<p class="note center">Tu n'es dans aucun groupe pour l'instant. Crée-en un ou rejoins celui d'un ami avec son code.</p>`}
+  ${groups.length < 5 ? `<button class="btn gold" data-act="hubnew">+ Nouveau groupe</button><button class="linkbtn plainlink" data-act="hubjoin">Rejoindre un groupe</button>` : `<p class="note center">Tu es dans 5 groupes, le maximum.</p>`}`;
 }
 SRV.hist = null; // historique de mes jeux joués (my_history), chargé à l'ouverture de l'écran
 async function srvLoadHistory() {
@@ -377,7 +393,7 @@ async function srvSync(force) {
       const day = srvToday();
       await srvLoadGroups(); // tous mes groupes + groupe actif (SRV.gid)
       const gid = SRV.gid;
-      if (ui.view === "group" && SRV.groups.length > 1 && (!SRV.hub || performance.now() - (SRV.hubAt || 0) > 60000)) { SRV.hubAt = performance.now(); srvLoadHub(); } // points « à jouer » des autres groupes
+      if (ui.view === "hub" || (ui.view === "group" && SRV.groups.length > 1 && (!SRV.hub || performance.now() - (SRV.hubAt || 0) > 60000))) { SRV.hubAt = performance.now(); srvLoadHub(); } // points « à jouer » des autres groupes
       if (!gid) { SRV.members = []; SRV.ov = []; SRV.attempts = {}; SRV.msgs = []; SRV.reacts = []; SRV.syncedAt = performance.now(); const s0 = await srvRpc("my_summary"); if (s0 && s0.gems_total !== undefined) SRV.sum = s0; return true; }
       const [mem, ov, att, sum, cu, rec, bo] = await Promise.all([
         srvGet("/rest/v1/group_members?select=user_id,role,joined_at,profiles(pseudo,pet,photo_v)&group_id=eq." + gid + "&order=joined_at"),
