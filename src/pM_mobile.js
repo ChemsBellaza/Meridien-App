@@ -18,6 +18,8 @@
   const pin = () => { document.documentElement.style.setProperty("--vvb", Math.round(vv.offsetTop + vv.height) + "px"); document.documentElement.classList.add("hasvv"); };
   const update = () => {
     pin();
+    // v95 : pendant la saisie d'un message sur écran tactile, la barre d'onglets se retire (Android réduit la page au lieu de signaler le clavier)
+    document.documentElement.classList.toggle("typing", editing() && document.activeElement.id === "msg" && !!window.matchMedia && matchMedia("(pointer:coarse)").matches);
     const raw = Math.round(window.innerHeight - vv.height - vv.offsetTop);
     const kb = raw > 140 && editing() ? raw : 0; // en dessous : barre d'adresse qui bouge, pas un clavier
     if (kb === last) return; last = kb;
@@ -34,7 +36,7 @@
 
 /* ---------- 2) bouton retour ---------- */
 let backPushed = false, backIgnore = false, backWant = false;
-const isRootView = () => ["hub", "onboard", "welcome", "emailcode"].includes(ui.view) || (ui.view === "group" && !(store.profile && store.profile.srv && tutoState().done));
+const isRootView = () => ["hub", "onboard", "welcome", "emailcode"].includes(ui.view) || (ui.view === "group" && (ui.tab === "today" || !(store.profile && store.profile.pet && tutoState().done)));
 const backDepth = () => !!(typeof game !== "undefined" && game) || !!ui.sheet || !!ui.confirm || ui.view === "recover" || !!(store.profile && !isRootView());
 function pushBack() { try { history.pushState({ meridien: 1 }, ""); backPushed = true; } catch (e) { backPushed = false; } }
 function syncBack() {
@@ -50,7 +52,7 @@ window.addEventListener("popstate", () => {
   else if (game) { const q = document.querySelector('[data-g="quit"]'); if (q) q.click(); else exitGame(); }
   else if (ui.sheet) { ui.sheet = false; render(); }
   else if (ui.view === "recover") { ui.rec = null; ui.view = store.profile ? "group" : "onboard"; render(); }
-  else if (store.profile && !isRootView()) { const b = document.querySelector('[data-act="back"]'); if (b) b.click(); else go(ui.view === "group" && srvOn() ? "hub" : "group"); }
+  else if (store.profile && !isRootView()) { const b = document.querySelector('[data-act="back"]'); if (b) b.click(); else { ui.tab = "today"; go("group"); } }
   syncBack();
 });
 

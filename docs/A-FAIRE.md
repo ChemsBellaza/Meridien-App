@@ -54,4 +54,5 @@
 - [ ] **v93** : migration `20261207000000_journal.sql` appliquée et vérifiée (30 nov.) ; reste le Push ; lancer `supabase/sante.sql` chaque semaine ; base `meridien-test` : le propriétaire la créera plus tard (docs/FIABILITE.md). Règles gelées jusqu'au 20 décembre. Barème des jeux de rapidité : à décider avant la saison 4.
 - [ ] **v94** : Push avant le jeu du 1er décembre (14 h 30, heure de Barcelone) idéalement ; les nouvelles questions comptent à partir de ce jour.
 - [ ] **Contenu, suite** : Carte, Frise et « Qui suis-je » (8 → 24), Citations (→ 24), Rébus (12 → 30), Connexions, Top 10 et Voisins (14 → 40), les 13 jeux de culture (16 → 40). Bouton « Signaler cette question » avant les gros volumes. Toujours dater l'arrivée des ajouts (`CONTENT_FROM`, à avancer à chaque lot).
-- [ ] **Navigation** : maquette à valider (Aujourd'hui, Classement, Discussion, Moi) avant tout code. « Le Faux Savoir » est abandonné.
+- [x] **Navigation (v95)** : maquette validée puis codée (Aujourd'hui, Classement, Discussion, Moi). « Le Faux Savoir » est abandonné.
+- [ ] **v95, à vérifier sur de vrais téléphones après le Push** : iPhone et Android, écrire dans la discussion (barre de message au-dessus du clavier, onglets masqués puis revenus), changer de groupe, bouton retour, toucher une notification de message.

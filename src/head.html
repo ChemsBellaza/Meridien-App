@@ -1226,6 +1226,40 @@ html.hasvv .composer{bottom:auto;top:var(--vvb,100%);transform:translateY(-100%)
 .ptsec h4{margin:0 0 6px;font-size:15px}.ptsec ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45;font-weight:700;color:var(--ink-2)}.ptsec li b{color:var(--ink)}
 .ptex{display:flex;flex-direction:column;gap:4px;background:var(--yellow-soft);border:2px solid var(--yellow-line);border-radius:16px;padding:12px 14px;font-size:14px;font-weight:700}
 .sheet.points>*{flex:none}
+/* ---------- v95 : navigation Aujourd'hui / Classement / Discussion / Moi ---------- */
+.navhead{display:flex;align-items:center;gap:10px;min-height:48px}
+.navhead .logomark{flex:none}
+.nhtx{flex:1;min-width:0;display:flex;flex-direction:column}
+.navhead h1{font-family:var(--fd);font-size:21px;font-weight:800;margin:0;line-height:1.15}
+.nhtx small{font-size:12.5px;color:var(--ink-2);font-weight:800}
+.nhbtn{flex:none;width:46px;height:46px;border-radius:50%;background:var(--card);box-shadow:0 3px 0 var(--lip);font-size:19px;color:var(--ink)}
+.chips.gbar{margin-top:-4px;flex:none}
+.chips.gbar button{min-height:44px;display:inline-flex;align-items:center;color:var(--ink)}
+.chips.gbar button[aria-pressed="true"]{background:var(--purple);color:#fff;box-shadow:0 3px 0 var(--purple-d)}
+.gdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#FFC24A;margin-left:8px;flex:none}
+.tic{position:relative;display:grid;place-items:center;height:28px}
+.tab .tabpet,.tab .tabpet svg{border-radius:50%;overflow:hidden}
+.tdot{position:absolute;top:0;right:-6px;width:11px;height:11px;border-radius:50%;background:#FFC24A;border:2px solid var(--card)}
+.whoplayed{display:flex;flex-direction:column;gap:9px;width:100%;flex:none;text-align:left;background:var(--card);border-radius:22px;padding:14px 16px;box-shadow:0 4px 0 var(--lip);color:var(--ink)}
+.wrow{display:flex;align-items:center;gap:10px;font-weight:800}
+.wrow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.melist{display:flex;flex-direction:column;gap:10px}
+.hrow.merow{flex:none;width:100%;min-height:54px}
+.hrow.merow .grow{flex:1;min-width:0}
+.hrow.merow>b{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.mic{flex:none;width:32px;display:grid;place-items:center}.mic .emo{font-size:21px}
+.merow .nchev,.mepet .nchev{font-size:24px;color:var(--ink-2)}
+.mepet{display:flex;align-items:center;gap:14px;width:100%;flex:none;text-align:left;background:var(--card);border:2px solid var(--c);border-radius:26px;padding:14px 16px;box-shadow:0 5px 0 var(--lip);color:var(--ink)}
+.mepet .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mepet b{font-family:var(--fd);font-size:19px}.mepet small{font-size:12.5px;color:var(--ink-2);font-weight:800}
+.stitle h2{font-family:var(--fd);margin:0}
+.app.hastabs{--tabh:calc(80px + env(safe-area-inset-bottom,0px))}
+.app.chatview{padding-bottom:190px}
+.app.hastabs .composer{bottom:var(--tabh);padding-bottom:8px}
+html.hasvv .app.hastabs .composer{bottom:auto;transform:translateY(calc(-100% - var(--tabh)))}
+html.hasvv .tabbar{bottom:auto;top:var(--vvb,100%);transform:translate(-50%,calc(-100% - 10px - env(safe-area-inset-bottom,0px)))}
+html.kbopen .tabbar,html.typing .tabbar{display:none}
+html.hasvv.kbopen .app.hastabs .composer,html.hasvv.typing .app.hastabs .composer{transform:translateY(-100%);padding-bottom:10px}
 </style>
 </head>
 <body>

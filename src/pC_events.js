@@ -1,6 +1,6 @@
 // mémorise la page d'origine avant d'ouvrir la saison ou le familier
 document.addEventListener("click", e => {
-  if (e.target.closest("[data-act='season'],[data-act='pet'],[data-act='carnet'],[data-act='trophees'],[data-act='goprofile'],[data-act='gopet']") && !["season", "pet", "profile", "carnet", "trophees"].includes(ui.view)) ui.prevView = ui.view;
+  if (e.target.closest("[data-act='pet'],[data-act='carnet'],[data-act='trophees'],[data-act='goprofile'],[data-act='gopet']") && !["pet", "profile", "carnet", "trophees"].includes(ui.view)) ui.prevView = ui.view;
 }, true);
 
 function copyCode() {
@@ -63,7 +63,7 @@ setInterval(() => {
   if (document.hidden) return; // rien à rafraîchir en arrière-plan
   updateCountdown();
   const m = minutesNow();
-  if ((m !== lastMinute || today() !== lastDay) && !game && ui.view === "group" && store.profile && store.profile.pet && document.activeElement?.id !== "msg" && !ui.sheet) { lastMinute = m; lastDay = today(); render(); }
+  if ((m !== lastMinute || today() !== lastDay) && !game && ui.view === "group" && !(ui.tab === "scores" && ui.rsub !== "day") && store.profile && store.profile.pet && document.activeElement?.id !== "msg" && !ui.sheet) { lastMinute = m; lastDay = today(); render(); }
 }, 1000);
 function bindAfterRender() {
   updateCountdown();

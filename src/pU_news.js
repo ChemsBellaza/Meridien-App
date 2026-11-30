@@ -6,13 +6,14 @@
    Typographie : apostrophe courbe ’, guillemets « … » avec espaces insécables ( ).
    Uniquement des fonctions déclarées et des données : fichier chargé avant p5_ui. */
 const MUST = [
-  ["Relie ton e-mail.", "Réglages, puis Compte. Sans ça, un téléphone perdu, c’est un profil perdu."],
+  ["Relie ton e-mail.", "Moi, Réglages, puis Compte. Sans ça, un téléphone perdu, c’est un profil perdu."],
   ["Installe l’appli.", "Ajoute Méridien à l’écran d’accueil : plein écran, un geste pour l’ouvrir."],
-  ["Active les notifications.", "Réglages, puis Notifications. Tu sauras quand le jeu change et quand ton groupe écrit."],
+  ["Active les notifications.", "Moi, Réglages, puis Notifications. Tu sauras quand le jeu change et quand ton groupe écrit."],
   ["Joue avant 14 h 30.", "Un jeu par jour, à l’heure de Barcelone. Raté ? Le jeu de la veille se rattrape, un seul essai."],
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v95", date: "30 nov.", title: "Tout est dans la barre du bas", text: "Quatre onglets : Aujourd’hui, Classement, Discussion et Moi. Le menu ☰ a disparu. Si tu as plusieurs groupes, tu en changes en haut de l’écran, et un point jaune montre un jeu qui t’attend. Le bouton Jouer est juste sous l’image du jeu. Dans Moi, tu retrouves ton familier, tes jeux joués, tes groupes et les réglages." },
   { id: "v94", date: "30 nov.", title: "Plus de questions", text: "Le Mot du jour passe de 10 à 60 mots par niveau, et L’intrus gagne près de 100 questions. Ces ajouts arrivent à partir du jeu du 1er décembre. Ferme l’appli et rouvre-la pour avoir les mêmes questions que ton groupe." },
   { id: "v93", date: "30 nov.", title: "Des bugs repérés plus vite", text: "Quand une erreur se produit ou qu’un score est refusé, l’appli le signale maintenant au serveur : message technique, version, type d’appareil et écran concerné, sans ton pseudo, ton e-mail ni tes messages (un score refusé reste rattaché à ta partie, pour pouvoir la corriger). Pendant la saison 3, les règles de points ne changent pas, sauf bug qui fausse un score." },
   { id: "v92", date: "30 nov.", title: "Scores perdus et petit bac", text: "On a corrigé un défaut : une manche presque parfaite pouvait dépasser d’un point le maximum, et toute la partie était alors refusée. Au petit bac, les joueurs fictifs disparaissent des groupes : chaque réponse valide vaut maintenant tous les points de sa case. Beaucoup plus de prénoms et de personnalités sont reconnus." },

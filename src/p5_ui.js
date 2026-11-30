@@ -1,5 +1,5 @@
 /* ---------- état de l'interface ---------- */
-const ui = { view: store.profile ? (store.profile.srv ? "hub" : "group") : "onboard", tab: "chat", sheet: false, onbTab: "create", onbStep: "welcome", petTab: "species", dayKey: null, confirm: null, toast: "", draftPet: "renard", draftName: "", draftGroup: "Les Cartographes", draftCode: "", draftPhoto: null, prevView: "group" };
+const ui = { view: store.profile ? "group" : "onboard", tab: "today", rsub: "season", sheet: false, onbTab: "create", onbStep: "welcome", petTab: "species", dayKey: null, confirm: null, toast: "", draftPet: "renard", draftName: "", draftGroup: "Les Cartographes", draftCode: "", draftPhoto: null, prevView: "group" };
 let game = null;
 // lien d'invitation (…/?code=ABC123) : le code est prérempli (inscription) ou proposé dans « Rejoindre un groupe » (profil existant)
 try { const c = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); if (c.length >= 4) { ui.draftCode = c; ui.onbTab = "join"; ui.joinLink = c; history.replaceState(null, "", location.pathname); } } catch (e) {}
@@ -24,7 +24,11 @@ function render() {
   if (store.profile && store.profile.pet && !store.profile.pet.stage) { // anciens familiers : on garde l'espèce, on calcule l'évolution
     const pp = progress(); Object.assign(store.profile.pet, { stage: String(ITEMS.stage.list.filter(it => isUnlocked(it, pp)).length), shiny: "normal", bg: "type" }); save();
   }
-  if (ui.view === "hub" && store.profile && (!srvOn() || !tutoState().done)) ui.view = "group"; // l'écran « Mes groupes » : profils en ligne, une fois le tutoriel fait
+  // v95 : « hub » n'est plus que l'écran « aucun groupe » ; « season » est devenu l'onglet Classement
+  if (ui.view === "season") Object.assign(ui, { view: "group", tab: "scores", rsub: "season" });
+  if (ui.view === "hub" && store.profile && (!srvOn() || !tutoState().done || SRV.groups.length || !SRV.syncedAt)) ui.view = "group";
+  if (ui.view === "group" && navReady() && srvOn() && SRV.syncedAt && !SRV.groups.length && !srvLost()) ui.view = "hub";
+  if (ui.joinLink && navReady() && srvOn() && !ui.sheet && ["group", "hub"].includes(ui.view)) { ui.sheet = "groups"; ui.gadd = { mode: "join", msg: "", value: ui.joinLink }; ui.joinLink = null; } // lien d'invitation ouvert : on propose de rejoindre
   revealCheck();
   let html = "";
   if (ui.view === "recover") html = vRecover();
@@ -35,7 +39,7 @@ function render() {
   else if (ui.view === "welcome" || (ui.view === "group" && !tutoState().done)) html = vWelcome();
   else if (ui.view === "hub") html = vHub();
   else if (ui.view === "history") html = vHistory();
-  else if (ui.view === "season") html = vSeason();
+  else if (ui.view === "me") html = vMe();
   else if (ui.view === "day") html = vDay(ui.dayKey);
   else if (ui.view === "profile") html = vProfile();
   else if (ui.view === "pet") html = vPet();
@@ -47,7 +51,7 @@ function render() {
   if (ui.confirm) html += vConfirm();
   if (ui.evo) html += vEvo();
   setAppHTML(html);
-  $app.className = "app" + (ui.view === "season" && store.profile ? " dotted" : "");
+  $app.className = "app" + (html.includes('class="tabbar"') ? " hastabs" : "") + (ui.view === "group" && ui.tab === "chat" ? " chatview" : "") + (ui.view === "group" && ui.tab === "scores" && ui.rsub !== "day" && store.profile ? " dotted" : "");
   bindAfterRender();
   syncBack();
 }
@@ -118,49 +122,6 @@ function vPickPet() {
 function myToday() {
   const k = today(), mine = playsOf(k);
   return { used: mine.length, best: mine.length ? Math.max(...mine.map(p => p.score)) : null };
-}
-
-function vGroup() {
-  const k = today(), fmt = fmtOf(k), F = FORMATS[fmt], mans = manchesOf(k, fmt);
-  const st = standings(k), me = st.list.find(r => r.me), prog = progress();
-  const mt = myToday(), left = triesOf(k) - mt.used, pet = store.profile.pet, S = SPECIES[pet.species];
-  let btn;
-  if (ui.busyPlay) btn = `<button class="btn" disabled><span class="stack">Connexion…<small>Vérification de ton jeu du jour</small></span></button>`;
-  else if (left === triesOf(k)) btn = `${firstRun() ? coach("Voici ton jeu du jour. Touche « Jouer » 👇") : ""}<button class="btn ${firstRun() ? "pulse" : ""}" data-act="play"><span class="stack">Jouer<small>${triesOf(k) > 1 ? triesOf(k) + " essais · le meilleur compte" : "1 seul essai · jeu spécial du dimanche"}</small></span></button>`;
-  else if (left > 0) btn = `<button class="btn" data-act="play"><span class="stack">Rejouer<small>Dernier essai · nouvelles questions · meilleur : ${fmtNum(mt.best)} pts</small></span></button>`;
-  else btn = `<button class="btn" disabled><span class="stack">Jeu terminé<small>Ton meilleur score : ${fmtNum(mt.best)} pts</small></span></button>`;
-  const hello = mt.used ? (left > 0 ? petLine(pet.species, "mid", k) : petLine(pet.species, mt.best >= 400 ? "good" : "mid", k + "d")) : petLine(pet.species, "hello", k);
-  return `
-  <header class="top">
-    <button class="plain" data-act="menu" aria-label="Menu">${I.menu}</button>
-    <button class="crew" data-act="season" aria-label="${players().length} membres, voir la saison"><span class="avstack">${players().slice(0, 5).map(p => avatar(p, "md")).join("")}</span></button>
-    <button class="plain hist" data-act="history" aria-label="Historique de mes jeux">${I.history}<small>Historique</small></button>
-  </header>
-  ${srvOn() ? `<button class="hubback" data-act="hub" aria-label="Retour à mes groupes"><span aria-hidden="true">‹</span> Mes groupes</button>` : ""}
-  <div class="gname"><b>${esc(store.profile.group)}</b><span>Jeu du jour n°${issueNo(k)} · ${longDate(k)}</span></div>
-  ${srvOn() ? `<div class="gchips"><button class="chipbtn" data-act="ginfo"><span aria-hidden="true">👥</span> Membres et invitation</button></div>` : ""}
-  <div class="pills">
-    ${pill(I.compass(26), fmtNum(me.total), "season", `${fmtNum(me.total)} boussoles`)}
-    ${pill(I.trophy(26), "#" + me.rank, "season", `Classement de saison : rang ${me.rank} sur ${st.list.length}`, "Classement")}
-  </div>
-  ${streakStrip()}
-  <section class="today" aria-label="Jeu du jour">
-    ${left > 0 && !ui.busyPlay ? `<button class="cover coverbtn" data-act="play" aria-label="Jouer au jeu du jour : ${esc(F.name)}">${art(fmt, k)}${labels(`Jeu du jour · 3 manches`, F.name)}</button>` : `<div class="cover">${art(fmt, k)}${labels(`Jeu du jour · 3 manches`, F.name)}</div>`}
-    <div class="tbody">
-      <p class="sub">${fr(F.sub)}</p>
-      <div class="rounds">${mans.map((m, i) => roundChip(m, i)).join("")}</div>
-      ${btn}
-      ${vBoost()}
-      ${ui.homeMsg ? `<p class="err" role="alert">${esc(ui.homeMsg)}</p>` : ""}
-      <div class="countdown">Prochain jeu dans <b id="cd" class="num">--:--:--</b>${srvOn() ? ` <small>(à ${String(Math.floor(CONFIG.dayStartMin / 60)).padStart(2, "0")} h ${String(CONFIG.dayStartMin % 60).padStart(2, "0")}, heure de Barcelone)</small>` : ""}</div>
-    </div>
-  </section>
-  ${vCatchup()}
-  ${groupNotice()}
-  <button class="petline" data-act="pet" aria-label="Mon familier. ${esc(petDesc(pet))}">${petAv(pet, "md", petName(pet))}<span><b>${esc(petName(pet))}</b> ${fr(hello)}</span></button>
-  <div class="seg light" role="group" aria-label="Affichage"><button data-act="tab" data-v="chat" aria-pressed="${ui.tab === "chat"}">Chat</button><button data-act="tab" data-v="scores" aria-pressed="${ui.tab === "scores"}">Scores</button></div>
-  ${ui.tab === "chat" ? vFeed(k) : vRanking(k)}
-  ${ui.tab === "chat" ? `<div class="composer">${ui.chatMsg ? `<p class="chatmsg" id="chatmsg" role="status">${esc(ui.chatMsg)}</p>` : ""}${ui.stickers ? stickerPanel() : ""}<form id="msgForm"><button type="button" class="stkopen" data-act="stkopen" aria-label="Autocollants" aria-expanded="${!!ui.stickers && ui.stkMode !== "gif"}">😀</button>${gifOn() ? `<button type="button" class="stkopen gifopen" data-act="gifopen" aria-label="GIF" aria-expanded="${!!ui.stickers && ui.stkMode === "gif"}">GIF</button>` : ""}<input id="msg" maxlength="200" placeholder="Écrire un message…" autocomplete="off" aria-label="Message au groupe"><button type="submit" class="sendbtn" aria-label="Envoyer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form></div>` : ""}`;
 }
 
 function vFeed(k) {
@@ -274,12 +235,12 @@ function vDay(d) {
     <div class="sheetbody">${dayBody(d)}</div></div>`;
 }
 
-function vSeason() {
+function vSeasonBody() {
   const k = today(), st = standings(k), prev = diffDays(st.S.start, k) > 0 ? standings(addDays(k, -1)) : null;
   const leftDays = diffDays(k, st.S.end);
   const chart = seasonChart(st);
   return `
-  <div class="shead">${backBtn()}<div class="stitle">${I.laurel()}<div><h1>Saison ${st.S.n}</h1><p>${leftDays === 0 ? "dernier jour" : `encore ${leftDays} jour${leftDays > 1 ? "s" : ""}`}</p></div>${I.laurel(true)}</div><span class="roundbtn" aria-hidden="true">${I.compass(26)}</span></div>
+  <div class="stitle">${I.laurel()}<div><h2>Saison ${st.S.n}</h2><p>${leftDays === 0 ? "dernier jour" : `encore ${leftDays} jour${leftDays > 1 ? "s" : ""}`}</p></div>${I.laurel(true)}</div>
   <div class="datepill">${shortDate(st.S.start)} – ${shortDate(st.S.end)}</div>
   ${seasonBanner()}
   <div class="chartbox">${chart}</div>
@@ -383,13 +344,7 @@ function vSheet() {
   </div></div>`;
   const me = meP(), online = srvOn();
   return `<div class="scrim" data-act="closesheet"><div class="sheet settings" role="dialog" aria-label="Réglages" data-stop>
-    <div class="sheethead">${avatar(me, "lg")}<div><h3>${esc(store.profile.name)}</h3><div class="muted">Réglages et raccourcis</div></div></div>
-    <nav class="shortcuts" aria-label="Raccourcis">
-      ${online ? `<button class="shortcut" data-act="hub"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.4-3.2 2.6-5 5.5-5s5.1 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.4-.2 4 1.3 4.4 4.2"/></svg><span>Mes groupes</span></button>` : ""}
-      <button class="shortcut" data-act="gopet">${petAv(store.profile.pet, "sm", petName(store.profile.pet))}<span>Mon familier</span></button>
-      <button class="shortcut" data-act="goprofile">${I.medal(24)}<span>Mon profil</span></button>
-      <button class="shortcut" data-act="recap">${I.history}<span>Récap de la semaine</span></button>
-    </nav>
+    <div class="sheethead">${avatar(me, "lg")}<div><h3>${esc(store.profile.name)}</h3><div class="muted">Réglages et compte</div></div></div>
     ${vEssentiel()}
     <div class="walletline">${I.compass(18)}<span>${featureOn("joker") ? "Boussoles disponibles pour les jokers" : "Tes boussoles"} : <b class="num">${fmtNum(wallet())}</b></span></div>
     ${pointsLink("btn ghost")}
@@ -519,7 +474,11 @@ document.addEventListener("click", e => {
     case "recapclose": if (store.profile) { store.profile.recapSeen = weekKeyOf(today()); save(); } render(); break;
     case "remindics": { const el2 = document.getElementById("remindTime"); remindICS(el2 ? el2.value : "08:00"); ui.remindMsg = "Fichier envoyé : ouvre-le pour l'ajouter à ton calendrier (sur iPhone, touche « Ajouter »)."; render(); break; }
     case "rename": ui.sheet = "rename"; ui.renameMsg = ""; render(); break;
-    case "hub": ui.sheet = false; go("hub"); srvLoadHub(); break;
+    case "hub": ui.sheet = false; ui.tab = "today"; go("group"); break;
+    case "nav": navTo(v); break;
+    case "gchip": if (v !== SRV.gid) { ui.homeMsg = ""; ui.stickers = false; ui.rankAll = false; ui.seasonAll = false; ui.chartSel = null; ui.raceDay = null; srvSwitchGroup(v).then(chatToEnd); } break;
+    case "rsub": ui.rsub = v; render(); break;
+    case "dayrank": ui.tab = "scores"; ui.rsub = "day"; go("group"); break;
     case "gopen": ui.view = "group"; window.scrollTo(0, 0); srvSwitchGroup(v); break;
     case "hubnew": case "hubjoin": ui.sheet = "groups"; ui.gadd = { mode: a === "hubnew" ? "create" : "join", msg: "" }; render(); break;
     case "groups": ui.sheet = "groups"; ui.gadd = null; render(); srvLoadGroups().then(() => { if (ui.sheet === "groups" && !game) render(); }); break;
@@ -548,9 +507,9 @@ document.addEventListener("click", e => {
     case "acctagain": ui.acct = { step: 0, email: (ui.acct && ui.acct.email) || "", msg: "" }; render(); break;
     case "closesheet": ui.sheet = false; render(); break;
     case "points": ui.sheet = "points"; render(); break;
-    case "history": ui.sheet = false; go("history"); if (srvOn()) srvLoadHistory(); break;
+    case "history": ui.sheet = false; if (!["history", "day"].includes(ui.view)) ui.histFrom = ui.view; go("history"); if (srvOn()) srvLoadHistory(); break;
     case "hmode": ui.hmode = v; render(); break;
-    case "season": go("season"); break;
+    case "season": ui.sheet = false; ui.tab = "scores"; ui.rsub = "season"; go("group"); break;
     case "pet": ui.sheet = false; go("pet"); break;
     case "pettab": ui.petTab = v; render(); break;
     case "carnet": ui.sheet = false; go("carnet"); break;
@@ -578,16 +537,18 @@ document.addEventListener("click", e => {
       P.seen = [...new Set([...(P.seen || []), ...unlockedIds(progress())])];
       save(); if (srvOn()) srvPushPet(); announce("Expérience déplacée."); render(); break;
     }
-    case "back": go(["season", "pet", "profile", "carnet", "trophees"].includes(ui.view) ? (ui.prevView && ui.prevView !== ui.view ? ui.prevView : (srvOn() ? "hub" : "group")) : (srvOn() ? "hub" : "group")); break;
+    case "back": { const sub = ["pet", "profile", "carnet", "trophees"];
+      if (sub.includes(ui.view)) go(ui.prevView && ui.prevView !== ui.view && !sub.includes(ui.prevView) ? ui.prevView : "me");
+      else go(ui.view === "history" && ui.histFrom === "me" ? "me" : "group");
+      break; }
     case "day": go("day", { dayKey: v }); break;
     case "histsel": ui.histSel = v; render(); break;
     case "rc": ui.rc = Math.max(0, Math.min(rcDemoSlides().length - 1, (ui.rc || 0) + (+v))); render(); break;
     case "hgrp": ui.hgrp = v; ui.histSel = null; render(); break;
-    case "tab": ui.tab = v; render(); break;
     case "hapticpref": store.prefs = Object.assign({ time: 1 }, store.prefs, { haptics: v === "true" }); save(); render(); buzz(30); break;
     case "install": installNow(); break;
     case "tutostart": case "tuto": startTuto(); break;
-    case "tutoskip": tutoDone(); go("group"); break;
+    case "tutoskip": tutoDone(); ui.tab = "today"; go("group"); break;
     case "tutoseen": { const t = store.profile.tuto; if (t) { t.seen = t.seen || {}; t.seen[v] = true; if (v === "carnet") t.seen.trophees = true; save(); } render(); break; }
     case "play": playToday(); break;
     case "copy": copyCode(); break;

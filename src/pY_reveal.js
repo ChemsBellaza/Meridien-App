@@ -5,7 +5,7 @@
    Uniquement des fonctions déclarées (hoisting). */
 const revKey = () => (srvOn() ? SRV.gid || "" : "local");
 function revealDue() {
-  if (!store.profile || !store.profile.pet || !tutoState().done || game || ui.sheet || ui.confirm || ui.evo || ui.view !== "group") return false;
+  if (!store.profile || !store.profile.pet || !tutoState().done || game || ui.sheet || ui.confirm || ui.evo || ui.view !== "group" || ui.tab !== "today") return false;
   if (srvOn() && (!SRV.group || !SRV.syncedAt)) return false; // en ligne : on attend le groupe et l'horloge du serveur
   const k = today(), key = revKey(); if (!key) return false;
   if ((store.profile.revealSeen || {})[key] === k) return false;

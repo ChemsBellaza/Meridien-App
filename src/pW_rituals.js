@@ -108,15 +108,6 @@ function endRecap(g, res, me, record) {
   return `<section class="recap" aria-label="Bilan de la partie"><div class="kicker">Temps forts</div><ul class="hl">${items.map(([ic, t]) => `<li><span aria-hidden="true">${ic}</span><span>${t}</span></li>`).join("")}</ul>${general}${rival}</section>`;
 }
 
-/* ---------- navigation : barre d'onglets en bas (Groupes, Familier, Profil, Réglages) ---------- */
-function vTabbar() {
-  if (!store.profile || !store.profile.pet || !srvOn() || !tutoState().done || ui.view === "recover") return "";
-  const v = ui.view; if (!["hub", "pet", "profile", "carnet", "trophees"].includes(v)) return "";
-  const cur = v === "hub" ? "hub" : v === "pet" ? "pet" : "profile";
-  const tab = (id, ic, label, act) => `<button class="tab ${cur === id ? "on" : ""}" data-act="${act}" ${cur === id ? 'aria-current="page"' : ""}>${ic}<span>${label}</span></button>`;
-  return `<nav class="tabbar" aria-label="Navigation principale">${tab("hub", I.duel(24), "Groupes", "hub")}${tab("pet", `<span class="tabpet">${petSVG(store.profile.pet, { head: true, plain: true })}</span>`, "Familier", "gopet")}${tab("profile", I.medal(24), "Profil", "goprofile")}${tab("menu", I.menu, "Réglages", "menu")}</nav>`;
-}
-
 /* ---------- fiche du groupe : code d'invitation, partage, membres, quitter ---------- */
 function vGroupInfo() {
   const g = SRV.group, code = (g && g.code) || store.profile.code, me = SRV.sess && SRV.sess.user && SRV.sess.user.id, members = SRV.members;

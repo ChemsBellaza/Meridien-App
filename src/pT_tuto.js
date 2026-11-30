@@ -7,7 +7,7 @@
 const TUTO_UNLOCK = { joker: 2, carnet: 4, trophees: 4 }; // index du jour de jeu (0 = jour de la création du profil)
 const TUTO_NEWS = {
   joker: { title: "Les jokers sont débloqués", text: "Une fois par manche, un joker t'aide pour un petit prix en boussoles. Tu le verras en haut de la manche." },
-  carnet: { title: "Carnet de voyage et succès", text: "Chaque pays rencontré dans un jeu est tamponné dans ton carnet, et les succès récompensent tes séries. Ils sont dans le menu." }
+  carnet: { title: "Carnet de voyage et succès", text: "Chaque pays rencontré dans un jeu est tamponné dans ton carnet, et les succès récompensent tes séries. Ils sont dans l'onglet « Moi »." }
 };
 
 const tutoState = () => (store.profile && store.profile.tuto) || { done: true, seen: {}, legacy: true };
@@ -52,7 +52,7 @@ function installBody(withSkip) {
   const perks = [["⚡", "Un toucher et tu joues", "L'icône Méridien est sur ton écran, comme n'importe quelle appli."], ["🖥️", "Plein écran", "Sans barre de navigateur, c'est bien plus agréable à jouer."], ["📶", "Marche même sans réseau", "Elle s'ouvre toujours, même dans le métro."]];
   const steps = installSteps();
   const direct = deferredInstall ? `<button class="btn pulse" data-act="install">Ajouter à l'écran d'accueil</button><p class="note center">Ou suis les 3 étapes ci-dessous.</p>` : "";
-  const warn = store.profile && store.profile.srv && isIOS() ? `<p class="note">Sur iPhone, l'application installée est une nouvelle copie : relie d'abord ton e-mail (Réglages, Compte) pour retrouver tes scores, puis choisis « J'ai déjà un compte » dans l'application installée.</p>` : "";
+  const warn = store.profile && store.profile.srv && isIOS() ? `<p class="note">Sur iPhone, l'application installée est une nouvelle copie : relie d'abord ton e-mail (Moi, Réglages, Compte) pour retrouver tes scores, puis choisis « J'ai déjà un compte » dans l'application installée.</p>` : "";
   return `<ul class="perks">${perks.map(([i, t, d]) => `<li><span class="wic" aria-hidden="true">${i}</span><div><b>${t}</b><span>${d}</span></div></li>`).join("")}</ul>
     ${direct}
     <ol class="isteps" aria-label="Comment faire">${steps.map(([ic, t, d], i) => `<li><span class="in num">${i + 1}</span><span class="ic" aria-hidden="true">${ic}</span><span class="tx"><span>${t}</span><small>${d}</small></span></li>`).join("")}</ol>${warn}`;
