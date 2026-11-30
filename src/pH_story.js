@@ -31,8 +31,12 @@ function petStory(pet) {
   const ch = S.c.map((txt, i) => i < got
     ? `<li class="chap"><b>Chapitre ${i + 1} · ${esc(names[i])}</b><p>${esc(txt)}</p></li>`
     : `<li class="chap lock"><b>Chapitre ${i + 1} · ???</b><p>${I.lock}<span> Se débloque à l'évolution (${esc(reqText(EVO_NEED[i]))}).</span></p></li>`).join("");
-  return `<details class="fold story" aria-label="Histoire de ${esc(names[0])}"><summary>Histoire · ${got} chapitre${got > 1 ? "s" : ""} sur 3</summary><div class="foldbody"><ol class="chaps">${ch}</ol>${got >= 3 ? `<p class="sens"><b>Le sens</b> : ${esc(S.s)}</p>` : ""}</div></details>`;
-}
+  // v97 : chapitres 4 et 5, débloqués par les parties jouées avec ce familier (pH2_story.js)
+  const more = (STORY_MORE[pet.species] || []).map((txt, i) => (got >= 3 && prog.games >= STORY_NEED[i].v
+    ? { open: true, html: `<li class="chap"><b>Chapitre ${i + 4} · ${STORY_TITLES[i]}</b><p>${esc(txt)}</p></li>` }
+    : { open: false, html: `<li class="chap lock"><b>Chapitre ${i + 4} · ???</b><p>${I.lock}<span> Se débloque après ${STORY_NEED[i].v} parties avec ce familier${got >= 3 ? ` : encore ${Math.max(0, STORY_NEED[i].v - prog.games)}` : ""}.</span></p></li>` }));
+  const read = got + more.filter(x => x.open).length, total = 3 + more.length;
+  return `<details class="fold story" aria-label="Histoire de ${esc(names[0])}"><summary>Histoire · ${read} chapitre${read > 1 ? "s" : ""} sur ${total}</summary><div class="foldbody"><ol class="chaps">${ch}${more.map(x => x.html).join("")}</ol>${got >= 3 ? `<p class="sens"><b>Le sens</b> : ${esc(S.s)}</p>` : ""}</div></details>`;}
 
 /* ---------- bestiaire (adresse ?bestiaire) : tous les familiers, leurs 3 évolutions, la variante chromatique et leur histoire ---------- */
 function vBestiaire() {

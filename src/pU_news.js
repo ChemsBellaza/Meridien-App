@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v97", date: "30 nov.", title: "La suite de leurs histoires", text: "Chaque familier a deux nouveaux chapitres\u00a0: La rencontre, après 50 parties avec lui, et Le morceau de carte, après 80. Les chapitres que tu as déjà lus ne changent pas. Ouvre sa fiche, puis Histoire." },
   { id: "v95", date: "30 nov.", title: "Tout est dans la barre du bas", text: "Quatre onglets : Aujourd’hui, Classement, Discussion et Moi. Le menu ☰ a disparu. Si tu as plusieurs groupes, tu en changes en haut de l’écran, et un point jaune montre un jeu qui t’attend. Le bouton Jouer est juste sous l’image du jeu. Dans Moi, tu retrouves ton familier, tes jeux joués, tes groupes et les réglages." },
   { id: "v94", date: "30 nov.", title: "Plus de questions", text: "Le Mot du jour passe de 10 à 60 mots par niveau, et L’intrus gagne près de 100 questions. Ces ajouts arrivent à partir du jeu du 1er décembre. Ferme l’appli et rouvre-la pour avoir les mêmes questions que ton groupe." },
   { id: "v93", date: "30 nov.", title: "Des bugs repérés plus vite", text: "Quand une erreur se produit ou qu’un score est refusé, l’appli le signale maintenant au serveur : message technique, version, type d’appareil et écran concerné, sans ton pseudo, ton e-mail ni tes messages (un score refusé reste rattaché à ta partie, pour pouvoir la corriger). Pendant la saison 3, les règles de points ne changent pas, sauf bug qui fausse un score." },
