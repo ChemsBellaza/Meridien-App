@@ -123,7 +123,7 @@ function answerCarte() {
 /* ===================== LA FRISE ===================== */
 const yearHTML = y => y < 0 ? `${-y} <small>AV. J.-C.</small>` : `${y}`;
 ENG.frise = {
-  build(g, m, d) { return fromPool(g, DATA.frise[m.key][d], 2, `frise|${m.key}|${d}`); },
+  build(g, m, d) { return fromPool(g, frisePool(m.key, d, g.k), 2, `frise|${m.key}|${d}`); },
   start(g) { // départ du curseur au hasard, loin de la réponse
     const q = g.qs[g.qi], [, ans, min, max] = q, r = rng(g.k + "|" + q[0]), span = max - min;
     let y = min, n = 0;

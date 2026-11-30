@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v101", date: "30 nov.", title: "La Frise s’agrandit", text: "144 événements de plus dans La Frise, soit le double. Ils arrivent à partir du jeu du 3 décembre. Si une date te paraît fausse, signale-la depuis l’écran de correction." },
   { id: "v100", date: "30 nov.", title: "Signaler une question", text: "Une réponse te paraît fausse, ou deux réponses se défendent\u00a0? Sur l’écran de correction, touche Signaler cette question et choisis la raison. Le signalement garde la question jouée et ton compte, et sert seulement à la corriger. Les points ne changent pas." },
   { id: "v99", date: "30 nov.", title: "L’accueil est de retour", text: "Un onglet Accueil, à gauche de la barre du bas, retrouve tes groupes en cartes\u00a0: le jeu du jour, qui joue et ton rang. L’appli s’ouvre dessus\u00a0: touche une carte pour ouvrir le groupe." },
   { id: "v97", date: "30 nov.", title: "La suite de leurs histoires", text: "Chaque familier a deux nouveaux chapitres\u00a0: La rencontre, après 50 parties avec lui, et Le morceau de carte, après 80. Les chapitres que tu as déjà lus ne changent pas. Ouvre sa fiche, puis Histoire." },
