@@ -1,6 +1,6 @@
 /* =================== ITINÉRAIRE (v106) ===================
    Relier un pays de départ à un pays d'arrivée en passant de frontière en frontière, avec le moins d'étapes possible.
-   On écrit le nom du pays suivant, ou on le touche sur la carte.
+   On écrit le nom du pays suivant (v107 : le toucher sur la carte a été retiré, il donnait les noms).
    Les frontières viennent des tracés de la carte embarquée (deux pays qui partagent un trait sont voisins), limitées aux États de la
    liste COUNTRIES : pas de Kosovo, de Palestine ni de Sahara occidental (statut disputé), pas de micro-États (invisibles sur la carte),
    et seulement la métropole (la France ne touche pas le Brésil). Deux frontières réelles absentes des tracés sont ajoutées, une fausse est retirée.
@@ -72,7 +72,7 @@ ENG.itin = {
   start(g) {
     const q = g.qs[g.qi];
     g.mbox = CONTS[q.cont].box; g.view = view0();
-    g.st = { path: [q.from], moves: 0, errors: 0, sel: null };
+    g.st = { path: [q.from], moves: 0, errors: 0 };
   },
   view(g) {
     const q = g.qs[g.qi], st = g.st, rev = g.phase === "reveal", here = st.path[st.path.length - 1];
@@ -84,8 +84,8 @@ ENG.itin = {
       <div class="mapwrap sprint itmap">${countriesSVG(CONTS[q.cont].box, "map", g.view, fill, "Carte : " + CONTS[q.cont].label)}${zoomCtl()}</div>
       <p class="itchain" aria-live="polite">${itinChain(st.path)}</p>
       ${rev ? `<p class="note center">Un chemin le plus court : ${itinChain(best)}</p>`
-        : `<p class="note center">Tu es ici : <b>${itinName(here)}</b>. Écris un pays voisin, ou touche-le sur la carte.</p>
-      <div id="mysel" class="mysel">${itinSelHTML(st)}</div>${typeBox("Pays voisin…")}<div class="pchips" id="mysug"></div>
+        : `<p class="note center">Tu es ici : <b>${itinName(here)}</b>. Écris le nom d’un pays voisin.</p>
+      ${typeBox("Pays voisin…")}<div class="pchips" id="mysug"></div>
       <div class="btnline itbtns">${st.path.length > 1 ? `<button class="smallbtn ghost" data-g="itback">Revenir d’un pays</button>` : ""}<button class="smallbtn ghost" data-g="itfail">Abandonner ce trajet</button></div>`}`;
   },
   type(g, val, submit) {
@@ -98,27 +98,20 @@ ENG.itin = {
   act(g, a, v) {
     if (g.phase !== "q") return;
     if (a === "itfail") { itinEnd(g, false); return true; }
-    if (a === "itback") { if (g.st.path.length > 1) { g.st.path.pop(); g.st.sel = null; itinRefresh(g); } return true; } // l'étape faite reste comptée
-    if (a === "itsug" || a === "itgo") { const t = document.getElementById("typein"); if (t) t.value = ""; itinMove(g, v); return true; }
+    if (a === "itback") { if (g.st.path.length > 1) { g.st.path.pop(); itinRefresh(g); } return true; } // l'étape faite reste comptée
+    if (a === "itsug") { const t = document.getElementById("typein"); if (t) t.value = ""; itinMove(g, v); return true; }
   },
-  onTap(g, p, e) {
-    if (g.phase !== "q") return;
-    const el = document.elementFromPoint(e.clientX, e.clientY), hit = el && el.closest && el.closest("path[data-id]");
-    const id = hit && hit.dataset.id; if (!id || !CBY[id] || id === g.st.path[g.st.path.length - 1]) return;
-    g.st.sel = id; const box = document.getElementById("mysel"); if (box) box.innerHTML = itinSelHTML(g.st);
-  },
+  // v107 : pas de toucher sur la carte (il donnait le nom de chaque pays) ; elle se regarde, se déplace et s'agrandit
   after(g) { const svg = document.getElementById("map"); if (svg) bindMap(svg); }
 };
-const itinSelHTML = st => st.sel ? `<button class="smallbtn" data-g="itgo" data-v="${st.sel}">Aller ici : ${itinName(st.sel)}</button>` : "";
-function itinSuggest(val) { // propose tous les pays qui commencent ainsi, voisins ou non : la liste n'aide pas à trouver le chemin
+function itinSuggest(val) { // dès 3 lettres : une aide à l'orthographe, avec tous les pays qui commencent ainsi, voisins ou non
   const box = document.getElementById("mysug"); if (!box) return;
-  const x = norm(val); if (x.length < 2) { box.innerHTML = ""; return; }
+  const x = norm(val); if (x.length < 3) { box.innerHTML = ""; return; }
   box.innerHTML = COUNTRIES.filter(c => countryKeys(c).some(k => k.startsWith(x))).slice(0, 4).map(c => `<button class="pchip sug" data-g="itsug" data-v="${c.id}">${itinName(c.id)}</button>`).join("");
 }
 function itinRefresh(g) { g._keepScroll = true; renderGame(); g._keepScroll = false; }
 function itinMove(g, id) {
   const q = g.qs[g.qi], st = g.st, here = st.path[st.path.length - 1];
-  st.sel = null;
   if (id === here) { flashMsg("typemsg", "Tu y es déjà", ""); return true; }
   if (!(itinGraph()[here] || new Set()).has(id)) {
     st.errors++;
