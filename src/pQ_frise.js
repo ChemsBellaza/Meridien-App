@@ -2,7 +2,7 @@
    8 événements de plus par thème et difficulté. Réservés au jeu « La Frise » : DATA.frise alimente aussi Classement et Qui est né avant ?,
    dont les tirages ne doivent pas changer. Comptent à partir du jour de jeu FRISE_FROM (voir CONTENT_FROM, pQ_bank3.js, pour la raison).
    Format court [événement, année, le saviez-vous] ; l'échelle est calculée (friseRow), la même pour tout le monde. */
-const FRISE_FROM = "2026-12-03";
+const FRISE_FROM = "2026-12-01"; // avancé du 3 au 1er décembre à la demande du propriétaire
 const FRISE_MORE = {
   hist: [
     [["L’appel à la Résistance lancé à la radio de Londres par de Gaulle", 1940, "Il est diffusé par la BBC le 18 juin."], ["Débarquement allié en Normandie", 1944, "Il commence le 6 juin."], ["Armistice de Rethondes entre les Alliés et l’Allemagne", 1918, "Les combats cessent le 11 novembre à 11 heures."], ["Début de la Seconde Guerre mondiale en Europe", 1939, "L’Allemagne envahit la Pologne le 1er septembre."], ["Défaite de Napoléon à Waterloo", 1815, "La bataille a lieu dans l’actuelle Belgique."], ["Assassinat de John F. Kennedy", 1963, "Le président américain est tué à Dallas."], ["Exécution de Louis XVI", 1793, "Il est guillotiné le 21 janvier."], ["Jeanne d’Arc fait lever le siège d’Orléans", 1429, "Charles VII est sacré à Reims la même année."]],

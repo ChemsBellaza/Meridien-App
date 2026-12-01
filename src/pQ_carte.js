@@ -3,7 +3,7 @@
    (même raison que CONTENT_FROM, pQ_bank3.js : le tirage dépend de la taille de la réserve).
    Format : [lieu, indice, latitude, longitude, région de la carte, le saviez-vous]. Positions recoupées avec Wikipédia (voir CHANGELOG).
    Politique : des faits stables ; pour un territoire disputé, on dit qui l'administre et qui le revendique, sans prendre parti. */
-const CARTE_FROM = "2026-12-03";
+const CARTE_FROM = "2026-12-01"; // demande du propriétaire (1er déc.) : sans attendre
 const CARTE_MORE = {
   geo: [
     [
