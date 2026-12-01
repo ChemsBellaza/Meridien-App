@@ -42,7 +42,7 @@ carte: {
     [
       ["Corridor de Suwałki", "Entre Pologne et Lituanie", 54.1, 23.3, "europe", "Cette bande d'environ 65 km sépare l'enclave russe de Kaliningrad de la Biélorussie, alliée de Moscou."],
       ["Détroit de Bab el-Mandeb", "Entre mer Rouge et golfe d'Aden", 12.58, 43.33, "africa", "Large d'environ 30 km, il sépare le Yémen de Djibouti et commande l'accès sud de la mer Rouge."],
-      ["Haut-Karabagh", "Région disputée du Caucase", 39.82, 46.75, "asia", "Peuplée d'Arméniens mais reconnue comme azerbaïdjanaise, la région passe sous contrôle de l'Azerbaïdjan en 2023, provoquant l'exode de sa population."],
+      ["Haut-Karabagh", "Région du Caucase reprise par l'Azerbaïdjan en 2023", 39.82, 46.75, "asia", "Peuplée d'Arméniens mais reconnue comme azerbaïdjanaise, la région passe sous contrôle de l'Azerbaïdjan en 2023, provoquant l'exode de sa population."],
       ["Transnistrie", "Territoire séparatiste de Moldavie", 46.84, 29.63, "europe", "Séparatiste depuis 1990-1992 et reconnue par aucun État de l'ONU, la Transnistrie accueille des troupes russes."]
     ]
   ],

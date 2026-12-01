@@ -88,7 +88,7 @@ const fmtArea = a => a >= 1 ? `${fmtNum(a * 1000)} km²` : `${String(+(a * 1000)
 /* ===================== LA CARTE ===================== */
 ENG.carte = {
   needsMap: true,
-  build(g, m, d) { return fromPool(g, DATA.carte[m.key][d], 2, `carte|${m.key}|${d}`); },
+  build(g, m, d) { return fromPool(g, cartePool(m.key, d, g.k), 2, `carte|${m.key}|${d}`); },
   start(g) { const q = g.qs[g.qi]; g.mbox = REGIONS[q[4]].box; g.view = view0(); g.pin = null; },
   view(g) {
     const q = g.qs[g.qi], rev = g.phase === "reveal", rk = q[4];
