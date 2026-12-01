@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v109", date: "1er déc.", title: "Classement\u00a0: du nord au sud", text: "Nouveau critère dans Le Classement\u00a0: range des capitales du nord au sud. Le jeu pioche aussi dans plus de sommets, de fleuves et de dates, et Plus ou moins profite des nouveaux sommets et fleuves. Tout arrive avec le jeu du 2 décembre, à 14 h 30." },
   { id: "v108", date: "1er déc.", title: "Plus de géographie et de géopolitique", text: "96 nouvelles questions pour Le Quiz éclair, aussi tirées par le Méga-quiz du dimanche, et 47 événements pour La Frise. Ils arrivent avec le jeu du 2 décembre, à 14 h 30. Une erreur\u00a0? Signale-la depuis l’écran de correction." },
   { id: "v105", date: "1er déc.", title: "La Carte s’agrandit", text: "96 nouveaux lieux de géographie et de géopolitique, soit trois fois plus dans ces deux thèmes. Ils arrivent avec le jeu du 1er décembre, à 14 h 30. Si un lieu ou une explication te paraît faux, signale-le depuis l’écran de correction." },
   { id: "v104", date: "30 nov.", title: "Ton familier ne s’efface plus", text: "Neuf familiers s’effaçaient à chaque ouverture, et l’appli redemandait d’en choisir un. C’est corrigé\u00a0: si ça t’est arrivé, vérifie sur sa fiche que c’est le bon, avec ses couleurs. La fin de cérémonie affiche mieux le podium et les noms sur la courbe, et le bouton boost a la taille du bouton Jouer." },

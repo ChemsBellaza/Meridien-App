@@ -187,7 +187,7 @@ function manchesOf(seed, fmt) {
   const F = FORMATS[fmt], r = rng(seed + "|" + fmt + "|man");
   if (F.man === "themes") return shuffle(F.themes, r).slice(0, 3).map(t => ({ type: "theme", key: t, label: THEMES[t].label, color: THEMES[t].color }));
   if (F.man === "conts") return shuffle(F.conts, r).slice(0, 3).map(c => ({ type: "cont", key: c, label: CONTS[c].label, color: CONTS[c].color }));
-  if (F.man === "stats") return shuffle(F.stats, r).slice(0, 3).map(s => ({ type: "stat", key: s, label: STATS[s].label, color: STATS[s].color }));
+  if (F.man === "stats") return shuffle(fmt === "classement" && seed >= STAT_FROM ? [...F.stats, "lat"] : F.stats, r).slice(0, 3).map(s => ({ type: "stat", key: s, label: STATS[s].label, color: STATS[s].color }));
   if (F.man === "kinds") return shuffle(Object.keys(F.kinds), r).slice(0, 3).map(s => ({ type: "kind", key: s, label: F.kinds[s].label, color: F.kinds[s].color }));
   return [0, 1, 2].map(i => ({ type: "slot", key: "s" + i, label: `${F.slot} ${i + 1}`, color: F.color }));
 }

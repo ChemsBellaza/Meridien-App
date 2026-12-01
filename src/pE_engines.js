@@ -507,13 +507,14 @@ const PM_TXT = {
   alt: { q: "Le second est-il plus haut ou moins haut ?", b: ["Plus haut", "Moins haut"], f: "En 2020, la Chine et le Népal ont fixé ensemble l'altitude de l'Everest à 8 848,86 m." },
   len: { q: "Le second est-il plus long ou plus court ?", b: ["Plus long", "Plus court"], f: "La longueur d'un fleuve dépend de la source retenue : le Nil et l'Amazone se disputent la première place." }
 };
-function statItems(stat, d) {
+function statItems(stat, d, k = (game && game.k) || today()) {
+  if (stat === "lat") return capLatItems(d);
   if (stat === "pop" || stat === "area") return COUNTRIES.filter(c => d === 2 || c.tier <= 2).map(c => ({ name: c.name, flag: flagOf(c), v: stat === "pop" ? c.pop : c.area, id: c.id }));
-  if (stat === "alt") return PEAKS.map(([n, v]) => ({ name: n, v }));
-  if (stat === "len") return RIVERS.map(([n, v]) => ({ name: n, v }));
+  if (stat === "alt") return peaksPool(k).map(([n, v]) => ({ name: n, v }));
+  if (stat === "len") return riversPool(k).map(([n, v]) => ({ name: n, v }));
   return [];
 }
-const statFmt = (stat, v) => stat === "pop" ? fmtPop(v) : stat === "area" ? fmtArea(v) : stat === "alt" ? `${fmtNum(v)} m` : stat === "len" ? `${fmtNum(v)} km` : yearTxt(v);
+const statFmt = (stat, v) => stat === "pop" ? fmtPop(v) : stat === "area" ? fmtArea(v) : stat === "alt" ? `${fmtNum(v)} m` : stat === "len" ? `${fmtNum(v)} km` : stat === "lat" ? latFmt(v) : yearTxt(v);
 const PM_BANDS = [[1.8, 1e9], [1.25, 2.6], [1.08, 1.45]];
 ENG.plusmoins = {
   board: true,
@@ -559,19 +560,24 @@ ENG.plusmoins = {
 };
 
 /* ===================== CLASSEMENT ===================== */
-const ORD_TXT = { pop: "Du plus peuplé au moins peuplé", area: "Du plus grand au plus petit", alt: "Du plus haut au moins haut", len: "Du plus long au plus court", chrono: "Du plus ancien au plus récent" };
-function chronoItems() { const out = []; for (const t in DATA.frise) DATA.frise[t].forEach(lv => lv.forEach(q => out.push({ name: q[0], v: q[1] }))); return out; }
+const ORD_TXT = { pop: "Du plus peuplé au moins peuplé", area: "Du plus grand au plus petit", alt: "Du plus haut au moins haut", len: "Du plus long au plus court", chrono: "Du plus ancien au plus récent", lat: "Capitales : de la plus au nord à la plus au sud" };
+function chronoItems(k = today()) {
+  const out = [], add = lv => lv.forEach(q => out.push({ name: q[0], v: q[1] }));
+  for (const t in DATA.frise) DATA.frise[t].forEach(add);
+  if (k >= STAT_FROM) [FRISE_MORE, FRISE_GEO2].forEach(lot => Object.values(lot).forEach(l => l.forEach(add))); // v109 : les lots récents de La Frise
+  return out;
+}
 ENG.order = {
   stepWord: "Classement", nextWord: "Classement suivant",
   build(g, m, d) {
-    const r = roundRng(g), items = m.key === "chrono" ? chronoItems() : statItems(m.key, d);
-    const minR = [1.6, 1.25, 1.08][d], minGap = [40, 15, 4][d];
+    const r = roundRng(g), items = m.key === "chrono" ? chronoItems(g.k) : statItems(m.key, d, g.k);
+    const minR = [1.6, 1.25, 1.08][d], minGap = [40, 15, 4][d], minDeg = [10, 5, 2][d]; // minDeg : écart de latitude
     const used = new Set();
     return [0, 1].map(() => {
       let pick = [];
       for (let relax = 1; relax >= 0 && pick.length < 5; relax -= .25) { // on assouplit l'écart minimum si la réserve est trop petite
         pick = [];
-        const ok = (a, b) => m.key === "chrono" ? Math.abs(a.v - b.v) >= Math.max(1, minGap * relax) : a.v !== b.v && Math.max(a.v, b.v) / Math.min(a.v, b.v) >= 1 + (minR - 1) * relax;
+        const ok = (a, b) => m.key === "lat" ? Math.abs(a.v - b.v) >= Math.max(.5, minDeg * relax) : m.key === "chrono" ? Math.abs(a.v - b.v) >= Math.max(1, minGap * relax) : a.v !== b.v && Math.max(a.v, b.v) / Math.min(a.v, b.v) >= 1 + (minR - 1) * relax;
         for (const x of shuffle(items, r)) { if (used.has(x.name)) continue; if (pick.every(p => ok(p, x))) pick.push(x); if (pick.length === 5) break; }
       }
       pick.forEach(p => used.add(p.name));

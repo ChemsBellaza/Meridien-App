@@ -56,7 +56,7 @@
 - [x] **v101** : publiée ; les 144 années recoupées avec Wikipédia (30 nov.), aucune correction. La Frise est à 16 par case ; explications non vérifiées une à une.
 - [ ] **v105** : Push avant le jeu du 3 décembre. La Carte : géo et géopolitique à 24 ; histoire, sport et cinéma restent à 8.
 - [ ] **Itinéraire (v106)** : créé, à essayer par `?essai=itineraire` et à valider. Avec Le Cap, ils font 43 : migration `formats` avec bascule datée à écrire pour la saison 4 (21 déc.), ajouter les deux au contrôle `sante.sql`.
-- [ ] **Jeux de géo / politique** (demande du 1er déc.) : Coalition ; Frise et Quiz éclair géo / géopolitique ; Classement ; nouvelles catégories de Blocs et alliances.
+- [ ] **Jeux de géo / politique** (demande du 1er déc.) : Coalition ; ~~Frise et Quiz éclair géo / géopolitique~~ (fait, v108) ; ~~Classement~~ (fait, v109) ; nouvelles catégories de Blocs et alliances.
 - [ ] **Contenu, suite** : « Qui suis-je » (8 → 24), Frise (16 → 24), Citations (→ 24), Rébus (12 → 30), Connexions, Top 10 et Voisins (14 → 40), les 13 jeux de culture (16 → 40). Bouton « Signaler cette question » avant les gros volumes. Toujours dater l'arrivée des ajouts (`CONTENT_FROM`, à avancer à chaque lot).
 - [ ] **v100** : migration `20261208000000_question_reports.sql` appliquée et code publié (30 nov.). Reste à vérifier : signaler une question, la retrouver à la rubrique 5 de `sante.sql`. Page de confidentialité : y mentionner les signalements.
 - [x] **v103** : migration `20261209000000_ceremony_now.sql` appliquée et code publié (30 nov., 14 h 37) ; cérémonie de la saison 2 confirmée sur le téléphone du propriétaire.

@@ -239,6 +239,7 @@ const THEME_ICO = {
 const STAT_ICO = {
   pop: `<circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="8.5" r="2.7"/><path d="M2.5 20c.5-4 2.8-6.3 5.5-6.3s5 2.3 5.5 6.3zM13.5 20c.3-2.4 1.1-4.5 3-5.5 2.6.3 4.3 2.4 4.8 5.5z"/>`,
   area: `<path d="M4 4h16v16H4z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 9h5M15 20v-5M9 4v3M20 15h-3"/>`,
+  lat: `<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4.5l3.4 9.5-3.4-2.2-3.4 2.2z"/>`,
   alt: `<path d="M1.5 20.5L9 7.5l4 6.6 2.4-3.6 7.1 10z"/>`,
   len: `<path d="M2 8c3 0 3-3 6-3s3 3 6 3 3-3 6-3M2 14c3 0 3-3 6-3s3 3 6 3 3-3 6-3M2 20c3 0 3-3 6-3s3 3 6 3 3-3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
   chrono: `<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9" fill="none" stroke="currentColor" stroke-width="2.2"/>`
