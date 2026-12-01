@@ -92,6 +92,7 @@ function chronoTimeout(g) { // temps écoulé : on valide ce qui est en cours, o
   else if (eng === "clues") award(0, { ans: `Temps écoulé. C'était ${fr(q.ans)}.`, fact: q.fact, learn: [{ t: q.ans, f: q.fact }] });
   else if (eng === "pairs") award(Math.max(0, Math.round(FORMATS.relier.max * st.done.length / q.pairs.length) - st.mist * 15), { ans: `Temps écoulé : ${st.done.length} paire${st.done.length > 1 ? "s" : ""} sur ${q.pairs.length}.`, learn: q.pairs.map(p => ({ t: p[0], f: p[1] })) });
   else if (eng === "mystere") E().act(g, "myfail");
+  else if (eng === "itin") E().act(g, "itfail"); // le chemin déjà parcouru rapporte sa part
   else if (eng === "distance") E().act(g, "kmok");
   else if (eng === "cap") { if (st.touched) E().act(g, "capok"); else award(0, { ans: `Temps écoulé. Réponse : ${capVal(q.v, q.unit)}.`, fact: q.fact, learn: [{ t: q.q, f: capVal(q.v, q.unit) }] }); }
   else award(0, out);
