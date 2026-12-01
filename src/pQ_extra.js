@@ -60,7 +60,7 @@
         Q("Quel pays a quitté l'Union européenne en 2020 ?", "Le Royaume-Uni", "La Suisse", "La Norvège", "La Turquie", "Le vote du Brexit date de 2016."),
         Q("Quelle organisation internationale basée à Genève s'occupe de santé ?", "L'OMS", "L'UNESCO", "L'OTAN", "Le FMI", "Elle a été créée en 1948."),
         Q("Combien de membres permanents compte le Conseil de sécurité de l'ONU ?", "5", "3", "7", "10", "États-Unis, Russie, Chine, France et Royaume-Uni."),
-        Q("Qui est secrétaire général de l'ONU depuis 2017 ?", "António Guterres", "Ban Ki-moon", "Kofi Annan", "Boutros Boutros-Ghali", "Il est portugais."),
+        Q("Qui est devenu secrétaire général de l'ONU en 2017 ?", "António Guterres", "Ban Ki-moon", "Kofi Annan", "Boutros Boutros-Ghali", "Il est portugais."),
         Q("Dans quelle ville siège la Commission européenne ?", "Bruxelles", "Strasbourg", "Luxembourg", "La Haye", "Elle propose les lois européennes."),
         Q("Quelle est la capitale de la Corée du Sud ?", "Séoul", "Busan", "Pyongyang", "Tokyo", "Pyongyang est la capitale de la Corée du Nord."),
         Q("Quel détroit sépare l'Europe de l'Afrique à l'entrée de la Méditerranée ?", "Le détroit de Gibraltar", "Le Bosphore", "La Manche", "Les Dardanelles", "Il mesure environ 14 km de large."),

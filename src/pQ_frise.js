@@ -43,4 +43,8 @@ function friseRow(a) {
   if (max > 2030) { max = 2030; min = max - span; }
   return [ev, y, min, max, fact];
 }
-const frisePool = (key, d, k) => (k >= FRISE_FROM && FRISE_MORE[key] ? DATA.frise[key][d].concat(FRISE_MORE[key][d].map(friseRow)) : DATA.frise[key][d]);
+const frisePool = (key, d, k) => { // le second lot de géographie et de géopolitique (pQ_geo2.js) arrive à GEO2_FROM
+  let p = k >= FRISE_FROM && FRISE_MORE[key] ? DATA.frise[key][d].concat(FRISE_MORE[key][d].map(friseRow)) : DATA.frise[key][d];
+  if (typeof FRISE_GEO2 !== "undefined" && k >= GEO2_FROM && FRISE_GEO2[key]) p = p.concat(FRISE_GEO2[key][d].map(friseRow));
+  return p;
+};
