@@ -80,6 +80,7 @@ PWA (manifeste, service worker « réseau d'abord », icônes), polices embarqu�
 - Familiers : créations originales (pas de nom ni de créature protégés) ; refontes validées : Panda kung-fu, Lion Or, tortue ninja renforcée ; 9 nouveaux validés le 19 nov.
 - **Sauvegardes tous les 3 jours** (archive du projet + export des données) ; **« Quoi de neuf ? »** sur l'accueil pour expliquer les changements et les bonnes pratiques ; la notification d'un GIF doit dire « a envoyé un GIF ».
 - Préférences de travail : explications simples, choix à 2–4 options quand c'est au propriétaire de décider, **jamais** de compte créé ni d'identifiants saisis à sa place, migration SQL **avant** le code qui en dépend.
+- **Lore (2–3 déc. 2026)** : direction « Le Fil » validée. Nostalgie douce avec une pointe d'émerveillement ; joueur = voyageur et passeur ; Méridien = fil de lumière et instant (14 h 30, « l'Appel ») ; oubli doux avec de rares pertes réelles ; un jour manqué est gardé par le familier ; révélations par saison, univers infini ; aucune référence religieuse ni politique réelle, aucune maladie nommée. Document : `docs/ATLAS-DU-MERIDIEN.md` (public) ; la partie secrète est hors du dépôt, dans `Documents\Meridien App\Atlas-prive\ATLAS-SECRET.md` (à sauvegarder). Nouveaux familiers prévus : Luciole, Éléphant, Baleine, Araignée, Cigale (le familier du temps).
 
 ## 4. Incidents et leçons
 | Date | Incident | Leçon |
