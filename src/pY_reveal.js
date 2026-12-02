@@ -52,9 +52,9 @@ function vReveal() {
   const globe = `<svg viewBox="0 0 512 512" width="150" height="150" aria-hidden="true"><circle cx="256" cy="256" r="150" fill="#251E52" stroke="#FFC24A" stroke-width="10"/><g fill="none" stroke="#FFC24A" stroke-width="9" stroke-linecap="round"><ellipse class="spin" cx="256" cy="256" rx="64" ry="150"/><ellipse class="spin s2" cx="256" cy="256" rx="64" ry="150"/><path d="M256 106V406M106 256H406"/></g><path d="M392 84l12 40 40 12-40 12-12 40-12-40-40-12 40-12z" fill="#fff"/></svg>`;
   return `<div class="scrim rvroot ${R.skip ? "skip" : ""}" role="dialog" aria-modal="true" aria-label="Nouveau jeu du jour" data-act="revskip">
     <div class="rvsky" aria-hidden="true">${revStars()}</div>
-    <p class="sr" role="status">${sunday ? "Jeu spécial du dimanche" : "Nouveau jeu du jour"} : ${esc(F.name)}. ${esc(fr(F.sub))}</p>
+    <p class="sr" role="status">${sunday ? "Jeu spécial du dimanche" : "L'Appel de 14 h 30, nouveau jeu du jour"} : ${esc(F.name)}. ${esc(fr(F.sub))}</p>
     <div class="rvglobe" aria-hidden="true">${globe}</div>
-    <p class="rvq" aria-hidden="true">Quel sera le jeu du jour ?</p>
+    <p class="rvq" aria-hidden="true">L'Appel retentit. Quel sera le jeu du jour ?</p>
     <span class="rvflash" aria-hidden="true"></span>
     <div class="rvwrap" aria-hidden="true"><span class="rvrays"></span><i class="rvring"></i><i class="rvring r2"></i>
     <div class="rvstage">

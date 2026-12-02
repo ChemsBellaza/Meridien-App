@@ -86,6 +86,7 @@ function vToday() {
       <p class="sub">${fr(F.sub)}</p>
       <div class="rounds">${mans.map((m, i) => roundChip(m, i)).join("")}</div>
       <div class="countdown">Prochain jeu dans <b id="cd" class="num">--:--:--</b>${srvOn() ? ` <small>(à ${String(Math.floor(CONFIG.dayStartMin / 60)).padStart(2, "0")} h ${String(CONFIG.dayStartMin % 60).padStart(2, "0")}, heure de Barcelone)</small>` : ""}</div>
+      ${filThread(1 - ((typeof srvSecondsLeft === "function" && srvSecondsLeft() !== null) ? srvSecondsLeft() : 86400 - (new Date().getHours() * 3600 + new Date().getMinutes() * 60)) / 86400,"Le jour avance vers le prochain Appel")}
     </div>
   </section>
   ${vCatchup()}

@@ -222,10 +222,16 @@ function trophyBlock() {
 /* ---------- bandeaux de saison (dernier jour, nouvelle saison) ---------- */
 function seasonLeft(k) { return CONFIG.seasonDays - dayInSeason(k); }
 // v91 : le classement reste visible jusqu'au bout (le masquage des 3 derniers jours a été retiré à la demande du propriétaire)
+// v115 : fil doré fin (indice visuel du lore « Le Fil ») : progression du jour avant l'Appel de 14 h 30, ou tension de la saison
+function filThread(pct, label) {
+  const p = Math.max(0, Math.min(1, pct || 0)), w = Math.round(p * 100);
+  return `<div class="fil" role="img" aria-label="${esc(label)} : ${w} %"><i style="--w:${w}%"></i></div>`;
+}
 function seasonBanner() {
   const k = today(), left = seasonLeft(k), n = seasonOf(k).n; if (!store.profile || !store.profile.pet) return "";
-  if (left === 0) return `<div class="sbanner gold" role="note"><b>🏁 Dernier jour de la saison ${n}</b><span>Bonus à +100 % : chaque place compte double. Le classement final et la cérémonie arrivent demain à 14 h 30.</span></div>`;
-  if (left <= 2) return `<div class="sbanner" role="note"><b>⏳ Plus que ${left + 1} jours</b><span>Les derniers jours rapportent le plus de boussoles : tout peut encore bouger.</span></div>`;
+  const thread = filThread(dayInSeason(k) / CONFIG.seasonDays, "Tension de la saison");
+  if (left === 0) return `<div class="sbanner gold" role="note"><b>🏁 Dernier jour de la saison ${n}</b><span>Bonus à +100 % : chaque place compte double. Le classement final et la cérémonie arrivent demain à 14 h 30.</span>${thread}</div>`;
+  if (left <= 2) return `<div class="sbanner" role="note"><b>⏳ Plus que ${left + 1} jours</b><span>Les derniers jours rapportent le plus de boussoles : tout peut encore bouger.</span>${thread}</div>`;
   if (dayInSeason(k) === 1 && n > 1) {
     const g = srvOn() && SRV.group, has = g && (SRV.hall[g.id] || []).some(h => h.season === n - 1);
     return `<div class="sbanner" role="note"><b>🌱 Nouvelle saison : la saison ${n}</b><span>Les compteurs repartent à zéro, le bonus aussi. Revanche pour tout le monde !${has ? "" : ""}</span>${g ? `<button class="smallbtn ghost" data-act="ceropen" data-v="${esc(g.id)}|${n - 1}">Revoir la cérémonie de la saison ${n - 1}</button>` : ""}</div>`;
