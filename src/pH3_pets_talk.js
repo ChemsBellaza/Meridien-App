@@ -114,8 +114,38 @@ function petBanter(k, pet) {
     : [`${who} et ${on} sont devant. On les rattrape ?`, `${on} mène avec ${who}. Gardons-les en vue.`, `Devant, il y a ${on} de ${who}. J'ai un œil dessus.`][h % 3];
 }
 
+/* ---------- retour après une absence (v117, lot E du lore) ----------
+   store.visit = { last, gap } : dernier jour d'ouverture et écart (en jours) avec la visite d'avant. Paliers 3, 7, 14 et 30 jours.
+   Jamais de reproche : un jour manqué détend le fil, il ne le casse pas. Message dit toute la journée du retour, puis il disparaît. */
+const ABSENCE_TIERS = [30, 14, 7, 3];
+const ABSENCE = {
+  3: ["Te revoilà. Trois jours, ce n'est rien : j'ai gardé ta place.", "Le fil s'était un peu détendu. Il suffit de le reprendre ensemble.", "Je t'attendais sans compter. Enfin, un peu."],
+  7: ["Une semaine ! Le fil est resté là, et moi aussi.", "Tu as manqué quelques jeux, pas moi : j'ai gardé les souvenirs.", "Bon retour. On reprend doucement, sans rien rattraper."],
+  14: ["Deux semaines, et tu es là. Je n'ai pas oublié une seule de nos parties.", "Le fil a un peu dormi. Il se réveille quand tu le tiens.", "Quelle joie. Rien n'a changé, sauf que j'ai de quoi te raconter."],
+  30: ["Un mois. Je n'ai jamais cessé de garder ton bout du fil.", "Te voilà enfin. Je ne te demande rien : raconte-moi juste où tu étais.", "Longtemps, mais jamais trop. Tout est là, intact."]
+};
+const ABSENCE_CIGALE = {
+  3: ["Trois jours. J'ai compté sur mes ailes, et je me suis trompée d'un. Bon retour."],
+  7: ["Sept jours. J'ai chanté un peu, puis je me suis tue pour t'attendre."],
+  14: ["Quatorze jours. Je viens d'en rattraper sept sur mes ailes. Il m'en reste sept."],
+  30: ["Un mois. Mon sablier ne s'est pas vidé tout à fait : il t'attendait."]
+};
+function noteVisit(k) { // appelée à l'ouverture de « Aujourd'hui » ; ne change rien tant que le jour est le même
+  const v = store.visit || (store.visit = { last: "", gap: 0 });
+  if (v.last === k) return;
+  v.gap = v.last ? Math.max(0, diffDays(v.last, k)) : 0; v.last = k; save();
+}
+function petAbsence(pet, k) {
+  noteVisit(k);
+  const gap = store.visit.gap || 0, tier = ABSENCE_TIERS.find(t => gap >= t); if (!tier) return null;
+  const pool = pet.species === "cigale" ? ABSENCE_CIGALE[tier].concat(ABSENCE[tier]) : ABSENCE[tier];
+  return pool[hashSeed(k + pet.species + "abs") % pool.length];
+}
+
 /* ---------- ce que dit le familier en haut de « Aujourd'hui » ---------- */
 function petToday(pet, k, used, left, best) {
+  const away = petAbsence(pet, k); // un retour passe avant tout le reste, toute la journée
+  if (away && !used) return away;
   if (!used) {
     const m = petMemory(pet, k);
     if (m && (m.strong || hashSeed(k + "mem") % 3 === 0)) return m.line;
