@@ -166,6 +166,8 @@ function rcRealSlides(c) {
     const crew = P.slice().sort((a, b) => stageOf(petOf(b)) - stageOf(petOf(a)) || a.rank - b.rank).slice(0, 6), shiny = P.filter(p => petOf(p).shiny === "shiny").length, fin = P.filter(p => stageOf(petOf(p)) === 3).length;
     S.push({ bg: "linear-gradient(165deg,#6B5BE2,#2A1F6B 88%)", html: `<div class="rctop"><h2>L'équipage</h2><p class="rcsub">Les compagnons du groupe et leur stade</p></div><div class="rcmid"><div class="rczoo">${crew.map(p => `<span class="rcz">${av(p)}<i>${p.id === uid ? "Toi" : esc(p.name)} · ${stageOf(petOf(p))}</i>${petOf(p).shiny === "shiny" ? `<em>✦</em>` : ""}</span>`).join("")}</div><p class="rcnote">${cnt(shiny, "chromatique", "chromatiques")}, ${cnt(fin, "compagnon", "compagnons")} au stade final.</p></div>` });
   }
+  /* 7 bis · le fil de la saison et l'Accord (v119, pH6_accord.js) */
+  if (typeof filSaisonSlide === "function") S.push(filSaisonSlide(d.season, days, new Set(R.filter(r => r.u === uid).map(r => r.d))));
   /* 8 · arrivée : podium et récompense */
   {
     const top = P.slice(0, 3), by = k => top[k], order = [by(1), by(0), by(2)].filter(Boolean);
