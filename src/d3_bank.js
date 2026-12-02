@@ -158,7 +158,7 @@ gastro: [
 ],
 nature: [
   [
-    ["Quel est le plus grand animal du monde ?", ["La baleine bleue", "L'éléphant d'Afrique", "Le requin-baleine", "La girafe"], "Elle peut dépasser 30 mètres et peser plus de 150 tonnes."],
+    ["Quel est l'animal le plus lourd du monde ?", ["La baleine bleue", "L'éléphant d'Afrique", "Le requin-baleine", "La girafe"], "Elle peut dépasser 30 mètres et peser plus de 150 tonnes."],
     ["Quel animal terrestre est le plus rapide ?", ["Le guépard", "Le lion", "L'antilope", "Le lévrier"], "Il peut atteindre environ 110 km/h, mais seulement sur de courtes distances."],
     ["Combien de pattes a une araignée ?", ["8", "6", "10", "12"], "Les araignées sont des arachnides. Les insectes, eux, ont 6 pattes."],
     ["Quel arbre produit des glands ?", ["Le chêne", "Le hêtre", "Le châtaignier", "Le noyer"], "Un chêne peut vivre plus de 1 000 ans."],
@@ -168,7 +168,7 @@ nature: [
   [
     ["Combien de cœurs a une pieuvre ?", ["3", "1", "2", "8"], "Deux cœurs irriguent les branchies, un troisième le reste du corps. Son sang est bleu."],
     ["Quel est le plus grand désert du monde, déserts froids compris ?", ["L'Antarctique", "Le Sahara", "Le Gobi", "L'Arctique"], "Un désert se définit par la faiblesse des précipitations, pas par la chaleur."],
-    ["Quel animal a la plus longue gestation ?", ["L'éléphant", "La baleine bleue", "La girafe", "Le rhinocéros"], "Chez l'éléphant d'Afrique, elle dure environ 22 mois."],
+    ["Quel mammifère a la plus longue gestation ?", ["L'éléphant", "La baleine bleue", "La girafe", "Le rhinocéros"], "Chez l'éléphant d'Afrique, elle dure environ 22 mois."],
     ["Quel est l'arbre le plus haut du monde ?", ["Le séquoia à feuilles d'if", "Le baobab", "L'eucalyptus", "Le séquoia géant"], "Hyperion, en Californie, mesure plus de 115 mètres. Le séquoia géant, lui, est le plus massif."],
     ["Quel animal est l'emblème du WWF ?", ["Le panda géant", "Le tigre", "L'ours polaire", "Le gorille"], "Le logo, dessiné en 1961, s'inspire de Chi-Chi, une femelle panda du zoo de Londres."],
     ["Quel mammifère pond des œufs, comme les échidnés ?", ["L'ornithorynque", "Le kangourou", "Le koala", "Le tatou"], "L'ornithorynque vit en Australie. Le mâle possède un ergot venimeux."]

@@ -110,7 +110,7 @@
         Q("Quelle est la capitale de l'Islande ?", "Reykjavik", "Oslo", "Helsinki", "Tórshavn", "C'est la capitale la plus septentrionale du monde pour un État souverain."),
         Q("Quel fleuve traverse Le Caire ?", "Le Nil", "Le Tigre", "L'Euphrate", "Le Niger", "Il est long d'environ 6 650 km."),
         Q("Quel est le plus haut sommet d'Afrique ?", "Le Kilimandjaro", "Le mont Kenya", "Le mont Toubkal", "Le Ruwenzori", "Il culmine à 5 895 m, en Tanzanie."),
-        Q("Quel est le plus grand lac d'Afrique ?", "Le lac Victoria", "Le lac Tanganyika", "Le lac Tchad", "Le lac Malawi", "Trois pays le bordent : Ouganda, Kenya et Tanzanie."),
+        Q("Quel est le lac d'Afrique de plus grande superficie ?", "Le lac Victoria", "Le lac Tanganyika", "Le lac Tchad", "Le lac Malawi", "Trois pays le bordent : Ouganda, Kenya et Tanzanie."),
         Q("Quelle est la capitale de la Nouvelle-Zélande ?", "Wellington", "Auckland", "Christchurch", "Hamilton", "Auckland est la plus grande ville."),
         Q("Quel pays possède le plus de fuseaux horaires, outre-mer compris ?", "La France", "La Russie", "Les États-Unis", "La Chine", "Ses territoires d'outre-mer couvrent toute la planète."),
         Q("Quel désert couvre une partie de la Mongolie et du nord de la Chine ?", "Le Gobi", "Le Thar", "Le Karakoum", "Le Néguev", "Il est célèbre pour ses fossiles de dinosaures."),
@@ -213,7 +213,7 @@
         Q("Qui détient le record du monde du 100 m (9 s 58) ?", "Usain Bolt", "Carl Lewis", "Justin Gatlin", "Yohan Blake", "Il l'a établi à Berlin en 2009."),
         Q("Quel joueur a remporté le plus de tournois de Roland-Garros ?", "Rafael Nadal", "Roger Federer", "Novak Djokovic", "Björn Borg", "Il en compte 14."),
         Q("Combien de points vaut un essai au rugby à XV ?", "5", "3", "7", "2", "Il est suivi d'une transformation à 2 points."),
-        Q("Quel club de football joue au Camp Nou ?", "Le FC Barcelone", "Le Real Madrid", "L'Atlético de Madrid", "Valence", "C'est le plus grand stade d'Europe."),
+        Q("Quel club de football joue au Camp Nou ?", "Le FC Barcelone", "Le Real Madrid", "L'Atlético de Madrid", "Valence", "C'est l'un des plus grands stades d'Europe."),
         Q("Quel sport pratique Tony Parker ?", "Le basket-ball", "Le football", "Le handball", "Le rugby", "Il a joué plus de 17 saisons en NBA."),
         Q("Quelle équipe a remporté la Coupe du monde de rugby 2023 ?", "L'Afrique du Sud", "La Nouvelle-Zélande", "La France", "L'Angleterre", "Elle s'est imposée d'un point en finale."),
         Q("Combien de sets faut-il gagner pour remporter un match masculin en Grand Chelem ?", "3", "2", "4", "5", "Les matchs se jouent au meilleur des cinq sets."),
@@ -244,7 +244,7 @@
         Q("Quel animal est un mammifère ?", "La baleine", "Le requin", "Le thon", "La raie", "Elle allaite ses petits."),
         Q("Quelle planète est surnommée « la planète rouge » ?", "Mars", "Vénus", "Jupiter", "Mercure", "Sa couleur vient de l'oxyde de fer."),
         Q("Quelle force nous maintient au sol ?", "La gravité", "Le magnétisme", "La friction", "L'inertie", "Newton l'a décrite au XVIIe siècle."),
-        Q("Quel est le plus grand animal terrestre ?", "L'éléphant d'Afrique", "La girafe", "Le rhinocéros", "L'hippopotame", "Il peut peser plus de 6 tonnes.")
+        Q("Quel est l'animal terrestre le plus lourd ?", "L'éléphant d'Afrique", "La girafe", "Le rhinocéros", "L'hippopotame", "Il peut peser plus de 6 tonnes.")
       ],
       [
         Q("Quel est le symbole chimique du fer ?", "Fe", "Fr", "F", "Ir", "Fe vient du latin ferrum."),
@@ -362,7 +362,7 @@
       ],
       [
         Q("Quel est le plus grand félin du monde ?", "Le tigre", "Le lion", "Le jaguar", "Le léopard", "Le tigre de Sibérie peut peser plus de 300 kg."),
-        Q("Quel est le plus grand oiseau du monde ?", "L'autruche", "L'albatros", "Le condor", "Le cygne", "Elle peut atteindre 2,5 m."),
+        Q("Quel est l'oiseau le plus lourd du monde ?", "L'autruche", "L'albatros", "Le condor", "Le cygne", "Elle peut atteindre 2,5 m."),
         Q("Combien de cœurs possède une pieuvre ?", "3", "1", "2", "8", "Deux alimentent les branchies, un le reste du corps."),
         Q("Quel animal est surnommé le « vaisseau du désert » ?", "Le dromadaire", "Le cheval", "L'âne", "Le lama", "Il peut rester plusieurs jours sans boire."),
         Q("Quelle est la plus grande forêt tropicale du monde ?", "L'Amazonie", "Le Congo", "Bornéo", "La Daintree", "Elle s'étend sur neuf pays."),

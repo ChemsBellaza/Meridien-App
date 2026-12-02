@@ -27,7 +27,7 @@ Object.assign(NEWQ, {
         Q3("Quel entraîneur dirige les Bleus champions du monde en 1998 ?", "Aimé Jacquet", "Roger Lemerre", "Raymond Domenech", "Michel Hidalgo", "Il passe le relais à Roger Lemerre."),
         Q3("Quel joueur français reçoit le Ballon d'or 1998 ?", "Zinédine Zidane", "Michel Platini", "Thierry Henry", "Raymond Kopa", "Platini l'avait obtenu trois fois dans les années 1980."),
         Q3("Quel pays organise la première Coupe du monde, en 1930 ?", "L'Uruguay", "Le Brésil", "L'Italie", "L'Argentine", "Il la remporte aussi."),
-        Q3("Qui est le meilleur buteur de l'histoire de la Coupe du monde ?", "Miroslav Klose", "Ronaldo", "Pelé", "Just Fontaine", "Il marque 16 buts avec l'Allemagne."),
+        Q3("Qui est le meilleur buteur de l'histoire de la Coupe du monde, édition 2026 incluse ?", "Kylian Mbappé", "Lionel Messi", "Miroslav Klose", "Just Fontaine", "Il totalise 22 buts, devant Messi (21) et Klose (16)."),
         Q3("Combien de buts Just Fontaine marque-t-il lors de la Coupe du monde 1958 ?", "13", "10", "11", "15", "C'est toujours le record sur une seule édition."),
         Q3("Quelle équipe remporte la Coupe du monde 2010 ?", "L'Espagne", "Les Pays-Bas", "L'Allemagne", "L'Uruguay", "Andrés Iniesta marque le but de la finale."),
         Q3("Quel club anglais joue ses matchs à Anfield ?", "Liverpool", "Everton", "Arsenal", "Chelsea", "Son hymne est « You'll Never Walk Alone ».")

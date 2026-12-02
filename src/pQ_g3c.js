@@ -3,7 +3,7 @@ Object.assign(NEWQ, {
   nature: {
     animaux: [
       [
-        Q3("Quel est le plus grand animal terrestre ?", "L'éléphant d'Afrique", "La girafe", "Le rhinocéros", "L'hippopotame", "Il peut peser plus de 6 tonnes."),
+        Q3("Quel est l'animal terrestre le plus lourd ?", "L'éléphant d'Afrique", "La girafe", "Le rhinocéros", "L'hippopotame", "Il peut peser plus de 6 tonnes."),
         Q3("Quel est l'animal terrestre le plus rapide ?", "Le guépard", "Le lion", "L'antilope", "Le cheval", "Il atteint plus de 100 km/h sur de courtes distances."),
         Q3("Combien de pattes a une araignée ?", "8", "6", "10", "4", "Les insectes, eux, en ont 6."),
         Q3("Parmi ces animaux, lequel pond des œufs ?", "La poule", "Le chat", "Le chien", "Le cheval", "Les œufs de poule sont les plus consommés."),
@@ -25,7 +25,7 @@ Object.assign(NEWQ, {
       [
         Q3("Quel mammifère australien pond des œufs et a un bec de canard ?", "L'ornithorynque", "Le koala", "Le wombat", "Le diable de Tasmanie", "Les mâles ont un éperon venimeux."),
         Q3("Quelle est la vitesse de pointe du guépard ?", "Environ 110 km/h", "Environ 60 km/h", "Environ 160 km/h", "Environ 200 km/h", "Il ne peut la tenir que quelques secondes."),
-        Q3("Quel est le plus grand oiseau du monde ?", "L'autruche", "Le condor", "L'albatros", "L'émeu", "Elle peut courir à 70 km/h."),
+        Q3("Quel est l'oiseau le plus lourd du monde ?", "L'autruche", "Le condor", "L'albatros", "L'émeu", "Elle peut courir à 70 km/h."),
         Q3("Combien de temps peut vivre une tortue géante des Galápagos ?", "Plus de 100 ans", "20 ans", "40 ans", "60 ans", "Certaines dépassent les 150 ans."),
         Q3("Quel est l'animal le plus lourd de tous les temps ?", "La baleine bleue", "Le tyrannosaure", "L'argentinosaure", "L'éléphant", "Elle peut dépasser 150 tonnes."),
         Q3("Comment appelle-t-on un groupe de loups ?", "Une meute", "Un banc", "Un essaim", "Une troupe", "Les loups chassent en groupe organisé."),
@@ -77,7 +77,7 @@ Object.assign(NEWQ, {
         Q3("Quelle couche de gaz nous protège des rayons ultraviolets ?", "La couche d'ozone", "Le magma", "La lithosphère", "L'ionosphère", "Elle se trouve dans la stratosphère.")
       ],
       [
-        Q3("Quel est le plus long fleuve du monde, selon l'usage le plus courant ?", "Le Nil", "L'Amazone", "Le Yangtsé", "Le Mississippi", "Il traverse plusieurs pays d'Afrique."),
+        Q3("Quel fleuve a le plus grand débit du monde ?", "L'Amazone", "Le Nil", "Le Yangtsé", "Le Mississippi", "Il déverse à lui seul environ un cinquième de l'eau douce des fleuves vers les océans."),
         Q3("Quel instrument mesure les séismes ?", "Le sismographe", "Le baromètre", "L'anémomètre", "Le thermomètre", "Il enregistre les vibrations du sol."),
         Q3("Quelle mer est si salée qu'on y flotte facilement ?", "La mer Morte", "La mer Rouge", "La mer Noire", "La mer Baltique", "Elle se situe entre Israël et la Jordanie."),
         Q3("Quel phénomène provoque les marées ?", "L'attraction de la Lune et du Soleil", "Le vent", "Les courants marins", "Les séismes", "La Lune joue le rôle principal."),

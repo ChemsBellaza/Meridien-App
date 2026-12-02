@@ -441,7 +441,7 @@ AQ("nature", "animaux", 2,
   Q3("Quel est le plus petit oiseau du monde ?", "Le colibri d'Elena", "Le roitelet", "Le moineau", "Le pinson", "Il pèse environ deux grammes."),
   Q3("Quel mammifère est considéré comme le plus long à vivre ?", "La baleine boréale", "L'éléphant", "La baleine bleue", "Le chimpanzé", "Elle peut vivre plus de deux siècles."),
   Q3("Quel poisson peut produire de puissantes décharges électriques ?", "L'anguille électrique", "La raie manta", "Le requin-marteau", "Le poisson-clown", "Il vit dans les rivières d'Amérique du Sud."),
-  Q3("Quel est le plus grand invertébré du monde, vivant dans les profondeurs de l'océan ?", "Le calmar colossal", "La pieuvre géante du Pacifique", "La seiche", "Le nautile", "Il possède les plus gros yeux du règne animal."),
+  Q3("Quel est l'invertébré le plus lourd connu, vivant dans les profondeurs de l'océan ?", "Le calmar colossal", "La pieuvre géante du Pacifique", "La seiche", "Le nautile", "Il possède les plus gros yeux du règne animal."),
   Q3("Quel oiseau migrateur effectue chaque année un trajet d'un pôle à l'autre ?", "La sterne arctique", "L'albatros", "L'hirondelle", "L'oie cendrée", "Elle voit ainsi deux étés par an."),
   Q3("Quel est le plus grand des singes ?", "Le gorille", "Le chimpanzé", "L'orang-outan", "Le bonobo", "Un mâle adulte peut peser près de 200 kg."),
   Q3("Quels insectes construisent des termitières parfois hautes de plusieurs mètres ?", "Les termites", "Les fourmis", "Les abeilles", "Les guêpes", "Certaines dépassent huit mètres."));

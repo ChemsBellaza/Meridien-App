@@ -324,7 +324,7 @@ const TOPS = [
   ],
   [
     { t: "Les 10 plus grands pays du monde par la superficie", items: ["@RUS", "@CAN", "@USA", "@CHN", "@BRA", "@AUS", "@IND", "@ARG", "@KAZ", "@DZA"], f: "L'Algérie est le plus grand pays d'Afrique depuis l'indépendance du Soudan du Sud, en 2011." },
-    { t: "Les 8 pays champions du monde de football (jusqu'en 2022)", items: ["@BRA", "@DEU", "@ITA", "@ARG", "@FRA", "@URY", "Angleterre", "@ESP"], f: "En 2022, le Brésil détenait le record avec cinq titres." },
+    { t: "Les 8 pays champions du monde de football (jusqu'en 2026)", items: ["@BRA", "@DEU", "@ITA", "@ARG", "@FRA", "@URY", "Angleterre", "@ESP"], f: "Le Brésil détient le record avec cinq titres ; l'Espagne a gagné en 2010 et en 2026." },
     { t: "Les 7 merveilles du monde antique", items: ["Pyramide de Khéops|khéops|kheops|pyramide|pyramides|gizeh", "Jardins suspendus de Babylone|jardins suspendus|babylone", "Statue de Zeus|zeus", "Temple d'Artémis|artémis|artemis|éphèse|ephese", "Mausolée d'Halicarnasse|mausolée|halicarnasse", "Colosse de Rhodes|colosse|rhodes", "Phare d'Alexandrie|phare|alexandrie"], f: "Seule la pyramide de Khéops existe encore aujourd'hui." },
     { t: "Les 12 pays d'Amérique du Sud", items: ["@BRA", "@ARG", "@CHL", "@PER", "@COL", "@VEN", "@ECU", "@BOL", "@PRY", "@URY", "@GUY", "@SUR"], f: "La Guyane, territoire français, se trouve aussi en Amérique du Sud." },
     { t: "Les 9 pays qui bordent la mer Baltique", items: ["@SWE", "@FIN", "@RUS", "@EST", "@LVA", "@LTU", "@POL", "@DEU", "@DNK"], f: "Elle est peu salée : environ 7 g de sel par litre, contre 35 dans l'océan." },

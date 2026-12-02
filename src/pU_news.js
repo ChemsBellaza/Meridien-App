@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v120", date: "2 déc.", title: "Questions revues", text: "Plusieurs questions ont été reformulées pour n'avoir qu'une seule bonne réponse (par exemple « le plus lourd » plutôt que « le plus grand »), et le record de buts en Coupe du monde tient compte de l'édition 2026." },
   { id: "v119", date: "2 déc.", title: "Le fil de la saison", text: "À la fin de chaque saison, un nouvel écran montre ton fil : un nœud par jour, doré les jours où tu as joué. Son texte change à chaque saison." },
   { id: "v118", date: "2 déc.", title: "Les Planches des Veilleurs", text: "Dans « Mon profil », une nouvelle page montre tous les familiers : ceux que tu peux choisir, avec les chapitres de leur histoire déjà lus, et ceux qui restent à débloquer, avec leur condition." },
   { id: "v117", date: "2 déc.", title: "Ton familier te souhaite un bon retour", text: "Si tu reviens après trois jours ou plus, il te le dit en haut de l’écran d’accueil, sans reproche. Ta série et tes points ne changent pas." },
