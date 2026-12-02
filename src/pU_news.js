@@ -62,10 +62,14 @@ function vNewsCard() {
 function vNewsSheet() { // « Quoi de neuf ? » : uniquement les nouveautés
   const seen = (ui.newsBefore !== undefined ? ui.newsBefore : (store.profile && store.profile.newsSeen)) || "";
   const idx = NEWS.findIndex(n => n.id === seen), unseen = idx < 0 ? NEWS.length : idx; // les entrées au-dessus de la dernière vue sont « nouvelles »
-  const entries = NEWS.map((n, i) => `<li class="nentry ${i < unseen ? "new" : ""}"><div class="nh"><b>${esc(n.title)}</b><span>${esc(n.date)}${i < unseen ? ` · <em>nouveau</em>` : ""}</span></div><p>${esc(n.text)}</p></li>`).join("");
+  const entry = (n, i) => `<li class="nentry ${i < unseen ? "new" : ""}"><div class="nh"><b>${esc(n.title)}</b><span>${esc(n.date)}${i < unseen ? ` · <em>nouveau</em>` : ""}</span></div><p>${esc(n.text)}</p></li>`;
+  const keep = Math.max(5, unseen); // les 5 plus récentes (et toutes les nouvelles) ; le reste est replié pour alléger la page
+  const recent = NEWS.slice(0, keep).map(entry).join(""), older = NEWS.slice(keep).map((n, i) => entry(n, keep + i)).join("");
   return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Quoi de neuf\u00a0?" data-stop>
-    <div class="sheethead"><div><h3>Quoi de neuf\u00a0?</h3></div></div>
-    <ul class="nlist">${entries}</ul>
+    <div class="sheethead"><button class="sheetback" data-act="closesheet" aria-label="Retour"><span aria-hidden="true">\u2039</span> Retour</button></div>
+    <h3 class="nttl">Quoi de neuf\u00a0?</h3>
+    <ul class="nlist">${recent}</ul>
+    ${older ? `<details class="nolder"><summary>Nouveaut\u00e9s plus anciennes (${NEWS.length - keep})</summary><ul class="nlist">${older}</ul></details>` : ""}
     <button class="btn ghost" data-act="closesheet">Fermer</button></div></div>`;
 }
 function vMustSheet() { // « Les indispensables » : uniquement ce qu'il faut pour que le jeu se passe bien
