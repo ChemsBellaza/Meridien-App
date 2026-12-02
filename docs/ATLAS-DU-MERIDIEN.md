@@ -91,7 +91,7 @@ Conflit fondamental : **exactitude contre vie**. Le Ciel veut une carte fidèle 
 
 ## 10. La nature des familiers
 
-Un familier est un **Veilleur** : une étincelle devenue personnage. Il a existé avant le joueur, il a ses croyances (parfois fausses), ses désirs et ses secrets. Il accompagne le joueur parce que le joueur tient le fil près de lui. Les 19 premiers se choisissent librement ; les suivants se **rencontrent**, un par saison (voir la planche des nouveaux familiers).
+Un familier est un **Veilleur** : une étincelle devenue personnage. Il a existé avant le joueur, il a ses croyances (parfois fausses), ses désirs et ses secrets. Il accompagne le joueur parce que le joueur tient le fil près de lui. Les 19 premiers sont disponibles dès le départ et se choisissent librement. Les suivants se **débloquent** selon des critères, comme aujourd'hui les évolutions, les couleurs et les fonds (décision du propriétaire, 3 décembre) : ils arrivent au fil des saisons, chacun avec sa raison de venir vers toi.
 
 ## 11. Le rôle du joueur
 
@@ -136,7 +136,7 @@ L'élu d'une prophétie, la lumière contre les ténèbres, un dieu maléfique, 
 
 Le monde est infini : il y a toujours un nœud de plus à nouer, un blanc de plus à retrouver. Chaque saison apporte :
 
-- **un nouveau Veilleur** (rencontré à la cérémonie) ;
+- **un nouveau Veilleur** (qui se débloque à des critères précis) ;
 - **une croyance corrigée** (ce que l'on croyait vrai change de sens) ;
 - **un mystère ouvert** (chaque réponse en ouvre deux) ;
 - **un lieu** du Tracé ou un blanc ;
@@ -146,7 +146,7 @@ Il n'y a jamais de vérité finale : toute révélation recontextualise le pass�
 
 ## 17. Les nouveaux familiers (planches de présentation)
 
-Cinq nouveaux Veilleurs sont prévus. Ils se **rencontrent** à la cérémonie des saisons au lieu de se choisir au départ (à valider avant toute programmation).
+Cinq nouveaux Veilleurs sont prévus. Les nouveaux joueurs démarrent avec les 19 premiers ; ceux-ci se **débloquent** ensuite selon des critères (décision du propriétaire, 3 décembre), un par saison à mesure que le lore avance. Les critères précis sont à fixer avant la programmation.
 
 | Familier | Type | Vertu | Ce qu'il montre |
 |---|---|---|---|
