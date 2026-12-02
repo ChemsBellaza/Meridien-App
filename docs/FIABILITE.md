@@ -41,6 +41,9 @@ await testerFormats({ jours: 1 });
 3. Le résultat doit afficher `ok: true`. Pour aller plus vite, tester par groupes : `testerFormats({ formats: Object.keys(FORMATS).slice(0, 14) })`.
 4. **Supprimer `dist/_test.js`** après le test.
 
+## 2 bis. Audit visuel (v111)
+Les tests ci-dessus vérifient qu'une partie va au bout, pas ce qu'on voit : deux défauts d'affichage (chat caché, Mot du jour écrasé) n'ont été vus que par le propriétaire. `tests/audit-visuel.navigateur.js` (mode d'emploi en tête du fichier) parcourt les écrans hors jeu et les 45 jeux (intro, difficulté, question, correction, fin), en clair et en sombre, et signale : débordements, zones tactiles sous 44 px, textes sous 12 px, textes coupés, contrastes sous 4,5:1. À relancer après tout changement de mise en page, en format téléphone ; recharger la page avant une capture d'écran (le panneau d'aperçu doit être affiché).
+
 Premier passage (30 novembre 2026, v93) : 252 parties sur 42 jeux, toutes terminées, 378 manches au maximum, aucun dépassement.
 
 Ce que le test ne couvre pas : la justesse des questions, le serveur, le réseau, le clavier d'un vrai téléphone.

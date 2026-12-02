@@ -154,7 +154,7 @@ function axisSVG(min, max, truth, guess) {
   const W = 360, x = v => 10 + (W - 20) * (v - min) / (max - min);
   const span = max - min, step = span > 600 ? 100 : span > 250 ? 50 : span > 100 ? 25 : 10;
   let t = "";
-  for (let v = Math.ceil(min / step) * step; v <= max; v += step) t += `<line x1="${x(v)}" x2="${x(v)}" y1="16" y2="27" stroke="var(--ink)" stroke-width="2"/><text x="${x(v)}" y="41" text-anchor="middle" font-size="10.5" font-family="Nunito, sans-serif" font-weight="700" fill="var(--ink-2)">${v < 0 ? -v : v}</text>`;
+  for (let v = Math.ceil(min / step) * step; v <= max; v += step) t += `<line x1="${x(v)}" x2="${x(v)}" y1="16" y2="27" stroke="var(--ink)" stroke-width="2"/><text x="${x(v)}" y="41" text-anchor="middle" font-size="12" font-family="Nunito, sans-serif" font-weight="700" fill="var(--ink-2)">${v < 0 ? -v : v}</text>`;
   let marks = `<rect x="${x(guess) - 7}" y="13" width="14" height="16" fill="var(--cobalt)" stroke="var(--ink)" stroke-width="2.5"/>`;
   if (truth != null) marks = `<line x1="${x(guess)}" x2="${x(truth)}" y1="21" y2="21" stroke="var(--bad)" stroke-width="3"/><rect x="${x(truth) - 7}" y="13" width="14" height="16" fill="var(--ok)" stroke="var(--ink)" stroke-width="2.5"/>` + marks;
   return `<svg viewBox="0 0 ${W} 46" aria-hidden="true"><line x1="10" x2="${W - 10}" y1="21" y2="21" stroke="var(--ink)" stroke-width="4"/>${t}${marks}</svg>`;

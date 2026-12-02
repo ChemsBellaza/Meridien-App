@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v111", date: "2 déc.", title: "Plus lisible, surtout en thème clair", text: "On a passé tous les écrans et les 45 jeux en revue sur petit écran. La course de saison se lit enfin en thème clair, les bandeaux de manche et les badges de familier ont des textes plus nets, et les boutons de zoom, les curseurs de La Frise et de Distance sont plus grands à toucher. Dis-nous si un texte te paraît encore trop pâle." },
   { id: "v109", date: "1er déc.", title: "Classement\u00a0: du nord au sud", text: "Nouveau critère dans Le Classement\u00a0: range des capitales du nord au sud. Le jeu pioche aussi dans plus de sommets, de fleuves et de dates, et Plus ou moins profite des nouveaux sommets et fleuves. Tout arrive avec le jeu du 2 décembre, à 14 h 30." },
   { id: "v108", date: "1er déc.", title: "Plus de géographie et de géopolitique", text: "96 nouvelles questions pour Le Quiz éclair, aussi tirées par le Méga-quiz du dimanche, et 47 événements pour La Frise. Ils arrivent avec le jeu du 2 décembre, à 14 h 30. Une erreur\u00a0? Signale-la depuis l’écran de correction." },
   { id: "v105", date: "1er déc.", title: "La Carte s’agrandit", text: "96 nouveaux lieux de géographie et de géopolitique, soit trois fois plus dans ces deux thèmes. Ils arrivent avec le jeu du 1er décembre, à 14 h 30. Si un lieu ou une explication te paraît faux, signale-le depuis l’écran de correction." },

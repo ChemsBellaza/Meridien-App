@@ -353,7 +353,15 @@ const TYPE_ICO = {
   tenebres: `<path d="M15 3a9 9 0 1 0 6 13A7 7 0 0 1 15 3z"/>`,
   dragon: `<path d="M3 20c2-6 6-9 10-9-1-2-3-3-5-3 3-3 8-3 11 0 2 2 2 6 0 8-2-1-4-1-6 0 1 2 1 3 0 4-3-1-6-1-10 0z"/>`
 };
-const typeBadge = (t, s = 14) => `<span class="tbadge" style="--c:${TYPES[t].color}"><svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${TYPE_ICO[t]}</svg>${esc(TYPES[t].label)}</span>`;
+// texte blanc ou presque noir selon la couleur du type : l'audit du 2 déc. a trouvé 9 types sous 4,5:1 en blanc (Électrik 1,9, Air 1,7, Soleil 1,8…)
+const onColor = hex => { // { bg, ink } : le fond est assombri si ni le blanc ni le presque noir n'atteignent 4,5:1
+  const lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }, lum = c => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]), ratio = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+  let c = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16));
+  for (let k = 0; k < 14; k++) { const l = lum(c), h = "#" + c.map(v => v.toString(16).padStart(2, "0")).join(""); if (ratio(1, l) >= 4.5) return { bg: h, ink: "#fff" }; if (ratio(l, .0116) >= 4.5) return { bg: h, ink: "#1C1C1E" }; c = c.map(v => Math.round(v * .93)); }
+  return { bg: hex, ink: "#fff" };
+};
+const inkOn = hex => onColor(hex).ink, bgOn = hex => onColor(hex).bg;
+const typeBadge = (t, s = 14) => `<span class="tbadge" style="--c:${bgOn(TYPES[t].color)};color:${inkOn(TYPES[t].color)}"><svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${TYPE_ICO[t]}</svg>${esc(TYPES[t].label)}</span>`;
 
 /* avatars ronds ; avec photo, le familier se pose en médaillon */
 function avatar(p, cls = "") {
