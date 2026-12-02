@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v116", date: "2 déc.", title: "Deux chapitres de plus pour ton familier", text: "Après 120 puis 200 parties avec lui, il te confie ce qu’il taisait, puis ce qu’il espère à deux. De temps en temps, il te glisse aussi une phrase d’un autre Veilleur. Dans cette page, un bouton Retour est en haut à gauche, et les anciennes nouveautés sont repliées." },
   { id: "v115", date: "2 déc.", title: "Un fil doré sous le compte à rebours", text: "Il avance au fil de la journée jusqu’au prochain jeu, et revient dans les derniers jours de la saison. À 14 h 30, la révélation du jeu du jour s’appelle désormais l’Appel." },
   { id: "v114", date: "2 déc.", title: "Cinq nouveaux familiers à découvrir", text: "Ils apparaissent en silhouette dans le choix du familier, avec la condition pour les débloquer : une série de 7 ou de 17 jours, 100 pays au carnet, 20 jeux différents ou 3 000 boussoles. Chacun a son histoire, ses répliques et ses liens avec les autres familiers." },
   { id: "v112", date: "2 déc.", title: "Ton familier a plus à dire", text: "Il a de nouvelles répliques, se souvient de vos jours de jeu, des pays tamponnés et des parties faites ensemble, et réagit aux familiers de ton groupe, selon qui il connaît et qui mène la journée. Une fois ton familier évolué au 3e stade et une saison traversée, un chapitre 6 s’ajoute à son histoire." },

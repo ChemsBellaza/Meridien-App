@@ -119,6 +119,8 @@ function petToday(pet, k, used, left, best) {
   if (!used) {
     const m = petMemory(pet, k);
     if (m && (m.strong || hashSeed(k + "mem") % 3 === 0)) return m.line;
+    const fr = typeof petFragment === "function" ? petFragment(pet, k) : null; // v116 : fragment de Veilleur (pH4_story_late.js)
+    if (fr) return fr;
     const b = petBanter(k, pet);
     if (b && hashSeed(k + "ban") % 2 === 0) return b;
     return petLine(pet.species, "hello", k);
