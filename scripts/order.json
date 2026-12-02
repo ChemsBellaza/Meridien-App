@@ -47,6 +47,7 @@
   "pN_engines.js",
   "pN_cap.js",
   "pN_itin.js",
+  "pN_coalition.js",
   "pW_rituals.js",
   "pZ_season.js",
   "pY_reveal.js",
