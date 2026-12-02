@@ -340,7 +340,7 @@ function petSVG(pet, opt = {}) {
   const vb = opt.head ? `${f1(60 - c.hr * 1.6)} ${f1(c.hy - c.hr * 1.5)} ${f1(c.hr * 3.2)} ${f1(c.hr * 3.2)}` : "0 0 120 120";
   return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-10" y="-10" width="140" height="140" fill="${bg}"/>${opt.plain ? "" : PATTERN}${opt.head ? "" : `<rect x="-10" y="101" width="140" height="30" fill="#000" opacity=".09"/>`}${!opt.head && c.st > 0 ? `<g transform="translate(60 108) scale(${[1, 1.03, 1.05][c.st]}) translate(-60 -108)">${c.svg}</g>` : c.svg}</svg>`;
 }
-const petLine = (key, kind, seed) => { const L = SPECIES[key].lines[kind]; return L[hashSeed(seed + key + kind) % L.length]; };
+const petLine = (key, kind, seed) => { const L = SPECIES[key].lines[kind].concat((typeof LINES_MORE !== "undefined" && LINES_MORE[key] && LINES_MORE[key][kind]) || []); return L[hashSeed(seed + key + kind) % L.length]; };
 const TYPE_ICO = {
   feu: `<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/>`,
   eau: `<path d="M12 2c3 5 7 9 7 13a7 7 0 0 1-14 0c0-4 4-8 7-13z"/>`,

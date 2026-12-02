@@ -71,7 +71,7 @@ function vToday() {
   else if (left === triesOf(k)) btn = `<button class="btn ${firstRun() ? "pulse" : ""}" data-act="play"><span class="stack">Jouer<small>${triesOf(k) > 1 ? triesOf(k) + " essais · le meilleur compte" : "1 seul essai · jeu spécial du dimanche"}</small></span></button>`;
   else if (left > 0) btn = `<button class="btn" data-act="play"><span class="stack">Rejouer<small>Dernier essai · nouvelles questions · meilleur : ${fmtNum(mt.best)} pts</small></span></button>`;
   else btn = `<button class="btn" disabled><span class="stack">Jeu terminé<small>Ton meilleur score : ${fmtNum(mt.best)} pts</small></span></button>`;
-  const hello = mt.used ? (left > 0 ? petLine(pet.species, "mid", k) : petLine(pet.species, mt.best >= 400 ? "good" : "mid", k + "d")) : petLine(pet.species, "hello", k);
+  const hello = petToday(pet, k, mt.used, left, mt.best);
   const notice = groupNotice(), news = notice.includes('data-act="news"') ? "" : vNewsCard();
   const extras = srvOn() ? "" : `${vMust()}${news}`; // en ligne, ces cartes sont sur l'accueil
   return `${vNavHead("Aujourd'hui", `Jeu n°${issueNo(k)} · ${longDate(k)}`)}

@@ -62,6 +62,6 @@
 - [ ] **v100** : migration `20261208000000_question_reports.sql` appliquée et code publié (30 nov.). Reste à vérifier : signaler une question, la retrouver à la rubrique 5 de `sante.sql`. Page de confidentialité : y mentionner les signalements.
 - [x] **v103** : migration `20261209000000_ceremony_now.sql` appliquée et code publié (30 nov., 14 h 37) ; cérémonie de la saison 2 confirmée sur le téléphone du propriétaire.
 - [ ] **Le Cap (v96)** : à essayer par `?essai=cap` et à valider. Avant son arrivée au calendrier (saison 4 au plus tôt) : un second jeu (Itinéraire) pour atteindre 43, migration `formats` avec bascule datée, 24 questions par case, faits recoupés.
-- [ ] **Familiers (v97)** : chapitres 4 et 5 à relire par le propriétaire. Restent de l'audit : souvenirs, relations en groupe, chapitre de saison.
+- [ ] **Familiers (v97)** : chapitres 4 et 5 à relire par le propriétaire. v112 : souvenirs, relations en groupe, chapitre 6 « La saison » et 152 répliques faits ; à relire aussi (`src/pH3_pets_talk.js`). Piste : un chapitre de saison différent à chaque saison.
 - [x] **Navigation (v95)** : maquette validée puis codée (Aujourd'hui, Classement, Discussion, Moi). « Le Faux Savoir » est abandonné.
 - [ ] **v95, à vérifier sur de vrais téléphones après le Push** : iPhone et Android, écrire dans la discussion (barre de message au-dessus du clavier, onglets masqués puis revenus), changer de groupe, bouton retour, toucher une notification de message.

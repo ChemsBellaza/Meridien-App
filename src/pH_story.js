@@ -35,6 +35,8 @@ function petStory(pet) {
   const more = (STORY_MORE[pet.species] || []).map((txt, i) => (got >= 3 && prog.games >= STORY_NEED[i].v
     ? { open: true, html: `<li class="chap"><b>Chapitre ${i + 4} · ${STORY_TITLES[i]}</b><p>${esc(txt)}</p></li>` }
     : { open: false, html: `<li class="chap lock"><b>Chapitre ${i + 4} · ???</b><p>${I.lock}<span> Se débloque après ${STORY_NEED[i].v} parties avec ce familier${got >= 3 ? ` : encore ${Math.max(0, STORY_NEED[i].v - prog.games)}` : ""}.</span></p></li>` }));
+  const sea = typeof seasonChap === "function" ? seasonChap(pet, got) : null; // v112 : chapitre 6, « La saison » (pH3_pets_talk.js)
+  if (sea) more.push(sea);
   const read = got + more.filter(x => x.open).length, total = 3 + more.length;
   return `<details class="fold story" aria-label="Histoire de ${esc(names[0])}"><summary>Histoire · ${read} chapitre${read > 1 ? "s" : ""} sur ${total}</summary><div class="foldbody"><ol class="chaps">${ch}${more.map(x => x.html).join("")}</ol>${got >= 3 ? `<p class="sens"><b>Le sens</b> : ${esc(S.s)}</p>` : ""}</div></details>`;}
 
