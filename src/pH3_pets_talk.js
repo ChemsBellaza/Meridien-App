@@ -1,7 +1,7 @@
 /* ============ LES FAMILIERS QUI PARLENT (v112) ============
    1. LINES_MORE : répliques en plus (2 par humeur et par espèce) ; petLine (p4_draw.js) les ajoute à celles de l'espèce.
    2. petMemory : souvenirs (anniversaire, série, parties ensemble, pays, victoires), dits à l'ouverture du jeu du jour.
-   3. petBanter : relations en groupe, selon le familier de celui ou celle qui mène la journée ; les paires sont celles du chapitre 4.
+   3. petBanter : relations en groupe. REL (v113) : ce qu'un familier dit d'un autre familier du groupe (18 paires, dans les deux sens, plus « le même que moi ») ; à défaut, il réagit à celui ou celle qui mène la journée ; les paires principales sont celles du chapitre 4. Les répliques ne disent que ce que le joueur peut savoir (le dépôt est public) : aucun secret.
    4. seasonChap : chapitre 6 « La saison », débloqué quand le joueur a traversé la fin d'une saison.
    Rien ici ne touche aux points, aux boussoles ni aux classements : lecture seule. Placé après pH2_story.js. */
 const LINES_MORE = {
@@ -47,9 +47,58 @@ function petMemory(pet, k) {
 /* ---------- relations en groupe ---------- */
 const PET_PAIRS = [["renard", "ours"], ["loutre", "tortue"], ["koala", "faon"], ["lapin", "tortueninja"], ["panda", "singe"], ["tigre", "paon"], ["aigle", "chouette"], ["fennec", "aigleair"], ["lion", "colibri"]];
 const pairOf = (a, b) => PET_PAIRS.some(p => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a));
+// ce que dit un familier (clé de gauche) d'un autre familier du groupe (clé de droite) ; {n} = nom du familier de l'autre, {p} = son joueur.
+// Uniquement ce que le joueur peut savoir : rien ici ne révèle un secret.
+const REL = {
+  "renard>ours": ["{n}, c'est {p}. Il pose une pierre à chaque doute, et je les compte.", "Entre {n} et moi, c'est sept pierres et un chemin."],
+  "ours>renard": ["{n} de {p} est dans le coin. Je ne dis pas qu'il va tricher. Je vérifie.", "Hm. {n} de {p}. Il m'a déjà raconté une rivière. Elle n'existait pas."],
+  "loutre>tortue": ["{n} de {p} joue aussi. Je lui poserai une question sur son premier fleuve.", "Si {n} sourit aujourd'hui, c'est grâce à moi."],
+  "tortue>loutre": ["{n} de {p} est là. Elle me demande toujours un souvenir, et je finis par en raconter un.", "Je réponds à {n} dans le désordre, désormais."],
+  "koala>faon": ["{n} de {p}… Sa forêt marche. Ma sieste aussi, parfois.", "Si je m'endors près de {n}, il me porte. Il ne le sait pas."],
+  "faon>koala": ["{n} de {p} dort peut-être sur mes racines. Pardon, je continue doucement.", "Avec {n}, on peut marcher doucement et arriver quand même."],
+  "lapin>tortueninja": ["{n} de {p} joue ? Je file… non, je lis d'abord. Elle m'a appris ça.", "{n} ne dit rien. C'est son plus beau compliment."],
+  "tortueninja>lapin": ["{n} de {p} est là. Elle court encore. Elle apprendra.", "{n} a fait une fois tout le trajet à mon allure. Je ne l'ai pas oublié."],
+  "panda>singe": ["{n} de {p} est dans le coin. Soixante-douze formes. Il lui manque la suivante : s'asseoir.", "Je garde un bambou pour {n}. Il dira qu'il passait par là."],
+  "singe>panda": ["Maître {n} de {p}. Soixante-douze fois, et lui mange toujours son bambou.", "{n} de {p} est là ? Je n'ai pas perdu. Je passais par là."],
+  "tigre>paon": ["{n} de {p} éclaire le sol devant mes pattes. Je regarde le chemin, maintenant.", "Je ne suis plus son rival. Ça m'agace un peu."],
+  "paon>tigre": ["{n} de {p} ralentit près de moi. Il fait comme s'il n'avait pas besoin de moi.", "Je laisse ma roue ouverte, au cas où {n} passerait."],
+  "aigle>chouette": ["{n} de {p} doute de ma carte. Je descends vérifier, comme chaque soir.", "{n} m'a appris à reconnaître un lac au son. En échange, je lui montre le pays."],
+  "chouette>aigle": ["{n} de {p} affirme. Et si ce n'était pas ça ? Je l'attends ce soir.", "{n} passe chaque soir. Il fait semblant de ne pas attendre ma réponse."],
+  "fennec>aigleair": ["{n} de {p} est là. Je l'écoute en entier avant de répondre, c'est mon seul secret.", "Il crie cent messages. Un seul compte. Je l'entends."],
+  "aigleair>fennec": ["{n} de {p}… Je lui dis les nouvelles importantes tout bas, pour m'entendre.", "Elle me fait répéter. Il en manquait toujours la moitié."],
+  "lion>colibri": ["{n} de {p} joue ? Qu'on lui garde une fleur, immobile.", "{n} me fait rester immobile. Je n'ai jamais regardé quelqu'un aussi longtemps."],
+  "colibri>lion": ["{n} de {p} partage son repas sans compter. Je suis resté tout un après-midi à le regarder.", "Je ne bats pas des ailes devant {n}. Ça se voit ?"],
+  "renard>singe": ["{n} de {p} est dans le coin. Entre complices, on se comprend à demi-mot."],
+  "singe>renard": ["{n} de {p} ? Une farce en vue. Je passais par là."],
+  "tigre>lion": ["{n} de {p} partage tout. Moi, je compte les places. Il me regarde et rit."],
+  "lion>tigre": ["{n} de {p} vise la première place. Il y a de la place à table, tu sais."],
+  "loutre>colibri": ["{n} de {p} ne se pose jamais. Je lui apprends à ralentir en l'éclaboussant."],
+  "colibri>loutre": ["{n} de {p} éclabousse. Je m'arrête une seconde pour voir la goutte."],
+  "ours>tortue": ["{n} de {p}. On se comprend sans parler. C'est reposant."],
+  "tortue>ours": ["{n} de {p} est là. Il met trois jours à répondre. Je l'attends avec plaisir."],
+  "aigle>aigleair": ["{n} de {p} vole au même endroit que moi. Je vois les frontières, il porte les nouvelles."],
+  "aigleair>aigle": ["{n} de {p} fait le tour du continent. Je lui raconte ce qu'il a survolé."],
+  "fennec>tortueninja": ["{n} de {p} est silencieuse. Je suis la seule à l'entendre."],
+  "tortueninja>fennec": ["{n} de {p} m'entend. Je n'ai pas dit que ça me gênait."],
+  "lapin>tortue": ["{n} de {p} arrive toujours la dernière. Je l'attends : ça m'énerve, et ça me repose."],
+  "tortue>lapin": ["{n} de {p} court partout. Je lui répondrai demain, elle sera arrivée."],
+  "panda>lion": ["{n} de {p} porte une couronne. Je la salue, avec le bambou."],
+  "lion>panda": ["Maître {n} de {p}. Il refuse tout, et accepte un repas."],
+  "koala>panda": ["{n} de {p} fait la sieste mieux que moi, et il s'entraîne en plus."],
+  "panda>koala": ["{n} de {p} dort. Je l'envie un peu."]
+};
+const REL_SAME = ["Le même familier que moi : {n} de {p}. On se croirait devant un miroir.", "{n} de {p} me ressemble. Ça fait toujours un petit effet."];
+const relFill = (s, r) => s.replace(/\{n\}/g, petName(r.pet)).replace(/\{p\}/g, r.name);
 function petBanter(k, pet) {
   let res; try { res = dayResults(k); } catch (e) { return ""; }
   const pl = (res && res.played) || []; if (pl.length < 2) return "";
+  // 1. un familier du groupe que le mien connaît (ou le même que lui) : sa réplique, deux jours sur trois
+  const known = pl.filter(r => !r.me && r.pet && r.pet.species && (r.pet.species === pet.species || REL[pet.species + ">" + r.pet.species]));
+  if (known.length && hashSeed(k + pet.species + "rel") % 3 !== 0) {
+    const r = known.includes(pl[0]) ? pl[0] : known[hashSeed(k + pet.species) % known.length];
+    const L = r.pet.species === pet.species ? REL_SAME : REL[pet.species + ">" + r.pet.species];
+    return relFill(L[hashSeed(k + pet.species + r.pet.species + "l") % L.length], r);
+  }
   const lead = pl[0], me = pl.find(r => r.me), other = lead.me ? pl[1] : lead;
   if (!other || !other.pet || !other.pet.species) return "";
   const sp = pet.species, os = other.pet.species, on = petName(other.pet), who = other.name, h = hashSeed(k + sp + os);
