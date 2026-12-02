@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v118", date: "2 déc.", title: "Les Planches des Veilleurs", text: "Dans « Mon profil », une nouvelle page montre tous les familiers : ceux que tu peux choisir, avec les chapitres de leur histoire déjà lus, et ceux qui restent à débloquer, avec leur condition." },
   { id: "v117", date: "2 déc.", title: "Ton familier te souhaite un bon retour", text: "Si tu reviens après trois jours ou plus, il te le dit en haut de l’écran d’accueil, sans reproche. Ta série et tes points ne changent pas." },
   { id: "v116", date: "2 déc.", title: "Deux chapitres de plus pour ton familier", text: "Après 120 puis 200 parties avec lui, il te confie ce qu’il taisait, puis ce qu’il espère à deux. De temps en temps, il te glisse aussi une phrase d’un autre Veilleur. Dans cette page, un bouton Retour est en haut à gauche, et les anciennes nouveautés sont repliées." },
   { id: "v115", date: "2 déc.", title: "Un fil doré sous le compte à rebours", text: "Il avance au fil de la journée jusqu’au prochain jeu, et revient dans les derniers jours de la saison. À 14 h 30, la révélation du jeu du jour s’appelle désormais l’Appel." },

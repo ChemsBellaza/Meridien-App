@@ -318,6 +318,7 @@ function vProfile() {
   </div>
   ${trophyBlock()}
   <div class="homerow"><button class="hrow" data-act="trophees">${I.medal(24)}<span class="grow"><b>Succès</b></span><b class="num">${Object.keys(store.ach).length}<small>/${ACH.length}</small></b></button><button class="hrow" data-act="carnet">${I.book(24)}<span class="grow"><b>Carnet</b></span><b class="num">${prog.carnet}</b></button></div>
+  <div class="homerow one"><button class="hrow" data-act="planches">${I.book(24)}<span class="grow"><b>Planches</b><small>Les Veilleurs du Méridien</small></span><span class="nchev" aria-hidden="true">›</span></button></div>
   ${vLearned()}
   ${nx ? `<div class="nextup"><span class="kicker">Prochain déblocage</span><b>${esc(nx.cat === "species" ? `${SPECIES[nx.it.id].names[0]} · nouveau familier` : nx.cat === "stage" ? `Évolution en ${S.names[+nx.it.id - 1]}` : `${nx.it.label} · ${ITEMS[nx.cat].label.toLowerCase()}`)}</b><span class="note">${reqText(nx.it.need)} : encore ${fmtNum(nx.left)}.</span><div class="bar" aria-hidden="true"><i style="width:${Math.min(100, Math.round(100 * nx.have / nx.it.need.v))}%"></i></div></div>` : `<div class="nextup"><b>Tout est débloqué. Bravo !</b></div>`}
 `;
@@ -325,6 +326,7 @@ function vProfile() {
 
 function vSheet() {
   if (ui.sheet === "news") return vNewsSheet();
+  if (ui.sheet === "planches") return vPlanchesSheet();
   if (ui.sheet === "must") return vMustSheet();
   if (ui.sheet === "acct") return vAcctSheet();
   if (ui.sheet === "pushhelp") return vPushHelp();
@@ -457,6 +459,7 @@ document.addEventListener("click", e => {
     case "boostask": ui.confirm = { title: "Activer ton boost ?", text: `Une seule fois par saison dans ce groupe. Ton score de ce jeu dans « ${(SRV.group && SRV.group.name) || "ce groupe"} » comptera ×1,5 dans le classement. Impossible de l'annuler, et à faire avant ton premier essai.`, yes: "Activer le boost", no: "Plus tard", run: () => srvUseBoost() }; render(); break;
     case "recap": ui.sheet = "recap"; render(); break;
     case "news": openNews(); break;
+    case "planches": ui.sheet = "planches"; render(); break;
     case "must": ui.sheet = "must"; render(); break;
     case "acct": ui.sheet = "acct"; render(); break;
     case "plustoggle": { const sh = document.querySelector(".sheet"), top = sh ? sh.scrollTop : 0; ui.plusOpen = !ui.plusOpen; render(); const sh2 = document.querySelector(".sheet"); if (sh2) sh2.scrollTop = top; break; }
