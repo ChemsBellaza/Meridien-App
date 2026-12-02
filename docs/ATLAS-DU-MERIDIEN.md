@@ -91,7 +91,7 @@ Conflit fondamental : **exactitude contre vie**. Le Ciel veut une carte fidèle 
 
 ## 10. La nature des familiers
 
-Un familier est un **Veilleur** : une étincelle devenue personnage. Il a existé avant le joueur, il a ses croyances (parfois fausses), ses désirs et ses secrets. Il accompagne le joueur parce que le joueur tient le fil près de lui. Les 19 premiers sont disponibles dès le départ et se choisissent librement. Les suivants se **débloquent** selon des critères, comme aujourd'hui les évolutions, les couleurs et les fonds (décision du propriétaire, 3 décembre) : ils arrivent au fil des saisons, chacun avec sa raison de venir vers toi.
+Un familier est un **Veilleur** : une étincelle devenue personnage. Il a existé avant le joueur, il a ses croyances (parfois fausses), ses désirs et ses secrets. Il accompagne le joueur parce que le joueur tient le fil près de lui. Dix des familiers d'origine se choisissent librement dès le départ ; neuf autres, ainsi que les cinq arrivés en v114, se **débloquent** selon des critères (série de jours, victoires, pays au carnet, boussoles…), comme les évolutions, les couleurs et les fonds (décision du propriétaire, 3 décembre) : chacun a sa raison de venir vers toi.
 
 ## 11. Le rôle du joueur
 
