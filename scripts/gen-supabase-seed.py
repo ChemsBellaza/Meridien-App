@@ -22,13 +22,14 @@ more = ""
 for fn in ("pQ_more.js", "pQ_pop.js", "pQ_g3reg.js"):   # jeux ajoutés après coup (v26, v27)
     part = open(os.path.join(ROOT, "src", fn), encoding="utf-8").read(); more += "\n" + part
     for push in re.finditer(r"formatOrder\.push\((.*?)\)", part, re.S): keys += re.findall(r'"([a-z0-9]+)"', push.group(1))
+more += "\n" + open(os.path.join(ROOT, "src", "pN_cap.js"), encoding="utf-8").read()   # v122 : Le Cap prend la place du Compte est bon
 cfg += "\n" + more
 if len(set(keys)) != len(keys): sys.exit("Format en double dans formatOrder")
 mult = re.search(r"mult:\s*\[([^\]]+)\]", cfg).group(1).replace(" ", "")
 
 maxes = {}
 for k in keys:
-    m = re.search(rf"^\s{{2}}{k}:\s*\{{[^\n]*?\bmax:\s*(\d+)", cfg, re.M)
+    m = re.search(rf"^\s{{2}}{k}:\s*\{{[^\n]*?\bmax:\s*(\d+)", cfg, re.M) or re.search(rf"^FORMATS\.{k}\s*=\s*\{{[^\n]*?\bmax:\s*(\d+)", cfg, re.M)
     if not m: sys.exit("Barème introuvable pour " + k)
     maxes[k] = int(m.group(1))
 

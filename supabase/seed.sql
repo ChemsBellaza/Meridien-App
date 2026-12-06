@@ -20,7 +20,7 @@ insert into public.formats (position, key, max_points) values
   (11, 'neavant', 300),
   (12, 'intrus', 300),
   (13, 'plusmoins', 300),
-  (14, 'comptebon', 300),
+  (14, 'lecap', 300),
   (15, 'quisuisje', 200),
   (16, 'top10', 300),
   (17, 'distance', 300),

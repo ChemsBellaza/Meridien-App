@@ -195,7 +195,6 @@ function vPointsSheet() {
       "C'est <b>l'addition de tes boussoles</b> sur les 21 jours. Une victoire ne rapporte rien de plus que ses boussoles : la régularité compte autant.",
       "Le classement reste visible jusqu'au dernier jour.",
       "En fin de saison : +150, +100 et +60 boussoles pour le podium, et +20 à partir de 14 jours joués (pour ton portefeuille).",
-      "Les boussoles dépensées en jokers ne font pas reculer au classement.",
       "Pour les succès et les familiers, une victoire ne compte qu'une fois le jour terminé."
     ])}
     <button class="btn ghost" data-act="closesheet">Fermer</button>

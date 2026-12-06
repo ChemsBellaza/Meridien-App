@@ -18,7 +18,7 @@ Object.assign(BOT_LINES, {
   citations: ["Je pensais que c'était Napoléon, c'était Clemenceau", "Les citations attribuées, c'est fourbe"],
   classement: ["Ordre parfait du premier coup", "Le Teide plus haut que le mont Cook ?!"],
   blocs: ["La Norvège n'est pas dans l'UE, j'oublie toujours", "La Bulgarie a l'euro maintenant"],
-  paysmystere: ["Trouvé en 3, la flèche aide beaucoup", "J'étais à 400 km pendant cinq essais…", "Le joker capitale m'a sauvé"],
+  paysmystere: ["Trouvé en 3, la flèche aide beaucoup", "J'étais à 400 km pendant cinq essais…", "La flèche m'a sauvé"],
   neavant: ["Mozart avant Beethoven, je le savais !", "Les dates de naissance des sportifs, aucune idée", "Trois erreurs en 20 secondes"],
   chaine: ["Les pays en E, j'étais à court", "12 animaux d'affilée !", "Bloqué sur un Y"],
   anagrammes: ["OPPENHEIMER en anagramme, cruel", "J'ai vu PARIS tout de suite", "Les capitales de 9 lettres, l'enfer"],

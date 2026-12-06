@@ -49,6 +49,7 @@ document.addEventListener("keydown", e => {
 });
 
 function useJoker() {
+  return; // v122 : jokers retirés du jeu
   const g = game, J = E().joker; if (!J || g.phase !== "q" || g.jokers[g.round]) return;
   const apply = () => { g.jokers[g.round] = true; J.use(g); if (g.phase === "q") { const jl = document.querySelector(".jokerline"); if (jl) jl.innerHTML = jokerBtn(); } };
   if (g.practice) return apply();

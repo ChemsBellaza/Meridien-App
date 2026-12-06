@@ -4,9 +4,8 @@
    Les profils créés avant le tutoriel (migration v3, `legacy`) gardent tout débloqué et ne voient pas le tutoriel.
    État : store.profile.tuto = { done, seen: { joker, carnet }, legacy? } */
 
-const TUTO_UNLOCK = { joker: 2, carnet: 4, trophees: 4 }; // index du jour de jeu (0 = jour de la création du profil)
+const TUTO_UNLOCK = { carnet: 4, trophees: 4 }; // index du jour de jeu (0 = jour de la création du profil) ; les jokers sont retirés depuis la v122
 const TUTO_NEWS = {
-  joker: { title: "Les jokers sont débloqués", text: "Une fois par manche, un joker t'aide pour un petit prix en boussoles. Tu le verras en haut de la manche." },
   carnet: { title: "Carnet de voyage et succès", text: "Chaque pays rencontré dans un jeu est tamponné dans ton carnet, et les succès récompensent tes séries. Ils sont dans l'onglet « Moi »." }
 };
 
@@ -21,7 +20,7 @@ function tutoDone() { if (store.profile && store.profile.tuto && !store.profile.
 function tutoNotice() {
   const t = tutoState();
   if (!t.done) return "";
-  const key = ["joker", "carnet"].find(k => featureOn(k) && !(t.seen || {})[k] && !t.legacy);
+  const key = ["carnet"].find(k => featureOn(k) && !(t.seen || {})[k] && !t.legacy);
   if (!key) return "";
   const n = TUTO_NEWS[key];
   return `<div class="tnotice" role="note"><span class="kicker">Nouveau</span><b>${fr(n.title)}</b><span>${fr(n.text)}</span><button class="smallbtn" data-act="tutoseen" data-v="${key}">Compris</button></div>`;
@@ -114,7 +113,7 @@ function vEndTuto() {
   const next = [
     ["🎯", "Un jeu par jour", "Ton meilleur essai compte."],
     ["🧭", "Des boussoles", "Ta place et ton score t'en rapportent."],
-    ["🔓", "À débloquer", "Jokers dès le 3e jour, carnet au 5e."]
+    ["🔓", "À débloquer", "Le carnet de voyage et les succès, dès le 5e jour."]
   ];
   return `<div class="react"><span class="rtile">${petSVG(pet, { mood: good ? "joy" : null })}</span><div class="say3"><b>${esc(petName(pet))}</b><span>${fr(good ? "Bien joué ! Tu as compris le principe." : "Tu as compris le principe, et tu t'amélioreras vite !")}</span></div></div>
     <div class="endscore"><div class="v num">${fmtNum(g.score)}</div><div class="u">points (pour l'entraînement)</div></div>

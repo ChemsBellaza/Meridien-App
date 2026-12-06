@@ -16,7 +16,7 @@ const CONFIG = {
   formatAnchor: "2026-10-25",       // ce jour-là = premier jeu de la liste
   jokerCost: 25,                    // prix d'un joker en boussoles
   formatOrder: ["sprint", "quiz", "motdujour", "carte", "petitbac", "paysmystere", "drapeaux", "connexions", "anagrammes", "frise", "capitales",
-    "neavant", "intrus", "plusmoins", "comptebon", "quisuisje", "top10", "distance", "silhouettes", "relier", "sigles", "vraifaux", "rebus",
+    "neavant", "intrus", "plusmoins", "lecap", "quisuisje", "top10", "distance", "silhouettes", "relier", "sigles", "vraifaux", "rebus",
     "chaine", "voisins", "citations", "classement", "blocs"]
 };
 

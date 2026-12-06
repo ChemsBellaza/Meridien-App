@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v122", date: "6 déc.", title: "Trois jeux à rattraper, plus de joker", text: "Tu peux maintenant rattraper les trois derniers jeux manqués, un seul essai chacun. Les jokers sont retirés. Le compte est bon quitte la rotation : Le Cap prend sa place." },
   { id: "v121", date: "3 déc.", title: "Jeux à rattraper plus visibles", text: "La carte des jeux à rattraper est maintenant juste sous le bouton Jouer, sans avoir à défiler." },
   { id: "v120", date: "2 déc.", title: "Questions revues", text: "Plusieurs questions ont été reformulées pour n'avoir qu'une seule bonne réponse (par exemple « le plus lourd » plutôt que « le plus grand »), et le record de buts en Coupe du monde tient compte de l'édition 2026." },
   { id: "v119", date: "2 déc.", title: "Le fil de la saison", text: "À la fin de chaque saison, un nouvel écran montre ton fil : un nœud par jour, doré les jours où tu as joué. Son texte change à chaque saison." },

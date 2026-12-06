@@ -16,6 +16,7 @@ function leaderBar() {
   return `<div class="leadbar" role="status">${I.trophy(16)}<span><b>${esc(lead.name)}</b> en tête : <b class="num">${fmtNum(lead.best)} pts</b>${gap > 0 ? ` · encore <span class="num">${fmtNum(gap)}</span> à gagner` : ` · tu le devances !`}</span></div>`;
 }
 function jokerBtn() {
+  return ""; // v122 : les jokers sont retirés du jeu (décision du propriétaire, 6 déc. 2026) ; le code reste pour mémoire
   const g = game, J = E().joker; if (!J || g.tuto || !featureOn("joker") || g.phase !== "q" || (J.can && !J.can(g))) return "";
   if (g.jokers[g.round]) return `<span class="joker used">${I.joker(15)}Joker utilisé</span>`;
   const ok = g.practice || wallet() >= CONFIG.jokerCost;
@@ -44,7 +45,6 @@ function renderGame() {
         <div class="f"><span class="kicker">Difficulté</span><span><b>À choisir avant chaque manche.</b> Facile ${fmtMult(CONFIG.mult[0])}, Moyen ${fmtMult(CONFIG.mult[1])}, Difficile ${fmtMult(CONFIG.mult[2])}.</span></div>
         <div class="f"><span class="kicker">${g.practice ? "Entraînement" : "Essais"}</span><span>${g.practice ? "Contenu au hasard, sans effet sur ton classement." : g.catchup ? `<b>Rattrapage : un seul essai.</b> Ton score est classé face aux joueurs de ce jour-là, sans changer leur place. L'essai est compté dès que tu commences.` : `${triesOf(g.k) === 1 ? "<b>Un seul essai.</b> Jeu spécial du dimanche : boussoles doublées. L'essai est compté dès que tu commences." : `<b>Essai ${g.tryIdx + 1} sur ${CONFIG.tries}.</b> Seul ton meilleur score compte${g.tryIdx === 0 ? ", et le 2e essai change le contenu" : ""}. L'essai est compté dès que tu commences.`}`}</span></div>
         ${CHRONO[g.fmt] ? `<div class="f"><span class="kicker">Chrono</span><span><b>${chronoLabel(g.fmt)}</b> ${["connexions", "relier", "paysmystere", "plusmoins"].includes(g.fmt) ? "pour la manche" : "par question"}. Quand le temps est écoulé, ce qui est en cours est validé.</span></div>` : ""}
-        ${E().joker && featureOn("joker") ? `<div class="f"><span class="kicker">Joker</span><span><b>${esc(E().joker.label)}</b>, une fois par manche, pour ${CONFIG.jokerCost} boussoles. ${esc(E().joker.help || "")}</span></div>` : ""}
       </div>
       <div class="petsay static">${petAv(pet, "lg", petName(pet))}<span class="say2"><b>${esc(petName(pet))}</b><span>${fr(petLine(pet.species, "hello", g.k + "i" + g.tryIdx))}</span></span></div>
       <button class="btn" data-g="start" style="margin-top:auto">C'est parti</button>`;

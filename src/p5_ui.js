@@ -348,7 +348,7 @@ function vSheet() {
   return `<div class="scrim" data-act="closesheet"><div class="sheet settings" role="dialog" aria-label="Réglages" data-stop>
     <div class="sheethead">${avatar(me, "lg")}<div><h3>${esc(store.profile.name)}</h3><div class="muted">Réglages et compte</div></div></div>
     ${vEssentiel()}
-    <div class="walletline">${I.compass(18)}<span>${featureOn("joker") ? "Boussoles disponibles pour les jokers" : "Tes boussoles"} : <b class="num">${fmtNum(wallet())}</b></span></div>
+    <div class="walletline">${I.compass(18)}<span>Tes boussoles :<b class="num">${fmtNum(wallet())}</b></span></div>
     ${pointsLink("btn ghost")}
     <div class="fold plus"><button type="button" class="foldhead" data-act="plustoggle" aria-expanded="${!!ui.plusOpen}" aria-controls="plusbody"><span>Plus de réglages</span><span class="fchev" aria-hidden="true">›</span></button><div id="plusbody" class="foldbody" ${ui.plusOpen ? "" : "hidden"}>
     <section class="sect">${reminderBlock()}</section>

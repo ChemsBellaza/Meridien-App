@@ -1,8 +1,9 @@
 /* =================== LE CAP (v96) ===================
    Estimer un nombre : on place son cap sur une échelle, puis on choisit l'ouverture. Plus elle est serrée, plus elle rapporte ;
    si la vraie valeur est en dehors, zéro.
-   PAS ENCORE dans la rotation (CONFIG.formatOrder) : le calendrier a besoin d'un nombre premier de jeux (41, puis 43), il faut donc
-   l'ajouter avec un second jeu, avec une migration serveur. En attendant, essai par l'adresse ?essai=cap : rien ne compte.
+   v122 : entre dans la rotation À LA PLACE de « Le compte est bon » (retiré le 6 déc. 2026), à la même position (14) : le nombre de jeux
+   reste 41 (premier), aucune autre journée ne change. Côté serveur : migration 20261210000000 (formats.position 14). « Le compte est bon »
+   reste défini dans FORMATS pour afficher l'historique des parties déjà jouées. Essai libre par l'adresse ?essai=cap : rien ne compte.
    Placé après pN_engines.js (ENG doit exister). */
 FORMATS.lecap = { name: "Le Cap", color: "#1F6F8B", eng: "cap", per: 3, max: 300, man: "themes", themes: ["geo", "hist", "sciences"],
   sub: "Place ton cap sur le bon nombre, puis choisis l’ouverture. Plus elle est serrée, plus elle rapporte. En dehors, zéro." };

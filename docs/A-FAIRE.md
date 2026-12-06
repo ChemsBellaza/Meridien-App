@@ -13,6 +13,7 @@
 - [ ] Publication sur les stores (comptes développeur : Google Play 25 € une fois, Apple 99 €/an) : plus tard.
 - [ ] Vérifier demain 14 h 30 la **bascule à 41 jeux** (premier jour avec les nouveaux jeux).
 
+- [ ] **v122 (URGENT, avant 14 h 30 le 7 déc.)** : 1) coller `supabase/migrations/20261210000000_rattrapage_3_jours_cap.sql` dans le SQL Editor et lancer ; 2) Push origin ; 3) vérifier sur téléphone : plus de joker, « Jeux à rattraper » avec 3 cartes pour un membre qui a manqué 3 jours, et demain le jeu du jour n'est plus « Le compte est bon » (quand la rotation y tombe, c'est « Le Cap »). Si le test du Cap sur de vrais joueurs déçoit, on peut le remplacer par un autre jeu sur la même position 14.
 - [ ] **Audit des questions (v120)** : à valider par Chems (voir CHANGELOG v120) : (1) Camp Nou, vérifier la capacité actuelle après rénovation ; (2) reste de la base (~milliers de questions) relue par motifs (superlatifs, records, dates), pas question par question : signaler toute question douteuse vue en jeu ; (3) relire après le 21 déc. les questions « jusqu'en 2022 ».
 - [ ] **Push v110 → v119 (2 déc.)** : aucune migration SQL ni fonction Edge à appliquer (`supabase/` identique à ce qui est en ligne depuis la v109). Un seul Push origin dans GitHub Desktop (15 commits), puis ~25 s de déploiement, puis ouvrir l'appli sur un téléphone : ancien profil intact (la sauvegarde locale passe seule de la version 4 à 5), « Quoi de neuf ? » (bouton Retour), Moi > Planches, un familier verrouillé en silhouette.
 
