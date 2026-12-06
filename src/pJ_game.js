@@ -28,7 +28,7 @@ function fromPool(g, pool, per, poolKey, shared) {
   // (à partir du 22 novembre : les joueurs qui n'ont pas encore rechargé l'appli ne voient pas de jeu différent de leurs amis en cours de journée)
   const gk = g.k >= CONFIG.poolGroupFrom && typeof srvOn === "function" && srvOn() && SRV.gid ? String(SRV.gid) : "";
   const order = shuffle(pool.map((_, i) => i), rng(`${g.fmt}|${poolKey}${gk ? "|" + gk : ""}`));
-  const occ = Math.max(0, Math.floor(diffDays(CONFIG.formatAnchor, g.k) / (g.fmt === "megaquiz" ? 7 : fmtCountOn(g.k)))) + (gk ? hashSeed(gk) % 7 : 0), block = (shared ? 3 : 1) * per * CONFIG.tries;
+  const occ = Math.max(0, Math.floor(diffDays(CONFIG.formatAnchor, g.k) / (g.fmt === "megaquiz" ? 7 : fmtCountOn(g.k)))) + (gk ? hashSeed(gk) % 7 : 0), block = (shared ? 3 : 1) * per * (g.fmt === "megaquiz" && g.k >= MEGA_FROM ? 1 : CONFIG.tries); // v123 : le méga-quiz n'a qu'un essai, la tranche avance du nombre de questions posées
   const off = occ * block + (shared ? (g.tryIdx * 3 + g.round) * per : g.tryIdx * per);
   return Array.from({ length: per }, (_, i) => pool[order[(off + i) % order.length]]);
 }
