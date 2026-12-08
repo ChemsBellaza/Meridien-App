@@ -28,8 +28,13 @@ function roundTag() {
   return `<div class="roundtag">${mancheChip({ ...m, label: g.mlabel[g.round] || m.label })}${diffChip(d)}${count}</div>${jokerBtn() ? `<div class="jokerline">${jokerBtn()}</div>` : ""}`;
 }
 
+let GSEQ = 0; // v127 : identifiant de partie, pour le fondu d'entrée
 function renderGame() {
   const g = game;
+  // v127 : fondu d'entrée quand l'écran CHANGE (nouvelle phase, manche ou question), jamais pour un simple réaffichage ni pour le résultat
+  // (le joueur vient de toucher une réponse : l'écran ne doit pas clignoter). Opacité seule : aucun effet sur les éléments collants ou fixes.
+  const gk = (g.gid || (g.gid = ++GSEQ)) + "|" + g.phase + "|" + g.round + "|" + g.qi, enter = gk !== g.ek && g.phase !== "reveal";
+  g.ek = gk; ui.enterKey = null; // au retour à l'accueil, l'écran apparaît lui aussi en fondu
   let body = "";
   const F = FORMATS[g.fmt];
   if (g.phase === "intro" && g.tuto) {
@@ -62,7 +67,7 @@ function renderGame() {
   }
   $app.className = "";
   if (g.phase === "end" && !g.evoShown && g.newUnlocks && g.newUnlocks.some(u => ["stage", "species", "shiny"].includes(u.cat))) { g.evoShown = true; openUnlockFx(g); } // évolution, nouveau familier, nouvelles couleurs : animation(s), une seule fois
-  setAppHTML(`<div class="game"><div class="gwrap">${body}</div></div>${ui.confirm ? vConfirm() : ""}${ui.evo ? vEvo() : ""}${ui.toast && ui.toast !== "copied" ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : ""}`);
+  setAppHTML(`<div class="game"><div class="gwrap${enter ? " enter" : ""}">${body}</div></div>${ui.confirm ? vConfirm() : ""}${ui.evo ? vEvo() : ""}${ui.toast && ui.toast !== "copied" ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : ""}`);
   afterGameRender();
   syncBack();
   if (g.phase === "end") announce(`Partie terminée : ${fmtNum(g.score)} points.`);

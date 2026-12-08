@@ -1112,6 +1112,10 @@ a,button,input,select,summary,label,.opt,[data-act],[data-g]{touch-action:manipu
 .app,.game,.scrim,.confirm{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 input,textarea,.codebox code,.bubble .tx{-webkit-user-select:text;user-select:text}
 .game{overscroll-behavior:contain;bottom:var(--kb,0px)}
+/* v127 : fondu d'entrée à chaque changement d'écran (opacité seule ; coupé par « réduire les animations », règle générale plus haut) */
+@keyframes screenIn{from{opacity:0}to{opacity:1}}
+.gwrap.enter{animation:screenIn .18s ease-out backwards}
+.app.enter>*:not(.tabbar):not(.composer):not(.confirm){animation:screenIn .18s ease-out backwards}
 .composer{bottom:var(--kb,0px)}
 html.hasvv .composer{bottom:auto;top:var(--vvb,100%);transform:translateY(-100%)}
 .smallbtn,.linkbtn,.seg button,.seg.light button,.spill,.composer input,.composer button,.typebox button{min-height:44px}

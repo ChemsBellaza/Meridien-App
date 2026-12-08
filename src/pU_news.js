@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v127", date: "8 déc.", title: "Passages d'écran plus doux", text: "Les écrans apparaissent maintenant en fondu léger au lieu de changer d'un coup, dans les jeux comme dans l'appli." },
   { id: "v126", date: "8 déc.", title: "Clavier mieux géré", text: "Au Petit bac, le champ que tu remplis reste visible au-dessus du clavier et du bouton « J'ai fini », même sur les dernières catégories." },
   { id: "v125", date: "8 déc.", title: "Fin de partie plus courte", text: "Le bouton pour quitter l'écran de fin est plus facile à atteindre, les animations de nouveaux familiers se passent d'un seul appui, et ta prochaine évolution s'affiche directement." },
   { id: "v124", date: "8 déc.", title: "Plus de temps pour lire la réponse", text: "Dans Qui est né avant ?, Vrai ou faux et Plus ou moins, la bonne réponse reste affichée un peu plus longtemps, et ton chrono s'arrête pendant ce temps : tu ne perds aucune seconde de jeu." },
