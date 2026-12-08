@@ -1016,6 +1016,13 @@ button.hday.on{opacity:1;box-shadow:0 0 0 3px #FFC24A}
 .rfbtns.pick{grid-template-columns:1fr}
 .rfbtns.pick.n4{grid-template-columns:1fr 1fr}
 .btn.pickbtn{min-height:62px;font-size:17px;line-height:1.2;padding:10px 14px}
+/* v124 : retour après une réponse dans les rafales (bonne réponse en vert + ✓, choix raté en rouge + ✗) */
+.rfbtns .btn.fb-ok{background:var(--ok-soft);color:var(--ink);box-shadow:0 0 0 2.5px var(--ok),0 4px 0 var(--lip);animation:fbpop .32s ease-out}
+.rfbtns .btn.fb-bad{background:var(--bad-soft);color:var(--ink);box-shadow:0 0 0 2.5px var(--bad),0 4px 0 var(--lip);animation:shake .3s ease-out}
+.rfbtns .btn .fbmk{margin-left:8px;font-weight:900}
+.rfbtns .btn.fb-ok .fbmk{color:var(--ok)}.rfbtns .btn.fb-bad .fbmk{color:var(--bad)}
+@keyframes fbpop{0%{transform:scale(1)}45%{transform:scale(1.035)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.rfbtns .btn.fb-ok,.rfbtns .btn.fb-bad{animation:none}}
 .cbtarget{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--dark-2);color:#fff;border-radius:24px;padding:14px;box-shadow:0 5px 0 #000}
 .cbtarget .mono{color:#CFCBC4}
 .cbtarget>b{font-family:var(--fd);font-weight:800;font-size:52px;line-height:1.05;color:#FFD45C}

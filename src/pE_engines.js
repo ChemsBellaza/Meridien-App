@@ -546,15 +546,15 @@ ENG.plusmoins = {
     const q = g.qs[0], st = g.st, A = q.chain[st.i], B = q.chain[st.i + 1];
     const ok = (B.v > A.v) === (v === "up");
     st.lock = true; st.last = ok; if (ok) st.streak++;
-    renderGame();
+    holdTimer(); renderGame();
     setTimeout(() => {
       if (!game || game !== g || g.phase !== "q") return;
-      st.lock = false; st.last = null;
+      releaseTimer(); st.lock = false; st.last = null;
       if (ok && st.streak < 10) { st.i++; renderGame(); return; }
       if (!ok) st.i = Math.max(st.i, 0);
       award(st.streak * 30, { ans: st.streak === 10 ? "Série parfaite : 10 sur 10 !" : `Série de ${st.streak}.`, fact: PM_TXT[q.stat].f,
         learn: [{ t: `${B.name}`, f: statFmt(q.stat, B.v) }] });
-    }, ok ? 850 : 1300);
+    }, ok ? FB_MS.ok : FB_MS.ko);
     return true;
   }
 };
@@ -671,20 +671,27 @@ ENG.rafale = {
     if (a !== "rf" || g.phase !== "q" || g.st.lock) return;
     const q = g.qs[0], st = g.st, it = q.items[st.i], ok = +v === it.ans;
     st.hist.push({ it, ok }); ok ? st.ok++ : st.ko++;
+    const wait = ok ? FB_MS.ok : FB_MS.ko;
     const card = document.getElementById("rfcard"); if (card) card.className = "rfcard " + (ok ? "ok" : "bad");
-    flashMsg("rffb", ok ? `${okIco} ${esc(it.info)}` : `${koIco} ${esc(it.info)}`, ok ? "ok" : "bad", ok ? 400 : 1400);
+    // la bonne réponse est mise en évidence (✓), la réponse choisie si elle est fausse aussi (✗) : jamais la couleur seule
+    document.querySelectorAll("#rfbtns .btn").forEach(b => {
+      const i = +b.dataset.v; b.disabled = true;
+      if (i === it.ans) { b.classList.add("fb-ok"); b.insertAdjacentHTML("beforeend", `<span class="fbmk" aria-hidden="true">✓</span>`); }
+      else if (i === +v) { b.classList.add("fb-bad"); b.insertAdjacentHTML("beforeend", `<span class="fbmk" aria-hidden="true">✗</span>`); }
+    });
+    flashMsg("rffb", ok ? `${okIco} ${esc(it.info)}` : `${koIco} ${esc(it.info)}`, ok ? "ok" : "bad", wait);
     const cnt = document.getElementById("rfcount"); if (cnt) cnt.innerHTML = `${st.ok}<small> ✓</small>`;
-    st.lock = true;
+    st.lock = true; holdTimer();
     setTimeout(() => {
       if (!game || game !== g || g.phase !== "q") return;
-      st.lock = false;
+      releaseTimer(); st.lock = false;
       if (st.ko >= 3 || st.i + 1 >= q.items.length) { rafaleEnd(); return; }
       st.i++;
       if (!ok) { renderGame(); return; }
       const n = q.items[st.i], c2 = document.getElementById("rfcard"), bb = document.getElementById("rfbtns");
       if (c2) { c2.className = "rfcard " + (n.opts ? "q" : ""); c2.innerHTML = rfCardHTML(n); }
-      if (bb && n.opts) bb.innerHTML = rfBtnsHTML(n, FORMATS[g.fmt].kinds[q.kind]);
-    }, ok ? 420 : 900);
+      if (bb) bb.innerHTML = rfBtnsHTML(n, FORMATS[g.fmt].kinds[q.kind]); // toujours : retire la mise en évidence de la réponse précédente
+    }, wait);
     return true;
   },
   joker: { label: "+15 s", help: "Ajoute 15 secondes au chrono.", use() { addTime(15); } }
