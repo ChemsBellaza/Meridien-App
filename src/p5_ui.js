@@ -51,7 +51,10 @@ function render() {
   if (ui.confirm) html += vConfirm();
   if (ui.evo) html += vEvo();
   setAppHTML(html);
-  $app.className = "app" + (/<nav class="tabbar[ "]/.test(html) ? " hastabs" : "") + (chatShown() ? " chatview" : "") + (ui.view === "group" && ui.tab === "scores" && ui.rsub !== "day" && store.profile ? " dotted" : "");
+  // v127 : fondu d'entrée quand on change d'écran (vue, onglet, jour), pas à chaque réaffichage ni quand on bascule Chat / Scores ; pas au tout premier affichage
+  const ek = [ui.view, ui.tab, ui.rsub, ui.dayKey, store.profile ? 1 : 0].join("|"), enter = ui.enterKey !== undefined && ek !== ui.enterKey;
+  ui.enterKey = ek;
+  $app.className = "app" + (/<nav class="tabbar[ "]/.test(html) ? " hastabs" : "") + (chatShown() ? " chatview" : "") + (ui.view === "group" && ui.tab === "scores" && ui.rsub !== "day" && store.profile ? " dotted" : "") + (enter ? " enter" : "");
   bindAfterRender();
   syncBack();
 }
@@ -75,16 +78,16 @@ function vOnboard() {
       <li><span class="wic" aria-hidden="true">🧭</span><div><b>Des boussoles à gagner</b><span>Ta place et ton score t'en rapportent, et plus la saison avance, plus elles valent.</span></div></li>
       <li><span class="wic" aria-hidden="true">🦊</span><div><b>Un familier à faire grandir</b><span>Il évolue à chaque partie, réagit à tes scores et se débloque en jouant.</span></div></li>
     </ol>
-    <button class="btn" data-act="onbstart">C'est parti</button>
-    <button class="linkbtn plainlink" data-act="recover">J'ai déjà un compte</button>
+    <div class="onbfoot"><button class="btn" data-act="onbstart">C'est parti</button>
+    <button class="linkbtn plainlink" data-act="recover">J'ai déjà un compte</button></div>
   </div>`;
   if (ui.onbStep === "pet") return `<div class="onb">
     <div class="rowtop">${backBtn("onbwelcome")}<span class="kicker">Étape 1 sur 2</span><span></span></div>
     <div class="ohead"><span class="brand">${logoMark(52)}<span class="kicker">Méridien</span></span><h1 class="display">Choisis ton familier</h1><p class="qsub">Il t'accompagne, réagit à tes parties et se personnalise au fil des jours.</p></div>
     ${petPicker()}
-    <button class="btn" data-act="onbnext">Partir avec ${esc(SPECIES[ui.draftPet].names[0])}</button>
-    <button class="linkbtn plainlink" data-act="recover">J'ai déjà un compte</button>
     <p class="note center">Les familiers verrouillés se gagnent en jouant : séries, parties, victoires et boussoles.</p>
+    <div class="onbfoot"><button class="btn" data-act="onbnext">Partir avec ${esc(SPECIES[ui.draftPet].names[0])}</button>
+    <button class="linkbtn plainlink" data-act="recover">J'ai déjà un compte</button></div>
   </div>`;
   const t = ui.onbTab, S = SPECIES[ui.draftPet];
   const preview = { name: ui.draftName || "Toi", photo: ui.draftPhoto, pet: defaultPet(ui.draftPet) };
@@ -104,9 +107,9 @@ function vOnboard() {
         ? `<div class="field"><label for="gname">Nom du groupe</label><input id="gname" maxlength="24" value="${esc(ui.draftGroup)}"></div>`
         : `<div class="field"><label for="gcode">Code du groupe</label><input id="gcode" maxlength="8" placeholder="Ex. : K7Q4ZP" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase" value="${esc(ui.draftCode)}"></div>`}
       <p class="err" id="onbErr" role="alert" hidden></p>
-      <button class="btn" type="submit">${t === "create" ? "Créer le groupe" : "Rejoindre"}</button>
     </form>
     <p class="note center">Une connexion est nécessaire pour créer ton profil. Les autres membres de ton groupe sont de vrais joueurs.</p>
+    <div class="onbfoot"><button class="btn" type="submit" form="onbForm">${t === "create" ? "Créer le groupe" : "Rejoindre"}</button></div>
   </div>`;
 }
 
@@ -115,7 +118,7 @@ function vPickPet() {
   return `<div class="onb">
     <div class="ohead"><span class="kicker">Nouveau</span><h1 class="display">Choisis ton familier</h1><p class="qsub">Les familiers ont été redessinés. Chacun a son caractère et réagit à tes parties.</p></div>
     ${petPicker()}
-    <button class="btn" data-act="pickpet-ok">Partir avec ${esc(SPECIES[ui.draftPet].names[0])}</button>
+    <div class="onbfoot"><button class="btn" data-act="pickpet-ok">Partir avec ${esc(SPECIES[ui.draftPet].names[0])}</button></div>
   </div>`;
 }
 
@@ -443,6 +446,7 @@ document.addEventListener("click", e => {
     case "pickpet-ok": store.profile.pet = defaultPet(ui.draftPet); store.profile.seen = unlockedIds(progress()); save(); if (srvOn()) { srvPushPet(); go("hub"); srvLoadHub(); } else go("group"); break;
     case "photo-rm": captureDrafts(); if (store.profile) { delete store.profile.photo; save(); srvPushPhoto(); } else ui.draftPhoto = null; render(); break;
     case "evoclose": evoNext(); game ? renderGame() : render(); break;
+    case "evoskipall": ui.evoQueue = []; evoNext(); game ? renderGame() : render(); break; // v125 : ferme toute la file d'animations d'un coup
     case "evoreplay": { const pet = store.profile.pet, st = stageOf(pet); if (st > 1) { openEvo(pet, st - 1, st); render(); } break; }
     case "menu": ui.sheet = true; ui.toast = ""; render(); srvRefreshGroup(); pushStatus().then(() => { if (ui.sheet === true && !game) render(); }); break;
     case "pushon": pushEnable(); break;

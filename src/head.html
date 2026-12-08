@@ -287,7 +287,7 @@ hr.podium{width:70%;border:0;height:2px;background:var(--line);margin:2px 0}
 .bar i{display:block;height:100%;background:var(--purple);border-radius:999px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;background:var(--card);border-radius:999px;padding:8px 15px;font-weight:900;font-size:14.5px;box-shadow:0 3px 0 var(--lip)}
+.chips button{flex:none;min-height:44px;background:var(--card);border-radius:999px;padding:8px 15px;font-weight:900;font-size:14.5px;box-shadow:0 3px 0 var(--lip)}
 .chips button[aria-pressed="true"]{background:var(--dark);color:#fff;box-shadow:0 3px 0 var(--dark-2)}
 .items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .item{display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--card);border-radius:20px;padding:12px 6px 10px;text-align:center;position:relative;box-shadow:0 4px 0 var(--lip)}
@@ -1074,6 +1074,8 @@ button.hday.on{opacity:1;box-shadow:0 0 0 3px #FFC24A}
 .pbl span{padding:0 6px 0 14px;font-weight:900;font-size:13px;line-height:1.15;color:var(--ink-2)}
 .pbl input{min-width:0;border:0;border-left:2px solid var(--line);background:transparent;padding:12px 12px;font-size:17px;font-weight:800;color:var(--ink);outline:none}
 .pbl:focus-within{box-shadow:0 0 0 2.5px var(--purple),0 3px 0 var(--lip)}
+.pbl input{scroll-margin-bottom:84px} /* v126 : laisse la place du bouton « J'ai fini » (collant) quand le champ est ramené au-dessus du clavier */
+.typebox input{scroll-margin-bottom:16px} /* le champ ne colle plus au bord du clavier */
 .pbl:focus-within span{color:var(--purple-t)}
 .pbl input::placeholder{color:var(--grid);font-weight:800}
 
@@ -1110,16 +1112,21 @@ a,button,input,select,summary,label,.opt,[data-act],[data-g]{touch-action:manipu
 .app,.game,.scrim,.confirm{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 input,textarea,.codebox code,.bubble .tx{-webkit-user-select:text;user-select:text}
 .game{overscroll-behavior:contain;bottom:var(--kb,0px)}
+/* v127 : fondu d'entrée à chaque changement d'écran (opacité seule ; coupé par « réduire les animations », règle générale plus haut) */
+@keyframes screenIn{from{opacity:0}to{opacity:1}}
+.gwrap.enter{animation:screenIn .18s ease-out backwards}
+.app.enter>*:not(.tabbar):not(.composer):not(.confirm){animation:screenIn .18s ease-out backwards}
 .composer{bottom:var(--kb,0px)}
 html.hasvv .composer{bottom:auto;top:var(--vvb,100%);transform:translateY(-100%)}
 .smallbtn,.linkbtn,.seg button,.seg.light button,.spill,.composer input,.composer button,.typebox button{min-height:44px}
 .petline{min-height:48px}
 .rx{position:relative}
-.rx::after{content:"";position:absolute;inset:-12px -4px}
+.rx::after{content:"";position:absolute;inset:-14px -4px} /* v128 : zone de toucher réelle d au moins 44 px (mesurée à 41 px avant) */
 /* ---- animation d'évolution (l'état de base = état final : sans animation, on voit le résultat) ---- */
 .evo{background:radial-gradient(circle at 50% 40%,rgba(40,30,70,.94),rgba(8,6,18,.97));z-index:60}
 .evobox{width:min(340px,92vw);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;color:#fff}
-.evoskip{align-self:flex-end;color:rgba(255,255,255,.8);text-decoration:underline;font-weight:800}
+.evoskips{align-self:flex-end;display:flex;gap:6px}
+.evoskip{align-self:flex-end;color:rgba(255,255,255,.8);text-decoration:underline;font-weight:800;min-height:44px;min-width:44px;padding:0 10px}
 .evostage{position:relative;width:min(290px,78vw);aspect-ratio:1;border-radius:38px;overflow:hidden;box-shadow:0 0 0 4px rgba(255,255,255,.18),0 0 70px color-mix(in srgb,var(--c) 75%,transparent)}
 .evopet{position:absolute;inset:0}.evopet svg{width:100%;height:100%;display:block}
 .evopet.before{opacity:0;animation:evoBefore 2.3s ease-in both}
@@ -1184,6 +1191,9 @@ html.hasvv .composer{bottom:auto;top:var(--vvb,100%);transform:translateY(-100%)
 .mrow{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;min-height:44px}
 .plainlink{color:var(--ink-2);text-decoration:underline;font-weight:800}
 .stickybtn{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:4}
+/* v129 : première ouverture (bienvenue, choix du familier, création du profil) : bouton principal toujours visible, collé au bas de l'écran */
+.onbfoot{position:sticky;bottom:0;z-index:4;display:flex;flex-direction:column;gap:2px;padding:18px 0 calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--paper) 76%,transparent)}
+.app:has(>.onb){padding-bottom:0}
 /* récap de saison (v83, aperçu ?recap) : carnet de voyage, méridiens du globe en fond, tampons, tickets, carte postale */
 .rcp{position:fixed;inset:0;display:flex;flex-direction:column;color:#fff;background:var(--rbg);overflow:hidden;z-index:30;font-family:'Nunito',system-ui,sans-serif}
 .rcp.dark{color:#2A1A00}

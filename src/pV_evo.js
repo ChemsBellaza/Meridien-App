@@ -23,7 +23,7 @@ function vEvo() {
   }
   const sparks = Array.from({ length: 12 }, (_, i) => `<i class="evospark" style="--a:${i * 30}deg;--d:${92 + (i % 3) * 22}px;animation-delay:${2.4 + (i % 4) * .05}s"></i>`).join("");
   return `<div class="confirm evo"><div class="evobox" role="dialog" aria-label="${esc(aria)}" style="--c:${col}">
-    <button class="linkbtn evoskip" data-act="evoclose">Passer</button>
+    <div class="evoskips"><button class="linkbtn evoskip" data-act="evoclose">Passer</button>${(ui.evoQueue || []).length ? `<button class="linkbtn evoskip" data-act="evoskipall">Tout passer (${(ui.evoQueue || []).length + 1})</button>` : ""}</div>
     <div class="evostage">
       <div class="evorays"></div><div class="evoring"></div><div class="evoring r2"></div>
       <div class="evopet before">${before}</div>
