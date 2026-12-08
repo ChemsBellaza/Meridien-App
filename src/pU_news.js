@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v125", date: "8 déc.", title: "Fin de partie plus courte", text: "Le bouton pour quitter l'écran de fin est plus facile à atteindre, les animations de nouveaux familiers se passent d'un seul appui, et ta prochaine évolution s'affiche directement." },
   { id: "v124", date: "8 déc.", title: "Plus de temps pour lire la réponse", text: "Dans Qui est né avant ?, Vrai ou faux et Plus ou moins, la bonne réponse reste affichée un peu plus longtemps, et ton chrono s'arrête pendant ce temps : tu ne perds aucune seconde de jeu." },
   { id: "v123", date: "6 déc.", title: "Méga-quiz : plus de questions", text: "Le méga-quiz du dimanche pioche dans une banque bien plus large, pour ne plus retrouver les mêmes questions d'une semaine à l'autre. Dès le dimanche 13 décembre." },
   { id: "v122", date: "6 déc.", title: "Trois jeux à rattraper, plus de joker", text: "Tu peux maintenant rattraper les trois derniers jeux manqués, un seul essai chacun. Les jokers sont retirés. Le compte est bon quitte la rotation : Le Cap prend sa place." },
