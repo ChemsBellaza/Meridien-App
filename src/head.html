@@ -1074,6 +1074,8 @@ button.hday.on{opacity:1;box-shadow:0 0 0 3px #FFC24A}
 .pbl span{padding:0 6px 0 14px;font-weight:900;font-size:13px;line-height:1.15;color:var(--ink-2)}
 .pbl input{min-width:0;border:0;border-left:2px solid var(--line);background:transparent;padding:12px 12px;font-size:17px;font-weight:800;color:var(--ink);outline:none}
 .pbl:focus-within{box-shadow:0 0 0 2.5px var(--purple),0 3px 0 var(--lip)}
+.pbl input{scroll-margin-bottom:84px} /* v126 : laisse la place du bouton « J'ai fini » (collant) quand le champ est ramené au-dessus du clavier */
+.typebox input{scroll-margin-bottom:16px} /* le champ ne colle plus au bord du clavier */
 .pbl:focus-within span{color:var(--purple-t)}
 .pbl input::placeholder{color:var(--grid);font-weight:800}
 
