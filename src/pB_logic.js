@@ -45,7 +45,9 @@ document.addEventListener("submit", e => {
 document.addEventListener("keydown", e => {
   if (!game || e.key !== "Enter" || !e.target.dataset || !e.target.dataset.cat) return;
   e.preventDefault();
-  const next = document.getElementById("pb" + (+e.target.id.slice(2) + 1)); if (next) next.focus({ preventScroll: true }); else e.target.blur();
+  const next = document.getElementById("pb" + (+e.target.id.slice(2) + 1));
+  // v126 : le focus passe au champ suivant sans défiler (preventScroll) ; on le ramène dans la zone visible, au-dessus du clavier et du bouton « J'ai fini »
+  if (next) { next.focus({ preventScroll: true }); next.scrollIntoView({ block: "nearest", behavior: "auto" }); } else e.target.blur();
 });
 
 function useJoker() {
