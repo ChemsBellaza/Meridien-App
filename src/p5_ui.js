@@ -78,16 +78,16 @@ function vOnboard() {
       <li><span class="wic" aria-hidden="true">🧭</span><div><b>Des boussoles à gagner</b><span>Ta place et ton score t'en rapportent, et plus la saison avance, plus elles valent.</span></div></li>
       <li><span class="wic" aria-hidden="true">🦊</span><div><b>Un familier à faire grandir</b><span>Il évolue à chaque partie, réagit à tes scores et se débloque en jouant.</span></div></li>
     </ol>
-    <button class="btn" data-act="onbstart">C'est parti</button>
-    <button class="linkbtn plainlink" data-act="recover">J'ai déjà un compte</button>
+    <div class="onbfoot"><button class="btn" data-act="onbstart">C'est parti</button>
+    <button class="linkbtn plainlink" data-act="recover">J'ai déjà un compte</button></div>
   </div>`;
   if (ui.onbStep === "pet") return `<div class="onb">
     <div class="rowtop">${backBtn("onbwelcome")}<span class="kicker">Étape 1 sur 2</span><span></span></div>
     <div class="ohead"><span class="brand">${logoMark(52)}<span class="kicker">Méridien</span></span><h1 class="display">Choisis ton familier</h1><p class="qsub">Il t'accompagne, réagit à tes parties et se personnalise au fil des jours.</p></div>
     ${petPicker()}
-    <button class="btn" data-act="onbnext">Partir avec ${esc(SPECIES[ui.draftPet].names[0])}</button>
-    <button class="linkbtn plainlink" data-act="recover">J'ai déjà un compte</button>
     <p class="note center">Les familiers verrouillés se gagnent en jouant : séries, parties, victoires et boussoles.</p>
+    <div class="onbfoot"><button class="btn" data-act="onbnext">Partir avec ${esc(SPECIES[ui.draftPet].names[0])}</button>
+    <button class="linkbtn plainlink" data-act="recover">J'ai déjà un compte</button></div>
   </div>`;
   const t = ui.onbTab, S = SPECIES[ui.draftPet];
   const preview = { name: ui.draftName || "Toi", photo: ui.draftPhoto, pet: defaultPet(ui.draftPet) };
@@ -107,9 +107,9 @@ function vOnboard() {
         ? `<div class="field"><label for="gname">Nom du groupe</label><input id="gname" maxlength="24" value="${esc(ui.draftGroup)}"></div>`
         : `<div class="field"><label for="gcode">Code du groupe</label><input id="gcode" maxlength="8" placeholder="Ex. : K7Q4ZP" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase" value="${esc(ui.draftCode)}"></div>`}
       <p class="err" id="onbErr" role="alert" hidden></p>
-      <button class="btn" type="submit">${t === "create" ? "Créer le groupe" : "Rejoindre"}</button>
     </form>
     <p class="note center">Une connexion est nécessaire pour créer ton profil. Les autres membres de ton groupe sont de vrais joueurs.</p>
+    <div class="onbfoot"><button class="btn" type="submit" form="onbForm">${t === "create" ? "Créer le groupe" : "Rejoindre"}</button></div>
   </div>`;
 }
 
@@ -118,7 +118,7 @@ function vPickPet() {
   return `<div class="onb">
     <div class="ohead"><span class="kicker">Nouveau</span><h1 class="display">Choisis ton familier</h1><p class="qsub">Les familiers ont été redessinés. Chacun a son caractère et réagit à tes parties.</p></div>
     ${petPicker()}
-    <button class="btn" data-act="pickpet-ok">Partir avec ${esc(SPECIES[ui.draftPet].names[0])}</button>
+    <div class="onbfoot"><button class="btn" data-act="pickpet-ok">Partir avec ${esc(SPECIES[ui.draftPet].names[0])}</button></div>
   </div>`;
 }
 

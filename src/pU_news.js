@@ -13,6 +13,8 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v129", date: "8 déc.", title: "Premier lancement plus simple", text: "Sur les écrans de bienvenue, de choix du familier et de création du profil, le bouton pour continuer reste affiché en bas de l'écran : plus besoin de défiler pour le trouver." },
+  { id: "v128", date: "8 déc.", title: "Boutons plus faciles à toucher", text: "Les réactions du chat et les puces de choix ont une zone de toucher plus grande, pour ne plus rater ta cible du pouce." },
   { id: "v127", date: "8 déc.", title: "Passages d'écran plus doux", text: "Les écrans apparaissent maintenant en fondu léger au lieu de changer d'un coup, dans les jeux comme dans l'appli." },
   { id: "v126", date: "8 déc.", title: "Clavier mieux géré", text: "Au Petit bac, le champ que tu remplis reste visible au-dessus du clavier et du bouton « J'ai fini », même sur les dernières catégories." },
   { id: "v125", date: "8 déc.", title: "Fin de partie plus courte", text: "Le bouton pour quitter l'écran de fin est plus facile à atteindre, les animations de nouveaux familiers se passent d'un seul appui, et ta prochaine évolution s'affiche directement." },
