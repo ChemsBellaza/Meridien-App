@@ -429,10 +429,11 @@ ENG.anagram = {
   },
   type(g, val, submit) {
     const q = g.qs[0], st = g.st, it = q.items[st.i];
+    if (st.over) return false;
     if (submit ? matchKeys(val, it.keys) : exactKeys(val, it.keys)) { st.found.push(st.i); flashMsg("typemsg", `${okIco} ${esc(it.label)}`, "ok"); anNext(g); return true; }
     if (submit) flashMsg("typemsg", `${koIco} Ce n'est pas ça`, "bad");
   },
-  act(g, a) { if (a === "anskip" && g.phase === "q") { const it = g.qs[0].items[g.st.i]; g.st.missed.push(g.st.i); flashMsg("typemsg", `C'était ${esc(it.label)}`, "bad"); anNext(g); return true; } },
+  act(g, a) { if (a === "anskip" && g.phase === "q" && !g.st.over) { const it = g.qs[0].items[g.st.i]; g.st.missed.push(g.st.i); flashMsg("typemsg", `C'était ${esc(it.label)}`, "bad"); anNext(g); return true; } },
   joker: { label: "1re lettre", help: "Montre la première lettre de chaque mot restant.", use(g) { g.st.first = true; const t = document.getElementById("antiles"); if (t) t.innerHTML = anTiles(g.qs[0].items[g.st.i], g.st); } }
 };
 function anTiles(it, st) {
@@ -441,7 +442,7 @@ function anTiles(it, st) {
 }
 function anNext(g) {
   const st = g.st, q = g.qs[0]; st.i++;
-  if (st.i >= q.items.length) { later(anEnd, 350); return; }
+  if (st.i >= q.items.length) { st.over = true; holdTimer(); later(anEnd, END_MS); return; }
   g._keepScroll = true; renderGame(); g._keepScroll = false;
   const t = document.getElementById("typein"); if (t) t.focus({ preventScroll: true });
 }

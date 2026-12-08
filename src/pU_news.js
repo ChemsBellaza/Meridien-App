@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v130", date: "9 déc.", title: "Fin de liste et retour du téléphone", text: "Quand tu trouves le dernier mot d'une liste ou d'un anagramme, le résultat attend un instant au lieu d'apparaître d'un coup, et ton chrono s'arrête. À la première ouverture, le bouton retour du téléphone remonte d'une étape au lieu de fermer l'appli." },
   { id: "v129", date: "8 déc.", title: "Premier lancement plus simple", text: "Sur les écrans de bienvenue, de choix du familier et de création du profil, le bouton pour continuer reste affiché en bas de l'écran : plus besoin de défiler pour le trouver." },
   { id: "v128", date: "8 déc.", title: "Boutons plus faciles à toucher", text: "Les réactions du chat et les puces de choix ont une zone de toucher plus grande, pour ne plus rater ta cible du pouce." },
   { id: "v127", date: "8 déc.", title: "Passages d'écran plus doux", text: "Les écrans apparaissent maintenant en fondu léger au lieu de changer d'un coup, dans les jeux comme dans l'appli." },

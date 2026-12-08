@@ -117,6 +117,7 @@ function addTime(secs) { if (game && game.T) game.T.bonus += secs * 1000; }
 function timeLeft() { const T = game && game.T; return T ? Math.max(0, T.ms + T.bonus - ((T.hold || performance.now()) - T.t0)) / 1000 : 0; }
 /* v124 : pause du chrono pendant l'affichage d'une réponse (le temps de lecture ne coûte rien au joueur) */
 const FB_MS = { ok: 1000, ko: 1800 }; // durée d'affichage après une réponse dans les jeux qui enchaînent seuls (juste / faux)
+const END_MS = 900; // pause avant l'écran de résultat quand la dernière réponse d'une liste / d'anagrammes vient d'être trouvée
 function holdTimer() { const T = game && game.T; if (T && !T.hold) T.hold = performance.now(); }
 function releaseTimer() { const T = game && game.T; if (T && T.hold) { T.t0 += performance.now() - T.hold; T.hold = 0; } }
 function stopTimer() { if (game && game.T) { cancelAnimationFrame(game.T.raf); game.T = null; } }
