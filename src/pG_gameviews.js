@@ -116,13 +116,16 @@ function vEnd() {
       <div class="stile"><span class="sm">Boussoles</span><b class="big num">+${me.gems}</b><span class="sm">${I.compass(14)}gagnées</span></div>
       <div class="stile"><span class="sm">Essai</span><b class="big num">${g.catchup ? "1/1" : `${g.tryIdx + 1}/${triesOf(g.k)}`}</b><span class="sm">${g.catchup ? "rattrapage" : `meilleur : ${fmtNum(best)}`}</span></div>
     </div>` : "";
-  const fold = (title, inner) => inner ? `<details class="fold"><summary>${title}</summary><div class="foldbody">${inner}</div></details>` : "";
-  const unlocks = [
+  const fold = (title, inner, open) => inner ? `<details class="fold"${open ? " open" : ""}><summary>${title}</summary><div class="foldbody">${inner}</div></details>` : "";
+  const unlockList = [
     ...(g.newAch || []).map(a => `<div class="unlock ach"><span class="medal">${achIcon(a, 46)}</span><div><span class="mono">Succès débloqué</span><b>${esc(a.label)}</b><span class="usub">${esc(a.desc)}</span></div></div>`),
     ...g.newUnlocks.filter(u => u.cat === "stage").map(u => `<div class="unlock evolve" style="--c:${TYPES[Sp.type].color}"><span class="evopair">${petAv({ ...pet, stage: String(+u.it.id - 1) }, "lg", "Avant")}<i aria-hidden="true">›</i>${petAv({ ...pet, stage: u.it.id }, "lg", "Après")}</span><div><span class="mono">Évolution !</span><b>${esc(Sp.names[+u.it.id - 2])} évolue en ${esc(Sp.names[+u.it.id - 1])}</b><span class="usub">Stade ${u.it.id} · ${reqText(u.it.need)}</span></div></div>`),
     ...g.newUnlocks.filter(u => u.cat !== "stage").map(u => `<div class="unlock">${petAv(u.cat === "species" ? { ...store.profile.pet, species: u.it.id } : { ...store.profile.pet, [u.cat]: u.it.id }, "lg", u.it.label)}<div><span class="mono">${u.cat === "species" ? "Nouveau familier" : u.cat === "shiny" ? "Couleurs chromatiques" : "Nouveau fond"}</span><b>${esc(u.it.label)}</b><span class="usub">${esc(ITEMS[u.cat].label)} · ${reqText(u.it.need)}</span></div></div>`)
-  ].join("");
-  const bd = `<div class="breakdown">${g.manches.map((m, i) => `<div class="bd">${mancheChip({ ...m, label: g.mlabel[i] || m.label })}<span>${g.diffs[i] != null ? diffChip(g.diffs[i]) : ""}</span><span class="num">${fmtNum(g.roundPts[i])}</span></div>`).join("")}</div>`;
+  ];
+  // v125 : au-delà de 2 nouveautés, le reste se replie : le bouton d'action reste visible sans défiler
+  const nMore = unlockList.length - 2;
+  const unlocks = unlockList.slice(0, 2).join("") + (nMore > 0 ? `<div class="folds">${fold(`Et ${nMore} autre${nMore > 1 ? "s" : ""} nouveauté${nMore > 1 ? "s" : ""}`, unlockList.slice(2).join(""))}</div>` : "");
+  const bd =`<div class="breakdown">${g.manches.map((m, i) => `<div class="bd">${mancheChip({ ...m, label: g.mlabel[i] || m.label })}<span>${g.diffs[i] != null ? diffChip(g.diffs[i]) : ""}</span><span class="num">${fmtNum(g.roundPts[i])}</span></div>`).join("")}</div>`;
   const stampsHtml = stamps.length ? `<div class="stamps">${stamps.slice(0, 18).map(id => `<span class="stamp" title="${esc(CBY[id] ? CBY[id].name : id)}">${CBY[id] ? flagOf(CBY[id]) : ""}</span>`).join("")}${stamps.length > 18 ? `<span class="stamp more num">+${stamps.length - 18}</span>` : ""}</div><span class="note">${Object.keys(store.carnet).length} pays tamponnés sur ${COUNTRIES.length}.</span>` : "";
   const learnedHtml = g.learned.length ? `<ul class="learnedlist">${g.learned.slice(0, 14).map(l => `<li><b>${fr(l.t)}</b>${l.f ? ` : ${fr(l.f)}` : ""}</li>`).join("")}</ul>` : "";
   const actions = left > 0
@@ -143,6 +146,6 @@ function vEnd() {
     ${unlocks}
     <div class="endactions">${actions}</div>
     ${g.practice ? "" : `<section class="endrank" aria-label="Classement du jour"><div class="kicker">Classement · ${esc(F.name)}</div>${vRanking(g.k)}</section>`}
-    <div class="folds">${fold("Temps forts et rival", endRecap(g, res, me, record))}${fold("Détail par manche", bd)}${fold(`Ce que tu as appris (${g.learned.length})`, learnedHtml)}${fold(`Carnet de voyage · +${stamps.length} pays`, stampsHtml)}${fold("Ta prochaine étape", endProgress())}</div>
+    <div class="folds">${fold("Ta prochaine étape", endProgress(), true)}${fold("Temps forts et rival", endRecap(g, res, me, record))}${fold("Détail par manche", bd)}${fold(`Ce que tu as appris (${g.learned.length})`, learnedHtml)}${fold(`Carnet de voyage · +${stamps.length} pays`, stampsHtml)}</div>
     ${g.newUnlocks.length ? `<button class="btn ghost" data-g="topet">Voir mon familier</button>` : ""}`;
 }
