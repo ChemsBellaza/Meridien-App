@@ -364,7 +364,7 @@ ENG.listtype = {
       st.found.push(i); flashMsg("typemsg", `${okIco} ${esc(q.items[i].label)}`, "ok");
       const s = document.getElementById("slot" + i); if (s) { s.className = "slot ok pop"; s.textContent = q.items[i].label; }
       const c = document.getElementById("lcount"); if (c) c.textContent = `${st.found.length} / ${q.items.length}`;
-      if (st.found.length === q.items.length) later(listEnd, 350);
+      if (st.found.length === q.items.length) { holdTimer(); later(listEnd, END_MS); }
       return true;
     }
     const j = closest(q.opt);
