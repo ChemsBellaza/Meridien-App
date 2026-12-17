@@ -1351,6 +1351,45 @@ html.hasvv.kbopen .app.hastabs .composer,html.hasvv.typing .app.hastabs .compose
 .sunroute li.done i{background:#FFC24A;border-color:#FFC24A;color:#2A2333}
 .sunroute li.now i{background:#FF9A3D;border-color:#FF9A3D;color:#2A2333;box-shadow:0 0 0 5px rgba(255,154,61,.28)}
 .sunroute li.now,.sunroute li.done{color:var(--ink)}
+
+/* v136 : La Piste (indices qui arrivent un par un) */
+.pclues{list-style:none;margin:6px 0 4px;padding:0;display:flex;flex-direction:column;gap:6px}
+.pclues li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:14px;background:var(--card);box-shadow:0 2px 0 var(--lip);font-size:15px;line-height:1.35}
+.pclues li b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--purple);color:#fff;font-size:13px}
+.pclues+.mapwrap+.btnline .smallbtn{min-height:44px;padding:0 16px}
+.pclues li.new{animation:screenIn .3s ease-out backwards;box-shadow:0 0 0 2px #FFC24A,0 2px 0 var(--lip)}
+
+/* v137 : Le Convoi (tempête, piste animée) */
+.cty.itclosed{fill:#C0392B;fill-opacity:.7}
+.convbanner{margin:2px 0;padding:10px 14px;border-radius:14px;background:#FFD9D2;color:#5A1A10;font-size:15px;line-height:1.35;text-align:center;animation:screenIn .3s ease-out backwards}
+.convline{animation:convflow 1s linear infinite}
+@keyframes convflow{to{stroke-dashoffset:-15}}
+.convmark{animation:convpulse 1.2s ease-in-out infinite}
+@keyframes convpulse{50%{opacity:.55}}
+/* v138 : La Frise vivante */
+.fvrail{list-style:none;margin:0;padding:0 0 0 18px;position:relative;display:flex;flex-direction:column;gap:6px;overflow-y:auto;max-height:52vh}
+.fvrail:before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:4px;border-radius:2px;background:var(--ink-2);opacity:.5}
+.fvit{position:relative;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--card);box-shadow:0 2px 0 var(--lip);font-size:15px;line-height:1.25;animation:screenIn .3s ease-out backwards}
+.fvit:before{content:"";position:absolute;left:-17px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--bg)}
+.fvit .fvy{flex:none;min-width:62px;font-family:var(--fd);font-size:16px}
+.fvit i{margin-left:auto;font-style:normal;font-weight:900}
+.fvit.ok i{color:var(--ok-t,#1E7A46)}.fvit.bad{background:#FFD9D2;color:#5A1A10}.fvit.left{opacity:.7}
+.fvit.fall{animation:fvfall .7s ease-in both}
+@keyframes fvfall{0%{transform:none}40%{transform:translateY(4px) rotate(-1.5deg)}100%{transform:translateY(0) rotate(0)}}
+.fvrail:not(.live){max-height:none;overflow:visible;gap:4px}.fvrail:not(.live) .fvit{padding:6px 10px;font-size:14px}
+.fvgapw{margin:0}
+.fvgap{width:100%;min-height:44px;border-radius:12px;border:2px dashed var(--ink-2);background:transparent;font-family:var(--fd);font-weight:800;font-size:14px;color:var(--ink-2)}
+.fvgap:active{background:var(--card-2)}
+@media (prefers-reduced-motion:reduce){.fvit,.fvit.fall{animation:none}}
+/* v140 : La Boussole folle */
+.bwrap{display:flex;justify-content:center}
+.bdial{width:min(64vw,260px,36vh);height:auto;aspect-ratio:1;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.bread{font-family:var(--fd);font-weight:800;font-size:18px;margin:0}
+/* v141 : La Dérive */
+.dwrap{touch-action:none}.dwrap:focus-visible::after{content:"Flèches : déplacer la silhouette · Entrée : poser"}.dmap{width:100%;height:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.dwrap:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+/* v142 : Le Fleuve */
+.cty.rvalso{fill:#BFE3F2}
 </style>
 </head>
 <body>

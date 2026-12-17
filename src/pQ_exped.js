@@ -7,9 +7,9 @@
    Sécurité : si quoi que ce soit échoue à la préparation, la partie reste un méga-quiz classique. */
 const EXPED_FROM = "2026-12-20";
 const EXPED_SLOTS = [
-  { slot: "Départ", pool: ["carte", "sprint", "paysmystere"] },
-  { slot: "Traversée", pool: ["itineraire", "distance", "capitales"] },
-  { slot: "Sommet", pool: ["lecap", "frise", "classement"] }
+  { slot: "Départ", pool: ["carte", "piste", "sprint", "paysmystere", "derive"] },
+  { slot: "Traversée", pool: ["itineraire", "distance", "convoi", "capitales", "boussole", "fleuve"] },
+  { slot: "Sommet", pool: ["lecap", "frisev", "classement", "lamise"] }
 ];
 FORMATS.megaquiz.name = "La Grande Expédition";
 FORMATS.megaquiz.sub = "Le rendez-vous du dimanche : trois mini-jeux différents chaque semaine, un seul essai, boussoles doublées.";

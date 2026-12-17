@@ -151,7 +151,7 @@ function bindMap(svg) {
     if (pts.size === 1) moved = true;
     if (!wasTap) return;
     const now = performance.now(), dbl = now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30;
-    if (dbl && FORMATS[g.fmt].eng === "carte") { const c = toSvg(svg, e.clientX, e.clientY); zoomAt(2, c.x, c.y); lastTap.t = 0; return; }
+    if (dbl && ["carte", "piste"].includes(FORMATS[g.fmt].eng)) { const c = toSvg(svg, e.clientX, e.clientY); zoomAt(2, c.x, c.y); lastTap.t = 0; return; }
     lastTap = { t: now, x: e.clientX, y: e.clientY };
     const grp = document.getElementById("mapg"), pt = svg.createSVGPoint();
     pt.x = e.clientX; pt.y = e.clientY;
@@ -197,7 +197,7 @@ function bindMapKeys(svg) {
   });
 }
 function drawPins() {
-  const g = game; if (!g || FORMATS[g.fmt].eng !== "carte") return;
+  const g = game; if (!g || !["carte", "piste"].includes(FORMATS[g.fmt].eng)) return;
   const q = g.qs[g.qi], el = document.getElementById("pins"); if (!el) return;
   const c = boxView(g.mbox).c, s = g.view.w / 42;
   const pinAt = (lon, lat, color) => `<g transform="translate(${lon * c} ${-lat}) scale(${s / 10})"><path d="M0 0c-4-5-7-8.5-7-12a7 7 0 0 1 14 0c0 3.5-3 7-7 12z" fill="${color}" stroke="${INK}" stroke-width="1.8"/><circle cy="-12" r="2.6" fill="#fff"/></g>`;
