@@ -438,6 +438,9 @@ function srvRepaint() { // redessine l'écran courant sans casser une saisie en 
 }
 window.addEventListener("load", () => { setTimeout(() => srvSync(true), 50); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) srvSync(true); });
+/* v131 : un score en attente part dès que le réseau revient (évènement « online »), et toutes les 20 s tant qu'il reste en attente, sans attendre la prochaine ouverture */
+window.addEventListener("online", () => { if (srvOn() && (store.pending || []).length) srvSync(true); });
+setInterval(() => { if (!document.hidden && srvOn() && (store.pending || []).length) srvSync(true); }, 20000);
 setInterval(() => { if (!document.hidden && srvOn() && (typeof game === "undefined" || !game)) srvSync(); }, 45000);
 
 /* fournisseurs de données (mêmes formes que la version locale : les écrans n'ont pas à changer) */
