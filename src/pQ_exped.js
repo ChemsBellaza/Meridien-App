@@ -1,0 +1,37 @@
+/* =================== LA GRANDE EXPÉDITION DU DIMANCHE (v133) ===================
+   Le dimanche n'est plus un quiz : trois manches, trois mini-jeux DIFFÉRENTS (un par emplacement : Départ, Traversée, Sommet), et d'un dimanche
+   à l'autre ce ne sont pas les mêmes. Le format reste « megaquiz » pour le serveur (3 manches, 400 points au plus par manche, un seul essai,
+   boussoles ×2) : aucune migration. Pendant une manche, g.fmt prend le format du mini-jeu (les moteurs lisent FORMATS[g.fmt]) et redevient
+   « megaquiz » entre deux manches et à la fin ; les points de chaque manche sont ramenés à 400 (g.exp.scale, voir award).
+   Le 20 décembre 2026 est le premier dimanche ; les dimanches avant (dont le méga-quiz du 13 décembre) ne changent pas.
+   Sécurité : si quoi que ce soit échoue à la préparation, la partie reste un méga-quiz classique. */
+const EXPED_FROM = "2026-12-20";
+const EXPED_SLOTS = [
+  { slot: "Départ", pool: ["carte", "sprint", "paysmystere"] },
+  { slot: "Traversée", pool: ["itineraire", "distance", "capitales"] },
+  { slot: "Sommet", pool: ["lecap", "frise", "classement"] }
+];
+FORMATS.megaquiz.name = "La Grande Expédition";
+FORMATS.megaquiz.sub = "Le rendez-vous du dimanche : trois mini-jeux différents chaque semaine, un seul essai, boussoles doublées.";
+const isExped = k => k >= EXPED_FROM;
+// Quel mini-jeu joue chaque emplacement le dimanche n°n : on parcourt la réserve dans l'ordre, et à chaque tour complet (3 dimanches) le départ du
+// parcours avance d'un cran (emplacements 1 et 3) ou reste (emplacement 2). Garanties : jamais le même mini-jeu deux dimanches de suite à un
+// emplacement, et le trio complet ne revient qu'au bout de 9 dimanches (plus quand la réserve grandira). Sans hasard : même résultat pour tous.
+const EXP_STEP = [1, 0, 1];
+function expTrio(k) {
+  const n = Math.max(0, Math.round(diffDays(EXPED_FROM, k) / 7));
+  return EXPED_SLOTS.map((s, i) => { const L = s.pool.length, c = Math.floor(n / L); return s.pool[(n % L + i + c * EXP_STEP[i]) % L]; });
+}
+// appelée à la création de la partie (startGame) : remplace les 3 manches par les 3 mini-jeux du jour
+function expSetup(g) {
+  if (g.fmt !== "megaquiz" || g.tuto || !(g.practice || isExped(g.k))) return;
+  try {
+    const fmts = (window.EXP_FORCE && g.practice) ? window.EXP_FORCE : g.practice ? EXPED_SLOTS.map(s => s.pool[Math.floor(Math.random() * s.pool.length)]) : expTrio(g.k);
+    if (fmts.length !== 3 || fmts.some(f => !FORMATS[f])) return;
+    const manches = fmts.map((f, i) => {
+      const m = manchesOf(g.seed + "|x" + i, f)[0], F = FORMATS[f];
+      return { ...m, label: F.name + (m.type === "slot" ? "" : " · " + m.label), color: F.color, act: f, slot: EXPED_SLOTS[i].slot };
+    });
+    g.manches = manches; g.exp = { fmts, scale: fmts.map(f => 400 / FORMATS[f].max) };
+  } catch (e) { g.exp = null; }
+}

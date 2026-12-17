@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v133", date: "17 déc.", title: "Le dimanche : trois mini-jeux", text: "Dès le 20 décembre, le dimanche devient La Grande Expédition : trois mini-jeux différents au lieu d'un quiz, et ce ne sont pas les mêmes d'un dimanche à l'autre. Toujours un seul essai, boussoles ×2." },
   { id: "v132", date: "17 déc.", title: "Le dimanche change de visage", text: "Le jeu du dimanche prend un décor doré, un bandeau « La Grande Expédition » et une frise des trois étapes pendant la partie. Les règles ne changent pas : un seul essai, boussoles ×2." },
   { id: "v130", date: "9 déc.", title: "Fin de liste et retour du téléphone", text: "Quand tu trouves le dernier mot d'une liste ou d'un anagramme, le résultat attend un instant au lieu d'apparaître d'un coup, et ton chrono s'arrête. À la première ouverture, le bouton retour du téléphone remonte d'une étape au lieu de fermer l'appli." },
   { id: "v129", date: "8 déc.", title: "Premier lancement plus simple", text: "Sur les écrans de bienvenue, de choix du familier et de création du profil, le bouton pour continuer reste affiché en bas de l'écran : plus besoin de défiler pour le trouver." },

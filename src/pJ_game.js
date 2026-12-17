@@ -13,6 +13,7 @@ function startGame(practice, fmtForced, catchDay) {
   const seed = practice ? "p" + Date.now() : k;
   game = { k, fmt, seed, practice, online, tryIdx, catchup: !!catchDay, manches: manchesOf(seed, fmt), round: 0, phase: "intro", diffs: [], qs: [], qi: 0, score: 0, roundPts: [0, 0, 0],
     learned: [], answer: null, playIdx: null, newUnlocks: [], newAch: [], jokers: [false, false, false], stamps: [], mlabel: [], grid: [], usedLetters: [] };
+  expSetup(game); // v133 : dimanche, trois mini-jeux
   renderGame();
 }
 const E = () => ENG[FORMATS[game.fmt].eng];
@@ -44,6 +45,7 @@ function persistScore() {
 }
 function chooseDiff(d) {
   const g = game; g.diffs[g.round] = d;
+  if (g.exp) g.fmt = g.exp.fmts[g.round]; // v133 : le mini-jeu de la manche
   g.qs = E().build(g, g.manches[g.round], d) || [];
   g.qi = 0; persistScore(); startQuestion();
 }
@@ -61,8 +63,9 @@ function award(base, o = {}) {
   const d = g.diffs[g.round];
   // v92 : une manche ne dépasse jamais le maximum accepté par le serveur. Plusieurs arrondis au supérieur pouvaient donner 1 point de trop
   // (Classement parfait en Moyen : 188 + 188 = 376 pour 375) et le serveur refusait alors TOUTE la partie.
-  const room = Math.max(0, Math.ceil(FORMATS[g.fmt].max * CONFIG.mult[d]) - g.roundPts[g.round]);
-  const pts = Math.min(Math.round(base * CONFIG.mult[d]), room);
+  const sc = g.exp ? g.exp.scale[g.round] : 1, mx = g.exp ? 400 : FORMATS[g.fmt].max; // v133 : dimanche, chaque manche ramenée à 400 points
+  const room = Math.max(0, Math.ceil(mx * CONFIG.mult[d]) - g.roundPts[g.round]);
+  const pts = Math.min(Math.round(base * sc * CONFIG.mult[d]), room);
   g.score += pts; g.roundPts[g.round] += pts;
   (o.learn || []).forEach(l => g.learned.push(l));
   (o.stamps || []).forEach(id => { if (!g.stamps.includes(id)) g.stamps.push(id); });
@@ -74,6 +77,7 @@ function award(base, o = {}) {
 function nextStep() {
   const g = game; clearLater();
   if (g.qi < g.qs.length - 1) { g.qi++; startQuestion(); return; }
+  if (g.exp) g.fmt = "megaquiz"; // v133 : retour au format du dimanche entre deux manches et à la fin
   if (g.round < (g.tuto ? 0 : 2)) { g.round++; g.phase = "diff"; renderGame(); return; }
   g.phase = "end"; finishTry(); renderGame();
 }
