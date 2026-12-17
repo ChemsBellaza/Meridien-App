@@ -484,7 +484,7 @@ NEIGHBORS[1].push(
   { id: "COL", n: ["VEN", "BRA", "PER", "ECU", "PAN"], f: "La Colombie est le seul pays d'Amérique du Sud ouvert à la fois sur l'Atlantique et sur le Pacifique." },
   { id: "PER", n: ["ECU", "COL", "BRA", "BOL", "CHL"], f: "Le Pérou partage le lac Titicaca avec la Bolivie." },
   { id: "ZAF", n: ["NAM", "BWA", "ZWE", "MOZ", "SWZ", "LSO"], f: "Le Lesotho est entièrement enclavé dans l'Afrique du Sud." },
-  { id: "KAZ", n: ["RUS", "CHN", "KGZ", "UZB", "TKM"], f: "Le Kazakhstan est le plus grand pays sans accès à la mer du monde." },
+  { id: "KAZ", n: ["RUS", "CHN", "KGZ", "UZB", "TKM"], f: "Le Kazakhstan est le plus grand pays sans accès à l'océan du monde : sa seule mer, la Caspienne, est fermée." },
   { id: "BOL", n: ["BRA", "PRY", "ARG", "CHL", "PER"], f: "La Bolivie n'a plus d'accès à la mer depuis sa défaite face au Chili, au XIXe siècle." }
 );
 NEIGHBORS[2].push(

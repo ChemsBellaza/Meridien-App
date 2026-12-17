@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v134", date: "17 déc.", title: "Kazakhstan et mer Caspienne", text: "Une joueuse nous a signalé une erreur : le Kazakhstan borde bien la mer Caspienne. La question dit maintenant « aucun accès à l'océan », ce qui est exact, et l'explication précise que la Caspienne est une mer fermée. Même correction pour l'Azerbaïdjan et le Turkménistan." },
   { id: "v133", date: "17 déc.", title: "Le dimanche : trois mini-jeux", text: "Dès le 20 décembre, le dimanche devient La Grande Expédition : trois mini-jeux différents au lieu d'un quiz, et ce ne sont pas les mêmes d'un dimanche à l'autre. Toujours un seul essai, boussoles ×2." },
   { id: "v132", date: "17 déc.", title: "Le dimanche change de visage", text: "Le jeu du dimanche prend un décor doré, un bandeau « La Grande Expédition » et une frise des trois étapes pendant la partie. Les règles ne changent pas : un seul essai, boussoles ×2." },
   { id: "v131", date: "17 déc.", title: "Score en attente envoyé plus vite", text: "Si le réseau coupe à la fin d'une partie, ton score part dès que la connexion revient, sans attendre que tu rouvres l'appli." },

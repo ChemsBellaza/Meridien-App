@@ -633,6 +633,7 @@ function rafaleItems(g, kind, d) {
     const t = r(), truth = r() < .5;
     if (t < .5) { const o = pick(COUNTRIES.filter(x => x.cap && x.id !== c.id && contGroup(x) === contGroup(c) && Math.abs(x.tier - c.tier) <= 1)); return { text: `${(truth ? c : o).cap} est la capitale ${deN(c)}.`, ans: truth ? 0 : 1, info: `La capitale ${deN(c)} est ${c.cap}.` }; }
     if (t < .8 && !TRANS.has(c.id)) { const k = truth ? c.cont : pick(["af", "eu", "as", "am", "oc"].filter(x => x !== c.cont)); return { text: `${LeN(c)} se trouve en ${CNAME[k]}.`, ans: truth ? 0 : 1, info: `${LeN(c)} est en ${CNAME[c.cont]}.` }; }
+    if (c.land && ["KAZ", "AZE", "TKM"].includes(c.id)) return { text: `${LeN(c)} n'a aucun accès à l'océan.`, ans: 0, info: "Exact : il borde la mer Caspienne, mais elle est fermée, sans lien avec l'océan." }; // v134 : la Caspienne est une mer fermée, pas un accès à la mer ouverte
     return { text: `${LeN(c)} n'a aucun accès à la mer.`, ans: c.land ? 0 : 1, info: c.land ? "Exact, ce pays est enclavé." : "Faux, ce pays a une façade maritime." };
   });
   if (kind === "pays") { const [lo, hi] = PM_BANDS[d]; return pool.map(a => {
