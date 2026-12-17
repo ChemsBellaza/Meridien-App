@@ -3,6 +3,7 @@
 > Mis à jour le 19 novembre 2026 (après la v43). Cocher (✅) ou déplacer dans « Fait » à chaque lot. Remplace progressivement `ROADMAP.md` (ancien plan par lots).
 
 ## 1. À faire par Chems (je ne peux pas le faire à sa place)
+- [ ] **Appliquer la migration `20261217000000_fenetre_envoi_2h.sql`** (SQL Editor > coller > Run), **après la cérémonie de la saison 3 (dimanche 20 décembre, 14 h 30 + 1 h)**, puis lancer le contrôle écrit en bas du fichier (doit rendre `true`) ; régénérer ensuite `supabase\apply_all.sql` avec `scripts\gen-apply-all.ps1` (v135).
 - [ ] **Redéployer la fonction Edge** (Supabase > Edge Functions > `dynamic-handler` > Code > coller `supabase/functions/push/index.ts` > Deploy) : pour que la notification d'un GIF le dise et ouvre le message exact.
 - [ ] **Tester la notification** sur un téléphone : Réglages > Notifications > Activer ; vérifier une ligne dans `push_subs` ; envoyer un message depuis un autre compte.
 - [ ] **Confirmer l'envoi d'e-mails** : service SMTP Brevo configuré et test de « J'ai déjà un compte » jusqu'au code à 6 chiffres.
