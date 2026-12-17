@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v142", date: "17 déc.", title: "Le Fleuve, nouveau mini-jeu du dimanche", text: "On te donne le pays où naît un fleuve. Tu touches, dans l’ordre, les pays qu’il traverse : le bateau avance à chaque bon pays, et le nombre d’erreurs permises est limité. Dès le 17 janvier." },
   { id: "v141", date: "17 déc.", title: "La Dérive, nouveau mini-jeu du dimanche", text: "Un pays a quitté sa place : sa silhouette dérive en mer. Tu la fais glisser jusqu’à sa vraie place sur une carte du continent, plus tu es près, plus tu gagnes. En Difficile, le nom n’est pas donné. Dès le 17 janvier." },
   { id: "v140", date: "17 déc.", title: "La Boussole folle, nouveau mini-jeu du dimanche", text: "Une ville de départ, une ville d’arrivée, pas de carte : tu fais tourner l’aiguille pour donner le cap, puis tu estimes la distance. Le cadran est décalé : il faut lire ses lettres, pas le haut de l’écran. Dès le 10 janvier." },
   { id: "v138b", date: "17 déc.", title: "La Frise vivante, nouveau mini-jeu du dimanche", text: "Cinq événements, une seule frise : le premier est posé avec sa date, tu places les quatre autres un par un, sans voir leur date. Chaque bon placement rapporte plus que le précédent, une erreur fait s’effondrer la frise. Elle rejoint les mini-jeux du dimanche, dès le 10 janvier." },

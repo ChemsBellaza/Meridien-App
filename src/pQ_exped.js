@@ -8,7 +8,7 @@
 const EXPED_FROM = "2026-12-20";
 const EXPED_SLOTS = [
   { slot: "Départ", pool: ["carte", "piste", "sprint", "paysmystere", "derive"] },
-  { slot: "Traversée", pool: ["itineraire", "distance", "convoi", "capitales", "boussole"] },
+  { slot: "Traversée", pool: ["itineraire", "distance", "convoi", "capitales", "boussole", "fleuve"] },
   { slot: "Sommet", pool: ["lecap", "frisev", "classement", "lamise"] }
 ];
 FORMATS.megaquiz.name = "La Grande Expédition";
