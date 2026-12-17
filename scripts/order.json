@@ -56,6 +56,7 @@
   "pN_itin.js",
   "pN_piste.js",
   "pN_convoi.js",
+  "pN_mise.js",
   "pN_coalition.js",
   "pW_rituals.js",
   "pZ_season.js",
