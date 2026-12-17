@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v137", date: "17 déc.", title: "Le Convoi, nouveau mini-jeu du dimanche", text: "Un convoi doit rejoindre un pays d'arrivée de frontière en frontière. Après ta première étape, une tempête ferme un pays qui était sur le chemin le plus court : il faut contourner. Le convoi laisse une piste sur la carte. Dès le 27 décembre." },
   { id: "v136", date: "17 déc.", title: "La Piste, nouveau mini-jeu du dimanche", text: "Un lieu mystère dont on ne donne pas le nom : trois indices arrivent un par un, la zone où il se cache se resserre, et tu poses ton repère quand tu veux. Plus tu le poses tôt, plus ça rapporte. Elle rejoint les mini-jeux du dimanche, dès le 27 décembre." },
   { id: "v134", date: "17 déc.", title: "Kazakhstan et mer Caspienne", text: "Une joueuse nous a signalé une erreur : le Kazakhstan borde bien la mer Caspienne. La question dit maintenant « aucun accès à l'océan », ce qui est exact, et l'explication précise que la Caspienne est une mer fermée. Même correction pour l'Azerbaïdjan et le Turkménistan." },
   { id: "v133", date: "17 déc.", title: "Le dimanche : trois mini-jeux", text: "Dès le 20 décembre, le dimanche devient La Grande Expédition : trois mini-jeux différents au lieu d'un quiz, et ce ne sont pas les mêmes d'un dimanche à l'autre. Toujours un seul essai, boussoles ×2." },

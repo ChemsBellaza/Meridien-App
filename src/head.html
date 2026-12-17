@@ -1358,6 +1358,14 @@ html.hasvv.kbopen .app.hastabs .composer,html.hasvv.typing .app.hastabs .compose
 .pclues li b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--purple);color:#fff;font-size:13px}
 .pclues+.mapwrap+.btnline .smallbtn{min-height:44px;padding:0 16px}
 .pclues li.new{animation:screenIn .3s ease-out backwards;box-shadow:0 0 0 2px #FFC24A,0 2px 0 var(--lip)}
+
+/* v137 : Le Convoi (tempête, piste animée) */
+.cty.itclosed{fill:#C0392B;fill-opacity:.7}
+.convbanner{margin:2px 0;padding:10px 14px;border-radius:14px;background:#FFD9D2;color:#5A1A10;font-size:15px;line-height:1.35;text-align:center;animation:screenIn .3s ease-out backwards}
+.convline{animation:convflow 1s linear infinite}
+@keyframes convflow{to{stroke-dashoffset:-15}}
+.convmark{animation:convpulse 1.2s ease-in-out infinite}
+@keyframes convpulse{50%{opacity:.55}}
 </style>
 </head>
 <body>
