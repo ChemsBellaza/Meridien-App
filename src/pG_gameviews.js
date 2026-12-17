@@ -28,6 +28,15 @@ function roundTag() {
   return `<div class="roundtag">${mancheChip({ ...m, label: g.mlabel[g.round] || m.label })}${diffChip(d)}${count}</div>${jokerBtn() ? `<div class="jokerline">${jokerBtn()}</div>` : ""}`;
 }
 
+/* v132 : le dimanche se reconnaît au premier coup d'œil (bandeau doré, halo, frise des trois étapes). Aucune règle de points touchée : ×2 et un seul essai existaient déjà. */
+function sunBanner() {
+  return `<div class="sunbanner" role="note"><span class="sunico" aria-hidden="true">☀</span><span class="suntx"><b>La Grande Expédition du dimanche</b><small>Un seul essai · boussoles ×2 · le jour qui compte le plus de la semaine</small></span></div>`;
+}
+function sunRoute(round) {
+  const names = ["Départ", "Traversée", "Sommet"];
+  return `<ol class="sunroute" aria-label="Étape ${round + 1} sur 3">${names.map((n, i) => `<li class="${i < round ? "done" : i === round ? "now" : ""}"${i === round ? ' aria-current="step"' : ""}><i aria-hidden="true">${i < round ? "✓" : i + 1}</i><span>${n}</span></li>`).join("")}</ol>`;
+}
+
 let GSEQ = 0; // v127 : identifiant de partie, pour le fondu d'entrée
 function renderGame() {
   const g = game;
@@ -36,13 +45,14 @@ function renderGame() {
   const gk = (g.gid || (g.gid = ++GSEQ)) + "|" + g.phase + "|" + g.round + "|" + g.qi, enter = gk !== g.ek && g.phase !== "reveal";
   g.ek = gk; ui.enterKey = null; // au retour à l'accueil, l'écran apparaît lui aussi en fondu
   let body = "";
-  const F = FORMATS[g.fmt];
+  const F = FORMATS[g.fmt], sun = g.fmt === "megaquiz" && !g.tuto; // v132 : habillage du dimanche
   if (g.phase === "intro" && g.tuto) {
     body = tutoIntro(g);
   } else if (g.phase === "intro") {
     const pet = store.profile.pet, Sp = SPECIES[pet.species];
     body = `
       <div class="rowtop"><button class="roundbtn" data-g="quit" aria-label="Quitter">${I.close}</button>${g.practice ? `<span class="flag">Entraînement · non compté</span>` : g.catchup ? `<span class="kicker">Rattrapage · ${shortDate(g.k)} · 1 seul essai</span>` : `<span class="kicker">Jeu du jour n°${issueNo(g.k)} · essai ${g.tryIdx + 1}/${triesOf(g.k)}</span>`}<span></span></div>
+      ${sun ? sunBanner() : ""}
       <div class="hcard static">${art(g.fmt, g.k)}${labels("3 manches", F.name)}</div>
       <p class="qsub">${fr(F.sub)}</p>
       <div class="rounds center">${g.manches.map((m, i) => roundChip(m, i)).join("")}</div>
@@ -55,7 +65,7 @@ function renderGame() {
       <button class="btn" data-g="start" style="margin-top:auto">C'est parti</button>`;
   } else if (g.phase === "diff") {
     const m = g.manches[g.round];
-    body = `${gameTop()}
+    body = `${gameTop()}${sun ? sunRoute(g.round) : ""}
       <div class="theme-banner" style="--c:${bgOn(m.color)};--onc:${inkOn(m.color)}"><div><div class="kicker">Manche ${g.round + 1} sur 3</div><h2 class="display">${esc(m.label)}</h2></div><span class="bico">${mIcon(m, 58)}</span></div>
       ${tutoCoach(g)}
       <p class="qsub">Choisis ta difficulté pour cette manche.</p>
@@ -67,7 +77,7 @@ function renderGame() {
   }
   $app.className = "";
   if (g.phase === "end" && !g.evoShown && g.newUnlocks && g.newUnlocks.some(u => ["stage", "species", "shiny"].includes(u.cat))) { g.evoShown = true; openUnlockFx(g); } // évolution, nouveau familier, nouvelles couleurs : animation(s), une seule fois
-  setAppHTML(`<div class="game"><div class="gwrap${enter ? " enter" : ""}">${body}</div></div>${ui.confirm ? vConfirm() : ""}${ui.evo ? vEvo() : ""}${ui.toast && ui.toast !== "copied" ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : ""}`);
+  setAppHTML(`<div class="game"><div class="gwrap${enter ? " enter" : ""}${sun ? " sunday" : ""}">${body}</div></div>${ui.confirm ? vConfirm() : ""}${ui.evo ? vEvo() : ""}${ui.toast && ui.toast !== "copied" ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : ""}`);
   afterGameRender();
   syncBack();
   if (g.phase === "end") announce(`Partie terminée : ${fmtNum(g.score)} points.`);
