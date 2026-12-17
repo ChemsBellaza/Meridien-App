@@ -88,6 +88,7 @@ const chronoLabel = fmt => CHRONO[fmt] ? (CHRONO[fmt] >= 60 ? `${Math.floor(CHRO
 function chronoTimeout(g) { // temps écoulé : on valide ce qui est en cours, ou 0 point
   const q = g.qs[g.qi], st = g.st || {}, eng = FORMATS[g.fmt].eng, out = { ans: "Temps écoulé." };
   if (eng === "carte") { if (g.pin) answerCarte(); else award(0, { ...out, fact: q[5] }); }
+  else if (eng === "piste") { if (g.pin) answerPiste(); else award(0, { ...out, fact: q[5], learn: [{ t: q[0], f: q[5] }] }); }
   else if (eng === "frise") E().act(g, "validate");
   else if (eng === "plusmoins") { if (!st.lock) award(st.streak * 30, { ans: `Temps écoulé. Série de ${st.streak}.`, fact: PM_TXT[q.stat].f }); }
   else if (eng === "order") { if (st.order && st.order.length === q.items.length) E().act(g, "ordok"); else award(0, out); }

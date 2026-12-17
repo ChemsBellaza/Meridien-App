@@ -7,7 +7,7 @@
    Sécurité : si quoi que ce soit échoue à la préparation, la partie reste un méga-quiz classique. */
 const EXPED_FROM = "2026-12-20";
 const EXPED_SLOTS = [
-  { slot: "Départ", pool: ["carte", "sprint", "paysmystere"] },
+  { slot: "Départ", pool: ["carte", "piste", "sprint", "paysmystere"] },
   { slot: "Traversée", pool: ["itineraire", "distance", "capitales"] },
   { slot: "Sommet", pool: ["lecap", "frise", "classement"] }
 ];

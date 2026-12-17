@@ -1351,6 +1351,13 @@ html.hasvv.kbopen .app.hastabs .composer,html.hasvv.typing .app.hastabs .compose
 .sunroute li.done i{background:#FFC24A;border-color:#FFC24A;color:#2A2333}
 .sunroute li.now i{background:#FF9A3D;border-color:#FF9A3D;color:#2A2333;box-shadow:0 0 0 5px rgba(255,154,61,.28)}
 .sunroute li.now,.sunroute li.done{color:var(--ink)}
+
+/* v136 : La Piste (indices qui arrivent un par un) */
+.pclues{list-style:none;margin:6px 0 4px;padding:0;display:flex;flex-direction:column;gap:6px}
+.pclues li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:14px;background:var(--card);box-shadow:0 2px 0 var(--lip);font-size:15px;line-height:1.35}
+.pclues li b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--purple);color:#fff;font-size:13px}
+.pclues+.mapwrap+.btnline .smallbtn{min-height:44px;padding:0 16px}
+.pclues li.new{animation:screenIn .3s ease-out backwards;box-shadow:0 0 0 2px #FFC24A,0 2px 0 var(--lip)}
 </style>
 </head>
 <body>
