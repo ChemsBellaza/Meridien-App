@@ -30,7 +30,7 @@ function expSetup(g) {
     if (fmts.length !== 3 || fmts.some(f => !FORMATS[f])) return;
     const manches = fmts.map((f, i) => {
       const m = manchesOf(g.seed + "|x" + i, f)[0], F = FORMATS[f];
-      return { ...m, label: F.name + (m.type === "slot" ? "" : " · " + m.label), color: F.color, act: f, slot: EXPED_SLOTS[i].slot };
+      return { ...m, label: F.name, color: F.color, act: f, slot: EXPED_SLOTS[i].slot };
     });
     g.manches = manches; g.exp = { fmts, scale: fmts.map(f => 400 / FORMATS[f].max) };
   } catch (e) { g.exp = null; }
