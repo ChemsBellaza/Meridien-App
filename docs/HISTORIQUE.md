@@ -66,6 +66,9 @@ PWA (manifeste, service worker « réseau d'abord », icônes), polices embarqu�
 - **v44** : section « Quoi de neuf ? » (nouveautés + bonnes pratiques) sur l'accueil et dans le groupe ; notification d'un GIF ou d'un autocollant en clair (corrigé dans le service worker, sans redéployer la fonction Edge).
 - **v42–v43** : **9 nouveaux familiers** (19 en tout), refontes du Panda (kung-fu) et du Lion (type Or), **histoire en 3 chapitres** par familier ; mythe commun « les Veilleurs du Méridien ».
 
+### Refonte des familiers (v143, 17 déc.)
+- **v143** : après un audit et une direction « réaliste » refusée, le propriétaire choisit l'esprit **« Mascotte First »** (kawaii, reconnaissable, mémorable, collectionnable, déclinable en objets ; les évolutions restent mignonnes) et la **piste A « L'Aventurier »** parmi quatre Renards. Les 23 autres espèces sont redessinées puis corrigées une à une (stades 3 plus majestueux, Pandoux kung-fu, Ouki inspiré du roi singe, Écaillon dragon divin, Mémivoire et son livre, familiers globalement plus masculins). Ni règle, ni progression, ni histoire modifiées.
+
 ## 3. Décisions du propriétaire (à ne pas remettre en cause sans lui demander)
 - **Un seul jeu par jour**, comme Playus : pas d'entraînement libre exposé dans l'interface ; l'historique se consulte en lecture seule.
 - **Pas de « duel entre amis »** pour l'instant ; multijoueur réel construit sur Supabase.

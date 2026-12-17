@@ -45,6 +45,7 @@
 - Nettoyer l'ancien `ROADMAP.md`, `AUDIT*.md` et `LOT3-MAQUETTE.md` (documents de travail anciens, à archiver).
 
 ## 5. Fait récemment (voir `HISTORIQUE.md` pour le reste)
+✅ v143 : nouveau dessin des 24 Veilleurs (kawaii premium, piste A). Reste à revoir : Colibri et Araignée au stade 1 ; Renard stade 3 (cils ou sourcils plus masculins ?) ; variantes chromatiques à affiner espèce par espèce ; Carapin proche d'une licence connue (tortue ninja), à surveiller.
 ✅ Notifications push · ✅ 41 jeux · ✅ jeu de la veille · ✅ fin de saison · ✅ 19 familiers avec histoire · ✅ GIF Giphy · ✅ révélation du jeu du jour · ✅ fin de partie plus claire · ✅ graphique épuré · ✅ page d'installation · ✅ rattrapage des 3 derniers jeux.
 
 - [ ] **v56 (Chems)** : 1) coller supabase/migrations/20261128000000_push_plays.sql dans le SQL Editor ; 2) redéployer la fonction Edge dynamic-handler avec supabase/functions/push/index.ts ; 3) Push origin ; 4) tester à deux comptes : un essai, un record, un dépassement.
