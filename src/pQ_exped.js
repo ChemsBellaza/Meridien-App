@@ -9,7 +9,7 @@ const EXPED_FROM = "2026-12-20";
 const EXPED_SLOTS = [
   { slot: "Départ", pool: ["carte", "piste", "sprint", "paysmystere"] },
   { slot: "Traversée", pool: ["itineraire", "distance", "convoi", "capitales"] },
-  { slot: "Sommet", pool: ["lecap", "frise", "classement", "lamise"] }
+  { slot: "Sommet", pool: ["lecap", "frisev", "classement", "lamise"] }
 ];
 FORMATS.megaquiz.name = "La Grande Expédition";
 FORMATS.megaquiz.sub = "Le rendez-vous du dimanche : trois mini-jeux différents chaque semaine, un seul essai, boussoles doublées.";

@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v138b", date: "17 déc.", title: "La Frise vivante, nouveau mini-jeu du dimanche", text: "Cinq événements, une seule frise : le premier est posé avec sa date, tu places les quatre autres un par un, sans voir leur date. Chaque bon placement rapporte plus que le précédent, une erreur fait s’effondrer la frise. Elle rejoint les mini-jeux du dimanche, dès le 10 janvier." },
   { id: "v138", date: "17 déc.", title: "La Mise, nouveau mini-jeu du dimanche", text: "Un nombre à deviner, mais tu paries : trois seuils plus ou moins proches de la vraie valeur, trois mises. Tu choisis, puis tu dis si la réponse est au-dessus ou au-dessous. Plus le seuil est proche, plus ça rapporte. Dès le 27 décembre." },
   { id: "v137", date: "17 déc.", title: "Le Convoi, nouveau mini-jeu du dimanche", text: "Un convoi doit rejoindre un pays d'arrivée de frontière en frontière. Après ta première étape, une tempête ferme un pays qui était sur le chemin le plus court : il faut contourner. Le convoi laisse une piste sur la carte. Dès le 27 décembre." },
   { id: "v136", date: "17 déc.", title: "La Piste, nouveau mini-jeu du dimanche", text: "Un lieu mystère dont on ne donne pas le nom : trois indices arrivent un par un, la zone où il se cache se resserre, et tu poses ton repère quand tu veux. Plus tu le poses tôt, plus ça rapporte. Elle rejoint les mini-jeux du dimanche, dès le 27 décembre." },

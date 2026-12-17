@@ -101,6 +101,7 @@ function chronoTimeout(g) { // temps écoulé : on valide ce qui est en cours, o
   else if (eng === "itin" || eng === "convoi") E().act(g, "itfail"); // le chemin déjà parcouru rapporte sa part
   else if (eng === "distance") E().act(g, "kmok");
   else if (eng === "mise") award(0, { ...out, ans: `Temps écoulé. Réponse : ${capVal(q.v, q.unit)}.`, fact: q.fact, learn: [{ t: q.q, f: capVal(q.v, q.unit) }] });
+  else if (eng === "frisev") fvEnd(g, "time");
   else if (eng === "cap") { if (st.touched) E().act(g, "capok"); else award(0, { ans: `Temps écoulé. Réponse : ${capVal(q.v, q.unit)}.`, fact: q.fact, learn: [{ t: q.q, f: capVal(q.v, q.unit) }] }); }
   else award(0, out);
 }
