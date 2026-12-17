@@ -465,18 +465,22 @@ PAL.tigre.cloak = "#2B2154"; PAL.tigre.cloakS = "#1A1336";
       + ftail(72, 100, 24, 54, 5.5, { main: C.main, curl: -6, end: (x, y) => flame(x, y - 3, 6, C.wispL, C.wisp) }); };
   SP.tigre.eyes = ["big", ["wink", "bold"], ["bold", "bold"]]; }
 
-/* Carapin : retour du bandeau et des sabres */
-Object.assign(PAL.tortueninja, { band: "#E5393B", bandS: "#B12428", belt: "#7B5B35", wrap: "#F3E3C0" });
+/* Carapin (v144) : ninja de l'ombre, plus du tout de bandeau sur les yeux ni de deux sabres.
+   Signature : capuche indigo nouée, demi-masque sur le museau, carapace, shurikens d'or. */
+Object.assign(PAL.tortueninja, { belt: "#7B5B35", scarf: "#E8A33A", scarfS: "#B8741A", steel: "#DCE3EE", steelS: "#9AA6BA" });
+const shuri = (x, y, k, rot = 0) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${rot}) scale(${k})">${pth("M0 -6L1.6 -1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6 -1.6Z", C.gold, true, 1.3 / k)}${SIL ? "" : circ(0, 0, 1.2, C.hoodS, false)}</g>`;
 { SP.tortueninja.back = (st, r) => { let s = "";
-    if (st >= 1) s += sword(36, 102, 92, 30) + sword(84, 102, 28, 30) + handle(92, 30, 38) + handle(28, 30, -38);
+    if (st >= 1) s += `<g transform="rotate(${st === 2 ? 28 : 32} 60 80)">` + pth("M57.5 40H62.5V96L60 99L57.5 96Z", C.steel, true, 1.8) + (SIL ? "" : lin("M60 43V94", 1, C.steelS)) + pth("M53 36H67V40H53Z", C.gold, true, 1.6) + pth("M57 23H63V36H57Z", C.hoodS, true, 1.6) + circ(60, 22, 2.4, C.gold, true) + "</g>";
     s += sell(60, r.by - 3, r.brx + 7 + st, r.bry + 6 + st, C.shell, C.shellS) + (SIL ? "" : [-.4, 0, .4].map(a => ell(60 + a * (r.brx + 7), r.by - 6, 4, 3.4, C.shellL, 0, false)).join(""));
+    if (st === 2) s += pth(`M${pt(70, r.hy + r.ry - 2)}Q${pt(92, r.hy + r.ry + 4)} ${pt(104, r.hy + r.ry + 18)}L${pt(98, r.hy + r.ry + 21)}Q${pt(88, r.hy + r.ry + 10)} ${pt(72, r.hy + r.ry + 6)}Z`, C.scarf) + pth(`M${pt(70, r.hy + r.ry + 2)}Q${pt(86, r.hy + r.ry + 14)} ${pt(90, r.hy + r.ry + 30)}L${pt(84, r.hy + r.ry + 31)}Q${pt(82, r.hy + r.ry + 18)} ${pt(70, r.hy + r.ry + 7)}Z`, C.scarfS);
     return s; };
-  SP.tortueninja.face = (st, r) => { const y = r.hy + r.ey; return pth(`M${pt(60 - r.rx - .5, y - 5.5)}Q60 ${f(y - 9)} ${pt(60 + r.rx + .5, y - 5.5)}L${pt(60 + r.rx + .5, y + 4)}Q60 ${f(y + .5)} ${pt(60 - r.rx - .5, y + 4)}Z`, C.band)
-    + pth(`M${pt(60 + r.rx - 1, y - 2)}Q${pt(60 + r.rx + 9, y - 7)} ${pt(60 + r.rx + 14, y - 2)}L${pt(60 + r.rx + 11, y + 2)}Q${pt(60 + r.rx + 6, y - 1)} ${pt(60 + r.rx, y + 2)}Z`, C.bandS)
-    + pth(`M${pt(60 + r.rx - 1, y)}Q${pt(60 + r.rx + 8, y + 4)} ${pt(60 + r.rx + 11, y + 11)}L${pt(60 + r.rx + 7, y + 12)}Q${pt(60 + r.rx + 5, y + 6)} ${pt(60 + r.rx - 1, y + 3)}Z`, C.band)
-    + (SIL ? "" : [-1, 1].map(sd => ell(60 + sd * r.ex, y, r.er * 1.15, r.er * 1.25, "#fff", 0, false)).join("")); };
-  SP.tortueninja.front = (st, r) => st >= 1 ? pth(`M${pt(43, r.by + 2)}Q60 ${f(r.by + 6)} ${pt(77, r.by + 2)}L${pt(77, r.by + 7)}Q60 ${f(r.by + 11)} ${pt(43, r.by + 7)}Z`, C.belt) + `<rect x="56.5" y="${f(r.by + 3)}" width="7" height="6" rx="1.4" fill="${col("#FFC93C")}" ${OL(1.6)}/>` + (st === 2 ? [-1, 1].map(sd => lin(`M${pt(60 + sd * 8, 96)}l${sd * -3} 5M${pt(60 + sd * 5, 95)}l${sd * -3} 5`, 1.4, SIL ? "#1F1A2B" : C.wrap)).join("") : "") : "";
-  SP.tortueninja.eyes = ["big", ["wink", "bold"], ["bold", "bold"]]; SP.tortueninja.mouth = ["smile", "wo", "w"]; }
+  SP.tortueninja.face = (st, r) => { const t = r.hy - r.ry; let s = pth(`M${pt(60 - r.rx - 1.5, r.hy + 1)}C${pt(60 - r.rx - 3, t - 7)} ${pt(60 + r.rx + 3, t - 7)} ${pt(60 + r.rx + 1.5, r.hy + 1)}Q${pt(60 + r.rx * .6, r.hy - 9)} 60 ${f(r.hy - 9.5)}Q${pt(60 - r.rx * .6, r.hy - 9)} ${pt(60 - r.rx - 1.5, r.hy + 1)}Z`, C.hood);
+    s += pth(`M${pt(60 + r.rx - 1, r.hy - 6)}Q${pt(60 + r.rx + 7, r.hy - 9)} ${pt(60 + r.rx + 11, r.hy - 4)}L${pt(60 + r.rx + 8, r.hy - 1)}Q${pt(60 + r.rx + 5, r.hy - 4)} ${pt(60 + r.rx, r.hy - 2)}Z`, C.hoodS) + circ(60 + r.rx + .5, r.hy - 4.5, 2.6, C.hood);
+    if (st >= 1) s += pth(`M${pt(60 - r.rx * .97, r.hy + 7)}Q60 ${f(r.hy + 3.5)} ${pt(60 + r.rx * .97, r.hy + 7)}C${pt(60 + r.rx * .8, r.hy + r.ry + 2)} ${pt(60 - r.rx * .8, r.hy + r.ry + 2)} ${pt(60 - r.rx * .97, r.hy + 7)}Z`, C.hood) + (SIL ? "" : lin(`M${pt(60 - r.rx * .5, r.hy + 12)}Q60 ${f(r.hy + 14)} ${pt(60 + r.rx * .5, r.hy + 12)}`, 1.2, C.hoodS));
+    if (st === 2) s += shuri(60, t + 3, .75, 15);
+    return s; };
+  SP.tortueninja.front = (st, r) => st >= 1 ? pth(`M${pt(43, r.by + 2)}Q60 ${f(r.by + 6)} ${pt(77, r.by + 2)}L${pt(77, r.by + 7)}Q60 ${f(r.by + 11)} ${pt(43, r.by + 7)}Z`, C.belt) + shuri(49, r.by + 5.5, .55, 10) + shuri(71, r.by + 5.5, .55, -10) + (st === 2 && !SIL ? [[22, 52, 20], [98, 46, -25], [16, 84, 40]].map(([x, y, a]) => shuri(x, y, .7, a)).join("") : "") : "";
+  SP.tortueninja.eyes = ["big", ["wink", "bold"], ["bold", "bold"]]; SP.tortueninja.mouth = ["smile", "none", "none"]; }
 
 /* Ouki : inspiré du roi singe, bâton, nuage, cercle d'or */
 Object.assign(PAL.singe, { staff: "#C8372D", staffS: "#8F2219", plume: "#E8401C", armor: "#FFC93C", armorS: "#D9961A" });
@@ -540,6 +544,26 @@ SP.ours.eyes = ["big", "bold", ["bold", "bold"]]; SP.tortue.eyes = ["big", ["bol
 const FEM = ["faon", "araignee", "luciole", "colibri"];
 for (const k in SP) if (!FEM.includes(k)) SP[k].eyes = SP[k].eyes.map((e, i) => i === 0 ? e : Array.isArray(e) ? e.map(x => x === "lash" || x === "open" ? "bold" : x) : (e === "lash" || e === "open" ? "bold" : e));
 
+/* Colibri et Araignée, stade 1 (v144) */
+{ const cb = SP.colibri.body, cf = SP.colibri.face, ct = SP.colibri.top;
+  SP.colibri.body = (st, r) => st ? cb(st, r) : ""; // ailes du bébé : dans back, levées (vol stationnaire)
+  const cbk = SP.colibri.back;
+  SP.colibri.back = (st, r, id) => st ? cbk(st, r, id) : wing(46, 92, -1, 26, 11, C.wing, C.wingS, 40) + wing(74, 92, 1, 26, 11, C.wing, C.wingS, -40) + (SIL ? "" : lin("M12 78q-4 6 0 12M18 70q-4 6 0 12M108 78q4 6 0 12M102 70q4 6 0 12", 1.6, "#fff"));
+  SP.colibri.face = (st, r) => st ? cf(st, r) : "";
+  SP.colibri.front = (st, r) => st ? "" : pth(`M${pt(53, r.by - 9)}Q60 ${f(r.by - 4)} ${pt(67, r.by - 9)}Q${pt(64, r.by - 2)} 60 ${f(r.by)}Q${pt(56, r.by - 2)} ${pt(53, r.by - 9)}Z`, C.gorget, true, 1.6)
+    + lin("M88 106Q87 98 84 93", 1.8, SIL ? "#1F1A2B" : C.leafS || "#3C9131") + flower(84, 90, 3.6, C.bloom, C.bloomC);
+  SP.colibri.top = (st, r) => { if (st) return ct(st, r); const t = r.hy - r.ry, y = r.hy + r.ny - 1;
+    return pth(`M${pt(57, t + 3)}C${pt(54, t - 6)} ${pt(60, t - 9)} ${pt(66, t - 8)}C${pt(62, t - 4)} ${pt(62, t)} ${pt(63, t + 3)}Z`, C.crest) + pth(`M${pt(55, t + 3)}C${pt(50, t - 3)} ${pt(52, t - 7)} ${pt(55, t - 8)}C${pt(55, t - 3)} ${pt(57, t)} ${pt(58, t + 3)}Z`, C.crestS)
+      + pth(`M${pt(57.3, y - 2)}Q${pt(60, y - 3.5)} ${pt(62.7, y - 2)}L${pt(60.4, y + 13)}L${pt(59.6, y + 13)}Z`, C.beak, true, 1.4); };
+  SP.colibri.eyes[0] = "big"; SP.colibri.mouth[0] = "none"; }
+{ const ab = SP.araignee.back, ao = SP.araignee.over;
+  SP.araignee.back = (st, r, id) => { if (st) return ab(st, r, id);
+    let s = lin(`M60 -2V${f(r.hy - r.ry)}`, 1.4, SIL ? "#1F1A2B" : C.threadS);
+    s += [-1, 1].map(sd => [0, 1, 2, 3].map(i => { const x0 = 60 + sd * (r.brx - 4), y0 = r.by - 7 + i * 3.2, kx = 60 + sd * (r.brx + 6 + i * 5), ky = r.by - 24 + i * 6.5, fx = 60 + sd * (r.brx + 10 + i * 7);
+      const d = `M${pt(x0, y0)}Q${pt(kx - sd * 4, ky - 3)} ${pt(kx, ky)}Q${pt(kx + sd * 4, ky + 2)} ${pt(fx, 105)}`; return lin(d, 5) + lin(d, 2.4, SIL ? "#1F1A2B" : C.leg) + (SIL ? "" : circ(fx, 105, 1.6, C.leg)); }).join("")).join("");
+    return s; };
+  SP.araignee.over = (st, r) => st ? ao(st, r) : SIL ? "" : circ(78, 98, 4.5, C.yarn) + lin("M75 96q3 3 6 0M74.5 99.5q3.5 3 7 0", 1, C.yarnS);
+  SP.araignee.eyes[0] = "big"; }
 const FOX = { main: "#F7893A", shade: "#DB6A1F", belly: "#FFEBC9", bellyS: "#F5D3A6", dark: "#5B2717", fl1: "#FFD43B", fl2: "#FF8A2A", fl3: "#E8401C", cheek: "#FF9F7A", iris: "#FFB23E", scarf: "#3FA7A0", scarfS: "#2C7F7A", pur: "#6B5BE2", purS: "#4C3EBE", gold: "#FFC24A", goldS: "#D9962B", wood: "#8A5A3C", paper: "#FFF1DE" };
 const FOX_SH = { main: "#F3F1EC", shade: "#CFCAC0", belly: "#FFFFFF", bellyS: "#E4E1DA", dark: "#4A4F6B", fl1: "#BFF2FF", fl2: "#4FB2FF", fl3: "#2C6BE0", cheek: "#A9D8FF", scarf: "#7C5BD6", scarfS: "#5A3EB0", pur: "#2F3A66", purS: "#1E2648", gold: "#E8EEF8", goldS: "#AEB8CC", wood: "#6E7790", paper: "#F2F8FF" };
 function s1(id) { // Braisille : bébé assis, tête énorme, queue-braise enroulée
@@ -585,11 +609,33 @@ function s3(id) { // Pyrénard : trois queues en éventail, collerette en flamme
     + ear([38, 38], [31, 8], [52, 27], { tip: C.dark, inner: C.fl1, burn: 3.2 }) + ear([82, 38], [89, 8], [68, 27], { tip: C.dark, inner: C.fl1, burn: 3.2 })
     + head(id + "h", hy, 24.5, 21.5)
     + flame(52.5, 26.5, 3.4, C.fl1, C.fl2) + flame(67.5, 26.5, 3.4, C.fl1, C.fl2) + flame(60, 24.5, 6, C.fl1, C.fl3)
-    + eye(48.5, hy + 3, 6.2, "lash", -1) + eye(71.5, hy + 3, 6.2, "lash", 1)
+    + eyeK(48.5, hy + 3, 6.2, "bold", -1) + eyeK(71.5, hy + 3, 6.2, "bold", 1)
     + cheeks(hy, 19, 11, "flame") + nose(60, hy + 9, .95) + fang(60, hy + 13, .95);
 }
 
 
+/* Couleurs chromatiques (v144) : une palette complète et harmonieuse par espèce.
+   La teinte cible vient de SHINY (le choix d'origine du jeu, pour que les joueurs reconnaissent leur familier) :
+   toutes les couleurs du nouveau dessin tournent de la même façon autour du cercle des teintes,
+   sauf les couleurs neutres (blancs, gris) et les joues ; SHINY_K fixe à la main ce qui doit l'être. */
+const hx = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255);
+function toHsl(c) { const [r, g, b] = hx(c), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  if (!d) return [0, 0, l]; const s = d / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [(h * 60 + 360) % 360, s, l]; }
+function toHex(h, s, l) { const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return "#" + [r, g, b].map(v => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join("").toUpperCase(); }
+const KEEP = ["cheek", "pink", "pinkS", "earIn", "inner"];
+function shinyPal(base, sh, fix = {}) {
+  const tgt = toHsl(sh.main || base.main), src = toHsl(base.main), dh = tgt[0] - src[0], ds = tgt[1] - src[1], dl = tgt[2] - src[2];
+  const out = {};
+  for (const k in base) { const c = base[k]; if (typeof c !== "string" || c[0] !== "#" || c.length !== 7 || KEEP.includes(k)) { out[k] = c; continue; }
+    const [h, s, l] = toHsl(c); out[k] = s < .16 ? c : toHex((h + dh + 360) % 360, Math.max(0, Math.min(1, s + ds * .6)), Math.max(.04, Math.min(.97, l + dl * (k === "main" ? 1 : .6)))); }
+  for (const k of ["main", "shade", "belly"]) if (sh[k]) out[k] = sh[k];
+  return Object.assign(out, fix); }
+const SHINY_K = {
+  panda: { vest: "#5E7FD9", red: "#7C5BD6", redS: "#5A3EB0" },
+  tortueninja: { hood: "#7A2E3A", hoodS: "#561E28", scarf: "#6FD3E0", scarfS: "#3BA6B8" }
+};
 let uid = 0;
 // dessine le familier ; rend { svg, hr, hy } (hr, hy : cadrage de la tête pour les avatars ronds)
 function draw(key, st, o = {}) {
@@ -597,7 +643,7 @@ function draw(key, st, o = {}) {
   SIL = !!o.sil; INK = SIL ? "#1F1A2B" : "#2B2240"; MOOD = SIL ? null : o.mood || null;
   let body, hy, hr;
   if (key === "renard") { C = { ...(o.shiny ? FOX_SH : FOX) }; body = [s1, s2, s3][st](id); hy = [60, 51, 45][st]; hr = [27, 25, 24.5][st] * .92; }
-  else { const D = SP[key], base = D.pal; D.pal = o.shiny ? { ...base, ...o.shiny } : base; try { body = build(D, st, id); } finally { D.pal = base; }
+  else { const D = SP[key], base = D.pal; D.pal = o.shiny ? shinyPal(base, o.shiny, SHINY_K[key]) : base; try { body = build(D, st, id); } finally { D.pal = base; }
     const r = D.rig ? { ...R[st], ...D.rig[st] } : R[st]; hy = r.hy; hr = r.rx * .92; }
   if (st === 2) { if (key === "renard") body = `<g transform="translate(60 108) scale(.94) translate(-60 -108)">${body}</g>`; hy = 108 - (108 - hy) * .94; hr *= .94; }
   SIL = false; INK = "#2B2240"; MOOD = null;
