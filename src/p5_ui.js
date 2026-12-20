@@ -259,7 +259,7 @@ function vSeasonBody() {
 }
 
 function vPet() {
-  const pet = store.profile.pet, S = SPECIES[pet.species], prog = progress(), pp = petProg(pet.species), cat = ["species", "shiny", "bg"].includes(ui.petTab) ? ui.petTab : "species";
+  const pet = store.profile.pet, S = SPECIES[pet.species], prog = progress(), pp = petProg(pet.species), cat = ["species", "shiny", "bg", "acc"].includes(ui.petTab) ? ui.petTab : "species";
   const me = meP(), st = stageOf(pet), T = TYPES[S.type];
   const evo = [1, 2, 3].map(n => {
     const it = ITEMS.stage.list[n - 1], open = isUnlocked(it, pp), on = st === n, p2 = { ...pet, stage: String(n) };
@@ -276,17 +276,17 @@ function vPet() {
     <div class="traits">${S.traits.map(t => `<span>${t}</span>`).join("")}</div>
   </div>
   <div class="kicker pers">Personnaliser ton familier</div>
-  <div class="chips" role="group" aria-label="Catégorie">${["species", "shiny", "bg"].map(c => `<button data-act="pettab" data-v="${c}" aria-pressed="${cat === c}">${ITEMS[c].label}</button>`).join("")}</div>
+  <div class="chips" role="group" aria-label="Catégorie">${["species", "shiny", "bg", "acc"].map(c => `<button data-act="pettab" data-v="${c}" aria-pressed="${cat === c}">${ITEMS[c].label}</button>`).join("")}</div>
   ${(() => {
     const all = cat === "species" ? SPECIES_ORDER().map(id => ITEMS.species.list.find(i => i.id === id)) : ITEMS[cat].list;
     const card = it => {
-      const open = isOpen(cat, it, cat === "species" ? prog : pp), on = cat === "species" ? pet.species === it.id : pet[cat] === it.id, sil = cat === "species" && !open;
+      const acct = cat === "species" || cat === "acc", open = isOpen(cat, it, acct ? prog : pp), on = cat === "species" ? pet.species === it.id : cat === "acc" ? (pet.acc || "none") === it.id : pet[cat] === it.id, sil = cat === "species" && !open;
       const shown = cat === "species" ? petStateOf(it.id) : { ...pet, [cat]: it.id }; // chaque familier s'affiche avec SON évolution et SES couleurs
       const lbl = cat === "species" ? SPECIES[it.id].names[stageOf(shown) - 1] : it.label;
       return `<${open ? "button" : "div"} class="item ${open ? "" : "locked"}" ${open ? `data-act="equip" data-v="${cat}|${it.id}" aria-pressed="${on}"` : ""}>
-      ${petAv(shown, "", lbl, { sil })}<span class="lbl">${esc(sil ? "???" : lbl)}</span>${cat === "species" && !sil ? `<span class="req">${esc(TYPES[SPECIES[it.id].type].label)}</span>` : ""}${open ? (on ? `<span class="req on">Choisi</span>` : "") : `<span class="req">${reqText(it.need)}</span><span class="lock">${I.lock}</span>`}</${open ? "button" : "div"}>`;
+      ${petAv(shown, "", lbl, { sil })}<span class="lbl">${esc(sil ? "???" : lbl)}</span>${it.rar ? `<span class="rar ${it.rar}">${RAR_LABEL[it.rar]}</span>` : ""}${cat === "species" && !sil ? `<span class="req">${esc(TYPES[SPECIES[it.id].type].label)}</span>` : ""}${open ? (on ? `<span class="req on">Choisi</span>` : "") : `<span class="req">${reqText(it.need)}</span><span class="lock">${I.lock}</span>`}</${open ? "button" : "div"}>`;
     };
-    const pr = cat === "species" ? prog : pp, opened = all.filter(it => isOpen(cat, it, pr)), locked = all.filter(it => !isOpen(cat, it, pr));
+    const pr = cat === "species" || cat === "acc" ? prog : pp, opened = all.filter(it => isOpen(cat, it, pr)), locked = all.filter(it => !isOpen(cat, it, pr));
     // les familiers et options à débloquer sont repliés : la fiche reste courte
     return `<div class="items">${opened.map(card).join("")}</div>${locked.length ? `<details class="fold"><summary>À débloquer (${locked.length})</summary><div class="foldbody"><div class="items">${locked.map(card).join("")}</div></div></details>` : ""}`;
   })()}
@@ -535,7 +535,7 @@ document.addEventListener("click", e => {
       const [c, id] = v.split("|"), P = store.profile;
       if (c === "species") { // chaque familier garde son évolution, ses couleurs et son fond
         const cur = P.pet, X = petXPOf(cur.species); Object.assign(X, { stage: cur.stage, shiny: cur.shiny, bg: cur.bg });
-        P.pet = { ...petStateOf(id), species: id };
+        P.pet = { ...petStateOf(id), species: id }; if (cur.acc) P.pet.acc = cur.acc; // le souvenir porté suit le joueur
         P.seen = [...new Set([...(P.seen || []), ...unlockedIds(progress())])]; // pas de faux « nouveau déblocage » au changement
       } else P.pet[c] = id;
       save(); if (srvOn()) srvPushPet(); render(); break;
