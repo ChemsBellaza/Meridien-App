@@ -228,7 +228,7 @@ function dayBody(d) {
   const f = fmtOf(d), res = dayResults(d), me = res.played.find(r => r.me);
   return `<div class="hcard static">${art(f, d)}${labels(`Jeu du jour n°${issueNo(d)} · ${longDate(d)}`, FORMATS[f].name)}</div>
       <div class="hsum"><span><small>Joueurs</small><b class="num">${res.N}</b></span><span><small>Classement</small><b class="num">${me ? "#" + me.pos : "–"}</b></span><span><small>Score</small><b class="num">${me ? fmtNum(me.best) : "–"}</b></span></div>
-      <div class="rounds center">${manchesOf(d, f).map((m, i) => roundChip(m, i)).join("")}</div>
+      <div class="rounds center">${manchesAffichees(d, f).map((m, i) => roundChip(m, i)).join("")}</div>
       ${vRanking(d)}
       <p class="note center">Ce jeu ne se rejoue pas : un nouveau jeu t'attend chaque jour.</p>`;
 }
@@ -473,10 +473,12 @@ document.addEventListener("click", e => {
     case "revskip": if (ui.reveal && !ui.reveal.skip) { ui.reveal.skip = true; render(); } break;
     case "revgo": ui.reveal = null; ui.sheet = false; render(); break;
     case "cernext": if (ui.cer && ui.cer.step < (ui.cer.n || CER_STEPS.length) - 1) { ui.cer.step++; render(); } break;
+    case "cerskip": if (ui.cer && ui.cer.pod > ui.cer.step) { ui.cer.step = ui.cer.pod; render(); } break; // v147
     case "cerprev": if (ui.cer && ui.cer.step > 0) { ui.cer.step--; render(); } break;
     case "cerclose": ui.cer = null; ui.sheet = false; render(); setTimeout(srvCheckCeremony, 400); break;
     case "ceropen": { const [cg, cs] = String(v).split("|"); cerOpen(cg, cs); break; }
     case "cershare": cerShare(); break;
+    case "cerplay": ui.cer = null; ui.sheet = false; ui.view = "group"; ui.tab = "today"; window.scrollTo(0, 0); srvSwitchGroup(v || SRV.gid); break; // v146 : fin de la cérémonie → jeu du jour
     case "hall": ui.sheet = "hall"; ui.hallMsg = ""; render(); if (SRV.gid) srvLoadHall(SRV.gid); break;
     case "recapclose": if (store.profile) { store.profile.recapSeen = weekKeyOf(today()); save(); } render(); break;
     case "remindics": { const el2 = document.getElementById("remindTime"); remindICS(el2 ? el2.value : "08:00"); ui.remindMsg = "Fichier envoyé : ouvre-le pour l'ajouter à ton calendrier (sur iPhone, touche « Ajouter »)."; render(); break; }

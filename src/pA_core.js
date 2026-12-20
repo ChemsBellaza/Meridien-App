@@ -147,6 +147,8 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     e.preventDefault();
     const b = d.querySelector('[data-act="confirm-no"],[data-act="closesheet"],[data-act="evoclose"],[data-act="cerclose"]'); if (b) b.click();
+  } else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && ui.sheet === "cer" && ui.cer) {
+    e.preventDefault(); const b = d.querySelector(e.key === "ArrowRight" ? ".rczone.r" : ".rczone.l"); if (b) b.click(); // v147 : flèches dans la cérémonie
   } else if (e.key === "Tab") {
     const f = [...d.querySelectorAll(FOCUSABLE)].filter(n => !n.hidden && n.type !== "file" && n.offsetParent !== null); if (!f.length) return;
     const first = f[0], last = f[f.length - 1];

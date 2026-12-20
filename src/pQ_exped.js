@@ -22,6 +22,17 @@ function expTrio(k) {
   const n = Math.max(0, Math.round(diffDays(EXPED_FROM, k) / 7));
   return EXPED_SLOTS.map((s, i) => { const L = s.pool.length, c = Math.floor(n / L); return s.pool[(n % L + i + c * EXP_STEP[i]) % L]; });
 }
+// v145 : les 3 manches d'un jour pour l'AFFICHAGE (écran « Aujourd'hui », détail d'un jour de l'historique). Un dimanche d'expédition, ce sont les
+// 3 mini-jeux (comme dans expSetup) ; sinon, les manches habituelles du format. Toujours passer par ici pour afficher les manches d'un jour.
+function manchesAffichees(k, fmt) {
+  if (fmt === "megaquiz" && isExped(k)) {
+    try {
+      const ms = expTrio(k).map((f, i) => { const F = FORMATS[f], m = manchesOf(k + "|x" + i, f)[0]; return { ...m, label: F.name, color: F.color, act: f, slot: EXPED_SLOTS[i].slot }; });
+      if (ms.length === 3) return ms;
+    } catch (e) { /* repli : manches classiques */ }
+  }
+  return manchesOf(k, fmt);
+}
 // appelée à la création de la partie (startGame) : remplace les 3 manches par les 3 mini-jeux du jour
 function expSetup(g) {
   if (g.fmt !== "megaquiz" || g.tuto || !(g.practice || isExped(g.k))) return;

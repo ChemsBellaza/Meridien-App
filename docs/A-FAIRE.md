@@ -45,6 +45,9 @@
 - Nettoyer l'ancien `ROADMAP.md`, `AUDIT*.md` et `LOT3-MAQUETTE.md` (documents de travail anciens, à archiver).
 
 ## 5. Fait récemment (voir `HISTORIQUE.md` pour le reste)
+✅ v146 : fin de cérémonie « L'Accord » (fil collectif, podium 3-2-1, visa d'arrivée, tension du fil, saison suivante) — à regarder sur un vrai téléphone, fusion APRÈS la cérémonie de la saison 3 (21 déc., 15 h 30).
+- [ ] **Cérémonie, reste à faire** : aligner l'aperçu `?recap` sur le réel (médailles, titre, Fil) ; 10 escales aujourd'hui, viser 8 si Chems le souhaite (regrouper rival + compagnon) ; plus tard : passeport de saisons (migration serveur : `my_trophies` ne couvre que les podiums).
+✅ v147 : titre tamponné, route et équipage retirés, « Passer au résultat », flèches clavier, Veilleurs joyeux, « a grandi » corrigé, image à partager refaite.
 ✅ v143 : nouveau dessin des 24 Veilleurs (kawaii premium, piste A). ✅ v144 : Colibri et Araignée stade 1 refaits, sourcils du Renard stade 3, Carapin ninja de l'ombre (plus de bandeau ni de deux sabres), couleurs chromatiques complètes.
 ✅ Notifications push · ✅ 41 jeux · ✅ jeu de la veille · ✅ fin de saison · ✅ 19 familiers avec histoire · ✅ GIF Giphy · ✅ révélation du jeu du jour · ✅ fin de partie plus claire · ✅ graphique épuré · ✅ page d'installation · ✅ rattrapage des 3 derniers jeux.
 
