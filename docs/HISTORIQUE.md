@@ -69,6 +69,9 @@ PWA (manifeste, service worker « réseau d'abord », icônes), polices embarqu�
 ### Refonte des familiers (v143, 17 déc.)
 - **v143** : après un audit et une direction « réaliste » refusée, le propriétaire choisit l'esprit **« Mascotte First »** (kawaii, reconnaissable, mémorable, collectionnable, déclinable en objets ; les évolutions restent mignonnes) et la **piste A « L'Aventurier »** parmi quatre Renards. Les 23 autres espèces sont redessinées puis corrigées une à une (stades 3 plus majestueux, Pandoux kung-fu, Ouki inspiré du roi singe, Écaillon dragon divin, Mémivoire et son livre, familiers globalement plus masculins). Ni règle, ni progression, ni histoire modifiées.
 
+### Refonte de la cérémonie de fin de saison (v146, 20 déc.)
+- **v146** : audit de la cérémonie (récap en carnet de voyage), puis vision « L'Accord » : la cérémonie accorde le fil de la saison (Atlas : tendu au 21e jour, il vibre une fois à l'Accord). Prototype validé par le propriétaire, qui juge l'écran du rang « fade, pas dans l'esprit Méridien » : remplacé par un **visa d'arrivée** (page de carnet, tampon). Décision : « on va tout faire », par lots ; lots 1 et 2 livrés (fin de cérémonie). Aucune règle de jeu modifiée.
+
 ## 3. Décisions du propriétaire (à ne pas remettre en cause sans lui demander)
 - **Un seul jeu par jour**, comme Playus : pas d'entraînement libre exposé dans l'interface ; l'historique se consulte en lecture seule.
 - **Pas de « duel entre amis »** pour l'instant ; multijoueur réel construit sur Supabase.

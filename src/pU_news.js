@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v146", date: "20 déc.", title: "Une nouvelle fin de saison", text: "Le fil de la saison se déroule, le podium se révèle de la 3e à la 1re place, puis ton rang est tamponné sur ton visa d’arrivée. Tu tends enfin le fil : il vibre une fois, et la saison suivante commence. Un toucher passe chaque animation." },
   { id: "v145", date: "20 déc.", title: "Dimanche : les bons mini-jeux affichés", text: "Sur l’écran Aujourd’hui, la liste des trois manches du dimanche montrait les anciennes catégories du méga-quiz au lieu des vrais mini-jeux. C’est corrigé, la partie elle-même n’était pas touchée." },
   { id: "v144", date: "17 déc.", title: "Retouches des Veilleurs", text: "Le Colibri et l’Araignée ont un nouveau stade 1, Carapin devient un vrai ninja de l’ombre avec sa capuche et ses shurikens, et le Renard gagne des sourcils au stade 3. Les couleurs chromatiques sont refaites : tout le familier change de teinte, pas seulement son pelage." },
   { id: "v143", date: "17 déc.", title: "Tes familiers changent de visage", text: "Les 24 Veilleurs ont un nouveau dessin, plus rond et plus lisible, du stade 1 au stade 3. Même espèce, même nom, même évolution : seul le trait change. Ton familier garde ses couleurs, son fond et son stade." },

@@ -81,7 +81,7 @@ function rcDemoSlides() {
 function rcShell(s, i, n, real, label) {
   const route = `<div class="rcroute" aria-hidden="true">${Array.from({ length: n }, (_, k) => `${k ? `<i class="l ${k <= i ? "on" : ""}"></i>` : ""}<b class="s ${k < i ? "on" : ""} ${k === i ? "cur" : ""}"></b>`).join("")}</div><div class="rctag" aria-hidden="true">Escale ${i + 1} / ${n} · Méridien 0°</div>`;
   const zl = real ? `data-act="cerprev"` : `data-act="rc" data-v="-1"`, zr = real ? `data-act="cernext"` : `data-act="rc" data-v="1"`;
-  return `<div class="rcp ${s.dark ? "dark" : ""}" style="--rbg:${s.bg}" role="${real ? "dialog" : "region"}" aria-label="${esc(label)}, écran ${i + 1} sur ${n}">${rcMeridians(s.dark ? "#4a2800" : "#fff")}<div class="rchead">${real ? `<button class="rcclose" data-act="cerclose" aria-label="Fermer le récap">✕</button>` : ""}${route}</div><div class="rcbody">${s.html}</div>
+  return `<div class="rcp ${s.dark ? "dark" : ""} ${s.cls || ""}" ${s.busy && real ? `data-busy="1"` : ""} style="--rbg:${s.bg}" role="${real ? "dialog" : "region"}" aria-label="${esc(label)}, écran ${i + 1} sur ${n}">${rcMeridians(s.dark ? "#4a2800" : "#fff")}<div class="rchead">${real ? `<button class="rcclose" data-act="cerclose" aria-label="Fermer le récap">✕</button>` : ""}${route}</div><div class="rcbody">${s.html}</div>
     <button class="rczone l" ${zl} aria-label="Écran précédent"></button><button class="rczone r" ${zr} aria-label="Écran suivant"></button></div>`;
 }
 function vRecap() { // aperçu avec données de démonstration
@@ -107,15 +107,9 @@ function rcRealSlides(c) {
   const mine = A.mine.filter(r => r.n > 1), fix1 = x => (Math.round(x * 10) / 10).toString().replace(".", ",");
   const days = []; for (let k = d.d1; k <= d.d2; k = addDays(k, 1)) days.push(k);
   const cum = id => { const g = {}; R.filter(r => r.u === id).forEach(r => { g[r.d] = (g[r.d] || 0) + r.g; }); let t = 0; return [0, ...days.map(k => (t += g[k] || 0))]; };
-  /* 0 · départ */
-  S.push({ bg: "linear-gradient(165deg,#3A2C8C,#15102E 72%)", html: `<div class="rctop"><div class="rckick">Carnet de bord</div></div><div class="rcmid">${rcGlobe(232)}<h1>Saison ${d.season}</h1><p class="rcsub">Ton voyage du ${shortDate(d.d1)} au ${shortDate(d.d2)}</p></div><div class="rcfoot"><b class="rcgold">${esc(d.group)}</b><span>Touche pour embarquer</span></div>` });
-  /* 1 · classement final */
-  if (me) {
-    const avgRank = mine.length ? mine.reduce((s, r) => s + r.p, 0) / mine.length : 0, wins = me.wins;
-    S.push({ bg: "linear-gradient(165deg,#6B5BE2,#3B2FA0 78%)", html: `<div class="rctop"><div class="rckick">Ta saison</div></div><div class="rcmid"><div class="rcstampw">${rcStamp(me.rank + (me.rank === 1 ? "er" : "e"), me.rank + "e place au classement final", `CLASSEMENT FINAL · SAISON ${d.season} · MÉRIDIEN ·`)}</div><p class="rcsub">sur ${cnt(P.length, "voyageur", "voyageurs")}</p>
-      <div class="rctiles"><div><b class="num">${fmtNum(me.total)}</b><span>${I.compass(16)} boussoles</span></div><div><b class="num">${me.days}<small>/${sd}</small></b><span>escales jouées</span></div><div><b class="num">${wins}</b><span>${wins > 1 ? "jours gagnés" : "jour gagné"}</span></div></div>
-      ${avgRank ? `<p class="rcnote">Rang moyen : <b>${fix1(avgRank)}</b></p>` : ""}</div>` });
-  }
+  const acc = accStats(d, days, uid), asd = Math.max(days.length, sd);
+  /* 0 · le fil se déroule (v146, pX_accord.js) */
+  S.push(accIntro(c, acc, nm));
   /* 2 · la route (toi et les deux plus proches) */
   if (me && P.length >= 2) {
     const near = P.filter(p => p.id !== uid).sort((a, b) => Math.abs(a.total - me.total) - Math.abs(b.total - me.total) || a.rank - b.rank).slice(0, 2);
@@ -166,20 +160,17 @@ function rcRealSlides(c) {
     const crew = P.slice().sort((a, b) => stageOf(petOf(b)) - stageOf(petOf(a)) || a.rank - b.rank).slice(0, 6), shiny = P.filter(p => petOf(p).shiny === "shiny").length, fin = P.filter(p => stageOf(petOf(p)) === 3).length;
     S.push({ bg: "linear-gradient(165deg,#6B5BE2,#2A1F6B 88%)", html: `<div class="rctop"><h2>L'équipage</h2><p class="rcsub">Les compagnons du groupe et leur stade</p></div><div class="rcmid"><div class="rczoo">${crew.map(p => `<span class="rcz">${av(p)}<i>${p.id === uid ? "Toi" : esc(p.name)} · ${stageOf(petOf(p))}</i>${petOf(p).shiny === "shiny" ? `<em>✦</em>` : ""}</span>`).join("")}</div><p class="rcnote">${cnt(shiny, "chromatique", "chromatiques")}, ${cnt(fin, "compagnon", "compagnons")} au stade final.</p></div>` });
   }
-  /* 7 bis · le fil de la saison et l'Accord (v119, pH6_accord.js) */
-  if (typeof filSaisonSlide === "function") S.push(filSaisonSlide(d.season, days, new Set(R.filter(r => r.u === uid).map(r => r.d))));
-  /* 8 · arrivée : podium et récompense */
-  {
-    const top = P.slice(0, 3), by = k => top[k], order = [by(1), by(0), by(2)].filter(Boolean);
-    const pod = p => `<div class="rcpod p${Math.min(p.rank, 3)} ${p.id === uid ? "me" : ""}">${p.rank === 1 ? `<span class="rcflag" aria-hidden="true">⚑</span>` : ""}<span class="rcpodpet">${av(p)}</span><b${longName(p)}>${nm(p)}</b><span class="rcg">${I.compass(16)}${fmtNum(p.total)}</span><span class="rcstep"><i>${p.rank}</i></span></div>`;
-    const aw = me && me.award ? `<p class="rcnote">+${fmtNum(me.award)} boussoles de récompense, déjà dans ton portefeuille.${me.rank === 1 ? " Fond de familier «\u00a0Or\u00a0de\u00a0champion\u00a0» débloqué." : me.rank <= 3 ? " Fond de familier «\u00a0Podium\u00a0» débloqué." : ""}</p>` : "";
-    S.push({ bg: "linear-gradient(165deg,#3A2C8C,#15102E 72%)", html: `<div class="rctop"><div class="rckick">Arrivée</div><h2>${P[0] ? (P[0].id === uid ? "Tu remportes la saison" : `${nm(P[0])} remporte la saison`) : `Saison ${d.season}`}</h2></div><div class="rcmid"><div class="rcpodium">${order.map(pod).join("")}</div>${aw}<svg class="rclamp" viewBox="0 0 40 60" width="34" height="50" aria-hidden="true"><path d="M20 0V8" stroke="#FFD66B" stroke-width="1.4" fill="none"/><path d="M12 10h16l3 6v22c0 5-5 9-11 9s-11-4-11-9V16z" fill="none" stroke="#FFD66B" stroke-width="1.6" stroke-linejoin="round" opacity=".75"/><path d="M12 16h16M14 46h12" stroke="#FFD66B" stroke-width="1.6" opacity=".75"/></svg></div><div class="rcfoot"><button class="btn" data-act="cershare">Partager ma saison</button><button class="smallbtn ghost rcfin" data-act="cerclose">Fermer</button></div>` });
-  }
+  /* 8 · le podium se révèle de la 3e à la 1re place, sans te nommer, puis ton visa d'arrivée, l'Accord et la suite (v146, pX_accord.js) */
+  if (P.length >= 1) S.push(accPodium(c, (p, sz, o) => petAv(petOf(p), sz, p.name, o), nm, uid));
+  if (me) S.push(accVisa(c, (p, sz, o) => petAv(petOf(p), sz, p.name, o), asd));
+  S.push(accAccord(c, acc));
+  S.push(accSuite(c));
   return S;
 }
 function vRecapReal() {
   const c = ui.cer; if (!c) return "";
   if (!c.slides) c.slides = rcRealSlides(c);
   c.n = c.slides.length; c.step = Math.max(0, Math.min(c.step || 0, c.n - 1));
+  const sl = c.slides[c.step]; accTimers(sl);
   return rcShell(c.slides[c.step], c.step, c.n, true, `Récap de la saison ${c.d.season}`);
 }

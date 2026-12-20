@@ -477,6 +477,7 @@ document.addEventListener("click", e => {
     case "cerclose": ui.cer = null; ui.sheet = false; render(); setTimeout(srvCheckCeremony, 400); break;
     case "ceropen": { const [cg, cs] = String(v).split("|"); cerOpen(cg, cs); break; }
     case "cershare": cerShare(); break;
+    case "cerplay": ui.cer = null; ui.sheet = false; ui.view = "group"; ui.tab = "today"; window.scrollTo(0, 0); srvSwitchGroup(v || SRV.gid); break; // v146 : fin de la cérémonie → jeu du jour
     case "hall": ui.sheet = "hall"; ui.hallMsg = ""; render(); if (SRV.gid) srvLoadHall(SRV.gid); break;
     case "recapclose": if (store.profile) { store.profile.recapSeen = weekKeyOf(today()); save(); } render(); break;
     case "remindics": { const el2 = document.getElementById("remindTime"); remindICS(el2 ? el2.value : "08:00"); ui.remindMsg = "Fichier envoyé : ouvre-le pour l'ajouter à ton calendrier (sur iPhone, touche « Ajouter »)."; render(); break; }
