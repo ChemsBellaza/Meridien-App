@@ -473,6 +473,7 @@ document.addEventListener("click", e => {
     case "revskip": if (ui.reveal && !ui.reveal.skip) { ui.reveal.skip = true; render(); } break;
     case "revgo": ui.reveal = null; ui.sheet = false; render(); break;
     case "cernext": if (ui.cer && ui.cer.step < (ui.cer.n || CER_STEPS.length) - 1) { ui.cer.step++; render(); } break;
+    case "cerskip": if (ui.cer && ui.cer.pod > ui.cer.step) { ui.cer.step = ui.cer.pod; render(); } break; // v147
     case "cerprev": if (ui.cer && ui.cer.step > 0) { ui.cer.step--; render(); } break;
     case "cerclose": ui.cer = null; ui.sheet = false; render(); setTimeout(srvCheckCeremony, 400); break;
     case "ceropen": { const [cg, cs] = String(v).split("|"); cerOpen(cg, cs); break; }

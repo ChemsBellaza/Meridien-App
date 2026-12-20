@@ -51,7 +51,13 @@ function accPodium(c, av, nm, uid) {
   const order = top.slice().sort((a, b) => b.rank - a.rank), delay = new Map(order.map((p, i) => [p.id, [.2, 1.5, 2.8][i + (3 - order.length)] || .2]));
   const pod = p => { const dl = delay.get(p.id); return `<div class="rcpod p${Math.min(p.rank, 3)} acc-pod ${p.id === uid ? "me" : ""}" style="--d:${dl}s">${p.rank === 1 ? `<span class="rcflag acc-flag" aria-hidden="true">⚑</span>` : ""}<span class="rcpodpet">${av(p, "xl", { mood: "joy" })}</span><b${String(p.name).length > 9 && p.id !== uid ? ` class="long"` : ""}>${nm(p)}</b><span class="rcg">${I.compass(16)}${fmtNum(p.total)}</span><span class="rcstep"><i>${p.rank}</i></span></div>`; };
   const last = Math.max(...shown.map(p => delay.get(p.id))), w = P[0];
-  return { bg: "linear-gradient(165deg,#3A2C8C,#15102E 72%)", busy: last + 2, html: `<div class="rctop"><div class="rckick">L'arrivée</div><h2 class="acc-up" style="--d:${last + 1.3}s">${w ? (w.id === uid ? "Tu remportes la saison" : `${nm(w)} remporte la saison`) : `Saison ${c.d.season}`}</h2></div><div class="rcmid"><div class="accburst" style="--d:${last + .3}s" aria-hidden="true"></div><div class="rcpodium">${shown.map(pod).join("")}</div></div><div class="rcfoot"><span class="acc-up" style="--d:${last + 1.8}s">Touche pour continuer</span></div>` };
+  return { pod: 1, bg: "linear-gradient(165deg,#3A2C8C,#15102E 72%)", busy: last + 2, html: `<div class="rctop"><div class="rckick">L'arrivée</div><h2 class="acc-up" style="--d:${last + 1.3}s">${w ? (w.id === uid ? "Tu remportes la saison" : `${nm(w)} remporte la saison`) : `Saison ${c.d.season}`}</h2></div><div class="rcmid"><div class="accburst" style="--d:${last + .3}s" aria-hidden="true"></div><div class="rcpodium">${shown.map(pod).join("")}</div></div><div class="rcfoot"><span class="acc-up" style="--d:${last + 1.8}s">Touche pour continuer</span></div>` };
+}
+// ton titre de la saison, tamponné comme un sceau (v147)
+function accTitre(t) {
+  return { bg: "linear-gradient(165deg,#7A3E8E,#2A1347 80%)", busy: 1.2, html: `<div class="rctop"><div class="rckick">Ton titre de la saison</div></div>
+    <div class="rcmid"><div class="ttlseal acc-ttl" role="img" aria-label="Titre : ${esc(t.name)}"><span class="ttlico" aria-hidden="true">${t.ico}</span><b>${esc(t.name)}</b></div>
+      <p class="rcnote acc-up" style="--d:1s">${fr(t.why.charAt(0).toUpperCase() + t.why.slice(1))}</p></div>` };
 }
 // « Visa d'arrivée » : une page de carnet, le rang tamponné dessus, ton Veilleur qui dépasse du coin
 function accVisa(c, av, sd) {

@@ -52,7 +52,7 @@ const CER_TITLES = [
   { id: "sprinteur", ico: "⚡", name: "Le Sprinteur", min: p => p.days >= 8 && p.secs > 0, score: p => -p.secs, why: p => `${p.secs} s de réflexion par partie en moyenne` },
   { id: "erudit", ico: "🎓", name: "L'Érudit", min: p => p.days >= 8, score: p => p.avg, why: p => `${fmtNum(p.avg)} points de moyenne` },
   { id: "revenant", ico: "🔥", name: "Le Revenant", min: p => p.early != null && p.late != null && p.early - p.late >= 0.15, score: p => p.early - p.late, why: p => "il a remonté le classement du jour au fil de la saison" },
-  { id: "poison", ico: "🗡️", name: "Le Poison", min: p => p.beaten >= 5, score: p => p.beaten, why: p => `${p.beaten} places devancées sur la saison` }
+  { id: "poison", ico: "🧗", name: "Le Grimpeur", min: p => p.beaten >= 5, score: p => p.beaten, why: p => `${p.beaten} places devancées sur la saison` }
 ];
 function cerTitles(P) {
   const out = {}; // id joueur -> { ico, name, why }
@@ -61,7 +61,7 @@ function cerTitles(P) {
     const pool = P.filter(p => !out[p.id] && t.min(p)).sort((a, b) => t.score(b) - t.score(a));
     if (pool[0]) out[pool[0].id] = { ico: t.ico, name: t.name, why: t.why(pool[0]) };
   });
-  P.forEach(p => { if (!out[p.id]) out[p.id] = p.wins > 0 ? { ico: "⚔️", name: "Le Chasseur de victoires", why: `${p.wins} victoire${p.wins > 1 ? "s" : ""} du jour` } : p.days >= 10 ? { ico: "💙", name: "Le Fidèle", why: `${p.days} jours joués` } : { ico: "🌱", name: "L'Outsider", why: "la saison prochaine sera la bonne" }; });
+  P.forEach(p => { if (!out[p.id]) out[p.id] = p.wins > 0 ? { ico: "⚔️", name: "Le Chasseur de victoires", why: `${p.wins} victoire${p.wins > 1 ? "s" : ""} du jour` } : p.days >= 10 ? { ico: "💙", name: "Le Fidèle", why: `${p.days} jours joués` } : { ico: "🌱", name: "L'Explorateur", why: "la saison prochaine sera la bonne" }; });
   return out;
 }
 function cerAnalyse(d, meId) {
@@ -239,21 +239,35 @@ function seasonBanner() {
 }
 
 /* ---------- carte à partager (image) ---------- */
-function cerShareCard(c) {
+async function cerShareCard(c) { // v147 : même esprit que le visa d'arrivée (page de carnet, rang tamponné, ton Veilleur)
   const A = c.a, me = A.me, d = c.d, W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  const x = cv.getContext("2d"), t = me && A.titles[myUid()];
-  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#1C1850"); g.addColorStop(1, "#4C3EBE"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  x.fillStyle = "rgba(255,194,74,.18)"; x.beginPath(); x.arc(880, 220, 330, 0, 7); x.fill();
-  x.textAlign = "center"; x.fillStyle = "#FFC24A"; x.font = "800 44px Nunito, sans-serif"; x.fillText("MÉRIDIEN", W / 2, 120);
-  x.fillStyle = "#fff"; x.font = "700 84px Unbounded, Nunito, sans-serif"; x.fillText("Saison " + d.season, W / 2, 250);
-  x.fillStyle = "rgba(255,255,255,.75)"; x.font = "600 44px Nunito, sans-serif"; x.fillText(d.group, W / 2, 316);
-  const rk = me ? me.rank : 0;
-  x.fillStyle = "#FFC24A"; x.font = "800 300px Unbounded, Nunito, sans-serif"; x.fillText(rk ? "#" + rk : "", W / 2, 700);
-  x.fillStyle = "#fff"; x.font = "800 66px Nunito, sans-serif"; x.fillText(me ? me.name : "", W / 2, 790);
-  if (t) { x.fillStyle = "#FFC24A"; x.font = "700 60px Nunito, sans-serif"; x.fillText(t.ico + "  " + t.name, W / 2, 880); }
-  const stats = me ? [[fmtNum(me.total), "boussoles"], [me.days + "/" + CONFIG.seasonDays, "jours joués"], [String(me.wins), me.wins > 1 ? "victoires" : "victoire"]] : [];
-  stats.forEach(([v, l], i) => { const cx = 240 + i * 300; x.fillStyle = "#fff"; x.font = "800 80px Nunito, sans-serif"; x.fillText(v, cx, 1060); x.fillStyle = "rgba(255,255,255,.7)"; x.font = "600 38px Nunito, sans-serif"; x.fillText(l, cx, 1115); });
-  x.fillStyle = "rgba(255,255,255,.6)"; x.font = "600 36px Nunito, sans-serif"; x.fillText("Un jeu par jour, entre amis", W / 2, 1270);
+  const x = cv.getContext("2d"), uid = myUid(), t = me && A.titles[uid], rk = me ? me.rank : 0;
+  try { await Promise.all(["800 40px Unbounded", "700 40px Nunito"].map(f => document.fonts.load(f))); } catch (e) {}
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#3A2C8C"); g.addColorStop(1, "#15102E"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
+  x.save(); x.translate(W / 2, 700); x.rotate(-0.028); x.shadowColor = "rgba(0,0,0,.3)"; x.shadowOffsetY = 18; x.fillStyle = "#FFF6EC"; rr(-420, -560, 840, 1120, 44); x.fill(); x.shadowColor = "transparent";
+  x.textAlign = "center"; x.fillStyle = "#6B5BE2"; x.font = "800 34px Unbounded, Nunito, sans-serif"; x.fillText("MÉRIDIEN · VISA D'ARRIVÉE", 0, -480);
+  x.fillStyle = "#2A2333"; x.font = "700 40px Nunito, sans-serif"; x.fillText("Saison " + d.season + " · " + d.group, 0, -420);
+  x.strokeStyle = "rgba(42,35,51,.25)"; x.lineWidth = 3; x.setLineDash([2, 12]); x.lineCap = "round"; x.beginPath(); x.moveTo(-340, -385); x.lineTo(340, -385); x.stroke(); x.setLineDash([]);
+  const col = rk === 1 ? "#B97A06" : rk === 2 ? "#5C6E99" : rk === 3 ? "#A85A26" : "#4C3EBE", big = rk ? rk + (rk === 1 ? "er" : "e") : "";
+  x.save(); x.translate(0, -170); x.rotate(-0.16); x.strokeStyle = col; x.fillStyle = col;
+  x.lineWidth = 12; x.beginPath(); x.arc(0, 0, 190, 0, 7); x.stroke(); x.lineWidth = 4; x.beginPath(); x.arc(0, 0, 170, 0, 7); x.stroke();
+  x.lineWidth = 4; x.setLineDash([6, 12]); x.beginPath(); x.arc(0, 0, 104, 0, 7); x.stroke(); x.setLineDash([]);
+  const ring = ("CLASSEMENT FINAL · SAISON " + d.season + " · MÉRIDIEN · ").toUpperCase(), n = ring.length; x.font = "800 25px Unbounded, Nunito, sans-serif";
+  for (let k = 0; k < n; k++) { const a = -Math.PI / 2 + (k + .5) / n * Math.PI * 2; x.save(); x.rotate(a + Math.PI / 2); x.fillText(ring[k], 0, -138); x.restore(); }
+  x.font = (big.length > 2 ? "800 84px" : "800 120px") + " Unbounded, Nunito, sans-serif"; x.fillText(big, 0, 40); x.restore();
+  x.fillStyle = "#2A2333"; x.font = "800 62px Nunito, sans-serif"; x.fillText(me ? me.name : "", 0, 110);
+  if (t) { x.fillStyle = "#6B5BE2"; x.font = "700 44px Nunito, sans-serif"; x.fillText(t.ico + "  " + t.name, 0, 176); }
+  const stats = me ? [[fmtNum(me.total), "boussoles"], [me.days + "/" + CONFIG.seasonDays, "jours tenus"], [String(me.wins), me.wins > 1 ? "victoires" : "victoire"]] : [];
+  stats.forEach(([v, l], i) => { const cx = -250 + i * 250; x.fillStyle = "#2A2333"; x.font = "800 66px Nunito, sans-serif"; x.fillText(v, cx, 330); x.fillStyle = "rgba(42,35,51,.7)"; x.font = "700 32px Nunito, sans-serif"; x.fillText(l, cx, 380); });
+  x.fillStyle = "rgba(42,35,51,.55)"; x.font = "800 20px Unbounded, Nunito, sans-serif"; x.fillText("SAISON<" + d.season + "<<RANG<" + String(rk).padStart(2, "0") + "<<<", -90, 480);
+  x.restore();
+  try { // ton Veilleur, qui dépasse du coin
+    const pet = (store.profile && store.profile.pet) || (me && me.pet), svg = pet && petSVG(pet, { mood: "joy" });
+    if (svg) { const str = /xmlns=/.test(svg) ? svg : svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"'); const img = new Image(); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(str);
+      await new Promise((ok, ko) => { img.onload = ok; img.onerror = ko; }); x.save(); x.beginPath(); x.arc(905, 1205, 105, 0, 7); x.clip(); x.drawImage(img, 800, 1100, 210, 210); x.restore(); x.strokeStyle = "#FFF6EC"; x.lineWidth = 10; x.beginPath(); x.arc(905, 1205, 105, 0, 7); x.stroke(); }
+  } catch (e) {}
+  x.textAlign = "center"; x.fillStyle = "rgba(255,255,255,.6)"; x.font = "600 32px Nunito, sans-serif"; x.fillText("Un jeu par jour, entre amis", W / 2 - 90, H - 40);
   return new Promise(res => cv.toBlob(b => res(b), "image/png"));
 }
 async function cerShare() {
