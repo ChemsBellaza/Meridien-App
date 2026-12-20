@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v145", date: "20 déc.", title: "Dimanche : les bons mini-jeux affichés", text: "Sur l’écran Aujourd’hui, la liste des trois manches du dimanche montrait les anciennes catégories du méga-quiz au lieu des vrais mini-jeux. C’est corrigé, la partie elle-même n’était pas touchée." },
   { id: "v144", date: "17 déc.", title: "Retouches des Veilleurs", text: "Le Colibri et l’Araignée ont un nouveau stade 1, Carapin devient un vrai ninja de l’ombre avec sa capuche et ses shurikens, et le Renard gagne des sourcils au stade 3. Les couleurs chromatiques sont refaites : tout le familier change de teinte, pas seulement son pelage." },
   { id: "v143", date: "17 déc.", title: "Tes familiers changent de visage", text: "Les 24 Veilleurs ont un nouveau dessin, plus rond et plus lisible, du stade 1 au stade 3. Même espèce, même nom, même évolution : seul le trait change. Ton familier garde ses couleurs, son fond et son stade." },
   { id: "v142", date: "17 déc.", title: "Le Fleuve, nouveau mini-jeu du dimanche", text: "On te donne le pays où naît un fleuve. Tu touches, dans l’ordre, les pays qu’il traverse : le bateau avance à chaque bon pays, et le nombre d’erreurs permises est limité. Dès le 17 janvier." },

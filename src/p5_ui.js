@@ -228,7 +228,7 @@ function dayBody(d) {
   const f = fmtOf(d), res = dayResults(d), me = res.played.find(r => r.me);
   return `<div class="hcard static">${art(f, d)}${labels(`Jeu du jour n°${issueNo(d)} · ${longDate(d)}`, FORMATS[f].name)}</div>
       <div class="hsum"><span><small>Joueurs</small><b class="num">${res.N}</b></span><span><small>Classement</small><b class="num">${me ? "#" + me.pos : "–"}</b></span><span><small>Score</small><b class="num">${me ? fmtNum(me.best) : "–"}</b></span></div>
-      <div class="rounds center">${manchesOf(d, f).map((m, i) => roundChip(m, i)).join("")}</div>
+      <div class="rounds center">${manchesAffichees(d, f).map((m, i) => roundChip(m, i)).join("")}</div>
       ${vRanking(d)}
       <p class="note center">Ce jeu ne se rejoue pas : un nouveau jeu t'attend chaque jour.</p>`;
 }

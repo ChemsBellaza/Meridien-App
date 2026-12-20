@@ -64,7 +64,7 @@ function vChatScores(k) {
   ${chat ? `${vFeed(k)}${vComposer()}` : vRanking(k)}`;
 }
 function vToday() {
-  const k = today(), fmt = fmtOf(k), F = FORMATS[fmt], mans = manchesOf(k, fmt);
+  const k = today(), fmt = fmtOf(k), F = FORMATS[fmt], mans = manchesAffichees(k, fmt);
   const st = standings(k), me = st.list.find(r => r.me), mt = myToday(), left = triesOf(k) - mt.used, pet = store.profile.pet;
   let btn;
   if (ui.busyPlay) btn = `<button class="btn" disabled><span class="stack">Connexion…<small>Vérification de ton jeu du jour</small></span></button>`;
