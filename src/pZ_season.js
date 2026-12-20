@@ -229,7 +229,7 @@ function filThread(pct, label) {
 function seasonBanner() {
   const k = today(), left = seasonLeft(k), n = seasonOf(k).n; if (!store.profile || !store.profile.pet) return "";
   const thread = filThread(dayInSeason(k) / CONFIG.seasonDays, "Tension de la saison");
-  if (left === 0) return `<div class="sbanner gold" role="note"><b>🏁 Dernier jour de la saison ${n}</b><span>Bonus à +100 % : chaque place compte double. Le classement final et la cérémonie arrivent demain à 14 h 30.</span>${thread}</div>`;
+  if (left === 0) return `<div class="sbanner gold" role="note"><b>🏁 Dernier jour de la saison ${n}</b><span>Chaque place compte double aujourd’hui. Le classement final et la cérémonie arrivent demain à 14 h 30.</span>${thread}</div>`;
   if (left <= 2) return `<div class="sbanner" role="note"><b>⏳ Plus que ${left + 1} jours</b><span>Les derniers jours rapportent le plus de boussoles : tout peut encore bouger.</span>${thread}</div>`;
   if (dayInSeason(k) === 1 && n > 1) {
     const g = srvOn() && SRV.group, has = g && (SRV.hall[g.id] || []).some(h => h.season === n - 1);

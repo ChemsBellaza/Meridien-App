@@ -161,7 +161,7 @@ function vHub() {
         <small>${mystery ? "Nouveau jeu · surprise" : esc(F ? F.name : "")}</small>
         <span class="gc2foot"><span class="gavs">${av}${more}</span>${r && r.my_rank ? `<i class="gc2rk num">#${r.my_rank} ${I.trophy(13)}</i>` : ""}</span></span></button>`;
   }).join("");
-  return `<header class="top hubhead"><span class="hubbrand">${logoMark(34)}<b>Méridien</b></span><span class="hubicons"><button class="plain hist" data-act="history" aria-label="Historique de mes jeux">${I.history}<small>Historique</small></button></span></header>
+  return `<header class="top hubhead"><span class="hubbrand">${logoMark(34)}<b>Méridien</b></span></header>
   ${onlineNotice()}
   <h1 class="sr">Mes groupes</h1>${firstRun() && groups.length ? coach("Touche ton groupe pour voir le jeu du jour 👇") : ""}
   ${loading ? `<p class="note center">Chargement de tes groupes…</p>` : cards || `<p class="note center">Tu n'es dans aucun groupe pour l'instant. Crée-en un ou rejoins celui d'un ami avec son code.</p>`}
@@ -692,7 +692,7 @@ function vCatchup() { // cartes « Jeux à rattraper » de l'accueil
 // boost : une fois par saison dans chaque groupe, ×1,5 sur le score d'un jeu ; à activer avant le premier essai du jour dans ce groupe
 function vBoost() {
   const b = srvOn() && SRV.boost; if (!b) return "";
-  if (b.active_today) return `<p class="boostnote on" role="status"><span aria-hidden="true">⚡</span> Boost actif : ton score d'aujourd'hui compte ×1,5.</p>`;
+  if (b.active_today) return ""; // v150 : le boost actif est annoncé dans la ligne « Aujourd'hui » (vMults)
   if (b.can_use) return `<button class="btn boostbtn" data-act="boostask"><span class="stack"><span><span aria-hidden="true">⚡</span> Activer mon boost</span><small>Score ×1,5 · une fois par saison</small></span></button>`;
   return "";
 }

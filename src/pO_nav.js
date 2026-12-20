@@ -102,7 +102,7 @@ function vToday() {
   const st = standings(k), me = st.list.find(r => r.me), mt = myToday(), left = triesOf(k) - mt.used, pet = store.profile.pet;
   let btn;
   if (ui.busyPlay) btn = `<button class="btn" disabled><span class="stack">Connexion…<small>Vérification de ton jeu du jour</small></span></button>`;
-  else if (left === triesOf(k)) btn = `<button class="btn ${firstRun() ? "pulse" : ""}" data-act="play"><span class="stack">Jouer<small>${triesOf(k) > 1 ? triesOf(k) + " essais · le meilleur compte" : "1 seul essai · jeu spécial du dimanche"}</small></span></button>`;
+  else if (left === triesOf(k)) btn = `<button class="btn ${firstRun() ? "pulse" : ""}" data-act="play"><span class="stack">Jouer<small>${triesOf(k) > 1 ? triesOf(k) + " essais · le meilleur compte" : "1 seul essai · le meilleur jour de la semaine"}</small></span></button>`;
   else if (left > 0) btn = `<button class="btn" data-act="play"><span class="stack">Rejouer<small>Dernier essai · nouvelles questions · meilleur : ${fmtNum(mt.best)} pts</small></span></button>`;
   else btn = "";
   const hello = petToday(pet, k, mt.used, left, mt.best);
@@ -114,6 +114,7 @@ function vToday() {
     ${left > 0 && !ui.busyPlay ? `<button class="cover coverbtn" data-act="play" aria-label="Jouer au jeu du jour : ${esc(F.name)}">${art(fmt, k)}${labels(`Jeu du jour · 3 manches`, F.name)}</button>` : `<div class="cover">${art(fmt, k)}${labels(`Jeu du jour · 3 manches`, F.name)}</div>`}
     <div class="tbody">
       ${btn}
+      ${vMults(k)}
       ${vBoost()}
       ${ui.homeMsg ? `<p class="err" role="alert">${esc(ui.homeMsg)}</p>` : ""}
       ${vCatchup()}
@@ -133,6 +134,18 @@ function vToday() {
   <button class="petline" data-act="pet" aria-label="Mon familier. ${esc(petDesc(pet))}">${petAv(pet, "md", petName(pet))}<span><b>${esc(petName(pet))}</b> ${fr(hello)}</span></button>
   ${extras}
   ${vChatScores(k)}`;
+}
+
+/* v150 (pilote) : une seule ligne « ce que vaut ton jeu aujourd'hui » au lieu de trois annonces dispersées (dimanche ×2, boost ×1,5, bonus de saison).
+   Affichage seul : les règles restent celles de p1_config / pA_core (r.mult, dayBonusPct) et du serveur (boost). */
+function vMults(k) {
+  const b = srvOn() && SRV.boost, pct = dayBonusPct(k), out = [];
+  if (isSunday(k)) out.push(["☀", "×2", "dimanche"]);
+  if (b && b.active_today) out.push(["⚡", "×1,5", "boost"]);
+  if (pct > 0) out.push(["🧭", "+" + pct + " %", "saison"]);
+  if (!out.length) return "";
+  const said = out.map(x => x[1] + " " + (x[2] === "saison" ? "bonus de saison" : x[2])).join(", ");
+  return `<div class="mults" role="note" aria-label="Ce que vaut ton jeu aujourd'hui : ${esc(said)}">${out.map(x => `<span class="mchip" aria-hidden="true"><b>${x[1]}</b><small><i>${x[0]}</i> ${x[2]}</small></span>`).join("")}</div>`;
 }
 
 /* ---------- Classement : la saison ou le jour ---------- */

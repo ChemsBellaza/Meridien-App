@@ -50,6 +50,12 @@ html:not(.chatin) .app.chatview .composer{visibility:hidden;opacity:0;pointer-ev
 .dgame{display:flex;align-items:center;gap:12px;padding:4px 2px}.dgart{flex:none;width:64px;height:64px;border-radius:16px;overflow:hidden;display:block}.dgart>*{width:100%;height:100%;display:block}
 .dgame b{display:block;font-family:var(--fd);font-size:17px}.dgame small{font-weight:700;color:var(--ink-2);font-size:13px}
 .dswipe{touch-action:pan-y}
+/* v150 (pilote) : une seule barre des multiplicateurs du jour */
+.mults{display:flex;margin:10px 0 2px;border:2px solid var(--yellow-line);background:var(--yellow-soft);border-radius:16px;overflow:hidden}
+.mchip{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:6px 4px;color:var(--ink);text-align:center}
+.mchip+.mchip{border-left:1.5px solid var(--yellow-line)}
+.mchip b{font-family:var(--fd);font-weight:800;font-size:18px;line-height:1.1}
+.mchip small{font-size:12.5px;font-weight:700;opacity:.85}.mchip i{font-style:normal}
 </style>
 <style>
 /* Esprit Playus : fond crème, pastilles blanches, couleurs franches sans dégradé, boutons avec lèvre, titres très gras. */
