@@ -290,9 +290,10 @@ function seasonChart(st) {
   if (CHART_STYLE === "voyage") return seasonChartVoyage(st);
   const mode = chartMode(), all = !!ui.chartAll, list = st.list;
   RACE_ST = st;
-  const sw = `<div class="seg chartmode" role="group" aria-label="Type de graphique"><button data-act="chartmode" data-v="race" aria-pressed="${mode === "race"}">Course</button><button data-act="chartmode" data-v="lines" aria-pressed="${mode === "lines"}">Courbes</button></div>`;
+  const sw = `<div class="seg chartmode" role="group" aria-label="Type de graphique"><button data-act="chartmode" data-v="race" aria-pressed="${mode === "race"}">Course</button><button data-act="chartmode" data-v="lines" aria-pressed="${mode === "lines"}">Trajectoire</button></div>`;
   const toggle = list.length > 4 ? `<button type="button" class="smallbtn ghost chartall" data-act="chartall" aria-pressed="${all}">${all ? "Voir le top 3 et moi" : "Voir tous les joueurs"}</button>` : "";
-  return `${sw}${mode === "race" ? seasonRace(st) : seasonLines(st)}<p class="note center light chartnote">Touche un joueur dans la liste pour l’afficher ou le masquer.</p>${toggle}`;
+  if (mode !== "race") return `${sw}${seasonTraj(st)}<p class="note center light chartnote">Touche un joueur dans la liste pour te comparer à lui.</p>`;
+  return `${sw}${seasonRace(st)}<p class="note center light chartnote">Touche un joueur dans la liste pour l’afficher ou le masquer.</p>${toggle}`;
 }
 let RACE_ST = null;
 const chartMode = () => { if (ui.chartMode) return ui.chartMode; let m = ""; try { m = localStorage.getItem("meridien.chartmode") || ""; } catch (e) {} return ui.chartMode = m === "lines" ? "lines" : "race"; };
@@ -363,6 +364,48 @@ function racePlay() { // lecture / pause ; repart du début si on était à la f
 }
 document.addEventListener("input", e => { if (e.target && e.target.id === "raceDay") { raceStop(); ui.raceDay = +e.target.value; raceDraw(); } });
 
+/* ---------- pilote « Trajectoire » (remplace Courbes) : ton rang jour après jour, centré sur toi ;
+   toucher un joueur de la liste ouvre un duel (sa ligne en couleur, jours devant / derrière). ---------- */
+function trajRanks(st) {
+  const list = st.list, n = st.days.length;
+  let first = 1; while (first < n && !list.some(r => (r.series[first] || 0) > 0)) first++;
+  const idx = []; for (let i = first; i <= n; i++) idx.push(i);
+  const rk = {}; list.forEach(r => { rk[r.id] = idx.map(i => 1 + list.filter(x => (x.series[i] || 0) > (r.series[i] || 0)).length); });
+  return { idx, rk };
+}
+function seasonTraj(st) {
+  const list = st.list, N = list.length; if (N < 2) return `<p class="note center light">Il faut au moins deux joueurs.</p>`;
+  const { idx, rk } = trajRanks(st), m = Math.max(1, idx.length - 1), me = list.find(r => r.me) || list[0];
+  const duel = ui.duel && ui.duel !== me.id ? list.find(r => r.id === ui.duel) : null;
+  const W = 360, H = Math.max(200, Math.min(300, 40 + N * 26)), L = 30, R = 44, T = 16, B = 26, f = v => (+v).toFixed(1);
+  const X = i => L + (W - L - R) * (i / m), Y = r => T + (H - T - B) * ((r - 1) / Math.max(1, N - 1));
+  const path = id => rk[id].map((r, i) => `${i ? "L" : "M"}${f(X(i))} ${f(Y(r))}`).join(" ");
+  let g = "";
+  [1, Math.ceil(N / 2), N].filter((v, i, a) => a.indexOf(v) === i).forEach(r => { g += `<line x1="${L}" x2="${W - R}" y1="${f(Y(r))}" y2="${f(Y(r))}" stroke="var(--grid)" stroke-dasharray="2 6" opacity=".7"/><text x="${L - 8}" y="${f(Y(r) + 4)}" text-anchor="end" font-size="11" font-weight="800" font-family="Nunito, sans-serif" fill="var(--ink-2)">${r === 1 ? "1er" : r + "e"}</text>`; });
+  [[0, "start"], [m, "end"]].forEach(([i, a]) => { const d = st.days[idx[i] - 1]; if (d) g += `<text x="${f(X(i))}" y="${H - 6}" text-anchor="${a}" font-size="11" font-weight="800" font-family="Nunito, sans-serif" fill="var(--ink-2)">${shortDate(d)}</text>`; });
+  let lines = list.filter(r => r.id !== me.id && (!duel || r.id !== duel.id)).map(r => `<path d="${path(r.id)}" fill="none" stroke="var(--ink-2)" stroke-width="1.6" opacity=".22" stroke-linejoin="round"/>`).join("");
+  const hl = (r, c, w) => `<path class="cline" pathLength="1" d="${path(r.id)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>` + rk[r.id].map((v, i) => i === m ? "" : `<circle cx="${f(X(i))}" cy="${f(Y(v))}" r="${w > 3 ? 2.8 : 2.2}" fill="${c}"/>`).join("");
+  if (duel) lines += hl(duel, duel.color, 3);
+  lines += hl(me, "#FFC24A", 4.5);
+  // ta plus belle remontée
+  const mr = rk[me.id]; let up = { v: 0, i: 0 }; for (let i = 1; i < mr.length; i++) if (mr[i - 1] - mr[i] > up.v) up = { v: mr[i - 1] - mr[i], i };
+  const ann = up.v >= 2 ? (() => { const x = X(up.i), y = Y(mr[up.i]), lab = `+${up.v} places`, w = lab.length * 6.6 + 14, lx = Math.min(W - R - w, Math.max(L, x - w / 2)), ly = y > T + 30 ? y - 30 : y + 12;
+    return `<g class="tann"><rect x="${f(lx)}" y="${f(ly)}" width="${f(w)}" height="20" rx="10" fill="#FFC24A"/><text x="${f(lx + w / 2)}" y="${f(ly + 14)}" text-anchor="middle" font-size="11.5" font-weight="900" font-family="Nunito, sans-serif" fill="#2A2333">${lab}</text></g>`; })() : "";
+  const face = (r, y, ring) => { const R2 = 15, mx = W - R + 24, p = r, inner = p.photo ? `<image href="${esc(p.photo)}" x="${mx - R2}" y="${f(y - R2)}" width="${R2 * 2}" height="${R2 * 2}" preserveAspectRatio="xMidYMid slice"/>` : petSVG(p.pet, { head: true, plain: true }).replace("<svg ", `<svg x="${mx - R2}" y="${f(y - R2)}" width="${R2 * 2}" height="${R2 * 2}" `);
+    return `<clipPath id="tf${esc(r.id)}"><circle cx="${mx}" cy="${f(y)}" r="${R2}"/></clipPath><g clip-path="url(#tf${esc(r.id)})">${inner}</g><circle cx="${mx}" cy="${f(y)}" r="${R2}" fill="none" stroke="${ring}" stroke-width="3"/>`; };
+  let ends = [{ r: me, y: Y(mr[m]), c: "#FFC24A" }]; if (duel) ends.push({ r: duel, y: Y(rk[duel.id][m]), c: duel.color });
+  if (ends.length === 2 && Math.abs(ends[0].y - ends[1].y) < 32) { const s0 = ends[0].y <= ends[1].y ? 0 : 1; ends[s0].y -= 16; ends[1 - s0].y += 16; }
+  const faces = ends.map(e => face(e.r, Math.max(T + 4, Math.min(H - B - 4, e.y)), e.c)).join("");
+  // phrase-résumé
+  const ord = n => n === 1 ? "1re" : n + "e", startR = mr[0], nowR = mr[m];
+  let txt = nowR < startR ? `De la ${ord(startR)} à la ${ord(nowR)} place : belle remontée.` : nowR > startR ? `De la ${ord(startR)} à la ${ord(nowR)} place : la remontée commence demain.` : `Tu tiens la ${ord(nowR)} place depuis le début.`;
+  if (!list.some(r => r.me)) txt = "";
+  let duo = "";
+  if (duel) { const dr = rk[duel.id]; let a = 0, b = 0; mr.forEach((v, i) => { if (v < dr[i]) a++; else if (v > dr[i]) b++; }); const gap = Math.abs(me.total - duel.total);
+    duo = `<div class="tduo"><b>Toi face à ${esc(duel.name)}</b><span>${a} jour${a > 1 ? "s" : ""} devant · ${b} jour${b > 1 ? "s" : ""} derrière · ${me.total >= duel.total ? "tu mènes" : "il te manque"} ${fmtNum(gap)} ${I.compass(13)}</span><button class="linkbtn plainlink" data-act="duel" data-v="">Fin du duel</button></div>`; }
+  const aria = `Trajectoire : ton rang jour après jour. ${txt}${duel ? ` Comparé à ${duel.name}.` : ""}`;
+  return `<div class="traj">${txt ? `<p class="ttxt">${txt}</p>` : ""}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">${g}${lines}${ann}${faces}</svg>${duo}</div>`;
+}
 /* ---------- mode « Courbes » : classique et lisible. Lignes droites, pas d'aire, pas de décor ; le familier au bout ---------- */
 function seasonLines(st) {
   const W = 360, H = 260, L = 34, Rr = 42, T = 14, B = 28, list = st.list;
