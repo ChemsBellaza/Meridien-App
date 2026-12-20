@@ -250,8 +250,8 @@ function vSeasonBody() {
   <div class="spanel">${(ui.seasonAll || st.list.length <= 6 ? st.list : st.list.filter((r, i) => i < 5 || r.me)).map(r => {
     const pr = prev && prev.list.find(x => x.id === r.id);
     const mv = pr ? (pr.rank > r.rank ? `<span class="up" aria-label="monte">↑</span>` : pr.rank < r.rank ? `<span class="down" aria-label="descend">↓</span>` : "") : "";
-    const traj = CHART_STYLE === "modes" && chartMode() === "lines", on = traj ? (r.me || ui.duel === r.id) : CHART_STYLE === "modes" ? chartOn(r, st.list) : true;
-    return `<${CHART_STYLE === "modes" ? `button type="button" data-act="chartpick" data-v="${esc(r.id)}" aria-pressed="${on}" aria-label="${traj ? (r.me ? "Toi" : esc(r.name) + (on ? " : fin du duel" : " : te comparer à ce joueur")) : `${esc(r.name)} : ${on ? "masquer du" : "afficher sur le"} graphique`}"` : "div"} class="srow ${on || traj ? "" : "off"} ${traj && on && !r.me ? "duel" : ""}" style="--c:${r.color}">${avatar(r, "lg")}<div class="info"><div class="rk num">#${r.rank} ${mv}${r.me ? toi : ""}</div><b>${esc(r.name)}</b><span>${r.wins} jeu${r.wins > 1 ? "x" : ""} gagné${r.wins > 1 ? "s" : ""} (sur ${r.played})</span></div><div class="tot">${I.compass(34)}<b class="num">${fmtNum(r.total)}</b></div></${CHART_STYLE === "modes" ? "button" : "div"}>`;
+    const on = CHART_STYLE === "modes" ? chartOn(r, st.list) : true;
+    return `<${CHART_STYLE === "modes" ? `button type="button" data-act="chartpick" data-v="${esc(r.id)}" aria-pressed="${on}" aria-label="${esc(r.name)} : ${on ? "masquer du" : "afficher sur le"} graphique"` : "div"} class="srow ${on ? "" : "off"}" style="--c:${r.color}">${avatar(r, "lg")}<div class="info"><div class="rk num">#${r.rank} ${mv}${r.me ? toi : ""}</div><b>${esc(r.name)}</b><span>${r.wins} jeu${r.wins > 1 ? "x" : ""} gagné${r.wins > 1 ? "s" : ""} (sur ${r.played})</span></div><div class="tot">${I.compass(34)}<b class="num">${fmtNum(r.total)}</b></div></${CHART_STYLE === "modes" ? "button" : "div"}>`;
   }).join("")}
   ${st.list.length > 6 ? `<button class="smallbtn ghost rkall" data-act="seasonall">${ui.seasonAll ? "Voir le top 5" : `Voir les ${st.list.length - st.list.filter((r, i) => i < 5 || r.me).length} autres`}</button>` : ""}
   <p class="note center light">Le total additionne tes boussoles de chaque jour : la moitié vient de ta place, l'autre de ton score, avec +5 % par jour de saison${srvOn() ? ". Les boussoles du jour sont provisoires jusqu'à la fin de la journée." : ". Les jours précédant ton arrivée sont simulés pour la démo."}</p>
@@ -503,8 +503,7 @@ document.addEventListener("click", e => {
     case "gifopen": ui.stickers = !(ui.stickers && ui.stkMode === "gif"); ui.stkMode = "gif"; render(); break;
     case "chartall": ui.chartAll = !ui.chartAll; ui.chartSel = null; render(); break;
     case "chartmode": ui.chartMode = v === "lines" ? "lines" : "race"; try { localStorage.setItem("meridien.chartmode", ui.chartMode); } catch (e) {} render(); break;
-    case "duel": ui.duel = v || null; render(); break; // pilote Trajectoire
-    case "chartpick": if (chartMode() === "lines") { ui.duel = ui.duel === v ? null : v; render(); break; } { const sl = standings(today()).list, cur = sl.filter(r => chartOn(r, sl)).map(r => r.id); ui.chartSel = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v]; render(); break; }
+    case "chartpick": { const sl = standings(today()).list, cur = sl.filter(r => chartOn(r, sl)).map(r => r.id); ui.chartSel = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v]; render(); break; }
     case "raceday": { const nd = RACE_ST ? RACE_ST.days.length : 0, cur = ui.raceDay === undefined || ui.raceDay === null ? nd : ui.raceDay; raceStop(); ui.raceDay = Math.max(0, Math.min(nd, cur + (+v || 0))); raceDraw(); break; }
     case "raceplay": racePlay(); break;
     case "learnall": ui.learnAll = !ui.learnAll; render(); break;
