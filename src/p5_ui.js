@@ -505,7 +505,7 @@ document.addEventListener("click", e => {
     case "chartall": ui.chartAll = !ui.chartAll; ui.chartSel = null; render(); break;
     case "chartmode": ui.chartMode = v === "lines" ? "lines" : "race"; try { localStorage.setItem("meridien.chartmode", ui.chartMode); } catch (e) {} render(); break;
     case "chartpick": { const sl = standings(today()).list, cur = sl.filter(r => chartOn(r, sl)).map(r => r.id); ui.chartSel = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v]; render(); break; }
-    case "raceday": { const nd = RACE_ST ? RACE_ST.days.length : 0, cur = ui.raceDay === undefined || ui.raceDay === null ? nd : ui.raceDay; ui.raceDay = Math.max(0, Math.min(nd, cur + (+v || 0))); raceDraw(); break; }
+    case "raceday": { const nd = RACE_ST ? RACE_ST.days.length : 0, cur = ui.raceDay === undefined || ui.raceDay === null ? nd : ui.raceDay; raceStop(); ui.raceDay = Math.max(0, Math.min(nd, cur + (+v || 0))); raceDraw(); break; }
     case "raceplay": racePlay(); break;
     case "learnall": ui.learnAll = !ui.learnAll; render(); break;
     case "stkclose": ui.stickers = false; render(); break;

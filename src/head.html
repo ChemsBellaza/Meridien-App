@@ -877,13 +877,13 @@ div.hcard.sq{cursor:default}
 button.srow{border:0;width:100%;text-align:left;font:inherit;cursor:pointer;min-height:44px}
 .srow.off{opacity:.42}.srow.off .av{filter:grayscale(.7)}
 .race{display:flex;flex-direction:column;gap:6px}
-.racebody{display:flex;flex-direction:column;gap:12px;padding:6px 0 4px}
+.racebody{padding:6px 0 4px}
 .rc{display:grid;grid-template-columns:22px 1fr auto;align-items:end;gap:8px;color:#fff}
 .rc .rn{font-family:var(--fd);font-weight:800;font-size:16px;color:#B7B3AC;text-align:center;padding-bottom:9px}
 .rnm{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13.5px;color:#D9D6D0;margin:0 0 7px 4px}
 .rday [data-act="raceday"]{font-size:34px;line-height:1}
 .rtrack{height:34px;border-radius:999px;background:rgba(255,255,255,.07)}
-.rbar{position:relative;display:block;height:100%;min-width:34px;border-radius:999px;background:var(--c);transition:width .35s ease}
+.rbar{position:relative;display:block;height:100%;min-width:34px;border-radius:999px;background:var(--c);transition:width .52s cubic-bezier(.25,.8,.25,1)}
 .rtip{position:absolute;right:-3px;top:50%;transform:translateY(-50%);display:block}
 .rtip .av{--s:40px}.rtip .av .in{box-shadow:0 0 0 3px #1B1546,0 0 0 5px var(--c)}
 .rc.me .rtip .av .in{box-shadow:0 0 0 3px #1B1546,0 0 0 5px #FFC24A}
@@ -893,6 +893,19 @@ button.srow{border:0;width:100%;text-align:left;font:inherit;cursor:pointer;min-
 .rday .plain{color:#fff;font-size:26px;min-width:44px;min-height:44px;display:grid;place-items:center}
 .rdate{text-align:center;font-weight:800;font-size:14px;color:#D9D6D0}
 @media (prefers-reduced-motion:reduce){.rbar{transition:none}}
+/* pilote Course : lignes conservées, positions animées */
+.rcwrap{position:relative}
+.rcwrap .rc{position:absolute;left:0;right:0;top:0;height:62px;transition:transform .48s cubic-bezier(.34,1.3,.5,1);will-change:transform}
+.rc .rup{position:absolute;top:-14px;right:2px;font-style:normal;font-weight:900;font-size:14px;color:#8DE0C0;opacity:0}
+.rc.pass .rtip .av{animation:racePass .32s ease-out}.rc.pass .rup{animation:raceUp .7s ease-out}
+.rc.me.fin .rtrack{animation:raceFin .9s ease-out}
+@keyframes racePass{50%{transform:scale(1.12)}}
+@keyframes raceUp{0%{opacity:0;transform:translateY(4px)}30%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes raceFin{0%{box-shadow:0 0 0 0 rgba(255,194,74,.7)}100%{box-shadow:0 0 0 12px rgba(255,194,74,0)}}
+.rdate.big{font-family:var(--fd);font-size:18px;color:#fff;margin:2px 0 0}
+.rplay{color:#FFC24A!important}
+.rv svg{width:16px;height:16px;flex:none}
+@media (prefers-reduced-motion:reduce){.rcwrap .rc{transition:none}}
 /* audit UX n°2 : classement du jeu en podium + lignes simples */
 .pdm{display:flex;align-items:flex-end;justify-content:center;gap:10px;width:100%;padding:26px 0 4px}
 .pdc{position:relative;flex:1;max-width:112px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer;min-height:44px;padding:0}
