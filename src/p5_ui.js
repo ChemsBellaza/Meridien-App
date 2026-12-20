@@ -56,6 +56,7 @@ function render() {
   ui.enterKey = ek;
   $app.className = "app" + (/<nav class="tabbar[ "]/.test(html) ? " hastabs" : "") + (chatShown() ? " chatview" : "") + (ui.view === "group" && ui.tab === "scores" && ui.rsub !== "day" && store.profile ? " dotted" : "") + (enter ? " enter" : "");
   bindAfterRender();
+  watchChat();
   syncBack();
 }
 
@@ -485,9 +486,11 @@ document.addEventListener("click", e => {
     case "rename": ui.sheet = "rename"; ui.renameMsg = ""; render(); break;
     case "hub": ui.sheet = false; go("hub"); srvLoadHub(); break;
     case "nav": navTo(v); break;
-    case "gchip": if (v !== SRV.gid) { ui.homeMsg = ""; ui.stickers = false; ui.rankAll = false; ui.seasonAll = false; ui.chartSel = null; ui.raceDay = null; srvSwitchGroup(v); } break;
+    case "gchip": if (v !== SRV.gid) { ui.homeMsg = ""; ui.stickers = false; ui.rankAll = false; ui.seasonAll = false; ui.chartSel = null; ui.raceDay = null; announce("Groupe affiché : " + ((SRV.groups || []).find(g => g.id === v) || {}).name); srvSwitchGroup(v); } break;
     case "seg": ui.seg = v === "scores" ? "scores" : "chat"; ui.stickers = false; render(); break;
     case "rsub": ui.rsub = v; render(); break;
+    case "rday": { const k = today(), S = seasonOf(k), d = rdayOf(); ui.rday = v === "today" ? k : addDays(d, +v); if (ui.rday < S.start) ui.rday = S.start; if (ui.rday > k) ui.rday = k; ui.rankAll = false; render(); announce(ui.rday === k ? "Aujourd'hui" : longDate(ui.rday)); break; } // pilote navigation
+    case "peekday": ui.tab = "scores"; ui.rsub = "day"; ui.rday = today(); window.scrollTo(0, 0); render(); break;
     case "gopen": ui.view = "group"; ui.tab = "today"; window.scrollTo(0, 0); srvSwitchGroup(v); break;
     case "hubnew": case "hubjoin": ui.sheet = "groups"; ui.gadd = { mode: a === "hubnew" ? "create" : "join", msg: "" }; render(); break;
     case "groups": ui.sheet = "groups"; ui.gadd = null; render(); srvLoadGroups().then(() => { if (ui.sheet === "groups" && !game) render(); }); break;
