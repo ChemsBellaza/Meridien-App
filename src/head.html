@@ -905,6 +905,17 @@ button.srow{border:0;width:100%;text-align:left;font:inherit;cursor:pointer;min-
 .rdate.big{font-family:var(--fd);font-size:18px;color:#fff;margin:2px 0 0}
 .rplay{color:#FFC24A!important}
 .rv svg{width:16px;height:16px;flex:none}
+/* pilote Accueil : cartes de groupe compactes */
+.gc2{display:flex;gap:12px;align-items:stretch;width:100%;text-align:left;background:var(--card);border:0;border-radius:24px;padding:10px;box-shadow:0 5px 0 var(--lip);color:var(--ink);font:inherit;cursor:pointer}
+.gc2+.gc2{margin-top:12px}
+.gc2art{position:relative;flex:none;width:104px;aspect-ratio:1;border-radius:18px;overflow:hidden;display:block}.gc2art>svg{width:100%;height:100%;display:block}
+.gc2st{position:absolute;left:6px;right:6px;bottom:6px;text-align:center;font-weight:900;font-size:12px;padding:4px 6px;border-radius:999px;background:#FFC24A;color:#2A2333;white-space:nowrap}.gc2.done .gc2st{background:var(--ok);color:#fff}
+.gc2main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:4px 2px 2px}
+.gc2main>b{font-family:var(--fd);font-size:20px;line-height:1.15;overflow-wrap:anywhere}
+.gc2main small{font-weight:800;font-size:13.5px;color:var(--ink-2)}
+.gc2foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.gc2foot .gavs{margin:0}.gc2foot .gavs .av+.av,.gc2foot .gavs .av+.avmore{margin-left:-9px}
+.gc2rk{flex:none;font-style:normal;display:inline-flex;align-items:center;gap:4px;background:var(--card-2);color:var(--ink);font-weight:900;font-size:13px;padding:4px 9px;border-radius:999px}.gc2rk svg{width:13px;height:13px}
 /* pilote Trajectoire */
 .traj{display:flex;flex-direction:column;gap:8px}.traj>svg{width:100%;height:auto;display:block}
 .ttxt{margin:0;text-align:center;font-weight:800;font-size:15px}

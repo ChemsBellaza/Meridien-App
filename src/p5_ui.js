@@ -246,7 +246,6 @@ function vSeasonBody() {
   return `
   <div class="stitle">${I.laurel()}<div><h2>Saison ${st.S.n}</h2><p>${leftDays === 0 ? "dernier jour" : `encore ${leftDays} jour${leftDays > 1 ? "s" : ""}`}</p></div>${I.laurel(true)}</div>
   <div class="datepill">${shortDate(st.S.start)} – ${shortDate(st.S.end)}</div>
-  ${seasonBanner()}
   <div class="chartbox">${chart}</div>
   <div class="spanel">${(ui.seasonAll || st.list.length <= 6 ? st.list : st.list.filter((r, i) => i < 5 || r.me)).map(r => {
     const pr = prev && prev.list.find(x => x.id === r.id);
