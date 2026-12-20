@@ -152,19 +152,21 @@ function vHub() {
     const f = fmtOfFor(k, g), F = FORMATS[f], r = h && h.rows[g.id], mem = (h && h.members[g.id]) || [], played = !!(r && r.played_today);
     // tant que le joueur n'a pas ouvert ce groupe (animation de révélation), le nouveau jeu reste une surprise : image par défaut, pas de nom
     const mystery = !played && tutoState().done && (store.profile.revealSeen || {})[g.id] !== k;
-    const av = mem.slice(0, 8).map(m => avatar({ id: m.user_id, name: m.profiles ? m.profiles.pseudo : "Joueur", color: colorOf(m.user_id), pet: (m.profiles && m.profiles.pet) || defaultPet("renard"), photo: m.user_id === uid ? store.profile.photo : (SRV.photos[m.user_id] || {}).d }, "md")).join("");
-    const more = mem.length > 8 ? `<span class="avmore num">+${mem.length - 8}</span>` : "";
-    return `<button class="gcard" data-act="gopen" data-v="${esc(g.id)}" aria-label="${esc(g.name)}, ${mystery ? "nouveau jeu surprise" : esc(F ? F.name : "")}, ${played ? "déjà joué aujourd'hui" : "à jouer aujourd'hui"}${r && r.my_rank ? ", rang " + r.my_rank : ""}">
-      <span class="gcover">${mystery ? artMystery() : F ? art(f, k) : ""}<span class="gstat ${played ? "done" : ""}">${played ? `✓ Joué · ${fmtNum(r.best_today)} pts` : "À jouer"}</span></span>
-      <span class="gavs">${av}${more}</span>
-      <span class="gbody"><span class="gtxt"><b>${esc(g.name)}</b><small>${mystery ? "Nouveau jeu · surprise" : esc(F ? F.name : "")}${mem.length ? ` · ${mem.length} joueur${mem.length > 1 ? "s" : ""}` : ""}</small></span>
-      <span class="gbadges"><i class="num">${prog.streak} ${I.fire(14)}</i>${r && r.my_rank ? `<i class="num">#${r.my_rank} ${I.trophy(14)}</i>` : ""}</span></span></button>`;
+    const av = mem.slice(0, 4).map(m => avatar({ id: m.user_id, name: m.profiles ? m.profiles.pseudo : "Joueur", color: colorOf(m.user_id), pet: (m.profiles && m.profiles.pet) || defaultPet("renard"), photo: m.user_id === uid ? store.profile.photo : (SRV.photos[m.user_id] || {}).d }, "sm")).join("");
+    const more = mem.length > 4 ? `<span class="avmore num">+${mem.length - 4}</span>` : "";
+    // pilote Accueil : carte compacte (image à gauche, statut, rang et boussoles de CE groupe ; plus de série commune à tous les groupes)
+    return `<button class="gc2 ${played ? "done" : "due"}" data-act="gopen" data-v="${esc(g.id)}" aria-label="${esc(g.name)}, ${mystery ? "nouveau jeu surprise" : esc(F ? F.name : "")}, ${played ? "déjà joué aujourd'hui, " + fmtNum(r.best_today) + " points" : "à jouer aujourd'hui"}${r && r.my_rank ? ", rang " + r.my_rank + " de la saison" : ""}">
+      <span class="gc2art">${mystery ? artMystery() : F ? art(f, k) : ""}<span class="gc2st">${played ? `✓ ${fmtNum(r.best_today)} pts` : "À jouer"}</span></span>
+      <span class="gc2main"><b>${esc(g.name)}</b>
+        <small>${mystery ? "Nouveau jeu · surprise" : esc(F ? F.name : "")}</small>
+        <span class="gc2foot"><span class="gavs">${av}${more}</span>${r && r.my_rank ? `<i class="gc2rk num">#${r.my_rank} ${I.trophy(13)}</i>` : ""}</span></span></button>`;
   }).join("");
   return `<header class="top hubhead"><span class="hubbrand">${logoMark(34)}<b>Méridien</b></span><span class="hubicons"><button class="plain hist" data-act="history" aria-label="Historique de mes jeux">${I.history}<small>Historique</small></button></span></header>
-  ${vMust()}${vNewsCard()}${onlineNotice()}${recapCard()}
+  ${onlineNotice()}
   <h1 class="sr">Mes groupes</h1>${firstRun() && groups.length ? coach("Touche ton groupe pour voir le jeu du jour 👇") : ""}
   ${loading ? `<p class="note center">Chargement de tes groupes…</p>` : cards || `<p class="note center">Tu n'es dans aucun groupe pour l'instant. Crée-en un ou rejoins celui d'un ami avec son code.</p>`}
-  ${groups.length < 5 ? `<button class="btn gold" data-act="hubnew">+ Nouveau groupe</button><button class="linkbtn plainlink" data-act="hubjoin">Rejoindre un groupe</button>` : `<p class="note center">Tu es dans 5 groupes, le maximum.</p>`}`;
+  ${groups.length < 5 ? `<button class="btn gold" data-act="hubnew">+ Nouveau groupe</button><button class="linkbtn plainlink" data-act="hubjoin">Rejoindre un groupe</button>` : `<p class="note center">Tu es dans 5 groupes, le maximum.</p>`}
+  ${recapCard()}${mustState().some(x => !x.ok) ? vMust() : ""}${vNewsCard()}`;
 }
 SRV.hist = null; // historique de mes jeux joués (my_history), chargé à l'ouverture de l'écran
 async function srvLoadHistory() {

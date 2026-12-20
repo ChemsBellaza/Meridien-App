@@ -46,6 +46,7 @@
 
 ## 5. Fait récemment (voir `HISTORIQUE.md` pour le reste)
 ✅ v146 : fin de cérémonie « L'Accord » (fil collectif, podium 3-2-1, visa d'arrivée, tension du fil, saison suivante) — à regarder sur un vrai téléphone, fusion APRÈS la cérémonie de la saison 3 (21 déc., 15 h 30).
+- [ ] **Navigation, suite (après v148)** : vérifier en ligne (vrai compte, 20 joueurs) Jour ‹ › et Course ; retirer l'icône « Historique » de l'Accueil (« Mes jeux joués » reste dans Moi) ; série par groupe sur les cartes de l'Accueil (champ à ajouter à `my_groups_overview`, migration) ; Trajectoire (remplace Courbes) : pilote montré puis retiré de la v148 à la demande de Chems, code dans le commit 44bb825 de la branche `claude/pilote-navigation` ; plus tard : saisons passées dans Classement (`season_recap`), Souvenirs des Veilleurs (proposition du 20 déc.).
 - [ ] **Cérémonie, reste à faire** : aligner l'aperçu `?recap` sur le réel (médailles, titre, Fil) ; 10 escales aujourd'hui, viser 8 si Chems le souhaite (regrouper rival + compagnon) ; plus tard : passeport de saisons (migration serveur : `my_trophies` ne couvre que les podiums).
 ✅ v147 : titre tamponné, route et équipage retirés, « Passer au résultat », flèches clavier, Veilleurs joyeux, « a grandi » corrigé, image à partager refaite.
 ✅ v143 : nouveau dessin des 24 Veilleurs (kawaii premium, piste A). ✅ v144 : Colibri et Araignée stade 1 refaits, sourcils du Renard stade 3, Carapin ninja de l'ombre (plus de bandeau ni de deux sabres), couleurs chromatiques complètes.

@@ -299,33 +299,69 @@ const chartMode = () => { if (ui.chartMode) return ui.chartMode; let m = ""; try
 // qui est visible : par défaut toi + le top 3 ; « Voir tous » = tout le monde ; sinon la sélection faite en touchant les joueurs
 const chartOn = (r, list) => ui.chartSel ? ui.chartSel.includes(r.id) : !!(ui.chartAll || r.me || list.slice(0, 3).some(x => x.id === r.id));
 
-/* ---------- mode « Course » : une barre par joueur, le familier au bout, un curseur pour revoir chaque jour ---------- */
+/* ---------- mode « Course » (pilote motion) : une barre par joueur, le familier au bout.
+   Les lignes restent dans la page d'un jour à l'autre (repérées par data-rid) : seules leur position (translateY),
+   la longueur des barres et les chiffres sont animés. L'échelle suit le leader du jour affiché.
+   Lecture : ~450 ms par jour, ralentie sur les 3 derniers jours. État de base = état final (réduire les animations). ---------- */
+const RACE_H = 66;
+let RACE_PLAY = null; // minuterie de lecture en cours
+function raceState(st, d) {
+  const val = r => r.series[Math.min(d, r.series.length - 1)] || 0, list = st.list;
+  const rows = list.filter(r => chartOn(r, list)).sort((a, b) => val(b) - val(a) || a.rank - b.rank), mx = Math.max(1, ...rows.map(val));
+  return rows.map((r, i) => ({ r, i, v: val(r), w: val(r) / mx, rk: 1 + list.filter(x => val(x) > val(r)).length }));
+}
 function raceRows(st, d) {
-  const list = st.list, val = r => r.series[Math.min(d, r.series.length - 1)] || 0, fin = Math.max(1, ...list.map(r => r.total));
-  const rank = r => 1 + list.filter(x => val(x) > val(r)).length;
-  const rows = list.filter(r => chartOn(r, list)).sort((a, b) => val(b) - val(a));
-  if (!rows.length) return `<p class="note center light">Aucun joueur affiché. Touche un joueur dans la liste.</p>`;
-  return rows.map(r => `<div class="rc ${r.me ? "me" : ""}" style="--c:${r.color}"><span class="rn num">${rank(r)}</span><div class="rmain"><span class="rnm">${esc(r.name)}${r.me ? toi : ""}</span><div class="rtrack"><span class="rbar" style="width:calc(${(val(r) / fin * 100).toFixed(1)}% )"><span class="rtip">${avatar(r, "md")}</span></span></div></div><span class="rv num">${fmtNum(val(r))}${I.compass(16)}</span></div>`).join("");
+  const S = raceState(st, d);
+  if (!S.length) return `<p class="note center light">Aucun joueur affiché. Touche un joueur dans la liste.</p>`;
+  return `<div class="rcwrap" style="height:${S.length * RACE_H}px">${S.map(o => `<div class="rc ${o.r.me ? "me" : ""}" data-rid="${esc(o.r.id)}" data-i="${o.i}" style="--c:${o.r.color};transform:translateY(${o.i * RACE_H}px)"><span class="rn num">${o.rk}</span><div class="rmain"><span class="rnm">${esc(o.r.name)}${o.r.me ? toi : ""}</span><div class="rtrack"><span class="rbar" style="width:${(o.w * 100).toFixed(1)}%"><span class="rtip">${avatar(o.r, "md")}<i class="rup" aria-hidden="true">↑</i></span></span></div></div><span class="rv num"><span class="rvn" data-v="${o.v}">${fmtNum(o.v)}</span>${I.compass(16)}</span></div>`).join("")}</div>`;
 }
+const RACE_ICO = { play: `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>`, pause: `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg>` };
 function seasonRace(st) {
-  const nd = st.days.length, d = Math.max(0, Math.min(nd, ui.raceDay === undefined || ui.raceDay === null ? nd : ui.raceDay));
+  const nd = st.days.length;
+  // lecture automatique une seule fois par jour, à la première visite (jamais avec « réduire les animations »)
+  let auto = ""; try { auto = localStorage.getItem("meridien.raceauto") || ""; } catch (e) {}
+  if (!RACE_PLAY && auto !== today() && !reduceMotion() && nd > 1) { try { localStorage.setItem("meridien.raceauto", today()); } catch (e) {} ui.raceDay = 0; later(racePlay, 500); }
+  const dd = Math.max(0, Math.min(nd, ui.raceDay === undefined || ui.raceDay === null ? nd : ui.raceDay));
   return `<div class="race">
-    <div class="rday"><button class="plain" data-act="raceplay" aria-label="Rejouer la course depuis le début">${I.retry ? I.retry(20) : "↻"}</button><button class="plain" data-act="raceday" data-v="-1" aria-label="Jour précédent">‹</button><input id="raceDay" type="range" min="0" max="${nd}" step="1" value="${d}" aria-label="Jour de la saison"><button class="plain" data-act="raceday" data-v="1" aria-label="Jour suivant">›</button></div>
-    <div id="racedate" class="rdate" aria-live="polite">${raceDateLabel(st, d)}</div>
-    <div id="racebody" class="racebody">${raceRows(st, d)}</div></div>`;
+    <div id="racedate" class="rdate big" aria-live="polite">${raceDateLabel(st, dd)}</div>
+    <div class="rday"><button class="plain rplay" data-act="raceplay" aria-label="${RACE_PLAY ? "Mettre en pause" : "Rejouer la saison"}">${RACE_PLAY ? RACE_ICO.pause : RACE_ICO.play}</button><button class="plain" data-act="raceday" data-v="-1" aria-label="Jour précédent">‹</button><input id="raceDay" type="range" min="0" max="${nd}" step="1" value="${dd}" aria-label="Jour de la saison"><button class="plain" data-act="raceday" data-v="1" aria-label="Jour suivant">›</button></div>
+    <div id="racebody" class="racebody">${raceRows(st, dd)}</div></div>`;
 }
-const raceDateLabel = (st, d) => d === 0 ? "Début de la saison" : (d === st.days.length ? "Aujourd’hui" : shortDate(st.days[d - 1]));
+const raceDateLabel = (st, d) => d === 0 ? "Début de la saison" : (d === st.days.length ? "Aujourd’hui" : `Jour ${d} · ${shortDate(st.days[d - 1])}`);
+function raceCount(el, to) { // le chiffre défile jusqu'à sa valeur
+  const from = +el.dataset.v || 0; el.dataset.v = to; if (from === to || reduceMotion()) { el.textContent = fmtNum(to); return; }
+  const t0 = performance.now(), dur = 520, tick = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = fmtNum(Math.round(from + (to - from) * e)); if (p < 1 && el.dataset.v == to) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
 function raceDraw() {
   if (!RACE_ST) return; const st = RACE_ST, nd = st.days.length, d = Math.max(0, Math.min(nd, ui.raceDay === undefined || ui.raceDay === null ? nd : ui.raceDay));
   const b = document.getElementById("racebody"), t = document.getElementById("racedate"), s = document.getElementById("raceDay");
-  if (b) b.innerHTML = raceRows(st, d); if (t) t.textContent = raceDateLabel(st, d); if (s && +s.value !== d) s.value = d;
+  if (t) t.textContent = raceDateLabel(st, d); if (s && +s.value !== d) s.value = d;
+  if (!b) return; const S = raceState(st, d), wrap = b.querySelector(".rcwrap");
+  const els = wrap ? [...wrap.children] : [];
+  if (!wrap || els.length !== S.length || S.some(o => !wrap.querySelector(`[data-rid="${CSS.escape(o.r.id)}"]`))) { b.innerHTML = raceRows(st, d); return; }
+  S.forEach(o => {
+    const el = wrap.querySelector(`[data-rid="${CSS.escape(o.r.id)}"]`), was = +el.dataset.i;
+    el.dataset.i = o.i; el.style.transform = `translateY(${o.i * RACE_H}px)`; el.style.zIndex = o.i < was ? 3 : o.i > was ? 1 : 2;
+    el.querySelector(".rbar").style.width = (o.w * 100).toFixed(1) + "%"; el.querySelector(".rn").textContent = o.rk;
+    raceCount(el.querySelector(".rvn"), o.v);
+    if (o.i < was) { el.classList.remove("pass"); void el.offsetWidth; el.classList.add("pass"); } // dépassement : petit élan du familier
+  });
 }
-function racePlay() { // rejoue la course jour par jour
-  if (!RACE_ST) return; const nd = RACE_ST.days.length; let d = 0;
-  const step = () => { ui.raceDay = d; raceDraw(); if (d < nd) { d++; later(step, 420); } else ui.raceDay = null; };
-  step();
+function raceStop() { if (RACE_PLAY) clearTimeout(RACE_PLAY); RACE_PLAY = null; raceBtn(); }
+function raceBtn() { const b = document.querySelector("[data-act=raceplay]"); if (b) { b.innerHTML = RACE_PLAY ? RACE_ICO.pause : RACE_ICO.play; b.setAttribute("aria-label", RACE_PLAY ? "Mettre en pause" : "Rejouer la saison"); } }
+function racePlay() { // lecture / pause ; repart du début si on était à la fin
+  if (!RACE_ST) return; if (RACE_PLAY) { raceStop(); return; }
+  const nd = RACE_ST.days.length; let d = ui.raceDay === undefined || ui.raceDay === null || ui.raceDay >= nd ? 0 : ui.raceDay;
+  const step = () => {
+    if (!document.getElementById("racebody")) { RACE_PLAY = null; return; }
+    ui.raceDay = d; raceDraw();
+    if (d < nd) { const slow = nd - d <= 3; d++; RACE_PLAY = later(step, d === 1 ? 700 : slow ? 950 : 450); }
+    else { RACE_PLAY = null; ui.raceDay = null; raceBtn(); const me = document.querySelector(".rcwrap .rc.me"); if (me) { me.classList.remove("fin"); void me.offsetWidth; me.classList.add("fin"); } }
+  };
+  RACE_PLAY = -1; raceBtn(); step();
 }
-document.addEventListener("input", e => { if (e.target && e.target.id === "raceDay") { ui.raceDay = +e.target.value; raceDraw(); } });
+document.addEventListener("input", e => { if (e.target && e.target.id === "raceDay") { raceStop(); ui.raceDay = +e.target.value; raceDraw(); } });
 
 /* ---------- mode « Courbes » : classique et lisible. Lignes droites, pas d'aire, pas de décor ; le familier au bout ---------- */
 function seasonLines(st) {
