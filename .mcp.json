@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "media-pipeline": {
+      "command": "node",
+      "args": ["tools/media-pipeline/bundle.js"],
+      "env": {
+        "GEMINI_API_KEY": "fournie-par-le-secret-reseau",
+        "GEMINI_DEFAULT_MODEL": "gemini-3-pro-image",
+        "IMAGE_OUTPUT_DIR": "./generated-images",
+        "REQUEST_TIMEOUT_MS": "180000",
+        "NODE_USE_ENV_PROXY": "1"
+      }
+    }
+  }
+}
