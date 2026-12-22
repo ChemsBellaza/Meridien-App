@@ -9,6 +9,13 @@
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "aigleair-1": [15, 15, 88.4, 93, 60.8, 44.9, 22.6],
+  "aigleair-1-boude": [18, 15, 83.1, 93, 60.5, 39.9, 20.6],
+  "aigleair-1-joie": [19.3, 15, 97.1, 93, 52.2, 65.2, 21.5],
+  "aigleair-1-surprise": [13.9, 15, 93.9, 93, 59.1, 45.1, 17.5],
+  "aigleair-1-triste": [8.9, 15, 101.5, 93, 60.4, 47.6, 19.9],
+  "aigleair-2": [14.6, 8, 87.5, 100, 61.7, 34.8, 17.1],
+  "aigleair-3": [8.7, 6, 108.3, 102, 55.1, 31.2, 9.2],
   "chouette-1": [22.7, 15, 70.9, 93, 61.9, 44.2, 23.9],
   "chouette-1-boude": [12.2, 16, 96.1, 104, 59.8, 55.1, 33.5],
   "chouette-1-joie": [8, 19.3, 104, 100.7, 60, 54.7, 35.4],
