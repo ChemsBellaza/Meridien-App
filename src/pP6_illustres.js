@@ -1,0 +1,59 @@
+/* ============ VEILLEURS ILLUSTRÉS (collection approuvée par Chems, 22 déc. 2026) ============
+   Remplace, espèce par espèce, le dessin vectoriel (pP4_mascottes.js) par l'illustration approuvée : public/veilleurs/<espèce>-<stade>[-joie|-triste].webp.
+   Rien d'autre ne change : espèces, stades, déblocages, fonds, souvenirs et sauvegarde. Un Veilleur absent de ILLUS garde son dessin vectoriel.
+   Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
+   Les humeurs n'existent qu'au stade 1 : aux stades 2 et 3, le Veilleur garde son illustration de repos.
+   Ajouter une espèce : déposer les images, compléter ILLUS et public/veilleurs/list.json (cache hors ligne, sw.js).
+   ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
+   Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
+const ILLUS = {
+  "lapin-1": [30.7, 15, 59.7, 93, 59.5, 55.3, 17.2],
+  "lapin-1-joie": [17.7, 15, 83.1, 93, 60.7, 49.6, 17.1],
+  "lapin-1-triste": [21.7, 15, 80.5, 93, 58.1, 56.8, 18.6],
+  "lapin-2": [30.1, 8, 68.7, 100, 55.5, 50.4, 16.4],
+  "lapin-3": [37.2, 6, 56.7, 102, 54.5, 34.5, 10.7],
+  "loutre-1": [24.8, 15, 69.3, 93, 60.6, 51.9, 23.9],
+  "loutre-1-joie": [9.4, 21.3, 104, 98.7, 58.6, 70.5, 30.2],
+  "loutre-1-triste": [13.4, 16, 93.5, 104, 59.8, 57.6, 36.1],
+  "loutre-2": [19.6, 8, 76.9, 100, 62, 38.7, 18.4],
+  "loutre-3": [21.9, 6, 68.6, 102, 63.8, 26.2, 13.1],
+  "ours-1": [27.8, 15, 69.4, 93, 57.5, 43.8, 23.8],
+  "ours-1-joie": [22.1, 16, 79.3, 104, 58.2, 56.6, 32],
+  "ours-1-triste": [10.8, 16, 91, 104, 63.6, 56.6, 29.2],
+  "ours-2": [33.4, 8, 53.4, 100, 59.9, 33.6, 17.4],
+  "ours-3": [21.3, 6, 77.6, 102, 59.9, 30.3, 18.9],
+  "renard-1": [25.2, 15, 65.4, 93, 62.1, 61.6, 23.9],
+  "renard-1-joie": [16.2, 16, 96.1, 104, 55.7, 68.6, 32.8],
+  "renard-1-triste": [14.8, 16, 90.4, 104, 60, 68.7, 33.8],
+  "renard-2": [28.8, 8, 66.7, 100, 57.8, 42.6, 19.2],
+  "renard-3": [33.2, 6, 77, 102, 48.3, 34, 14.9]
+};
+const illusKO = new Set(); // images qui n'ont pas pu être chargées pendant la session
+let illusId = 0;
+const illusVect = creatureSVG;
+const illusURL = n => "veilleurs/" + n + ".webp";
+function illusName(pet, opt) {
+  if (pet.shiny === "shiny") return null;
+  const base = pet.species + "-" + stageOf(pet), mood = opt.sil ? null : { joy: "-joie", sad: "-triste" }[opt.mood];
+  return [mood && base + mood, base].find(n => n && n in ILLUS && !illusKO.has(n)) || null;
+}
+// image introuvable : le dessin vectoriel prend sa place, tête au même endroit (les avatars restent bien cadrés)
+function illusFail(img) {
+  const g = img.closest("g.illus"), n = g && g.dataset.n; if (!n) return;
+  illusKO.add(n);
+  const [species, stage, m] = n.split("-"), [, , , , hx, hy, hr] = ILLUS[n];
+  const v = illusVect({ species, stage, shiny: "normal" }, { sil: g.dataset.sil === "1", mood: m === "joie" ? "joy" : m === "triste" ? "sad" : g.dataset.mood || null, noFX: true });
+  const k = g.dataset.head === "1" ? hr / v.hr : 0;
+  const acc = g.nextElementSibling; // souvenir porté : il suit la tête du dessin de secours
+  if (!k && acc) acc.setAttribute("transform", `translate(60 ${v.hy}) scale(${(v.hr / hr).toFixed(3)}) translate(-60 ${-hy})`);
+  g.innerHTML = k ? `<g transform="translate(${hx} ${hy}) scale(${k.toFixed(3)}) translate(-60 ${-v.hy})">${v.svg}</g>` : v.svg;
+}
+creatureSVG = function (pet, opt = {}) {
+  const n = illusName(pet, opt); if (!n) return illusVect(pet, opt);
+  const [x, y, w, h, hx, hy, hr] = ILLUS[n], st = stageOf(pet) - 1, bust = y + h > 110, id = "il" + (++illusId);
+  const aura = st > 0 && !opt.sil && !opt.noFX ? evoFX(pet.species, st, PAL[pet.species], RIG[st]).aura : "";
+  const filter = opt.sil ? `<filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .17 0 0 0 1 0"/></filter>` : "";
+  const svg = aura + (bust ? "" : `<ellipse cx="60" cy="107.5" rx="${Math.min(46, w * .42).toFixed(1)}" ry="4.2" fill="#000" opacity=".16"/>`)
+    + `<g class="illus" data-n="${n}" data-sil="${opt.sil ? 1 : 0}" data-head="${opt.head ? 1 : 0}" data-mood="${opt.mood || ""}">${filter}<image href="${illusURL(n)}" x="${x}" y="${y}" width="${w}" height="${h}"${opt.sil ? ` filter="url(#${id})"` : ""} onerror="illusFail(this)"/></g>`;
+  return { svg, hr, hy, hx, st };
+};

@@ -48,7 +48,7 @@ function accSVG(id, hr, hy) {
   const creatureSVG4 = creatureSVG;
   creatureSVG = function (pet, opt = {}) {
     const c = creatureSVG4(pet, opt);
-    if (pet && pet.acc && pet.acc !== "none" && !opt.sil && !opt.noacc) return { ...c, svg: c.svg + accSVG(pet.acc, c.hr, c.hy) };
+    if (pet && pet.acc && pet.acc !== "none" && !opt.sil && !opt.noacc) return { ...c, svg: c.svg + (c.hx ? `<g transform="translate(${(c.hx - 60).toFixed(1)} 0)">${accSVG(pet.acc, c.hr, c.hy)}</g>` : accSVG(pet.acc, c.hr, c.hy)) };
     return c;
   };
 }
