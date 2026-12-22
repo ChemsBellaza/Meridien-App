@@ -2,6 +2,8 @@
    Remplace, espèce par espèce, le dessin vectoriel (pP4_mascottes.js) par l'illustration approuvée : public/veilleurs/<espèce>-<stade>[-joie|-triste].webp.
    Rien d'autre ne change : espèces, stades, déblocages, fonds, souvenirs et sauvegarde. Un Veilleur absent de ILLUS garde son dessin vectoriel.
    Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
+   Humeurs : joie et tristesse (opt.mood, réactions du jeu), et des humeurs fines réservées aux autocollants (opt.fine : malin, surprise, boude, dodo) ;
+   une humeur fine sans image laisse la place à opt.mood.
    Les humeurs n'existent qu'au stade 1 : aux stades 2 et 3, le Veilleur garde son illustration de repos.
    Ajouter une espèce : déposer les images, compléter ILLUS et public/veilleurs/list.json (cache hors ligne, sw.js).
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
@@ -23,7 +25,11 @@ const ILLUS = {
   "ours-2": [33.4, 8, 53.4, 100, 59.9, 33.6, 17.4],
   "ours-3": [21.3, 6, 77.6, 102, 59.9, 30.3, 18.9],
   "renard-1": [25.2, 15, 65.4, 93, 62.1, 61.6, 23.9],
+  "renard-1-boude": [16.3, 16, 100.7, 104, 52.9, 62.2, 35.3],
+  "renard-1-dodo": [16.9, 15, 89.8, 93, 58.2, 56.3, 22.8],
   "renard-1-joie": [16.2, 16, 96.1, 104, 55.7, 68.6, 32.8],
+  "renard-1-malin": [13, 17, 104, 103, 54.4, 70, 34.9],
+  "renard-1-surprise": [10.4, 16, 99.2, 104, 60, 64.6, 35.5],
   "renard-1-triste": [14.8, 16, 90.4, 104, 60, 68.7, 33.8],
   "renard-2": [28.8, 8, 66.7, 100, 57.8, 42.6, 19.2],
   "renard-3": [33.2, 6, 77, 102, 48.3, 34, 14.9],
@@ -38,9 +44,9 @@ let illusId = 0;
 const illusVect = creatureSVG;
 const illusURL = n => "veilleurs/" + n + ".webp";
 function illusName(pet, opt) {
-  if (pet.shiny === "shiny") return null;
+  if (pet.shiny === "shiny" || opt.vect) return null; // opt.vect : force le dessin vectoriel
   const base = pet.species + "-" + stageOf(pet), mood = opt.sil ? null : { joy: "-joie", sad: "-triste" }[opt.mood];
-  return [mood && base + mood, base].find(n => n && n in ILLUS && !illusKO.has(n)) || null;
+  return [!opt.sil && opt.fine && base + "-" + opt.fine, mood && base + mood, base].find(n => n && n in ILLUS && !illusKO.has(n)) || null;
 }
 // image introuvable : le dessin vectoriel prend sa place, tête au même endroit (les avatars restent bien cadrés)
 function illusFail(img) {
@@ -57,7 +63,7 @@ function illusFail(img) {
 const illusVus = new Map();
 function illusAvance(species) {
   if (illusVus.has(species)) return;
-  illusVus.set(species, Object.keys(ILLUS).filter(n => n.startsWith(species + "-")).map(n => { const i = new Image(); i.src = illusURL(n); return i; }));
+  illusVus.set(species, Object.keys(ILLUS).filter(n => n.startsWith(species + "-") && /-(\d|joie|triste)$/.test(n)).map(n => { const i = new Image(); i.src = illusURL(n); return i; }));
 }
 creatureSVG = function (pet, opt = {}) {
   const n = illusName(pet, opt); if (!n) return illusVect(pet, opt);
@@ -69,3 +75,14 @@ creatureSVG = function (pet, opt = {}) {
     + `<g class="illus" data-n="${n}" data-sil="${opt.sil ? 1 : 0}" data-head="${opt.head ? 1 : 0}" data-mood="${opt.mood || ""}">${filter}<image href="${illusURL(n)}" x="${x}" y="${y}" width="${w}" height="${h}"${opt.sil ? ` filter="url(#${id})"` : ""} onerror="illusFail(this)"/></g>`;
   return { svg, hr, hy, hx, st };
 };
+// image à dessiner dans un canvas (carte à partager) : un SVG converti en image n'a pas le droit de charger des fichiers, l'illustration y est donc recopiée ;
+// si elle est introuvable, le dessin vectoriel la remplace
+async function petSVGCopie(pet, opt = {}) {
+  let svg = petSVG(pet, opt);
+  const m = /href="(veilleurs\/[^"]+)"/.exec(svg); if (!m) return svg;
+  try {
+    const res = await fetch(m[1]); if (!res.ok) throw new Error("absente");
+    const blob = await res.blob(), data = await new Promise((ok, ko) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = ko; fr.readAsDataURL(blob); });
+    return svg.replace(m[1], data).replace(/ onerror="[^"]*"/, "");
+  } catch (e) { return petSVG(pet, { ...opt, vect: true }); }
+}

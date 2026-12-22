@@ -24,13 +24,13 @@ Aucun nouveau Veilleur : les cinq existent déjà et leurs stades correspondent 
 | `ours` | Caillourson, Rocours, Montourse | intégré |
 | `tortue` | Givrette, Glacortue, Banquisa | intégré |
 
-« Bonne réponse » devient l'humeur `joy`, « mauvaise réponse » l'humeur `sad`. Les quatre autres humeurs, les poses, les portraits et les vues restent des références. Exception : le stade 1 de la tortue vient de son portrait, car il a le plastron crème et la neige de ses humeurs (la planche d'évolution montre un plastron bleu pâle).
+« Bonne réponse » devient l'humeur `joy`, « mauvaise réponse » l'humeur `sad`. Pour le renard, quatre humeurs de plus servent aux autocollants du chat (malin, surprise, boude, dodo). Les autres humeurs, les poses, les portraits et les vues restent des références. Exception : le stade 1 de la tortue vient de son portrait, car il a le plastron crème et la neige de ses humeurs (la planche d'évolution montre un plastron bleu pâle).
 
 ## 3. Architecture : avant, et ce qui change
 - Avant : dessin vectoriel produit par `creatureSVG` ; `petSVG` l'affiche sur tous les écrans (fiche, choix, avatars, réactions, autocollants, évolution, cérémonie).
 - `src/pP6_illustres.js` enveloppe `creatureSVG`, comme les souvenirs : aucun écran n'est modifié.
 - La tête d'une illustration n'est pas toujours au milieu : `hx` s'ajoute à `hr` et `hy` (`p4_draw.js`, `pP5_souvenirs.js`).
-- Images : `public/veilleurs/*.webp`, 25 fichiers, 1,4 Mo au total, hors du fichier HTML, mises en cache hors ligne par `sw.js`.
+- Images : `public/veilleurs/*.webp`, 29 fichiers, 1,6 Mo au total, hors du fichier HTML, mises en cache hors ligne par `sw.js`.
 - Rien ne change dans la sauvegarde, la progression ou le serveur.
 
 ## 4. Stratégie
@@ -56,3 +56,17 @@ Format idéal : un personnage entier par image, fond uni très différent de ses
 4. À la sortie : entrée dans `NEWS` et essai sur un vrai téléphone.
 
 **Ajouter une espèce** : déposer `<espèce>-<stade>.webp` (et `-joie`, `-triste`) dans `public/veilleurs/`, compléter `list.json`, puis la table `ILLUS` (position dans la vignette, centre et rayon de la tête).
+
+## 7. Méthode : un Veilleur à la fois (décision de Chems, 22 décembre 2026)
+Chems fournit et valide les dessins d'un Veilleur ; il est intégré, contrôlé partout, puis seulement on passe au suivant.
+
+**Où un Veilleur apparaît** (tout passe par `petSVG`, il n'existe aucun GIF ni sprite de Veilleur dans le dépôt) : fiche, choix, évolutions, histoire et chromatique, planches, avatars (classement, chat, groupe, barre d'onglets), début et fin de partie, tutoriel, autocollants animés, animation d'évolution et de déblocage, cérémonie de saison, carte de saison à partager (image). Les GIF du chat viennent de Giphy et ne montrent pas les Veilleurs.
+
+**Contrôle** : `scripts/veilleurs/qa.js <espèce>`, puis lecture des captures. Terminé quand : trois stades justes, joie et tristesse aux trois stades, chromatique illustrée, silhouettes, avatars, souvenirs, carte à partager, secours hors ligne, textes en accord avec le dessin.
+
+| Veilleur | Stades | Humeurs stade 1 | Autocollants fins | Humeurs stades 2 et 3 | Chromatique |
+|---|---|---|---|---|---|
+| Renard | fait | fait | fait | images à fournir | images à fournir |
+| Loutre, lapin, ours, tortue | fait | fait | à faire (planches déjà reçues) | images à fournir | images à fournir |
+
+Tant que les humeurs des stades 2 et 3 manquent, 12 autocollants tristes et l'écran d'une mauvaise partie montrent un Veilleur souriant : à ne pas mettre en ligne en l'état.
