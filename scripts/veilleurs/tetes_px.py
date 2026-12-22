@@ -15,12 +15,23 @@ Q={
 'araignee':[(140,400,75),(420,375,52),(705,398,27),(1028,398,72),(1372,385,62),(1630,400,72),(1910,412,55)],
 'cigale':[(75,728,55),(424,680,32),(668,660,25),(1022,730,55),(1303,735,60),(1588,720,55),(1910,730,62)],
 'koala':[(160,1005,58),(398,995,55),(755,1060,42),(1035,1015,70),(1388,1040,72),(1620,1035,70),(1955,1020,70)]}
+# second envoi du soir (None : pas d'image)
+R={
+'aigle':[(82,122,68),(352,85,42),(735,75,28),(1052,112,62),(1322,105,58),(1632,125,85),(1918,115,62)],
+'panda':[(137,405,75),(402,378,55),(722,360,42),(1005,395,75),(1372,405,68),(1662,425,68),(1935,385,72)],
+'lion':[(142,720,75),(402,690,62),(677,682,50),(1050,720,88),(1315,745,92),None,(1925,730,88)],
+'fennec':[(110,1040,58),(405,990,45),(668,972,38),(1035,1035,65),(1328,998,62),(1632,1038,62),(1918,998,60)]}
+S={
+'tortueninja':[(165,105,75),(430,70,48),(728,55,32),(1062,105,85),(1330,155,55),(1638,105,75),(1975,120,45)],
+'luciole':[(130,410,62),(420,398,52),(665,375,32),(1000,405,62),(1315,400,65),(1575,425,58),None],
+'tigre':[(160,752,55),(342,695,32),(842,650,38),(1045,690,82),(1302,690,85),(1630,695,75),(1885,685,75)]}
 # la planche 3 place baleine en ligne 0 : ses coordonnées sont relevées dessus
 T={}
-for groupe,lignes in [(('paon','faon','chouette','aigleair'),P),(('dragonperle','elephant','singe','colibri'),P),(('baleine',),P),(('araignee','cigale','koala'),Q)]:
+for groupe,lignes in [(('paon','faon','chouette','aigleair'),P),(('dragonperle','elephant','singe','colibri'),P),(('baleine',),P),(('araignee','cigale','koala'),Q),(('aigle','panda','lion','fennec'),R),(('tortueninja','luciole','tigre'),S)]:
     for j,s in enumerate(groupe):
         jj=j if groupe[0]!='araignee' else j+1
         for i,m in enumerate(M):
+            if lignes[s][i] is None: continue
             W,H=Image.open(f'coupe/{s}-{m}.png').size; k=280/max(W,H); w,h=int(W*k),int(H*k)
             x,y,r=lignes[s][i]; T[f'{s}-{m}']=(round((x-i*300-10)/k),round((y-jj*300-10)/k),round(r/k))
             if not(0<x-i*300-10<w and 0<y-jj*300-10<h): print('HORS',s,m,x-i*300-10,y-jj*300-10,w,h)

@@ -10,6 +10,7 @@ for n in NT:
     esp=n.split('-')[0]
     if n.count('-')==2 and (esp in ('chouette','dragonperle','elephant','singe','koala') and n not in ('dragonperle-1-boude','elephant-1-boude')): BUSTE.append(n)
 BUSTE.append('faon-1-triste')
+BUSTE+=['lion-1-joie','lion-1-triste','lion-1-boude','fennec-1-joie','fennec-1-triste','fennec-1-surprise','tortueninja-1-joie','tortueninja-1-surprise','aigle-1-surprise']
 HAUT={'1':93,'2':100,'3':102}; tot=0; L=[]
 for n in sorted(T):
     im=Image.open(f'coupe/{n}.png'); w,h=im.size; cx,cy,r=T[n]

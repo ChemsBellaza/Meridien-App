@@ -35,9 +35,20 @@ NEUFS.update({
  'koala':(121,132,129,[(0,.32),(.33,.595),(.595,1)],(0.335, 0.668))})
 # case de la planche d'humeurs (1 à 6) selon la fiche V4.5
 CASES={'koala':(4,6,2,5),'cigale':(4,1,5,6)}
+# 22 déc., dernier envoi : aigle, panda, lion, fennec, carapin (évolution + humeurs), tigre et luciole (humeurs ; âge 1 = portrait)
+DERNIERS={'aigle':(138,143,None,[(0,.3),(.265,.52),(.445,1)],(.335,.668)),
+ 'panda':(147,142,None,[(0,.305),(.31,.578),(.578,1)],(.335,.668)),
+ 'lion':(146,141,None,[(0,.298),(.3,.598),(.6,1)],(.335,.668)),
+ 'fennec':(145,140,None,[(0,.292),(.3,.605),(.594,1)],(.335,.668)),
+ 'tortueninja':(144,139,None,[(0,.3),(.315,.591),(.591,1)],(.335,.668)),
+ 'luciole':(120,149,127,[(0,.32),(.33,.65),(.652,1)],(.335,.668)),
+ 'tigre':(131,148,128,[(0,.33),(.33,.96),(.42,1)],(.335,.668))}
+NEUFS.update(DERNIERS)
+CASES.update({'tigre':(4,3,2,5),'luciole':(4,5,2,None),'lion':(2,3,None,5)})
 for k,(e,h,p,cols,(a,b)) in NEUFS.items():
     for i,(x0,x1) in enumerate(cols): jobs.append((f'{k}-{i+1}',p,0,1,0,1) if i==0 and p else (f'{k}-{i+1}',e,x0,x1,0,1))
     for m,c in zip(('joie','triste','surprise','boude'),CASES.get(k,(2,3,4,5))):
+        if c is None: continue
         col,lig=(c-1)%3,(c-1)//3
         if k=='koala' and c==4: a2=.365
         else: a2=a
@@ -49,12 +60,26 @@ for k in ('chouette','dragonperle','elephant'): BUSTES|={f'{k}-1-{m}' for m in (
 for k in ('singe','koala'): BUSTES|={f'{k}-1-{m}' for m in ('joie','triste','surprise','boude')}
 BUSTES|={'faon-1-triste'}; BUSTES-={'dragonperle-1-boude','elephant-1-boude'}
 NOUVEAUX=set(NEUFS)
+for nom,y0,y1 in [('tigre-2',0,.66),('tigre-3',.39,1)]:
+    jobs=[(j[0],j[1],j[2],j[3],y0,y1) if j[0]==nom else j for j in jobs]
+BUSTES|={'lion-1-joie','lion-1-triste','lion-1-boude','fennec-1-joie','fennec-1-triste','fennec-1-surprise','tortueninja-1-joie','tortueninja-1-surprise','aigle-1-surprise'}
 VIDES|={'cigale-1-triste','cigale-1-surprise','koala-3','araignee-2','araignee-3','araignee-1-triste','singe-3','chouette-2','paon-2'}  # trous à laisser transparents, au cas par cas
 EFFACE['colibri-2']=[(.56,0,1,.305)]; EFFACE['colibri-3']=[(0,.31,.645,1)]
 PAPIER={'paon-3':28,'paon-1-joie':14,'araignee-3':14}  # plumage trop fin pour rembg : on ajoute tout ce qui n'est pas du papier
 REMPLIR={'dragonperle-1':[(.54,.64,.16,.13),(.54,.83,.17,.12)],'faon-1-joie':[(.61,.80,.13,.17)],
     'koala-1-triste':[(.6,.95,.2,.1)],'koala-1-surprise':[(.5,.92,.23,.14)]}
 VIDER={'araignee-3':[(.1,.72,.86,.95)]}
+EFFACE['aigle-2']=[(.455,0,1,.43)]; EFFACE['aigle-3']=[(.4,.5,.53,1),(.4,.35,.465,.5)]
+EFFACE['fennec-2']=[(.596,0,.62,.4)]; EFFACE['fennec-3']=[(.585,.45,.61,1)]
+PAPIER.update({'tigre-1':10,'tigre-2':10,'tigre-3':10})  # les ombres claires font partie du dessin
+ENTRE=[(0,620),(640,600),(850,540),(950,465),(1060,450),(1200,440),(1300,400),(1330,355),(1600,350)]  # sur la planche 131 ramenée à 1600 x 900
+CONTOUR={'tigre-2':ENTRE+[(1600,0),(0,0)],'tigre-3':ENTRE+[(1600,900),(0,900)]}
+VIDES|={'tigre-1','tigre-2','tigre-3','luciole-1','lion-3'}
+PAPIER['lion-3']=14
+OPAQUE={'luciole-1-surprise':[(.79,.03,.87,.1)]}  # perle d'antenne perdue
+CREUX={'tigre-1','tigre-2','tigre-3','lion-3'}  # papier enfermé entre les pattes et les ombres
+CERNE={'tortueninja-1-triste'}  # volutes : tout ce que le trait entoure est plein
+TRANSPARENT={'aigle-1':[(.5,0,.75,.2)]}  # creux de la mèche, resté gris à moitié
 for nom,n,x0,x1,y0,y1 in jobs:
     if len(sys.argv)>1 and nom not in sys.argv[1:]: continue
     im=Image.open(f'src/{n}.jpg').convert('RGB'); W,H=im.size
@@ -63,6 +88,11 @@ for nom,n,x0,x1,y0,y1 in jobs:
         T=np.asarray(Image.open(f'src/{n}.jpg').convert('RGB')).copy(); c=np.median(T[:12].reshape(-1,3),0).astype('uint8')
         for u0,v0,u1,v1 in EFFACE[nom]: T[int(v0*H):int(v1*H),int(u0*W):int(u1*W)]=c
         im=Image.fromarray(T).crop((int(x0*W),int(y0*H),int(x1*W),int(y1*H)))
+    if nom in CONTOUR:
+        from PIL import ImageDraw
+        m=Image.new('L',(W,H),0); ImageDraw.Draw(m).polygon([(u*W/1600,v*H/900) for u,v in CONTOUR[nom]],fill=255)
+        T=Image.open(f'src/{n}.jpg').convert('RGB'); c=tuple(int(x) for x in np.median(np.asarray(T)[:12].reshape(-1,3),0))
+        im=Image.composite(T,Image.new('RGB',(W,H),c),m).crop((int(x0*W),int(y0*H),int(x1*W),int(y1*H)))
     I=np.asarray(im).astype(float)
     a=np.asarray(remove(im,session=S,only_mask=True)).astype(float)/255
     a[a<.06]=0
@@ -115,6 +145,20 @@ for nom,n,x0,x1,y0,y1 in jobs:
             F[z]=I[z]; a[z]=1
         for u0,v0,u1,v1 in VIDER.get(nom,[]):
             z=(fx>u0)&(fx<u1)&(fy>v0)&(fy<v1)&(np.abs(I-papier).max(2)<10); a[z]=0
+    if nom in TRANSPARENT:
+        ys,xs=np.where(a>.25); Y,X=np.mgrid[0:h,0:w]; fx=(X-xs.min())/np.ptp(xs); fy=(Y-ys.min())/np.ptp(ys)
+        for u0,v0,u1,v1 in TRANSPARENT[nom]: a[(fx>u0)&(fx<u1)&(fy>v0)&(fy<v1)&(a<.75)]=0
+    a0=a.copy()
+    if nom in CERNE: a=np.maximum(a,nd.gaussian_filter(nd.binary_opening(nd.binary_fill_holes(nd.binary_closing(np.abs(I-papier).max(2)>12,iterations=4)),iterations=1).astype(float),1.5))
+    if nom in OPAQUE:
+        ys,xs=np.where(a>.25); Y,X=np.mgrid[0:h,0:w]; fx=(X-xs.min())/np.ptp(xs); fy=(Y-ys.min())/np.ptp(ys)
+        for u0,v0,u1,v1 in OPAQUE[nom]: a[(fx>u0)&(fx<u1)&(fy>v0)&(fy<v1)&(np.abs(I-papier).max(2)>20)]=1
+    F[a>a0+.2]=I[a>a0+.2]  # pixels rendus au dessin : leur vraie couleur
+    if nom in CREUX:
+        d_=nd.gaussian_filter(np.abs(I-papier).max(2),1); lb,k=nd.label(d_<11)
+        for j,boite in enumerate(nd.find_objects(lb)):
+            z=lb[boite]==j+1
+            if z.sum()>500 and d_[boite][z].mean()<7: a[boite][z]=0
     r=Image.fromarray(np.dstack([F,a*255]).astype('uint8'),'RGBA')
     lab,m=nd.label(a>.25); t=nd.sum(np.ones_like(a),lab,range(1,m+1)); g=np.argmax(t)+1
     bb=Image.fromarray(((a>.25)*255).astype('uint8')).getbbox()

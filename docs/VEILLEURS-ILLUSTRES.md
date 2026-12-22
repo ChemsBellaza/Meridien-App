@@ -35,6 +35,13 @@ Aucun nouveau Veilleur : tous existent déjà et leurs stades correspondent un p
 | `araignee` | Filine, Tisseline, Arachnelle | intégré |
 | `cigale` | Larvette, Stridora, Chronigale | intégré |
 | `koala` | Feuillon, Eucalou, Sylvoala | intégré |
+| `aigle` | Plumet, Rapaçon, Altaïgle | intégré |
+| `panda` | Pandoux, Pandojo, Grandmaîtrao | intégré |
+| `tigre` | Ombrigre, Noctigre, Éclipsigre | intégré (avec leurs ombres) |
+| `lion` | Orceau, Dorlion, Rugior | intégré (pas de surprise) |
+| `fennec` | Dunette, Mirafennec, Saharaja | intégré |
+| `tortueninja` | Carapin, Shinotortue, Kagetortue | intégré |
+| `luciole` | Lueurette, Luminelle, Aurélume | intégré (pas de boude) |
 
 « Bonne réponse » devient l'humeur `joy`, « mauvaise réponse » l'humeur `sad`. Pour le renard, quatre humeurs de plus servent aux autocollants du chat (malin, surprise, boude, dodo). Les autres humeurs, les poses, les portraits et les vues restent des références. Exception : le stade 1 de la tortue vient de son portrait, car il a le plastron crème et la neige de ses humeurs (la planche d'évolution montre un plastron bleu pâle).
 
@@ -57,7 +64,7 @@ Aucun nouveau Veilleur : tous existent déjà et leurs stades correspondent un p
 ## 5. Images manquantes
 1. Renard, loutre, lapin, ours, tortue : joie et tristesse aux stades 2 et 3 (20 images).
 2. Les mêmes en chromatique, au moins au repos (15 images).
-3. Les 7 autres espèces : 3 stades, puis joie et tristesse. Luciole et tigre : évolution reçue, planche des six humeurs manquante.
+3. Fait : les 24 espèces ont leurs trois stades et les humeurs du stade 1. L'aile droite d'Altaïgle est coupée par le bord de la planche fournie.
 
 Format idéal : un personnage entier par image, fond uni très différent de ses couleurs, sans ombre au sol, 1 000 px de haut ou plus.
 
@@ -81,6 +88,9 @@ Chems fournit et valide les dessins d'un Veilleur ; il est intégré, contrôlé
 | Renard | fait | fait | fait | images à fournir | images à fournir |
 | Loutre, lapin, ours, tortue | fait | fait | à faire (planches déjà reçues) | images à fournir | images à fournir |
 | Paon, faon, chouette, aigleair, dragonperle, elephant, singe, colibri, baleine, araignee, cigale, koala | fait | fait | surprise et boude faits | images à fournir | images à fournir |
-| Luciole, tigre | en attente des six humeurs | | | | |
+| Aigle, panda, fennec, tortue ninja, tigre | fait | fait | surprise et boude faits | images à fournir | images à fournir |
+| Lion, luciole | fait | fait | lion : boude ; luciole : surprise | images à fournir | images à fournir |
+
+**Textes du jeu à réaligner sur les dessins (à valider par Chems)** : descriptions de tortue ninja (masque rouge, deux katanas), aigle des vents stade 1 (casque et sandales), chouette stade 1 (étoile au front), fennec stades 2 et 3 (écharpe, cercle d'or), panda stade 1 (poings bandés), koala stade 2 (feuilles aux oreilles).
 
 Tant que les humeurs des stades 2 et 3 manquent, 12 autocollants tristes et l'écran d'une mauvaise partie montrent un Veilleur souriant : à ne pas mettre en ligne en l'état.
