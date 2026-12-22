@@ -14,7 +14,7 @@
 Toutes sont sur papier crème, sans transparence. Les humeurs ne montrent que le stade 1.
 
 ## 2. Correspondance avec le jeu
-Aucun nouveau Veilleur : les cinq existent déjà et leurs stades correspondent un pour un.
+Aucun nouveau Veilleur : tous existent déjà et leurs stades correspondent un pour un. Le second lot (douze espèces) suit la même correspondance, avec joie, tristesse, surprise et boude au stade 1.
 
 | Clé | Stades 1, 2, 3 | État |
 |---|---|---|
@@ -23,6 +23,18 @@ Aucun nouveau Veilleur : les cinq existent déjà et leurs stades correspondent 
 | `lapin` | Zapin, Voltalapin, Fulgurine | intégré |
 | `ours` | Caillourson, Rocours, Montourse | intégré |
 | `tortue` | Givrette, Glacortue, Banquisa | intégré |
+| `paon` | Paonnet, Solipaon, Héliopaon | intégré |
+| `faon` | Pétalou, Floribiche, Édencerf | intégré |
+| `chouette` | Hibouton, Chouplume, Athénuit | intégré |
+| `aigleair` | Brisaiglon, Aquilon, Tornaigle | intégré |
+| `dragonperle` | Écaillon, Dracolong, Perlodragon | intégré |
+| `elephant` | Ivoirin, Mémivoire, Mammouthéon | intégré |
+| `singe` | Ouki, Sunwu, Wukong | intégré |
+| `colibri` | Colibrin, Colibrillant, Vibracolibri | intégré |
+| `baleine` | Écumette, Sonalène, Abyssonge | intégré |
+| `araignee` | Filine, Tisseline, Arachnelle | intégré |
+| `cigale` | Larvette, Stridora, Chronigale | intégré |
+| `koala` | Feuillon, Eucalou, Sylvoala | intégré |
 
 « Bonne réponse » devient l'humeur `joy`, « mauvaise réponse » l'humeur `sad`. Pour le renard, quatre humeurs de plus servent aux autocollants du chat (malin, surprise, boude, dodo). Les autres humeurs, les poses, les portraits et les vues restent des références. Exception : le stade 1 de la tortue vient de son portrait, car il a le plastron crème et la neige de ses humeurs (la planche d'évolution montre un plastron bleu pâle).
 
@@ -45,7 +57,7 @@ Aucun nouveau Veilleur : les cinq existent déjà et leurs stades correspondent 
 ## 5. Images manquantes
 1. Renard, loutre, lapin, ours, tortue : joie et tristesse aux stades 2 et 3 (20 images).
 2. Les mêmes en chromatique, au moins au repos (15 images).
-3. Les 19 autres espèces : 3 stades, puis joie et tristesse.
+3. Les 7 autres espèces : 3 stades, puis joie et tristesse. Luciole et tigre : évolution reçue, planche des six humeurs manquante.
 
 Format idéal : un personnage entier par image, fond uni très différent de ses couleurs, sans ombre au sol, 1 000 px de haut ou plus.
 
@@ -68,5 +80,7 @@ Chems fournit et valide les dessins d'un Veilleur ; il est intégré, contrôlé
 |---|---|---|---|---|---|
 | Renard | fait | fait | fait | images à fournir | images à fournir |
 | Loutre, lapin, ours, tortue | fait | fait | à faire (planches déjà reçues) | images à fournir | images à fournir |
+| Paon, faon, chouette, aigleair, dragonperle, elephant, singe, colibri, baleine, araignee, cigale, koala | fait | fait | surprise et boude faits | images à fournir | images à fournir |
+| Luciole, tigre | en attente des six humeurs | | | | |
 
 Tant que les humeurs des stades 2 et 3 manquent, 12 autocollants tristes et l'écran d'une mauvaise partie montrent un Veilleur souriant : à ne pas mettre en ligne en l'état.

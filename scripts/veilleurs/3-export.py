@@ -1,9 +1,15 @@
 from PIL import Image; import json,os
-O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','public','veilleurs',''); os.makedirs(O,exist_ok=True)
+O='/home/user/meridien-app/public/veilleurs/'; os.makedirs(O,exist_ok=True)
 T={'renard-1-malin':(217,278,183),'renard-1-surprise':(249,244,178),'renard-1-boude':(188,237,181),'renard-1-dodo':(246,246,136),'tortue-1':(727,580,369),'tortue-2':(150,240,131),'tortue-3':(170,255,130),'tortue-1-joie':(205,205,140),'tortue-1-triste':(190,250,118),'lapin-1':(168,235,100),'lapin-2':(170,284,110),'lapin-3':(166,274,103),'loutre-1-triste':(212,190,165),'ours-1':(150,145,120),'renard-1-joie':(225,300,187),
 'lapin-1-joie':(279,225,111),'lapin-1-triste':(219,251,112),'loutre-1-joie':(271,271,166),'loutre-1':(222,229,148),'loutre-2':(317,230,138),'loutre-3':(409,197,128),
 'ours-1-joie':(194,218,172),'ours-1-triste':(269,207,149),'ours-2':(199,193,131),'ours-3':(363,228,177),'renard-1':(233,294,151),'renard-1-triste':(249,290,186),'renard-2':(230,274,152),'renard-3':(138,255,136)}
 BUSTE=['renard-1-malin','renard-1-surprise','renard-1-boude','renard-1-joie','renard-1-triste','loutre-1-joie','loutre-1-triste','ours-1-joie','ours-1-triste']
+from tetes_px import T as NT
+T.update(NT)
+for n in NT:
+    esp=n.split('-')[0]
+    if n.count('-')==2 and (esp in ('chouette','dragonperle','elephant','singe','koala') and n not in ('dragonperle-1-boude','elephant-1-boude')): BUSTE.append(n)
+BUSTE.append('faon-1-triste')
 HAUT={'1':93,'2':100,'3':102}; tot=0; L=[]
 for n in sorted(T):
     im=Image.open(f'coupe/{n}.png'); w,h=im.size; cx,cy,r=T[n]

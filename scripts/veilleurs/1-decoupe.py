@@ -1,4 +1,5 @@
 # Découpe des planches approuvées : une créature par fichier, fond transparent. Aucune retouche du dessin.
+import sys
 import os; os.environ.setdefault('U2NET_HOME', os.path.abspath('modeles'))
 import numpy as np
 from PIL import Image
@@ -17,15 +18,64 @@ for k,(n,a,b) in HUM.items():
 jobs+=[('tortue-1',56,0,1,0,1),('tortue-2',54,.325,.585,0,1),('tortue-3',54,.6,1,0,1),('tortue-1-joie',55,.355,.645,0,.51),('tortue-1-triste',55,.66,1,0,.51)]
 jobs+=[('renard-1-malin',39,0,.36,0,.51),('renard-1-surprise',39,0,.35,.51,1),('renard-1-boude',39,.36,.652,.51,1),('renard-1-dodo',39,.652,1,.51,1)]
 BUSTES|={'renard-1-malin','renard-1-surprise','renard-1-boude'}
-import sys
+# 22 déc. au soir : paon, faon, chouette, aigle des vents, dragon. Âge 1 = portrait (sauf paon et dragon : planche d'évolution).
+NEUFS={'paon':(60,73,68,[(0,.245),(.255,.535),(.535,1)],(.355,.68)),
+ 'faon':(75,70,62,[(0,.315),(.322,.615),(.617,1)],(.345,.685)),
+ 'chouette':(76,71,64,[(0,.275),(.29,.528),(.535,1)],(.34,.672)),
+ 'aigleair':(77,72,66,[(0,.277),(.278,.565),(.48,1)],(.345,.668)),
+ 'dragonperle':(74,69,None,[(0,.29),(.3,.598),(.61,1)],(.335,.668))}
+EFFACE={'aigleair-3':[(0,.47,.567,1)],'aigleair-2':[(0,0,1,.33),(.48,0,1,.5)]}
+NEUFS.update({
+ 'elephant':(94,109,104,[(0,.31),(.298,.6),(.6,1)],(0.335, 0.668)),
+ 'singe':(95,110,105,[(0,.31),(.31,.622),(.624,1)],(0.335, 0.668)),
+ 'colibri':(96,111,106,[(0,.335),(.335,.645),(.57,1)],(0.335, 0.668)),
+ 'baleine':(113,108,103,[(0,.29),(.29,.565),(.565,1)],(0.335, 0.668)),
+ 'araignee':(112,107,None,[(0,.285),(.285,.595),(.59,1)],(0.335, 0.668)),
+ 'cigale':(119,130,126,[(0,.33),(.33,.66),(.66,1)],(0.335, 0.668)),
+ 'koala':(121,132,129,[(0,.32),(.33,.595),(.595,1)],(0.335, 0.668))})
+# case de la planche d'humeurs (1 à 6) selon la fiche V4.5
+CASES={'koala':(4,6,2,5),'cigale':(4,1,5,6)}
+for k,(e,h,p,cols,(a,b)) in NEUFS.items():
+    for i,(x0,x1) in enumerate(cols): jobs.append((f'{k}-{i+1}',p,0,1,0,1) if i==0 and p else (f'{k}-{i+1}',e,x0,x1,0,1))
+    for m,c in zip(('joie','triste','surprise','boude'),CASES.get(k,(2,3,4,5))):
+        col,lig=(c-1)%3,(c-1)//3
+        if k=='koala' and c==4: a2=.365
+        else: a2=a
+        jobs.append((f'{k}-1-{m}',h,(0,a2,b)[col],(a2,b,1)[col],(0,.495)[lig],(.505,1)[lig]))
+# face des planches face/profil/dos quand le portrait ne convient pas (huppe, fil)
+for nom,n,x0,x1 in [('dragonperle-1',97,.03,.34),('araignee-1',137,.04,.345)]:
+    jobs=[j for j in jobs if j[0]!=nom]+[(nom,n,x0,x1,0,1)]
+for k in ('chouette','dragonperle','elephant'): BUSTES|={f'{k}-1-{m}' for m in ('joie','triste','surprise','boude')}
+for k in ('singe','koala'): BUSTES|={f'{k}-1-{m}' for m in ('joie','triste','surprise','boude')}
+BUSTES|={'faon-1-triste'}; BUSTES-={'dragonperle-1-boude','elephant-1-boude'}
+NOUVEAUX=set(NEUFS)
+VIDES|={'cigale-1-triste','cigale-1-surprise','koala-3','araignee-2','araignee-3','araignee-1-triste','singe-3','chouette-2','paon-2'}  # trous à laisser transparents, au cas par cas
+EFFACE['colibri-2']=[(.56,0,1,.305)]; EFFACE['colibri-3']=[(0,.31,.645,1)]
+PAPIER={'paon-3':28,'paon-1-joie':14,'araignee-3':14}  # plumage trop fin pour rembg : on ajoute tout ce qui n'est pas du papier
+REMPLIR={'dragonperle-1':[(.54,.64,.16,.13),(.54,.83,.17,.12)],'faon-1-joie':[(.61,.80,.13,.17)],
+    'koala-1-triste':[(.6,.95,.2,.1)],'koala-1-surprise':[(.5,.92,.23,.14)]}
+VIDER={'araignee-3':[(.1,.72,.86,.95)]}
 for nom,n,x0,x1,y0,y1 in jobs:
     if len(sys.argv)>1 and nom not in sys.argv[1:]: continue
     im=Image.open(f'src/{n}.jpg').convert('RGB'); W,H=im.size
     im=im.crop((int(x0*W),int(y0*H),int(x1*W),int(y1*H)))
+    if nom in EFFACE: # voisin qui déborde dans le cadre : remis à la couleur du papier
+        T=np.asarray(Image.open(f'src/{n}.jpg').convert('RGB')).copy(); c=np.median(T[:12].reshape(-1,3),0).astype('uint8')
+        for u0,v0,u1,v1 in EFFACE[nom]: T[int(v0*H):int(v1*H),int(u0*W):int(u1*W)]=c
+        im=Image.fromarray(T).crop((int(x0*W),int(y0*H),int(x1*W),int(y1*H)))
     I=np.asarray(im).astype(float)
     a=np.asarray(remove(im,session=S,only_mask=True)).astype(float)/255
     a[a<.06]=0
     papier=np.median(I[:12].reshape(-1,3),0); h,w=a.shape
+    if nom in PAPIER:
+        e=nd.gaussian_filter(np.abs(I-papier).max(2),1); lb,k=nd.label(e<PAPIER[nom])
+        bord=np.unique(np.concatenate([lb[0],lb[-1],lb[:,0],lb[:,-1]])); plume=~np.isin(lb,bord[bord>0])
+        lb,k=nd.label((plume if nom=='araignee-3' else nd.binary_opening(plume,iterations=2))); t=nd.sum(plume,lb,range(1,k+1)); g=np.clip(nd.gaussian_filter(nd.binary_erosion(lb==np.argmax(t)+1,iterations=3).astype(float),{'baleine-3':22,'paon-3':9}.get(nom,5))*1.15,0,1)
+        if nom=='baleine-3': g[int(.5*h):]=0
+        a=np.maximum(a,g)
+    if nom=='baleine-3': # lueur du jet : fondu en ellipse, sans bord net
+        Y,X=np.mgrid[0:h,0:w]; dist=np.hypot((X/w-.333)/.19,(Y/h-.26)/.17)
+        a=np.maximum(a,np.clip((1.15-dist)/.5,0,1))
     buste=nom in BUSTES; f=a>.5
     if nom in FERME: f=nd.binary_closing(np.pad(f,20),iterations=FERME[nom])[20:-20,20:-20]
     if buste: # buste coupé en bas dans la planche : on ferme le bas avant de reboucher
@@ -37,7 +87,7 @@ for nom,n,x0,x1,y0,y1 in jobs:
     if nom in VIDES:
         for j in range(1,m+1):
             z=lab==j
-            if z.sum()>250 and np.abs(I[z].mean(0)-papier).max()<9: garde|=nd.binary_dilation(z,iterations=5)
+            if z.sum()>250 and np.abs(I[z].mean(0)-papier).max()<(14 if nom.split('-')[0] in NOUVEAUX else 9): garde|=nd.binary_dilation(z,iterations=5)
     dedans=nd.binary_erosion(plein,iterations=3,border_value=1) if not buste else nd.binary_erosion(np.vstack([plein[:bas-15],np.repeat(plein[bas-17:bas-16],h-bas+15,0)]),iterations=3)&(np.arange(h)[:,None]<bas-15)
     a[dedans&~garde]=1
     # liseré : pixels couleur papier, en contact avec le dehors, sur quelques pixels de profondeur
@@ -57,6 +107,14 @@ for nom,n,x0,x1,y0,y1 in jobs:
             xs=np.where(a[y]>.8)[0]
             if len(xs): a[y,xs[0]:xs[-1]]=1; F[y,xs[0]+4:xs[-1]-4]=I[y,xs[0]+4:xs[-1]-4]
     if buste: a[bas-24:]=0
+    if nom in REMPLIR or nom in VIDER: # retouches repérées à l'œil, en fractions du cadre découpé
+        ys,xs=np.where(a>.25); x0_,x1_,y0_,y1_=xs.min(),xs.max(),ys.min(),ys.max()
+        Y,X=np.mgrid[0:h,0:w]; fx=(X-x0_)/(x1_-x0_); fy=(Y-y0_)/(y1_-y0_)
+        for cx,cy,rx,ry in REMPLIR.get(nom,[]):
+            z=(((fx-cx)/rx)**2+((fy-cy)/ry)**2<1)&(a<.97)&(Y<=y1_)
+            F[z]=I[z]; a[z]=1
+        for u0,v0,u1,v1 in VIDER.get(nom,[]):
+            z=(fx>u0)&(fx<u1)&(fy>v0)&(fy<v1)&(np.abs(I-papier).max(2)<10); a[z]=0
     r=Image.fromarray(np.dstack([F,a*255]).astype('uint8'),'RGBA')
     lab,m=nd.label(a>.25); t=nd.sum(np.ones_like(a),lab,range(1,m+1)); g=np.argmax(t)+1
     bb=Image.fromarray(((a>.25)*255).astype('uint8')).getbbox()
