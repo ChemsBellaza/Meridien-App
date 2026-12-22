@@ -155,7 +155,14 @@ const ILLUS = {
   "tortue-1-joie": [26.4, 15, 68.3, 93, 59.5, 48.2, 22.6],
   "tortue-1-triste": [5, 17.1, 112, 90.9, 46.7, 72, 25.9],
   "tortue-2": [35.8, 8, 55.6, 100, 56.4, 41.1, 18.1],
-  "tortue-3": [31.9, 6, 74.4, 102, 50.9, 34.5, 14.5]
+  "tortue-3": [31.9, 6, 74.4, 102, 50.9, 34.5, 14.5],
+  "tortueninja-1": [11.6, 15, 90.7, 93, 63.1, 46.5, 24.9],
+  "tortueninja-1-boude": [3, 32, 112, 76, 68.9, 76, 18],
+  "tortueninja-1-joie": [6, 16, 102.9, 104, 62.5, 51.4, 31.5],
+  "tortueninja-1-surprise": [10.2, 25.9, 104, 94.1, 57.8, 61.1, 27.8],
+  "tortueninja-1-triste": [5, 17.6, 112, 90.4, 53.1, 75.5, 22.1],
+  "tortueninja-2": [19.7, 8, 75.6, 100, 62.5, 29.5, 17.2],
+  "tortueninja-3": [19.3, 6, 76.9, 102, 62.3, 22.4, 11.6]
 };
 const illusKO = new Set(); // images qui n'ont pas pu être chargées pendant la session
 let illusId = 0;
