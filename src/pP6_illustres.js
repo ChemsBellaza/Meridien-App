@@ -26,7 +26,12 @@ const ILLUS = {
   "renard-1-joie": [16.2, 16, 96.1, 104, 55.7, 68.6, 32.8],
   "renard-1-triste": [14.8, 16, 90.4, 104, 60, 68.7, 33.8],
   "renard-2": [28.8, 8, 66.7, 100, 57.8, 42.6, 19.2],
-  "renard-3": [33.2, 6, 77, 102, 48.3, 34, 14.9]
+  "renard-3": [33.2, 6, 77, 102, 48.3, 34, 14.9],
+  "tortue-1": [19.4, 15, 73.5, 93, 63.9, 50.5, 22.6],
+  "tortue-1-joie": [26.4, 15, 68.3, 93, 59.5, 48.2, 22.6],
+  "tortue-1-triste": [5, 17.1, 112, 90.9, 46.7, 72, 25.9],
+  "tortue-2": [35.8, 8, 55.6, 100, 56.4, 41.1, 18.1],
+  "tortue-3": [31.9, 6, 74.4, 102, 50.9, 34.5, 14.5]
 };
 const illusKO = new Set(); // images qui n'ont pas pu être chargées pendant la session
 let illusId = 0;
@@ -48,8 +53,15 @@ function illusFail(img) {
   if (!k && acc) acc.setAttribute("transform", `translate(60 ${v.hy}) scale(${(v.hr / hr).toFixed(3)}) translate(-60 ${-hy})`);
   g.innerHTML = k ? `<g transform="translate(${hx} ${hy}) scale(${k.toFixed(3)}) translate(-60 ${-v.hy})">${v.svg}</g>` : v.svg;
 }
+// dès qu'un Veilleur est montré en entier, ses autres images (humeurs, stades) se chargent d'avance : pas de vignette vide au moment de la réaction
+const illusVus = new Map();
+function illusAvance(species) {
+  if (illusVus.has(species)) return;
+  illusVus.set(species, Object.keys(ILLUS).filter(n => n.startsWith(species + "-")).map(n => { const i = new Image(); i.src = illusURL(n); return i; }));
+}
 creatureSVG = function (pet, opt = {}) {
   const n = illusName(pet, opt); if (!n) return illusVect(pet, opt);
+  if (!opt.head && !opt.sil) illusAvance(pet.species);
   const [x, y, w, h, hx, hy, hr] = ILLUS[n], st = stageOf(pet) - 1, bust = y + h > 110, id = "il" + (++illusId);
   const aura = st > 0 && !opt.sil && !opt.noFX ? evoFX(pet.species, st, PAL[pet.species], RIG[st]).aura : "";
   const filter = opt.sil ? `<filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .17 0 0 0 1 0"/></filter>` : "";

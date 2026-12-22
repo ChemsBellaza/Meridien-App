@@ -117,4 +117,4 @@ Audit UX comparé à Playus (analyse seule), puis pilotes montrés un par un et 
 Six souvenirs gagnés en jouant, jamais achetés, portés un à la fois sur la tête ou au cou du Veilleur, gardés pour le compte. Choix : pas de boutique ni de dépense de boussoles, deux emplacements seulement pour ne pas abîmer le dessin, masqués sur les petits avatars. Pas de migration (champ `acc` dans `pet`). Non fait : déblocage vérifié par le serveur, couronne décalée sur les crêtes, souvenirs par saison ou par groupe.
 
 ## Veilleurs illustrés (v150, 22 déc., à valider)
-Chems fournit une collection approuvée de cinq Veilleurs. Quatre sont intégrés à partir des planches, sans être redessinés ; la tortue attend une décision. Le dessin vectoriel reste en secours et pour les espèces sans illustration.
+Chems fournit une collection approuvée de cinq Veilleurs. Les cinq sont intégrés à partir des planches, sans être redessinés (la tortue après confirmation de son dessin par Chems). Le dessin vectoriel reste en secours et pour les espèces sans illustration.
