@@ -9,6 +9,13 @@
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "faon-1": [34.1, 15, 61.5, 93, 55.1, 43.2, 17.3],
+  "faon-1-boude": [5, 23.4, 112, 84.6, 41, 63.3, 24],
+  "faon-1-joie": [16.4, 15, 82.5, 93, 62.3, 51.6, 23.9],
+  "faon-1-surprise": [23.1, 15, 67.9, 93, 62.9, 45, 18.3],
+  "faon-1-triste": [12, 20.9, 104, 99.1, 56, 72.9, 27.9],
+  "faon-2": [23, 8, 75.3, 100, 59.4, 34.8, 11.4],
+  "faon-3": [35.1, 6, 61.8, 102, 54, 38.1, 8.8],
   "lapin-1": [30.7, 15, 59.7, 93, 59.5, 55.3, 17.2],
   "lapin-1-joie": [17.7, 15, 83.1, 93, 60.7, 49.6, 17.1],
   "lapin-1-triste": [21.7, 15, 80.5, 93, 58.1, 56.8, 18.6],
