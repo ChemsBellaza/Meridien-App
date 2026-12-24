@@ -4,11 +4,27 @@
    Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
    Humeurs : joie et tristesse (opt.mood, réactions du jeu), et des humeurs fines réservées aux autocollants (opt.fine : malin, surprise, boude, dodo) ;
    une humeur fine sans image laisse la place à opt.mood.
-   Humeurs des stades 2 et 3 : le renard, la tortue et le tigre pour l'instant ; sans image, le Veilleur garde son illustration de repos.
+   Humeurs des stades 2 et 3 : renard, tortue, tigre et loutre pour l'instant ; sans image, le Veilleur garde son illustration de repos.
    Ajouter une espèce : déposer les images, compléter ILLUS et public/veilleurs/list.json (cache hors ligne, sw.js).
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "loutre-3-dodo": [5, 15.3, 112, 92.7, 42.8, 58.7, 19],
+  "loutre-3-malin": [16.8, 6, 81, 102, 62.7, 46.3, 15.8],
+  "loutre-3-boude": [15.6, 6, 83.2, 102, 62.8, 45.5, 15.8],
+  "loutre-3-surprise": [16.6, 6, 80.6, 102, 63.1, 46.8, 15.8],
+  "loutre-3-triste": [15.5, 6, 80.2, 102, 64.4, 46.3, 15.8],
+  "loutre-3-joie": [16.5, 6, 81.1, 102, 62.9, 43.7, 15.8],
+  "loutre-2-dodo": [29.2, 8, 60.7, 100, 60.4, 43, 18.8],
+  "loutre-2-malin": [23.1, 8, 68.7, 100, 62.6, 40.5, 18],
+  "loutre-2-boude": [22.9, 8, 66, 100, 64.1, 41, 17],
+  "loutre-2-surprise": [28.7, 8, 70.2, 100, 56.2, 47.5, 17],
+  "loutre-2-triste": [15.5, 8, 80.3, 100, 64.3, 39.3, 20],
+  "loutre-2-joie": [23.9, 8, 73.3, 100, 59.4, 41.5, 17],
+  "loutre-1-dodo": [17.7, 15, 96.7, 93, 54, 62.1, 20.5],
+  "loutre-1-malin": [25.6, 15, 64.2, 93, 62.3, 55, 20.5],
+  "loutre-1-boude": [23.6, 15, 70.3, 93, 61.3, 53.4, 20.9],
+  "loutre-1-surprise": [32.4, 15, 60.3, 93, 57.5, 57.3, 19.8],
   "tigre-3-dodo": [5, 38.4, 112, 69.6, 41.7, 81.2, 16.8],
   "tigre-3-malin": [3, 6, 107.1, 102, 72.1, 35.4, 14.7],
   "tigre-3-boude": [9.2, 6, 100.5, 102, 60.5, 35.3, 14],
@@ -146,11 +162,11 @@ const ILLUS = {
   "lion-1-triste": [17.5, 16, 92, 104, 56.5, 66.2, 34.1],
   "lion-2": [23.6, 8, 79.8, 100, 56.5, 36.6, 22.1],
   "lion-3": [29, 6, 75, 102, 53.5, 32.3, 18.2],
-  "loutre-1": [24.8, 15, 69.3, 93, 60.6, 51.9, 23.9],
-  "loutre-1-joie": [9.4, 21.3, 104, 98.7, 58.6, 70.5, 30.2],
-  "loutre-1-triste": [13.4, 16, 93.5, 104, 59.8, 57.6, 36.1],
-  "loutre-2": [19.6, 8, 76.9, 100, 62, 38.7, 18.4],
-  "loutre-3": [21.9, 6, 68.6, 102, 63.8, 26.2, 13.1],
+  "loutre-1": [25, 15, 69.3, 93, 60.3, 51, 20.9],
+  "loutre-1-joie": [24, 15, 68.3, 93, 61.9, 56.9, 19.8],
+  "loutre-1-triste": [17.7, 15, 78.4, 93, 63.1, 49.4, 20.9],
+  "loutre-2": [19.7, 8, 77.1, 100, 61.7, 38.5, 17],
+  "loutre-3": [5, 6, 93.5, 102, 68.3, 23.9, 10.7],
   "luciole-1": [20.6, 15, 78, 93, 60.4, 48.2, 20.6],
   "luciole-1-joie": [29.7, 15, 61.2, 93, 59.7, 46.5, 20.6],
   "luciole-1-surprise": [34.3, 15, 59.9, 93, 55.8, 53.2, 19.3],
