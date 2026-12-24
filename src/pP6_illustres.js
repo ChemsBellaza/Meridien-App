@@ -4,11 +4,27 @@
    Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
    Humeurs : joie et tristesse (opt.mood, réactions du jeu), et des humeurs fines réservées aux autocollants (opt.fine : malin, surprise, boude, dodo) ;
    une humeur fine sans image laisse la place à opt.mood.
-   Humeurs des stades 2 et 3 : le renard seulement pour l'instant ; sans image, le Veilleur garde son illustration de repos.
+   Humeurs des stades 2 et 3 : le renard et la tortue pour l'instant ; sans image, le Veilleur garde son illustration de repos.
    Ajouter une espèce : déposer les images, compléter ILLUS et public/veilleurs/list.json (cache hors ligne, sw.js).
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "tortue-3-dodo": [5, 9.2, 112, 98.8, 21.8, 82.3, 14.6],
+  "tortue-3-malin": [11, 6, 106, 102, 33, 47.9, 13.3],
+  "tortue-3-boude": [18.7, 6, 98.3, 102, 44, 45, 12.8],
+  "tortue-3-surprise": [18.7, 6, 98.3, 102, 34.3, 45, 12.2],
+  "tortue-3-triste": [19.9, 6, 97.1, 102, 30.9, 67.2, 12.8],
+  "tortue-3-joie": [12.4, 6, 104.6, 102, 33.9, 44.7, 13.1],
+  "tortue-2-dodo": [5, 28.3, 112, 79.7, 32.4, 68.7, 20.2],
+  "tortue-2-malin": [35.3, 8, 60.9, 100, 54.3, 36, 17],
+  "tortue-2-boude": [34.4, 8, 59.3, 100, 55.9, 36, 17],
+  "tortue-2-surprise": [23.3, 8, 70.5, 100, 61.5, 34.5, 18],
+  "tortue-2-triste": [36.5, 8, 62.3, 100, 52.3, 37.2, 17.5],
+  "tortue-2-joie": [21.4, 8, 76.9, 100, 60.1, 33.2, 18],
+  "tortue-1-dodo": [5, 30.9, 112, 77.1, 34.4, 71.5, 23.8],
+  "tortue-1-malin": [23.2, 15, 75.6, 93, 59, 45, 19.8],
+  "tortue-1-boude": [20.5, 15, 72.9, 93, 63, 43.8, 20.5],
+  "tortue-1-surprise": [24.6, 15, 70.6, 93, 60.1, 42.4, 20],
   "renard-3-dodo": [5, 13.7, 112, 94.3, 42.8, 66.9, 19.6],
   "renard-3-malin": [13, 23.3, 104, 96.7, 52, 55.8, 16.9],
   "renard-3-boude": [11.6, 6, 99.4, 102, 58.7, 28.9, 16.6],
@@ -169,11 +185,11 @@ const ILLUS = {
   "tigre-1-triste": [24.3, 15, 81.6, 93, 54.9, 41.6, 28.3],
   "tigre-2": [5, 47, 112, 61, 17.8, 81, 12.8],
   "tigre-3": [3, 42.5, 112, 65.5, 95.8, 58.5, 15.2],
-  "tortue-1": [19.4, 15, 73.5, 93, 63.9, 50.5, 22.6],
-  "tortue-1-joie": [26.4, 15, 68.3, 93, 59.5, 48.2, 22.6],
-  "tortue-1-triste": [5, 17.1, 112, 90.9, 46.7, 72, 25.9],
-  "tortue-2": [35.8, 8, 55.6, 100, 56.4, 41.1, 18.1],
-  "tortue-3": [31.9, 6, 74.4, 102, 50.9, 34.5, 14.5],
+  "tortue-1": [3, 15, 103, 93, 73.5, 43.8, 20.6],
+  "tortue-1-joie": [23.7, 15, 71.7, 93, 60.4, 41.3, 20.2],
+  "tortue-1-triste": [16.1, 15, 78.3, 93, 64.7, 42.4, 20.5],
+  "tortue-2": [37, 8, 63.1, 100, 51.5, 30.5, 15.8],
+  "tortue-3": [19, 6, 98, 102, 32.5, 46.8, 12.2],
   "tortueninja-1": [11.6, 15, 90.7, 93, 63.1, 46.5, 24.9],
   "tortueninja-1-boude": [3, 32, 112, 76, 68.9, 76, 18],
   "tortueninja-1-joie": [6, 16, 102.9, 104, 62.5, 51.4, 31.5],
