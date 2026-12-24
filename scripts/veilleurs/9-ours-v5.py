@@ -6,8 +6,15 @@ def traite(src, noms, colonnes):
     if src == 172:  # halo des cristaux sur la joie : détouré, il faisait une tache crème
         clair = I.min(2) > 185; H, W = a.shape; clair[int(.2 * H):] = False; clair[:, W // 3:] = False
         a = np.where(nd.binary_dilation(a < .05, iterations=80, mask=(a < .05) | clair), 0, a)
+    if src in (169, 173):  # fond enfermé sous le ventre de Montourse (la moitié basse seulement : la neige reste)
+        e = nd.gaussian_filter(np.abs(I - p).max(2), .7); creux, _ = nd.label(e < 16)
+        for j, boite in enumerate(nd.find_objects(creux)):
+            z = creux[boite] == j + 1
+            if boite[0].start > .55 * a.shape[0] and boite[1].start > .6 * a.shape[1] and z.sum() > 250 and e[boite][z].mean() < 9:
+                a[boite][nd.binary_dilation(z, iterations=2) & (e[boite] < 22)] = 0
     par_case('ours', I, a, p, noms, colonnes)
-traite(169, ['1', '2', '3'], (.263, .60))
+traite(169, ['1', '2', None], (.263, .60))
+traite(173, [None, None, '3'], (.263, .60))  # Montourse aux yeux agrandis
 M = ('joie', 'triste', 'surprise', 'boude', 'malin', 'dodo')
 for stade, src in ((1, 170), (2, 171), (3, 172)): traite(src, [f'{stade}-{m}' for m in M], (1 / 3, 2 / 3))
 # export : même cadrage que 3-export.py (à lancer après lui). Têtes : centre et rayon relevés sur la vignette ramenée à 400 px.

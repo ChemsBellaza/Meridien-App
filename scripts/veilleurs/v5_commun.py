@@ -67,5 +67,6 @@ def par_case(espece, I, a, papier, noms, colonnes):
     lb, n = nd.label(a > .25); t = nd.sum(a > .25, lb, range(1, n + 1)); centres = nd.center_of_mass(a > .25, lb, range(1, n + 1))
     case = [sum(x > c * W for c in colonnes) + 3 * int(len(noms) == 6 and y > H / 2) for y, x in centres]
     for k, nom in enumerate(noms):
+        if nom is None: continue
         z = np.isin(lb, [i + 1 for i in range(n) if case[i] == k and t[i] >= 40])
         sauve(f'{espece}-{nom}', I, a, papier, nd.binary_dilation(z, iterations=2))
