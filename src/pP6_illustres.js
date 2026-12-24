@@ -4,11 +4,23 @@
    Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
    Humeurs : joie et tristesse (opt.mood, réactions du jeu), et des humeurs fines réservées aux autocollants (opt.fine : malin, surprise, boude, dodo) ;
    une humeur fine sans image laisse la place à opt.mood.
-   Les humeurs n'existent qu'au stade 1 : aux stades 2 et 3, le Veilleur garde son illustration de repos.
+   Humeurs des stades 2 et 3 : le renard seulement pour l'instant ; sans image, le Veilleur garde son illustration de repos.
    Ajouter une espèce : déposer les images, compléter ILLUS et public/veilleurs/list.json (cache hors ligne, sw.js).
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "renard-3-dodo": [5, 13.7, 112, 94.3, 42.8, 66.9, 19.6],
+  "renard-3-malin": [13, 23.3, 104, 96.7, 52, 55.8, 16.9],
+  "renard-3-boude": [11.6, 6, 99.4, 102, 58.7, 28.9, 16.6],
+  "renard-3-surprise": [13, 20.9, 104, 99.1, 49.4, 58.6, 16.9],
+  "renard-3-triste": [3, 6, 99.1, 102, 77, 35.3, 16.6],
+  "renard-3-joie": [4.8, 21.4, 104, 98.6, 63.2, 56.5, 16.9],
+  "renard-2-dodo": [5, 48.4, 112, 59.6, 38.6, 79.2, 19.6],
+  "renard-2-malin": [20.8, 16, 86.5, 104, 55.9, 60.2, 24.7],
+  "renard-2-boude": [25.6, 16, 77.9, 104, 55.5, 55, 24.7],
+  "renard-2-surprise": [18.4, 16, 91, 104, 56.1, 56.3, 24.7],
+  "renard-2-triste": [21.2, 16, 87.6, 104, 55, 61.5, 24.7],
+  "renard-2-joie": [15.3, 16, 93, 104, 58.2, 58.9, 24.7],
   "aigle-1": [35.2, 15, 51.2, 93, 59.2, 52.1, 22.6],
   "aigle-1-boude": [23.4, 15, 74.4, 93, 59.4, 49.9, 20.6],
   "aigle-1-joie": [10.5, 15, 98.2, 93, 60.4, 50.8, 21.8],
@@ -142,7 +154,7 @@ const ILLUS = {
   "renard-1-surprise": [10.4, 16, 99.2, 104, 60, 64.6, 35.5],
   "renard-1-triste": [14.8, 16, 90.4, 104, 60, 68.7, 33.8],
   "renard-2": [28.8, 8, 66.7, 100, 57.8, 42.6, 19.2],
-  "renard-3": [33.2, 6, 77, 102, 48.3, 34, 14.9],
+  "renard-3": [5, 5.2, 112, 98.8, 32.4, 29, 13.4],
   "singe-1": [15.7, 15, 84.2, 93, 62.2, 41.6, 21.6],
   "singe-1-boude": [16.9, 16, 94.4, 104, 55.9, 56.9, 27.9],
   "singe-1-joie": [9.9, 25.6, 104, 94.4, 58.1, 55.2, 27.9],
