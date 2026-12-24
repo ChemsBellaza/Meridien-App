@@ -8,18 +8,21 @@ S = new_session('isnet-general-use')
 APP = os.environ.get('APP', '/home/user/meridien-app'); O = APP + '/public/veilleurs/'
 def lire(n): return np.asarray(Image.open(f'src/{n}.jpg').convert('RGB')).astype(float)
 def masque(I): return np.asarray(remove(Image.fromarray(I.astype('uint8')), session=S, only_mask=True)).astype(float) / 255
-def decoupe(I, a):
+def decoupe(I, a, blanc=False):
+    # blanc : pelage de la couleur du fond ; là où rembg voit la créature, on la garde
+    vu = a
     papier = np.median(I[:10].reshape(-1, 3), 0); e = nd.gaussian_filter(np.abs(I - papier).max(2), .7)
     lb, _ = nd.label(e < 9); bord = np.unique(np.concatenate([lb[0], lb[-1], lb[:, 0], lb[:, -1]]))
     plein = nd.binary_fill_holes(nd.binary_opening(~np.isin(lb, bord[bord > 0])))
+    if blanc: plein = nd.binary_fill_holes(plein | (vu > .5))
     creux, _ = nd.label(e < 6)  # papier enfermé entre les queues et les pattes
     for j, boite in enumerate(nd.find_objects(creux)):
         z = creux[boite] == j + 1
-        if z.sum() > 350 and e[boite][z].mean() < 3.5: plein[boite][z] = False
+        if z.sum() > 350 and e[boite][z].mean() < 3.5 and not (blanc and vu[boite][z].mean() > .3): plein[boite][z] = False
     a = np.where(a < .06, 0, a)
     a[nd.binary_erosion(plein, iterations=2)] = 1
     a = np.maximum(a, np.clip((e - 6) / 30, 0, 1) * nd.binary_dilation(plein))
-    a[(e < 12) & nd.binary_dilation(a < .05, iterations=4)] = 0  # liseré couleur papier
+    a[(e < 12) & nd.binary_dilation(a < .05, iterations=4) & ~(blanc & (vu > .5))] = 0  # liseré couleur papier
     return a, papier
 def net(I, a, garder=()):
     # ombres grises de la planche (hors fumée) et liseré clair d'un pixel autour des formes
@@ -58,3 +61,11 @@ def exporte(espece, tetes, cadre):
         js = motif.sub(ligne, js) if motif.search(js) else js.replace('const ILLUS = {\n', 'const ILLUS = {\n' + ligne + ',\n')
         noms.add(f'{espece}-{n}.webp')
     open(APP + '/src/pP6_illustres.js', 'w').write(js); json.dump(sorted(noms), open(O + 'list.json', 'w'))
+def par_case(espece, I, a, papier, noms, colonnes):
+    # éclairs ou gouttes détachés : on range par case de la planche, et non par taille
+    H, W = a.shape
+    lb, n = nd.label(a > .25); t = nd.sum(a > .25, lb, range(1, n + 1)); centres = nd.center_of_mass(a > .25, lb, range(1, n + 1))
+    case = [sum(x > c * W for c in colonnes) + 3 * int(len(noms) == 6 and y > H / 2) for y, x in centres]
+    for k, nom in enumerate(noms):
+        z = np.isin(lb, [i + 1 for i in range(n) if case[i] == k and t[i] >= 40])
+        sauve(f'{espece}-{nom}', I, a, papier, nd.binary_dilation(z, iterations=2))
