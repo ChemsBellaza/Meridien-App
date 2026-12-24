@@ -4,11 +4,25 @@
    Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
    Humeurs : joie et tristesse (opt.mood, réactions du jeu), et des humeurs fines réservées aux autocollants (opt.fine : malin, surprise, boude, dodo) ;
    une humeur fine sans image laisse la place à opt.mood.
-   Humeurs des stades 2 et 3 : le renard et la tortue pour l'instant ; sans image, le Veilleur garde son illustration de repos.
+   Humeurs des stades 2 et 3 : le renard, la tortue et le tigre pour l'instant ; sans image, le Veilleur garde son illustration de repos.
    Ajouter une espèce : déposer les images, compléter ILLUS et public/veilleurs/list.json (cache hors ligne, sw.js).
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "tigre-3-dodo": [5, 38.4, 112, 69.6, 41.7, 81.2, 16.8],
+  "tigre-3-malin": [3, 6, 107.1, 102, 72.1, 35.4, 14.7],
+  "tigre-3-boude": [9.2, 6, 100.5, 102, 60.5, 35.3, 14],
+  "tigre-3-surprise": [3, 6, 106.6, 102, 70.2, 35.3, 14.7],
+  "tigre-3-triste": [7.1, 6, 85.2, 102, 70.3, 39.4, 14.8],
+  "tigre-3-joie": [3, 10.2, 112, 97.8, 70.8, 39.3, 15.4],
+  "tigre-2-dodo": [5, 11.8, 112, 96.2, 35.8, 86, 19.6],
+  "tigre-2-malin": [5, 9.9, 112, 98.1, 56, 53.6, 19.6],
+  "tigre-2-boude": [12.8, 8, 104.2, 100, 50.8, 43.2, 20.3],
+  "tigre-2-surprise": [8.1, 8, 108.9, 100, 39.7, 38.8, 19.1],
+  "tigre-2-triste": [5, 8.6, 112, 99.4, 48.7, 50.9, 21],
+  "tigre-2-joie": [5, 19.4, 112, 88.6, 41.7, 44.8, 18.2],
+  "tigre-1-dodo": [18.4, 15, 98.6, 93, 45.5, 84.5, 18.5],
+  "tigre-1-malin": [18.9, 15, 92.1, 93, 55, 55.5, 18.6],
   "tortue-3-dodo": [5, 9.2, 112, 98.8, 21.8, 82.3, 14.6],
   "tortue-3-malin": [11, 6, 106, 102, 33, 47.9, 13.3],
   "tortue-3-boude": [18.7, 6, 98.3, 102, 44, 45, 12.8],
@@ -178,13 +192,13 @@ const ILLUS = {
   "singe-1-triste": [15.4, 16, 100.2, 104, 54.5, 56.8, 27.8],
   "singe-2": [19.9, 8, 83.3, 100, 58.5, 27.7, 11.5],
   "singe-3": [28, 6, 68.4, 102, 57.8, 31.5, 8],
-  "tigre-1": [11, 15, 94.5, 93, 61.7, 63, 18.5],
-  "tigre-1-boude": [5, 17, 112, 91, 35, 47, 30],
-  "tigre-1-joie": [18.5, 15, 76.6, 93, 63.2, 41.6, 27.2],
-  "tigre-1-surprise": [20.6, 15, 77.9, 93, 60.5, 43.2, 24.9],
-  "tigre-1-triste": [24.3, 15, 81.6, 93, 54.9, 41.6, 28.3],
-  "tigre-2": [5, 47, 112, 61, 17.8, 81, 12.8],
-  "tigre-3": [3, 42.5, 112, 65.5, 95.8, 58.5, 15.2],
+  "tigre-1": [7.1, 15, 97.5, 93, 64.1, 62.8, 18.3],
+  "tigre-1-boude": [12.6, 15, 98.7, 93, 58, 57.9, 19.2],
+  "tigre-1-joie": [22.2, 15, 90.5, 93, 52.6, 57.8, 17.4],
+  "tigre-1-surprise": [19.7, 15, 97.3, 93, 43.8, 55.9, 18.2],
+  "tigre-1-triste": [9.8, 15, 98.1, 93, 61.1, 58.9, 19.6],
+  "tigre-2": [3.7, 8.4, 112, 99.6, 60.3, 51.2, 21],
+  "tigre-3": [3.2, 6, 96.8, 102, 68.5, 36.6, 14.8],
   "tortue-1": [3, 15, 103, 93, 73.5, 43.8, 20.6],
   "tortue-1-joie": [23.7, 15, 71.7, 93, 60.4, 41.3, 20.2],
   "tortue-1-triste": [16.1, 15, 78.3, 93, 64.7, 42.4, 20.5],

@@ -89,10 +89,11 @@ Chems fournit et valide les dessins d'un Veilleur ; il est intégré, contrôlé
 | Tortue des glaces (24 déc. : refaite) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Loutre, lapin, ours | fait | fait | à faire (planches déjà reçues) | images à fournir | images à fournir |
 | Paon, faon, chouette, aigleair, dragonperle, elephant, singe, colibri, baleine, araignee, cigale, koala | fait | fait | surprise et boude faits | images à fournir | images à fournir |
-| Aigle, panda, fennec, tortue ninja, tigre | fait | fait | surprise et boude faits | images à fournir | images à fournir |
+| Tigre (24 déc. : refait, chacun avec son ombre) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
+| Aigle, panda, fennec, tortue ninja | fait | fait | surprise et boude faits | images à fournir | images à fournir |
 | Lion, luciole | fait | fait | lion : boude ; luciole : surprise | images à fournir | images à fournir |
 
-Renard et tortue V5 : `scripts/veilleurs/4-renard-v5.py` et `5-tortue-v5.py` (outils communs `v5_commun.py`), à lancer après `3-export.py`, qui réécrit sinon les anciens dessins.
+Renard, tortue et tigre V5 : `scripts/veilleurs/4-renard-v5.py`, `5-tortue-v5.py` et `6-tigre-v5.py` (outils communs `v5_commun.py`), à lancer après `3-export.py`, qui réécrit sinon les anciens dessins.
 
 **Textes du jeu à réaligner sur les dessins (à valider par Chems)** : descriptions de tortue ninja (masque rouge, deux katanas), aigle des vents stade 1 (casque et sandales), chouette stade 1 (étoile au front), fennec stades 2 et 3 (écharpe, cercle d'or), panda stade 1 (poings bandés), koala stade 2 (feuilles aux oreilles).
 
