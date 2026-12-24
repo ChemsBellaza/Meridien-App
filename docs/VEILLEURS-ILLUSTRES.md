@@ -89,11 +89,10 @@ Chems fournit et valide les dessins d'un Veilleur ; il est intégré, contrôlé
 | Loutre, lapin, ours, tortue | fait | fait | à faire (planches déjà reçues) | images à fournir | images à fournir |
 | Paon, faon, chouette, aigleair, dragonperle, elephant, singe, colibri, baleine, araignee, cigale, koala | fait | fait | surprise et boude faits | images à fournir | images à fournir |
 | Renard (24 déc.) : Pyrénard refait, neuf queues et écharpe de feu turquoise | fait | fait | les six humeurs aux stades 2 et 3 | fait | fait |
-
-Renard V5 : `scripts/veilleurs/4-renard-v5.py`, à lancer après `3-export.py` (qui réécrit sinon l'ancien Pyrénard).
-
 | Aigle, panda, fennec, tortue ninja, tigre | fait | fait | surprise et boude faits | images à fournir | images à fournir |
 | Lion, luciole | fait | fait | lion : boude ; luciole : surprise | images à fournir | images à fournir |
+
+Renard V5 : `scripts/veilleurs/4-renard-v5.py`, à lancer après `3-export.py` (qui réécrit sinon l'ancien Pyrénard).
 
 **Textes du jeu à réaligner sur les dessins (à valider par Chems)** : descriptions de tortue ninja (masque rouge, deux katanas), aigle des vents stade 1 (casque et sandales), chouette stade 1 (étoile au front), fennec stades 2 et 3 (écharpe, cercle d'or), panda stade 1 (poings bandés), koala stade 2 (feuilles aux oreilles).
 
