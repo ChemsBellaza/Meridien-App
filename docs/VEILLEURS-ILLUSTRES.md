@@ -85,10 +85,9 @@ Chems fournit et valide les dessins d'un Veilleur ; il est intégré, contrôlé
 
 | Veilleur | Stades | Humeurs stade 1 | Autocollants fins | Humeurs stades 2 et 3 | Chromatique |
 |---|---|---|---|---|---|
-| Renard | fait | fait | fait | images à fournir | images à fournir |
+| Renard (24 déc. : Pyrénard refait) | fait | fait | les six humeurs aux stades 2 et 3 | fait | images à fournir |
 | Loutre, lapin, ours, tortue | fait | fait | à faire (planches déjà reçues) | images à fournir | images à fournir |
 | Paon, faon, chouette, aigleair, dragonperle, elephant, singe, colibri, baleine, araignee, cigale, koala | fait | fait | surprise et boude faits | images à fournir | images à fournir |
-| Renard (24 déc.) : Pyrénard refait, neuf queues et écharpe de feu turquoise | fait | fait | les six humeurs aux stades 2 et 3 | fait | fait |
 | Aigle, panda, fennec, tortue ninja, tigre | fait | fait | surprise et boude faits | images à fournir | images à fournir |
 | Lion, luciole | fait | fait | lion : boude ; luciole : surprise | images à fournir | images à fournir |
 
