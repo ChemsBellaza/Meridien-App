@@ -8,7 +8,7 @@
 | Renard | oui | oui | oui | oui | manque |
 | Loutre | oui | oui | oui | oui | manque |
 | Lapin | oui | oui | manque | oui | manque |
-| Ours | oui | oui | oui | oui | oui |
+| Ours (24 déc. : stades 2 et 3 refaits) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Tortue | oui | oui | oui | oui | oui |
 
 Toutes sont sur papier crème, sans transparence. Les humeurs ne montrent que le stade 1.
@@ -95,7 +95,7 @@ Chems fournit et valide les dessins d'un Veilleur ; il est intégré, contrôlé
 | Aigle, panda, fennec, tortue ninja | fait | fait | surprise et boude faits | images à fournir | images à fournir |
 | Lion, luciole | fait | fait | lion : boude ; luciole : surprise | images à fournir | images à fournir |
 
-Renard, tortue, tigre, loutre et lapin V5 : `scripts/veilleurs/4-renard-v5.py`, `5-tortue-v5.py`, `6-tigre-v5.py`, `7-loutre-v5.py` et `8-lapin-v5.py` (outils communs `v5_commun.py`), à lancer après `3-export.py`, qui réécrit sinon les anciens dessins.
+Renard, tortue, tigre, loutre, lapin et ours V5 : `scripts/veilleurs/4-renard-v5.py`, `5-tortue-v5.py`, `6-tigre-v5.py`, `7-loutre-v5.py`, `8-lapin-v5.py` et `9-ours-v5.py` (outils communs `v5_commun.py`), à lancer après `3-export.py`, qui réécrit sinon les anciens dessins.
 
 **Textes du jeu à réaligner sur les dessins (à valider par Chems)** : descriptions de tortue ninja (masque rouge, deux katanas), aigle des vents stade 1 (casque et sandales), chouette stade 1 (étoile au front), fennec stades 2 et 3 (écharpe, cercle d'or), panda stade 1 (poings bandés), koala stade 2 (feuilles aux oreilles).
 
