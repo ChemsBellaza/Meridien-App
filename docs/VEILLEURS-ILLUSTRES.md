@@ -106,7 +106,7 @@ Chems fournit et valide les dessins d'un Veilleur ; il est intégré, contrôlé
 | Aigle (25 déc. : stade 3 refait avec les lunettes d'aviateur) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Panda (25 déc. : stade 3 refait, emblème d'or à la ceinture) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Fennec, tortue ninja | fait | fait | surprise et boude faits | images à fournir | images à fournir |
-| Lion (25 déc. : humeurs faites ; portrait du nouveau stade 3 à fournir ; stade 1 : crinière adulte dans quatre humeurs) | fait | à fournir | les six humeurs aux trois stades | fait | images à fournir |
+| Lion (25 déc. : stade 3 refait, mèches dorées, étoile et rubis réunis) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Luciole | fait | fait | surprise | images à fournir | images à fournir |
 
 Renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents, dragon, colibri, éléphant, singe, baleine, araignée, cigale, aigle, panda et lion V5 : `scripts/veilleurs/4-renard-v5.py`, `5-tortue-v5.py`, `6-tigre-v5.py`, `7-loutre-v5.py`, `8-lapin-v5.py`, `9-ours-v5.py`, `10-koala-v5.py`, `11-paon-v5.py`, `12-faon-v5.py`, `13-chouette-v5.py`, `14-aigleair-v5.py`, `15-dragonperle-v5.py`, `16-colibri-v5.py`, `17-elephant-v5.py`, `18-singe-v5.py`, `19-baleine-v5.py`, `20-araignee-v5.py`, `21-cigale-v5.py`, `22-aigle-v5.py`, `23-panda-v5.py` et `24-lion-v5.py` (outils communs `v5_commun.py`), à lancer après `3-export.py`, qui réécrit sinon les anciens dessins.
