@@ -34,7 +34,7 @@ M = ('joie', 'triste', 'surprise', 'boude', 'malin', 'dodo')
 for stade, src in ((1, 195), (2, 196), (3, 197)): traite(src, [f'{stade}-{m}' for m in M], (1 / 3, 2 / 3))
 # export : même cadrage que 3-export.py (à lancer après lui). Têtes : centre et rayon relevés sur la vignette ramenée à 400 px.
 TETES = {'1': (171, 114, 100), '2': (158, 110, 62), '3': (158, 100, 52),
-    '1-joie': (185, 112, 85), '1-triste': (216, 108, 85), '1-surprise': (135, 122, 85), '1-boude': (96, 116, 85), '1-malin': (93, 124, 85), '1-dodo': (110, 118, 85),
+    '1-joie': (185, 112, 85), '1-triste': (125, 118, 85), '1-surprise': (135, 122, 85), '1-boude': (96, 116, 85), '1-malin': (93, 124, 85), '1-dodo': (110, 118, 85),
     '2-joie': (195, 100, 65), '2-triste': (80, 108, 65), '2-surprise': (172, 108, 65), '2-boude': (170, 108, 65), '2-malin': (88, 108, 65), '2-dodo': (110, 110, 70),
     '3-joie': (143, 92, 50), '3-triste': (88, 108, 50), '3-surprise': (196, 85, 50), '3-boude': (141, 98, 50), '3-malin': (114, 98, 50), '3-dodo': (122, 130, 55)}
 def cadre(n, w, h):

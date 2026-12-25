@@ -48,11 +48,12 @@ def planche(I, a, noms, miette=15):
         y, x = centres[i]; j = min(grosses, key=lambda g: ((centres[g][0] - y) * 1.3) ** 2 + (centres[g][1] - x) ** 2)
         case[i] = case[j]
     return {m: np.isin(lb, [i + 1 for i in case if case[i] == k]) for k, m in enumerate(noms)}
-def exporte(espece, tetes, cadre):
+def exporte(espece, tetes, cadre, agrandi=False):
+    # agrandi : relevé fait sur une vignette agrandie à 400 px ; sinon une petite découpe est relevée à sa taille
     # tête (centre, rayon) relevée sur la vignette ramenée à 400 px ; cadre(nom, w, h) -> (échelle, ordonnée)
     js = open(APP + '/src/pP6_illustres.js').read(); noms = set(json.load(open(O + 'list.json')))
     for n, (cx, cy, r) in tetes.items():
-        im = Image.open(f'coupe/{espece}-{n}.png'); w, h = im.size; z = max(w, h) / 400; cx, cy, r = cx * z, cy * z, r * z
+        im = Image.open(f'coupe/{espece}-{n}.png'); w, h = im.size; z = max(w, h) / 400; z = z if agrandi else max(1, z); cx, cy, r = cx * z, cy * z, r * z
         k, y = cadre(n, w, h)
         x = 60 - w * k / 2; x += max(min((60 - (x + cx * k)) * .5, x - 3), -(x - 3)) if x > 3 else 0
         q = min(1, 640 / max(w, h)); im.resize((round(w * q), round(h * q)), Image.LANCZOS).save(O + f'{espece}-{n}.webp', quality=86, method=6)

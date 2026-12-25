@@ -26,4 +26,4 @@ BUSTES = {'2-surprise', '2-malin', '3-joie', '3-surprise', '3-malin'}  # coupés
 def cadre(n, w, h):
     if n in BUSTES: k = min(104 / w, 104 / h); return k, 120 - h * k
     k = min({'1': 93, '2': 100, '3': 102}[n[0]] / h, 112 / w); return k, 108 - h * k
-exporte('ours', TETES, cadre)
+exporte('ours', TETES, cadre, agrandi=True)

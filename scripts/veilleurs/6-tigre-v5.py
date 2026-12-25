@@ -27,4 +27,4 @@ TETES = {'1': (234, 196, 75), '2': (202, 153, 75), '3': (256, 120, 58),
     '3-joie': (242, 104, 55), '3-triste': (248, 131, 58), '3-surprise': (252, 110, 55), '3-boude': (201, 115, 55), '3-malin': (258, 110, 55), '3-dodo': (131, 153, 60)}
 def cadre(n, w, h):
     k = min({'1': 93, '2': 100, '3': 102}[n[0]] / h, 112 / w); return k, 108 - h * k
-exporte('tigre', TETES, cadre)
+exporte('tigre', TETES, cadre, agrandi=True)

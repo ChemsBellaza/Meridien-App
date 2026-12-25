@@ -26,4 +26,4 @@ BUSTES = {'3-joie', '3-triste', '3-surprise', '3-boude', '3-malin'}  # coupés e
 def cadre(n, w, h):
     if n in BUSTES: k = min(104 / w, 104 / h); return k, 120 - h * k
     k = min({'1': 93, '2': 100, '3': 102}[n[0]] / h, 112 / w); return k, (104 if n == '3' else 108) - h * k  # Fulgurine bondit
-exporte('lapin', TETES, cadre)
+exporte('lapin', TETES, cadre, agrandi=True)

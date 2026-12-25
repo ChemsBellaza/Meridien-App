@@ -35,4 +35,4 @@ ENTIERS = {'3', '3-triste', '3-boude', '2-dodo', '3-dodo'}  # les autres sont de
 def cadre(n, w, h):
     if n in ENTIERS: k = min((102 if n[0] == '3' else 100) / h, 112 / w); return k, (104 if n == '3' else 108) - h * k  # Pyrénard bondit : au-dessus du sol
     k = min(104 / w, 104 / h); return k, 120 - h * k
-exporte('renard', TETES, cadre)
+exporte('renard', TETES, cadre, agrandi=True)
