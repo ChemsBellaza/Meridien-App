@@ -91,13 +91,14 @@ Chems fournit et valide les dessins d'un Veilleur ; il est intégré, contrôlé
 | Lapin (24 déc. : stade 3 refait) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Ours | fait | fait | à faire (planches déjà reçues) | images à fournir | images à fournir |
 | Paon (25 déc. : refait, roue dorée au stade 3) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
-| Faon, chouette, aigleair, dragonperle, elephant, singe, colibri, baleine, araignee, cigale | fait | fait | surprise et boude faits | images à fournir | images à fournir |
+| Faon (25 déc. : stade 3 refait) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
+| Chouette, aigleair, dragonperle, elephant, singe, colibri, baleine, araignee, cigale | fait | fait | surprise et boude faits | images à fournir | images à fournir |
 | Koala (24 déc. : stade 3 refait) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Tigre (24 déc. : refait, chacun avec son ombre) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Aigle, panda, fennec, tortue ninja | fait | fait | surprise et boude faits | images à fournir | images à fournir |
 | Lion, luciole | fait | fait | lion : boude ; luciole : surprise | images à fournir | images à fournir |
 
-Renard, tortue, tigre, loutre, lapin, ours, koala et paon V5 : `scripts/veilleurs/4-renard-v5.py`, `5-tortue-v5.py`, `6-tigre-v5.py`, `7-loutre-v5.py`, `8-lapin-v5.py`, `9-ours-v5.py`, `10-koala-v5.py` et `11-paon-v5.py` (outils communs `v5_commun.py`), à lancer après `3-export.py`, qui réécrit sinon les anciens dessins.
+Renard, tortue, tigre, loutre, lapin, ours, koala, paon et faon V5 : `scripts/veilleurs/4-renard-v5.py`, `5-tortue-v5.py`, `6-tigre-v5.py`, `7-loutre-v5.py`, `8-lapin-v5.py`, `9-ours-v5.py`, `10-koala-v5.py`, `11-paon-v5.py` et `12-faon-v5.py` (outils communs `v5_commun.py`), à lancer après `3-export.py`, qui réécrit sinon les anciens dessins.
 
 **Textes du jeu à réaligner sur les dessins (à valider par Chems)** : descriptions de tortue ninja (masque rouge, deux katanas), aigle des vents stade 1 (casque et sandales), chouette stade 1 (étoile au front), fennec stades 2 et 3 (écharpe, cercle d'or), panda stade 1 (poings bandés), koala stade 2 (feuilles aux oreilles, toujours absentes des nouveaux dessins).
 

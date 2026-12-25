@@ -4,11 +4,25 @@
    Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
    Humeurs : joie et tristesse (opt.mood, réactions du jeu), et des humeurs fines réservées aux autocollants (opt.fine : malin, surprise, boude, dodo) ;
    une humeur fine sans image laisse la place à opt.mood.
-   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala et paon pour l'instant ; sans image, le Veilleur garde son illustration de repos.
+   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon et faon pour l'instant ; sans image, le Veilleur garde son illustration de repos.
    Ajouter une espèce : déposer les images, compléter ILLUS et public/veilleurs/list.json (cache hors ligne, sw.js).
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "faon-3-dodo": [5, 21.3, 112, 86.7, 41.4, 71.7, 15.4],
+  "faon-3-malin": [29.2, 6, 72.7, 102, 54.4, 41.2, 12.2],
+  "faon-3-boude": [10.7, 6, 90.1, 102, 64.2, 41.2, 12.2],
+  "faon-3-surprise": [20, 6, 86.2, 102, 56.9, 40.2, 12.2],
+  "faon-3-triste": [20.6, 6, 92.9, 102, 53, 42.2, 12.2],
+  "faon-3-joie": [24, 6, 89, 102, 51.5, 39.2, 12.2],
+  "faon-2-dodo": [5, 35.5, 112, 72.5, 54, 70.5, 19],
+  "faon-2-malin": [33.5, 8, 63.2, 100, 55, 35.5, 17],
+  "faon-2-boude": [9.2, 8, 93.1, 100, 64.2, 34, 17],
+  "faon-2-surprise": [21.1, 8, 85.9, 100, 55.9, 34, 17],
+  "faon-2-triste": [18.5, 8, 98.5, 100, 47.7, 35.5, 17],
+  "faon-2-joie": [9.3, 8, 99.4, 100, 61, 35.5, 17],
+  "faon-1-dodo": [5, 37.5, 112, 70.5, 35.8, 73, 21],
+  "faon-1-malin": [32.1, 15, 65.7, 93, 55.1, 42.2, 17.4],
   "paon-3-dodo": [5, 13.6, 112, 94.4, 48.7, 42.2, 15.4],
   "paon-3-malin": [16.8, 6, 100.2, 102, 45.3, 28.4, 13.3],
   "paon-3-boude": [30.1, 6, 81.7, 102, 49, 27.4, 13.3],
@@ -190,13 +204,13 @@ const ILLUS = {
   "elephant-1-triste": [12.6, 29.3, 104, 90.7, 55.4, 70.1, 29.7],
   "elephant-2": [18.8, 8, 80.4, 100, 61, 34.8, 21.5],
   "elephant-3": [23.6, 6, 80.2, 102, 56.4, 37, 14.6],
-  "faon-1": [34.1, 15, 61.5, 93, 55.1, 43.2, 17.3],
-  "faon-1-boude": [5, 23.4, 112, 84.6, 41, 63.3, 24],
-  "faon-1-joie": [16.4, 15, 82.5, 93, 62.3, 51.6, 23.9],
-  "faon-1-surprise": [23.1, 15, 67.9, 93, 62.9, 45, 18.3],
-  "faon-1-triste": [12, 20.9, 104, 99.1, 56, 72.9, 27.9],
-  "faon-2": [23, 8, 75.3, 100, 59.4, 34.8, 11.4],
-  "faon-3": [35.1, 6, 61.8, 102, 54, 38.1, 8.8],
+  "faon-1": [33.8, 15, 61.7, 93, 55.4, 40.1, 20.9],
+  "faon-1-boude": [14.5, 15, 79.8, 93, 65.6, 39.6, 17.4],
+  "faon-1-joie": [14.9, 15, 84.2, 93, 63, 41, 17.4],
+  "faon-1-surprise": [22.1, 15, 84.3, 93, 55.8, 42.2, 17.4],
+  "faon-1-triste": [18, 15, 99, 93, 41.7, 41.2, 18.6],
+  "faon-2": [21.4, 8, 75.3, 100, 60.9, 31.2, 16.2],
+  "faon-3": [23.8, 6, 89.7, 102, 51.4, 38.9, 12.8],
   "fennec-1": [24.7, 15, 74.5, 93, 58, 58.2, 19.3],
   "fennec-1-boude": [5, 17.3, 112, 90.7, 48.2, 52.6, 24.1],
   "fennec-1-joie": [13.6, 16, 92.8, 104, 60, 62.4, 24.1],
