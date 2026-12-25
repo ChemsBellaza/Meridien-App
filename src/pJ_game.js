@@ -152,15 +152,16 @@ function finishTry() {
   // carnet de voyage (aussi en entraînement)
   g.newStamps = g.stamps.filter(id => !store.carnet[id]);
   g.newStamps.forEach(id => store.carnet[id] = g.k);
-  { // « Ce que tu as appris » du profil : on garde les anecdotes (sans doublon, les plus récentes d'abord, 60 au plus)
-    const L = store.learned = store.learned || [];
-    g.learned.forEach(l => { const key = (l.t || "") + "|" + (l.f || ""), at = L.findIndex(x => (x.t || "") + "|" + (x.f || "") === key); if (at >= 0) L.splice(at, 1); L.unshift({ t: l.t, f: l.f || "", d: g.k }); });
-    if (L.length > 60) L.length = 60;
+  { // « Ce que tu as appris » du profil : on garde les anecdotes (sans doublon, les plus récentes d'abord, 120 au plus)
+    const L = store.learned = store.learned || []; let at0 = null;
+    g.learned.forEach(l => { const key = (l.t || "") + "|" + (l.f || ""), at = L.findIndex(x => (x.t || "") + "|" + (x.f || "") === key); at0 = at >= 0 ? L.splice(at, 1)[0] : null; L.unshift({ t: l.t, f: l.f || "", d: g.k, m: g.fmt, ...(l.q ? { q: l.q, a: l.a, o: l.o, ...(l.b ? { b: l.b } : {}) } : {}), ...(at0 && at0.r ? { r: at0.r } : {}) }); });
+    if (L.length > 120) L.length = 120;
   }
   const st = store.stats; st.fmts[g.fmt] = (st.fmts[g.fmt] || 0) + 1;
   g.manches.forEach((m, i) => { if (g.roundPts[i] >= FORMATS[g.fmt].max * CONFIG.mult[g.diffs[i] ?? 0] * .999) st.perfect++; });
   { // déblocages et évolution : aussi après une partie d'entraînement
     petBookSeed();
+    chapsRead(store.profile.pet); const chapsAvant = petChapters(store.profile.pet).map(c => c.open);
     { // l'expérience va au familier équipé, et à lui seul
       const X = petXPOf(store.profile.pet.species); X.games++;
       if (!X.days.includes(g.k)) { X.days.push(g.k); X.days.sort(); if (X.days.length > 60) X.days.splice(0, X.days.length - 60); }
@@ -170,6 +171,7 @@ function finishTry() {
     g.newUnlocks = now.filter(id => !seen.includes(id)).map(id => { const [cat, iid] = id.split("@")[0].split(":"); return { cat, it: ITEMS[cat].list.find(i => i.id === iid) }; });
     store.profile.seen = [...new Set([...seen, ...now])]; // rien ne se retire (v88)
     keepUnlocks();
+    g.newChap = petChapters(store.profile.pet).findIndex((c, i) => c.open && !chapsAvant[i]); // un chapitre qui s'ouvre s'annonce à la fin de la partie
     // évolution automatique quand un nouveau stade se débloque
     const evo = g.newUnlocks.filter(u => u.cat === "stage").map(u => +u.it.id);
     if (evo.length && store.profile.pet) store.profile.pet.stage = String(Math.max(...evo));

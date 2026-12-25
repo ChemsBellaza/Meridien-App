@@ -30,7 +30,7 @@ function chatMarkSeen() {
 }
 
 function vTabbar() {
-  if (!navReady() || !["group", "me", "hub", "pet", "profile", "carnet", "trophees"].includes(ui.view)) return "";
+  if (!navReady() || !["group", "me", "hub", "pet", "profile", "carnet", "trophees", "memo"].includes(ui.view)) return "";
   const cur = ui.view === "group" ? ui.tab : ui.view === "hub" ? "hub" : "me", unread = cur !== "today" && chatUnread(); // point jaune : messages non lus du groupe affiché
   const tab = (id, ic, label) => `<button class="tab ${cur === id ? "on" : ""}" data-act="nav" data-v="${id}" ${cur === id ? 'aria-current="page"' : ""}><span class="tic">${ic}${id === "today" && unread ? `<i class="tdot"></i>` : ""}</span><span>${label}</span>${id === "today" && unread ? `<span class="sr">, nouveaux messages</span>` : ""}</button>`;
   return `<nav class="tabbar ${srvOn() ? "" : "three"}" aria-label="Navigation principale">${srvOn() ? tab("hub", navIco("hub"), "Accueil") : ""}${tab("today", navIco("today"), "Aujourd'hui")}${tab("scores", navIco("scores"), "Classement")}${tab("me", `<span class="tabpet">${petSVG(store.profile.pet, { head: true, plain: true })}</span>`, "Moi")}</nav>`;
@@ -131,6 +131,7 @@ function vToday() {
   </div>
   ${streakStrip()}
   <button class="petline" data-act="pet" aria-label="Mon familier. ${esc(petDesc(pet))}">${petAv(pet, "md", petName(pet))}<span><b>${esc(petName(pet))}</b> ${fr(hello)}</span></button>
+  ${lienInvite(pet)}
   ${extras}
   ${vChatScores(k)}`;
 }
@@ -174,7 +175,7 @@ function vMe() {
   const emo = e => `<span class="emo">${e}</span>`;
   return `${vNavHead("Moi", esc(store.profile.name))}
   ${onlineNotice()}
-  <button class="mepet" data-act="gopet" style="--c:${TYPES[S.type].color}" aria-label="Mon familier. ${esc(petDesc(pet))}">${petAv(pet, "xl", petName(pet))}<span class="grow"><small>Mon familier</small><b>${esc(petName(pet))}</b><small>Stade ${stageOf(pet)} sur 3 · sa fiche et son histoire</small></span><span class="nchev" aria-hidden="true">›</span></button>
+  <button class="mepet" data-act="gopet" style="--c:${TYPES[S.type].color}" aria-label="Mon familier. ${esc(petDesc(pet))}">${petAv(pet, "xl", petName(pet))}<span class="grow"><small>Mon familier</small><b>${esc(petName(pet))}</b><small>Stade ${stageOf(pet)} sur 3 ${chapNew(pet) >= 0 ? "</small><small class=\"newtag\">Nouveau chapitre" : " · sa fiche et son histoire"}</small></span><span class="nchev" aria-hidden="true">›</span></button>
   <section class="melist" aria-label="Mon parcours">
     ${meRow(avatar(me, "sm"), "Mon profil", "goprofile", `<b class="num">${fmtNum(prog.gems)} ${I.compass(14)}</b>`)}
     ${meRow(I.history, "Mes jeux joués", "history")}

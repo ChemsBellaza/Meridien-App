@@ -21,6 +21,7 @@ document.addEventListener("click", e => {
   if (a.startsWith("rp")) { rpAct(g, a, v); return; }
   if (a === "exit") { exitGame(); return; }
   if (a === "replay") { const on = g.online; exitGame(); if (on) playToday(); else startGame(false); return; }
+  if (a === "tochap") { exitGame(); ui.prevView = "group"; ui.view = "pet"; openChap(+v); window.scrollTo(0, 0); render(); return; }
   if (a === "topet") { exitGame(); go("pet", { prevView: "group" }); return; }
   if (a === "share" || a === "challenge") { shareResult(a === "challenge"); return; }
   if (a === "joker") { useJoker(); return; }

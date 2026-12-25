@@ -20,6 +20,7 @@
 - [ ] **Push v110 → v119 (2 déc.)** : aucune migration SQL ni fonction Edge à appliquer (`supabase/` identique à ce qui est en ligne depuis la v109). Un seul Push origin dans GitHub Desktop (15 commits), puis ~25 s de déploiement, puis ouvrir l'appli sur un téléphone : ancien profil intact (la sauvegarde locale passe seule de la version 4 à 5), « Quoi de neuf ? » (bouton Retour), Moi > Planches, un familier verrouillé en silhouette.
 
 ## 2. À faire par Claude (prochaines semaines)
+- [ ] **Le lien avec le familier (v151, même branche)** : attendre l'accord de Chems, puis entrée `NEWS`, HISTORIQUE et PR. Suite proposée dans `docs/AUDIT-LIEN.md`.
 - [ ] **Veilleurs illustrés (v150, branche `claude/veilleurs-illustres`)** : Chems décide de la date de sortie ; ensuite humeurs des stades 2 et 3, chromatique, 19 autres espèces ; entrée `NEWS` à la sortie. Voir `docs/VEILLEURS-ILLUSTRES.md`.
 - [x] **Audit UX du 19 nov.** : lots 1 et 2 faits (v47). Lot 3 (historique par semaine, barre d'onglets dans le groupe, squelettes de chargement) seulement si retours des joueurs.
 - [ ] **« Qui suis-je » : un peu plus de temps** (note du 18 nov.) : voir `CHRONO` dans `src/pJ_game.js` et la durée du format `quisuisje`.

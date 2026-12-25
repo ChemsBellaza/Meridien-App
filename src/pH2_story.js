@@ -77,7 +77,7 @@ const STORY_MORE = {
     "Son morceau de carte est celui des vents. Aucun trait fixe : ils changent de saison et de force, et portent les graines, la pluie, les nouvelles. Une carte sans eux montre des pays qui ne se touchent pas. Tornaigle les dessine en passant, d'un coup d'aile. Chaque fois que tu expliques à quelqu'un ce que tu viens d'apprendre, il en ajoute un."
   ],
   lion: [
-    "Rugior, qui donnait à tout le monde, ne savait pas quoi offrir à Vibracolibri : un grain de pollen lui suffisait. Le colibri lui demanda autre chose, de rester immobile avec lui devant une seule fleur. Le lion n'avait jamais regardé aussi longtemps quelqu'un sans rien lui donner. Une mèche d'or apparut quand même.",
+    "Rugior, qui donnait à tout le monde, ne savait pas quoi offrir à Vibracolibri : un grain de pollen lui suffisait. Le colibri lui demanda autre chose, de rester immobile avec lui devant une seule fleur. Le lion n'avait jamais regardé aussi longtemps quelqu'un sans rien lui donner. L'étoile de son front brilla quand même.",
     "Son morceau de carte est celui des lieux où l'on s'est entraidé : un gué qu'on a fait passer à un inconnu, une table où il restait une place. Aucun cartographe ne les marquait, faute de relief à dessiner. Rugior les note en or. Il refuse d'en faire un trésor : il montre la carte à qui veut, et c'est ainsi que les points se multiplient."
   ],
   colibri: [

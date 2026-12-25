@@ -43,6 +43,7 @@ function render() {
   else if (ui.view === "day") html = vDay(ui.dayKey);
   else if (ui.view === "profile") html = vProfile();
   else if (ui.view === "pet") html = vPet();
+  else if (ui.view === "memo") html = vMemo();
   else if (ui.view === "carnet") html = vCarnet();
   else if (ui.view === "trophees") html = vTrophees();
   else html = vGroup();
@@ -62,7 +63,7 @@ function render() {
 
 const backBtn = (act = "back", label = "Retour") => `<button class="roundbtn" data-act="${act}" aria-label="${label}">${I.back}</button>`;
 const photoBtn = (label) => `<label class="smallbtn">${I.camera}<span>${label}</span><input type="file" id="photoInput" accept="image/*" hidden></label>`;
-const pill = (icon, val, act, aria, lab = "") => `<button class="spill ${lab ? "go" : ""}" data-act="${act}" aria-label="${esc(aria)}"><span class="v num">${val}</span>${icon}${lab ? `<span class="pl">${lab}</span><span class="nchev" aria-hidden="true">›</span>` : ""}</button>`;
+const pill = (icon, val, act, aria, lab = "") => !act ? `<span class="spill" role="img" aria-label="${esc(aria)}"><span class="v num">${val}</span>${icon}</span>` : `<button class="spill ${lab ? "go" : ""}" data-act="${act}" aria-label="${esc(aria)}"><span class="v num">${val}</span>${icon}${lab ? `<span class="pl">${lab}</span><span class="nchev" aria-hidden="true">›</span>` : ""}</button>`;
 const labels = (small, big) => `<span class="labels">${small ? `<span class="lab sm">${small}</span>` : ""}<span class="lab">${big}</span></span>`;
 const toi = `<span class="toi">TOI</span>`;
 
@@ -270,12 +271,17 @@ function vPet() {
   <div class="rowtop">${backBtn()}<span class="kicker">Fiche n°${String(S.num).padStart(3, "0")}</span><span></span></div>
   ${petSwitch("pet")}
   <div class="dexcard" style="--c:${T.color}">
-    <div class="stage" role="img" aria-label="${esc(petDesc(pet))}">${petSVG(pet)}</div>
+    <button class="stage" data-act="caresse" aria-label="${esc(petDesc(pet))}. Toucher pour le faire réagir">${petSVG(pet)}</button>
+    <p class="petsay" id="petsay" aria-live="polite"><span>« ${fr(S.quote)} »${(tutoState().seen || {}).caresse ? "" : `<small>Touche-le, il réagit.</small>`}</span></p>
     <div class="dexhead"><h1 class="display">${esc(petName(pet))}</h1><div class="dexmeta">${typeBadge(S.type)}<span class="tchip">Stade ${st}</span>${pet.shiny === "shiny" ? `<span class="tchip shiny">✦ Chromatique</span>` : ""}</div></div>
     <p class="dextext">${fr(S.dex[st - 1])}</p>
     <div class="traits">${S.traits.map(t => `<span>${t}</span>`).join("")}</div>
+    ${lienNext(pet)}
   </div>
-  <div class="kicker pers">Personnaliser ton familier</div>
+  ${petStory(pet)}
+  ${vCarteCard(pet)}
+  <section class="lien" aria-label="Ses évolutions"><div class="lhead"><h2>Ses évolutions</h2><small>stade ${st} sur 3</small></div><div class="evos">${evo}</div>${st > 1 ? `<button class="smallbtn" data-act="evoreplay">Revoir l'évolution</button>` : ""}</section>
+  <div class="fold plus"><button type="button" class="foldhead" data-act="perso" aria-expanded="${!!ui.perso}" aria-controls="persobody"><span>Changer de familier ou de style</span><span class="fchev" aria-hidden="true">›</span></button><div id="persobody" class="foldbody" ${ui.perso ? "" : "hidden"}>
   <div class="chips" role="group" aria-label="Catégorie">${["species", "shiny", "bg", "acc"].map(c => `<button data-act="pettab" data-v="${c}" aria-pressed="${cat === c}">${ITEMS[c].label}</button>`).join("")}</div>
   ${(() => {
     const all = cat === "species" ? SPECIES_ORDER().map(id => ITEMS.species.list.find(i => i.id === id)) : ITEMS[cat].list;
@@ -290,8 +296,7 @@ function vPet() {
     // les familiers et options à débloquer sont repliés : la fiche reste courte
     return `<div class="items">${opened.map(card).join("")}</div>${locked.length ? `<details class="fold"><summary>À débloquer (${locked.length})</summary><div class="foldbody"><div class="items">${locked.map(card).join("")}</div></div></details>` : ""}`;
   })()}
-  <details class="fold"><summary>Évolutions · stade ${st} sur 3</summary><div class="foldbody"><div class="evos">${evo}</div>${st > 1 ? `<button class="smallbtn" data-act="evoreplay">Revoir l'évolution</button>` : ""}</div></details>
-  ${petStory(pet)}
+  </div></div>
   ${(() => { // sécurité : expérience rattachée à un autre familier que celui qu'on joue
     const mine = petXPOf(pet.species).games || 0, d = Object.entries(store.profile.petBook || {}).filter(([sp, x]) => sp !== pet.species && sp in SPECIES && (x.games || 0) > mine);
     return d.length ? `<details class="fold"><summary>Expérience au mauvais endroit ?</summary><div class="foldbody"><p class="note">Si l'expérience gagnée avec ${esc(petName(pet))} s'est retrouvée sur un autre familier, déplace-la ici. L'autre repart de zéro.</p>${d.map(([sp, x]) => `<button class="smallbtn" data-act="petmove" data-v="${sp}">Reprendre l'expérience de ${esc(SPECIES[sp].names[0])} (${x.games} parties)</button>`).join("")}</div></details>` : "";
@@ -299,7 +304,7 @@ function vPet() {
 `;
 }
 
-// « Ce que tu as appris » : les « Le saviez-vous ? » des jeux terminés, les plus récents d'abord (gardés sur l'appareil, 60 au plus)
+// « Ce que tu as appris » : les « Le saviez-vous ? » des jeux terminés, les plus récents d'abord (gardés sur l'appareil, 120 au plus)
 function vLearned() {
   const all = store.learned || [], shown = ui.learnAll ? all : all.slice(0, 8);
   const body = all.length ? `<ul class="learnlist">${shown.map(l => `<li><b>${fr(l.t)}</b>${l.f ? `<span>${fr(l.f)}</span>` : ""}<small>${l.d ? esc(shortDate(l.d)) : ""}</small></li>`).join("")}</ul>${all.length > 8 ? `<button class="smallbtn ghost rkall" data-act="learnall">${ui.learnAll ? "Voir moins" : `Voir tout (${all.length})`}</button>` : ""}`
@@ -314,10 +319,10 @@ function vProfile() {
   ${petSwitch("profile")}
   <div class="avprev">${avatar(me, "xl")}<div class="grow"><b>${esc(store.profile.name)}</b><p class="note">${me.photo ? `Ta photo, avec ${esc(petName(pet))} en médaillon.` : `Ajoute ta photo : ${esc(petName(pet))} se posera en médaillon.`}</p><div class="btnline"><button class="smallbtn" data-act="rename">Changer de pseudo</button>${photoBtn(me.photo ? "Changer" : "Ajouter ma photo")}${me.photo ? `<button class="smallbtn ghost" data-act="photo-rm">Retirer</button>` : ""}</div></div></div>
   <div class="pills four">
-    ${pill(I.compass(22), fmtNum(prog.gems), "noop", `${fmtNum(prog.gems)} boussoles gagnées`)}
-    ${pill(I.fire(22), prog.streak, "noop", `Série de ${prog.streak} jours`)}
-    ${pill(I.trophy(22), prog.wins, "noop", `${prog.wins} victoires`)}
-    ${pill(`<span class="pl">partie${prog.games > 1 ? "s" : ""}</span>`, prog.games, "noop", `${prog.games} parties terminées`)}
+    ${pill(I.compass(22), fmtNum(prog.gems), "", `${fmtNum(prog.gems)} boussoles gagnées`)}
+    ${pill(I.fire(22), prog.streak, "", `Série de ${prog.streak} jours`)}
+    ${pill(I.trophy(22), prog.wins, "", `${prog.wins} victoires`)}
+    ${pill(`<span class="pl">partie${prog.games > 1 ? "s" : ""}</span>`, prog.games, "", `${prog.games} parties terminées`)}
   </div>
   ${trophyBlock()}
   <div class="homerow"><button class="hrow" data-act="trophees">${I.medal(24)}<span class="grow"><b>Succès</b></span><b class="num">${Object.keys(store.ach).length}<small>/${ACH.length}</small></b></button><button class="hrow" data-act="carnet">${I.book(24)}<span class="grow"><b>Carnet</b></span><b class="num">${prog.carnet}</b></button></div>
@@ -329,6 +334,7 @@ function vProfile() {
 
 function vSheet() {
   if (ui.sheet === "news") return vNewsSheet();
+  if (ui.sheet === "histoire") return vHistoireSheet();
   if (ui.sheet === "planches") return vPlanchesSheet();
   if (ui.sheet === "must") return vMustSheet();
   if (ui.sheet === "acct") return vAcctSheet();
@@ -548,8 +554,15 @@ document.addEventListener("click", e => {
       P.seen = [...new Set([...(P.seen || []), ...unlockedIds(progress())])];
       save(); if (srvOn()) srvPushPet(); announce("Expérience déplacée."); render(); break;
     }
+    case "caresse": caresse(); break;
+    case "chap": openChap(Math.max(0, +v || 0)); render(); break;
+    case "memo": memoStart(); break;
+    case "memorep": memoAnswer(+v); break;
+    case "memonext": ui.memoShow = false; window.scrollTo(0, 0); render(); break;
+    case "perso": ui.perso = !ui.perso; render(); break;
     case "back": { const sub = ["pet", "profile", "carnet", "trophees"];
-      if (sub.includes(ui.view)) go(ui.prevView && ui.prevView !== ui.view && !sub.includes(ui.prevView) ? ui.prevView : "me");
+      if (ui.view === "memo") { ui.memoShow = false; if (ui.memoFrom === "group") go("group"); else go("pet"); }
+      else if (sub.includes(ui.view)) go(ui.prevView && ui.prevView !== ui.view && !sub.includes(ui.prevView) ? ui.prevView : "me");
       else go(ui.view === "history" && ["me", "hub"].includes(ui.histFrom) ? ui.histFrom : "group");
       break; }
     case "day": go("day", { dayKey: v }); break;

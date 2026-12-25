@@ -159,6 +159,7 @@ function vEnd() {
     ${g.online && srvSubmitNote(g) ? `<p class="note center" role="status">${esc(srvSubmitNote(g))}</p>` : ""}
     ${tiles}
     ${unlocks}
+    ${g.newChap >= 0 ? chapUnlockCard(g.newChap) : ""}
     <div class="endactions">${actions}</div>
     ${g.practice ? "" : `<section class="endrank" aria-label="Classement du jour"><div class="kicker">Classement · ${esc(F.name)}</div>${vRanking(g.k)}</section>`}
     <div class="folds">${fold("Ta prochaine étape", endProgress(), true)}${fold("Temps forts et rival", endRecap(g, res, me, record))}${fold("Détail par manche", bd)}${fold(`Ce que tu as appris (${g.learned.length})`, learnedHtml)}${fold(`Carnet de voyage · +${stamps.length} pays`, stampsHtml)}</div>

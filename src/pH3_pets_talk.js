@@ -2,7 +2,7 @@
    1. LINES_MORE : répliques en plus (2 par humeur et par espèce) ; petLine (p4_draw.js) les ajoute à celles de l'espèce.
    2. petMemory : souvenirs (anniversaire, série, parties ensemble, pays, victoires), dits à l'ouverture du jeu du jour.
    3. petBanter : relations en groupe. REL (v113) : ce qu'un familier dit d'un autre familier du groupe (18 paires, dans les deux sens, plus « le même que moi ») ; à défaut, il réagit à celui ou celle qui mène la journée ; les paires principales sont celles du chapitre 4. Les répliques ne disent que ce que le joueur peut savoir (le dépôt est public) : aucun secret.
-   4. seasonChap : chapitre 6 « La saison », débloqué quand le joueur a traversé la fin d'une saison.
+   4. STORY_SEASON : chapitre 6 « La saison », débloqué quand le joueur a traversé la fin d'une saison.
    Rien ici ne touche aux points, aux boussoles ni aux classements : lecture seule. Placé après pH2_story.js. */
 const LINES_MORE = {
   renard: { hello: ["J'ai trouvé un raccourci. Enfin, presque.", "Aujourd'hui, je dis toujours la vérité. À peu près."], good: ["Tu vois, la ruse et le savoir font la paire.", "Rien à cacher, cette fois : c'était juste bon."], mid: ["J'ai un plan pour la prochaine fois. Il est presque vrai.", "On a joué fin, mais pas assez."], bad: ["On dira que le jeu était truqué. Non ? Bon.", "Un blanc honnête, c'est déjà un début."] },
@@ -186,8 +186,3 @@ const STORY_SEASON = {
 };
 // vrai quand une saison s'est terminée depuis l'arrivée du joueur (il en a donc vécu une fin)
 const seasonLived = () => { const c = store.profile.created; return !!c && c < seasonOf(today()).start; };
-function seasonChap(pet, got) {
-  const txt = STORY_SEASON[pet.species]; if (!txt) return null;
-  if (got >= 3 && seasonLived()) return { open: true, html: `<li class="chap"><b>Chapitre 6 · ${SEASON_TITLE}</b><p>${esc(txt)}</p></li>` };
-  return { open: false, html: `<li class="chap lock"><b>Chapitre 6 · ???</b><p>${I.lock}<span> Se débloque quand une saison se termine, une fois ton familier évolué au 3e stade.</span></p></li>` };
-}

@@ -483,6 +483,8 @@ function petBookMerge(rem) {
     const r = rem[sp] || {}, l = B[sp] = B[sp] || { games: 0, days: [] };
     const g = Math.max(l.games || 0, r.games || 0); if (g !== l.games) { l.games = g; changed = true; }
     const days = [...new Set([...(l.days || []), ...(Array.isArray(r.days) ? r.days : [])])].sort().slice(-60); if (days.length !== (l.days || []).length) { l.days = days; changed = true; }
+    if ((r.fil || 0) > (l.fil || 0)) { l.fil = r.fil; changed = true; } // souvenirs retrouvés et chapitres lus (pH7_lien.js)
+    if (Array.isArray(r.lu)) { const lu = [...new Set([...(l.lu || []), ...r.lu.filter(Number.isInteger)])].sort((a, b) => a - b); if (lu.length !== (l.lu || []).length) { l.lu = lu; changed = true; } }
     if (sp === P.pet.species) {
       const st = String(Math.max(+P.pet.stage || 1, +r.stage || 1)); if (st !== P.pet.stage) { P.pet.stage = st; changed = true; }
       if (P.pet.shiny !== "shiny" && r.shiny === "shiny") { P.pet.shiny = "shiny"; changed = true; }

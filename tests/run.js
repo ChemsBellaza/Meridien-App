@@ -11,11 +11,12 @@ const SUITES = {
     return [ok, JSON.stringify(j)]; },
   maps: () => { const o = run("maps.test.js"), j = json(o); return [!!j && j.ready[0] === true && !j.ready[1] && !j.errors.length && !j.hosts.some(h => /cdnjs/.test(h)), o.slice(-400)]; },
   evolution: () => { const o = run("evolution.test.js"); return [/light no errors/.test(o) && /dark no errors/.test(o) && !/EVOLUTION ATTENDUE|Error/.test(o), o.slice(-500)]; },
+  lien: () => { const o = run("lien.test.js"), j = json(o); return [!!j && j.ok === true, o.slice(-900)]; },
   formats: () => { const o = run("formats.test.js"), n = (o.match(/stamps/g) || []).length;
     const bad = o.split("\n").filter(l => /^(PAGEERR|CONSOLE)/.test(l));          // les lignes STEP/TEST sont des avertissements du script, pas des bugs
     return [n >= 28 && !bad.length, `${n} formats joués${bad.length ? "\n" + bad.join("\n") : ""}`]; },
 };
-const wanted = process.argv.slice(2).length ? process.argv.slice(2) : ["smoke", "a11y", "maps"];
+const wanted = process.argv.slice(2).length ? process.argv.slice(2) : ["smoke", "a11y", "maps", "lien"];
 let failed = 0;
 for (const name of wanted) {
   if (!SUITES[name]) { console.error("Suite inconnue :", name); failed++; continue; }

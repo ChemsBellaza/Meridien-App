@@ -24,22 +24,7 @@ const STORY = {
   colibri: { c: ["Colibrin ne se pose jamais : s'arrêter lui fait peur. Pourtant il sait rester immobile en plein vol.", "Colibrillant butine tous les savoirs, un par un, pour goûter le meilleur nectar.", "Les ailes de Vibracolibri battent si vite qu'on ne les voit plus. Il fait du sur-place pour mieux observer : l'attention est une forme de mouvement."], s: "être attentif, c'est rester immobile à l'intérieur pendant qu'on avance." }
 };
 
-// section « Histoire » de la fiche du familier : un chapitre par stade débloqué, « le sens » une fois les trois lus
-function petStory(pet) {
-  const S = STORY[pet.species]; if (!S) return "";
-  const names = SPECIES[pet.species].names, prog = petProg(pet.species), got = ITEMS.stage.list.filter(it => isUnlocked(it, prog)).length;
-  const ch = S.c.map((txt, i) => i < got
-    ? `<li class="chap"><b>Chapitre ${i + 1} · ${esc(names[i])}</b><p>${esc(txt)}</p></li>`
-    : `<li class="chap lock"><b>Chapitre ${i + 1} · ???</b><p>${I.lock}<span> Se débloque à l'évolution (${esc(reqText(EVO_NEED[i]))}).</span></p></li>`).join("");
-  // v97 : chapitres 4 et 5, débloqués par les parties jouées avec ce familier (pH2_story.js)
-  const more = (STORY_MORE[pet.species] || []).map((txt, i) => (got >= 3 && prog.games >= STORY_NEED[i].v
-    ? { open: true, html: `<li class="chap"><b>Chapitre ${i + 4} · ${STORY_TITLES[i]}</b><p>${esc(txt)}</p></li>` }
-    : { open: false, html: `<li class="chap lock"><b>Chapitre ${i + 4} · ???</b><p>${I.lock}<span> Se débloque après ${STORY_NEED[i].v} parties avec ce familier${got >= 3 ? ` : encore ${Math.max(0, STORY_NEED[i].v - prog.games)}` : ""}.</span></p></li>` }));
-  const sea = typeof seasonChap === "function" ? seasonChap(pet, got) : null; // v112 : chapitre 6, « La saison » (pH3_pets_talk.js)
-  if (sea) more.push(sea);
-  if (typeof lateChaps === "function") more.push(...lateChaps(pet, got, prog)); // v116 : chapitres 7 et 8 (pH4_story_late.js)
-  const read = got + more.filter(x => x.open).length, total = 3 + more.length;
-  return `<details class="fold story" aria-label="Histoire de ${esc(names[0])}"><summary>Histoire · ${read} chapitre${read > 1 ? "s" : ""} sur ${total}</summary><div class="foldbody"><ol class="chaps">${ch}${more.map(x => x.html).join("")}</ol>${got >= 3 ? `<p class="sens"><b>Le sens</b> : ${esc(S.s)}</p>` : ""}</div></details>`;}
+// la section « Histoire » de la fiche et le lecteur de chapitres sont dans pH7_lien.js (petChapters, petStory, vHistoireSheet)
 
 /* ---------- bestiaire (adresse ?bestiaire) : tous les familiers, leurs 3 évolutions, la variante chromatique et leur histoire ---------- */
 function vBestiaire() {

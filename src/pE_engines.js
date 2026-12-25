@@ -74,13 +74,18 @@ ENG.mcq = {
   after(g) { if (g.st.wait && MAP.ready && g.phase === "q") { g.st.wait = false; renderGame(); startTimer(FORMATS[g.fmt].secs, () => mcqAnswer(null)); } },
   joker: { label: "50/50", help: "Retire deux mauvaises réponses.", use(g) { g.st.hidden = shuffle([1, 2, 3]).slice(0, 2); renderGame(); } }
 };
+// ce qui est gardé d'une question : l'anecdote, et de quoi la reposer plus tard avec le familier (pH7_lien.js) ; un intrus hors de sa liste ne veut rien dire
+function memoSource(q) {
+  const big = { emoji: q.big, sigle: q.big, quote: q.quote && `« ${q.quote} »`, flag: q.flag }[q.kind] || "", ask = { sigle: "Que signifie ce sigle ?", flag: "De quel pays est ce drapeau ?" }[q.kind] || q.prompt;
+  return !ask || q.prompt === "Trouve l'intrus." ? q.learn : { ...q.learn, q: ask, a: q.opts[0], o: q.opts.slice(1, 4), ...(big ? { b: big } : {}) };
+}
 function mcqAnswer(choice) {
   const g = game; if (!g || g.phase !== "q") return;
   const q = g.qs[g.qi], secs = g.T ? (g.T.ms + g.T.bonus) / 1000 : FORMATS[g.fmt].secs, left = timeLeft(); // le bonus de rapidité se mesure sur le temps réellement accordé
   g.st.choice = choice;
   const base = choice === 0 ? Math.round(unitOf(g) * (.5 + .5 * left / secs)) : 0;
   const ans = choice === 0 ? `Bonne réponse en ${(secs - left).toFixed(1).replace(".", ",")} s.` : choice == null ? `Temps écoulé. Réponse : ${fr(q.opts[0])}.` : `Raté. Réponse : ${fr(q.opts[0])}.`;
-  award(base, { ans, fact: q.fact, learn: [q.learn], stamps: choice === 0 && q.stamp ? [q.stamp] : [] });
+  award(base, { ans, fact: q.fact, learn: [memoSource(q)], stamps: choice === 0 && q.stamp ? [q.stamp] : [] });
 }
 const fmtPop = p => p >= 1 ? `${String(+p.toFixed(p >= 10 ? 0 : 1)).replace(".", ",")} million${p >= 2 ? "s" : ""} d'habitants` : `${fmtNum(p * 1e6)} habitants`;
 const fmtArea = a => a >= 1 ? `${fmtNum(a * 1000)} km²` : `${String(+(a * 1000).toFixed(a < .01 ? 2 : 0)).replace(".", ",")} km²`;
