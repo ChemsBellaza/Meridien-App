@@ -4,11 +4,25 @@
    Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
    Humeurs : joie et tristesse (opt.mood, réactions du jeu), et des humeurs fines réservées aux autocollants (opt.fine : malin, surprise, boude, dodo) ;
    une humeur fine sans image laisse la place à opt.mood.
-   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents, dragon, colibri, éléphant, singe et baleine pour l'instant ; sans image, le Veilleur garde son illustration de repos.
+   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents, dragon, colibri, éléphant, singe, baleine et araignée pour l'instant ; sans image, le Veilleur garde son illustration de repos.
    Ajouter une espèce : déposer les images, compléter ILLUS et public/veilleurs/list.json (cache hors ligne, sw.js).
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "araignee-3-dodo": [14.4, 2, 102.6, 106, 38.3, 52.3, 19.9],
+  "araignee-3-malin": [8.3, 2, 108.7, 106, 51.2, 31.4, 19],
+  "araignee-3-boude": [7.8, 2, 97.6, 106, 63.4, 30.6, 18.6],
+  "araignee-3-surprise": [13.4, 2, 101.5, 106, 55.8, 34.3, 18.5],
+  "araignee-3-triste": [17.3, 2, 99.7, 106, 49.6, 35.1, 18.5],
+  "araignee-3-joie": [6.1, 2, 107.7, 106, 60, 36.5, 18.8],
+  "araignee-2-dodo": [5, 31.1, 112, 76.9, 33, 62.5, 22.4],
+  "araignee-2-malin": [6.4, 8, 110.6, 100, 55.6, 30.7, 22.1],
+  "araignee-2-boude": [14.4, 8, 92.5, 100, 59.4, 28, 20],
+  "araignee-2-surprise": [3, 9.5, 112, 98.5, 61.8, 31.9, 22.4],
+  "araignee-2-triste": [15, 8, 102, 100, 41.8, 30.9, 20.4],
+  "araignee-2-joie": [13.2, 8, 100.5, 100, 56.5, 38.7, 20.1],
+  "araignee-1-dodo": [5, 27.8, 112, 80.2, 35.8, 57.2, 23],
+  "araignee-1-malin": [12.9, 15, 104.1, 93, 51.4, 41, 21.4],
   "baleine-3-dodo": [5, 7, 112, 99, 35.2, 66.4, 22.4],
   "baleine-3-malin": [5, 4, 112, 102, 36.4, 54.4, 22.4],
   "baleine-3-boude": [3, 0, 110.1, 106, 75.1, 49.5, 22],
@@ -254,10 +268,10 @@ const ILLUS = {
   "aigleair-2": [18.4, 8, 87.5, 100, 57.9, 31.2, 17.5],
   "aigleair-3": [5.2, 6, 111.8, 102, 49.9, 33.4, 13.4],
   "araignee-1": [17.2, 15, 84.8, 93, 60.4, 44.8, 24.9],
-  "araignee-1-boude": [26.6, 15, 67.1, 93, 59.9, 48.8, 18.2],
-  "araignee-1-joie": [22.7, 15, 70.9, 93, 61.8, 44.2, 24],
-  "araignee-1-surprise": [16.8, 15, 93, 93, 56.7, 44.8, 23.9],
-  "araignee-1-triste": [5.1, 15, 101.9, 93, 64, 42.3, 22.5],
+  "araignee-1-boude": [15.4, 15, 87.8, 93, 60.7, 37.1, 19.1],
+  "araignee-1-joie": [18.4, 15, 88.3, 93, 57.5, 43.4, 19.1],
+  "araignee-1-surprise": [16.9, 15, 86.4, 93, 59.9, 45.2, 19.1],
+  "araignee-1-triste": [24.2, 15, 91.2, 93, 50.2, 39.4, 19.1],
   "araignee-2": [16.5, 8, 95.6, 100, 55.7, 31.3, 18.5],
   "araignee-3": [24.6, 6, 72.3, 102, 59.2, 38, 9.8],
   "baleine-1": [3, 13, 99.1, 93, 75.3, 62.5, 22.8],
