@@ -105,7 +105,7 @@ Chems fournit et valide les dessins d'un Veilleur ; il est intégré, contrôlé
 | Tigre (24 déc. : refait, chacun avec son ombre) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Aigle (25 déc. : stade 3 refait avec les lunettes d'aviateur) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Panda (25 déc. : stade 3 refait, emblème d'or à la ceinture) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
-| Fennec (25 déc. : stade 3 refait, gourde ornée d'or ; humeurs des stades 2 et 3 en correction) | fait | fait | les six humeurs au stade 1 | à fournir | images à fournir |
+| Fennec (25 déc. : stade 3 refait, gourde ornée d'or) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Tortue ninja | fait | fait | surprise et boude faits | images à fournir | images à fournir |
 | Lion (25 déc. : stade 3 refait, mèches dorées, étoile et rubis réunis) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Luciole | fait | fait | surprise | images à fournir | images à fournir |

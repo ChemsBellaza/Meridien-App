@@ -9,6 +9,18 @@
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "fennec-3-dodo": [5, 18.7, 112, 89.3, 44.2, 59.3, 21],
+  "fennec-3-malin": [28.4, 10, 80, 98, 51.6, 43.1, 18.4],
+  "fennec-3-boude": [5.9, 10, 106.9, 98, 60.7, 28.7, 20],
+  "fennec-3-surprise": [26.3, 10, 79.3, 98, 54, 40.6, 18.4],
+  "fennec-3-triste": [9.7, 10, 107.3, 98, 49.4, 29.3, 20.1],
+  "fennec-3-joie": [17.2, 10, 76.6, 98, 64.5, 41.4, 18.4],
+  "fennec-2-dodo": [5, 22.9, 112, 85.1, 46.2, 62.1, 21.8],
+  "fennec-2-malin": [20.3, 11, 96.7, 97, 43.3, 40.1, 19.4],
+  "fennec-2-boude": [15.7, 11, 85.9, 97, 61.3, 31.6, 19.4],
+  "fennec-2-surprise": [28.3, 11, 72.1, 97, 55.7, 46.2, 18.9],
+  "fennec-2-triste": [15.1, 11, 101.9, 97, 51.5, 31.4, 20.4],
+  "fennec-2-joie": [17, 11, 75.9, 97, 65, 42, 18.9],
   "fennec-1-dodo": [5, 20.5, 112, 87.5, 57.9, 68.1, 25.2],
   "fennec-1-malin": [26.4, 15, 74.1, 93, 56.6, 55.5, 21.4],
   "lion-3-dodo": [5, 35, 112, 73, 35.2, 68, 25.8],
