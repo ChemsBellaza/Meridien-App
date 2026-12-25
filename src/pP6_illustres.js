@@ -4,11 +4,25 @@
    Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
    Humeurs : joie et tristesse (opt.mood, réactions du jeu), et des humeurs fines réservées aux autocollants (opt.fine : malin, surprise, boude, dodo) ;
    une humeur fine sans image laisse la place à opt.mood.
-   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon et faon pour l'instant ; sans image, le Veilleur garde son illustration de repos.
+   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon et chouette pour l'instant ; sans image, le Veilleur garde son illustration de repos.
    Ajouter une espèce : déposer les images, compléter ILLUS et public/veilleurs/list.json (cache hors ligne, sw.js).
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "chouette-3-dodo": [8.6, 6, 95.9, 102, 63.4, 32, 19.1],
+  "chouette-3-malin": [13.5, 6, 93.2, 102, 59.9, 33.5, 19.1],
+  "chouette-3-boude": [10.1, 6, 100.7, 102, 59.5, 32, 19.1],
+  "chouette-3-surprise": [7, 6, 110, 102, 56.8, 35.7, 17.9],
+  "chouette-3-triste": [23.3, 6, 87.1, 102, 53.2, 33.5, 19.1],
+  "chouette-3-joie": [3, 21, 112, 87, 65.2, 46.8, 17.4],
+  "chouette-2-dodo": [8, 8, 98.1, 100, 63, 32.8, 21.2],
+  "chouette-2-malin": [22, 8, 68.9, 100, 63.5, 32.7, 20],
+  "chouette-2-boude": [26.7, 8, 87.8, 100, 49.4, 32.8, 20],
+  "chouette-2-surprise": [8.7, 8, 106.3, 100, 58.1, 39.9, 19.9],
+  "chouette-2-triste": [22.6, 8, 88.7, 100, 53.1, 35.5, 22.5],
+  "chouette-2-joie": [3, 8.9, 112, 99.1, 62.4, 36.6, 21],
+  "chouette-1-dodo": [25.6, 15, 85.5, 93, 51.6, 43.4, 18.6],
+  "chouette-1-malin": [28.3, 15, 70.8, 93, 56.2, 41, 18.6],
   "faon-3-dodo": [5, 21.3, 112, 86.7, 41.4, 71.7, 15.4],
   "faon-3-malin": [29.2, 6, 72.7, 102, 54.4, 41.2, 12.2],
   "faon-3-boude": [10.7, 6, 90.1, 102, 64.2, 41.2, 12.2],
@@ -169,13 +183,13 @@ const ILLUS = {
   "baleine-1-triste": [18.3, 15, 97.4, 93, 53, 89.7, 20.9],
   "baleine-2": [14.9, 8, 102.1, 100, 37.5, 64.5, 25.5],
   "baleine-3": [10.7, 6, 106.3, 102, 49.5, 72.4, 20.9],
-  "chouette-1": [22.7, 15, 70.9, 93, 61.9, 44.2, 23.9],
-  "chouette-1-boude": [12.2, 16, 96.1, 104, 59.8, 55.1, 33.5],
-  "chouette-1-joie": [8, 19.3, 104, 100.7, 60, 54.7, 35.4],
-  "chouette-1-surprise": [13.1, 16, 98.7, 104, 57.6, 55, 35.3],
-  "chouette-1-triste": [11.7, 16, 96.7, 104, 60, 58.7, 33.4],
-  "chouette-2": [28.1, 8, 62.1, 100, 60.9, 29.4, 16.1],
-  "chouette-3": [16.4, 6, 92, 102, 57.6, 28.6, 14.6],
+  "chouette-1": [25.9, 15, 64.4, 93, 61.9, 42.7, 20.9],
+  "chouette-1-boude": [28.2, 15, 84.7, 93, 49.4, 41, 18.6],
+  "chouette-1-joie": [11.4, 15, 98.2, 93, 59.5, 42.5, 18.4],
+  "chouette-1-surprise": [16.4, 15, 94.3, 93, 56.5, 42.6, 17.7],
+  "chouette-1-triste": [19.5, 15, 86, 93, 57.4, 41, 18.6],
+  "chouette-2": [26.1, 8, 59.3, 100, 64.3, 26, 16.2],
+  "chouette-3": [3, 24.7, 112, 83.3, 66.6, 40.6, 12.6],
   "cigale-1": [38.3, 15, 43.7, 93, 59.9, 54.2, 18.3],
   "cigale-1-boude": [26.4, 15, 68, 93, 59.6, 54.9, 20.6],
   "cigale-1-joie": [23.6, 15, 71.4, 93, 60.7, 54.8, 18.3],
