@@ -4,11 +4,26 @@
    Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
    Humeurs : joie et tristesse (opt.mood, réactions du jeu), et des humeurs fines réservées aux autocollants (opt.fine : malin, surprise, boude, dodo) ;
    une humeur fine sans image laisse la place à opt.mood.
-   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents, dragon, colibri, éléphant, singe, baleine, araignée, cigale, aigle et panda pour l'instant ; sans image, le Veilleur garde son illustration de repos.
+   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents, dragon, colibri, éléphant, singe, baleine, araignée, cigale, aigle, panda et lion pour l'instant ; sans image, le Veilleur garde son illustration de repos.
    Ajouter une espèce : déposer les images, compléter ILLUS et public/veilleurs/list.json (cache hors ligne, sw.js).
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "lion-3-dodo": [5, 34.5, 112, 73.5, 35.2, 67.5, 25.8],
+  "lion-3-malin": [20.2, 10, 90.6, 98, 54.5, 38.9, 22.5],
+  "lion-3-boude": [22, 10, 70.8, 98, 62.6, 38.9, 22.5],
+  "lion-3-surprise": [22.2, 10, 85.7, 98, 55, 39.9, 22.5],
+  "lion-3-triste": [28.3, 10, 81.8, 98, 50.8, 38.9, 22.5],
+  "lion-3-joie": [15, 10, 87.9, 98, 61, 38.9, 22.1],
+  "lion-2-dodo": [5, 32.7, 112, 75.3, 36.4, 65.8, 25.8],
+  "lion-2-malin": [27.1, 11, 83.1, 97, 51.3, 36.5, 22.3],
+  "lion-2-boude": [21.6, 11, 72, 97, 62.4, 37.2, 22.3],
+  "lion-2-surprise": [22.5, 11, 84.9, 97, 55, 40.6, 22.3],
+  "lion-2-triste": [25.4, 11, 86.1, 97, 51.6, 37.2, 22.3],
+  "lion-2-joie": [15.1, 11, 88.6, 97, 60.7, 36.5, 21.8],
+  "lion-1-dodo": [5, 28.3, 112, 79.7, 38, 62.4, 25.8],
+  "lion-1-malin": [25.6, 15, 81.6, 93, 53.5, 41, 22.1],
+  "lion-1-surprise": [24.6, 15, 80.3, 93, 55.3, 44.8, 22.1],
   "panda-3-dodo": [5, 33, 112, 75, 41.4, 58.2, 24.6],
   "panda-3-malin": [19.8, 12, 88, 96, 56.2, 31.7, 20.4],
   "panda-3-boude": [24.8, 12, 79.5, 96, 55.5, 32.4, 22.1],
@@ -385,9 +400,9 @@ const ILLUS = {
   "lapin-2": [30.7, 8, 65.8, 100, 56.4, 52.8, 16.2],
   "lapin-3": [25.7, 2, 91.3, 102, 46.9, 35.4, 12.8],
   "lion-1": [17.8, 15, 81, 93, 61.7, 51.5, 24.9],
-  "lion-1-boude": [14.9, 16, 95.1, 104, 57.6, 60.5, 32.7],
-  "lion-1-joie": [8, 17.5, 104, 102.5, 60, 58.4, 32.6],
-  "lion-1-triste": [17.5, 16, 92, 104, 56.5, 66.2, 34.1],
+  "lion-1-boude": [21.2, 15, 75.3, 93, 61.2, 44.1, 22.1],
+  "lion-1-joie": [17.2, 15, 82.9, 93, 61.4, 42.4, 21.4],
+  "lion-1-triste": [27.7, 15, 77.3, 93, 53.7, 42.4, 22.1],
   "lion-2": [23.6, 8, 79.8, 100, 56.5, 36.6, 22.1],
   "lion-3": [29, 6, 75, 102, 53.5, 32.3, 18.2],
   "loutre-1": [25, 15, 69.3, 93, 60.3, 51, 20.9],
