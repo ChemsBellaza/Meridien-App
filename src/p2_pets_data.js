@@ -61,13 +61,13 @@ const TYPES = {
 };
 const EVO = {
   renard: { num: 1, type: "feu", names: ["Braisille", "Flamérou", "Pyrénard"],
-    dex: ["Le bout de sa queue rougeoie quand il réfléchit. Plus la question est dure, plus il chauffe.", "Une flammèche danse sur son front. On dit qu'elle s'allume quand il flaire la bonne réponse.", "Sa crinière de flammes illumine la nuit. Il ne se trompe jamais deux fois de chemin."],
+    dex: ["Le bout de sa queue rougeoie quand il réfléchit. Plus la question est dure, plus il chauffe.", "Une flammèche danse sur son front. On dit qu'elle s'allume quand il flaire la bonne réponse.", "Ses queues de flammes illuminent la nuit. Il ne se trompe jamais deux fois de chemin."],
     ex: { eye: "round", iris: "#F2B035", mouth: "smirk" } },
   loutre: { num: 2, type: "eau", names: ["Ondelou", "Vaguelou", "Marélou"],
-    dex: ["Elle garde toujours une goutte d'eau sur la tête, comme porte-bonheur.", "Sa nageoire lui permet de remonter les rivières à contre-courant, en riant.", "Elle chevauche les vagues et connaît le nom de chaque fleuve du monde."],
+    dex: ["Elle garde toujours une goutte d'eau sur la tête, comme porte-bonheur.", "Lunettes de plongée sur le front, elle remonte les rivières à contre-courant, en riant.", "Elle chevauche les vagues et connaît le nom de chaque fleuve du monde."],
     ex: { eye: "round", iris: "#2F7FD0", mouth: "open", spark: true } },
   koala: { num: 3, type: "plante", names: ["Feuillon", "Eucalou", "Sylvoala"],
-    dex: ["Une pousse grandit sur sa tête pendant qu'il dort. C'est-à-dire tout le temps.", "Les feuilles de ses oreilles frémissent quand il rêve de capitales.", "Une couronne de fleurs éclot chaque fois qu'il apprend quelque chose."],
+    dex: ["Une pousse grandit sur sa tête pendant qu'il dort. C'est-à-dire tout le temps.", "Il marche en dormant, une feuille sur la tête. Dans ses rêves, les capitales se rangent toutes seules.", "Une couronne de fleurs éclot chaque fois qu'il apprend quelque chose."],
     ex: { eye: "round", lid: .5, mouth: "o", zzz: true } },
   lapin: { num: 4, type: "electrik", names: ["Zapin", "Voltalapin", "Fulgurine"],
     dex: ["Ses oreilles crépitent quand il est pressé. Il est toujours pressé.", "Il court si vite qu'il laisse des étincelles derrière lui.", "Un éclair zèbre le ciel à chacun de ses bonds. Personne ne l'a jamais rattrapé."],
