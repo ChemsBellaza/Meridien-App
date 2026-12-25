@@ -4,11 +4,25 @@
    Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
    Humeurs : joie et tristesse (opt.mood, réactions du jeu), et des humeurs fines réservées aux autocollants (opt.fine : malin, surprise, boude, dodo) ;
    une humeur fine sans image laisse la place à opt.mood.
-   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents et dragon pour l'instant ; sans image, le Veilleur garde son illustration de repos.
+   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents, dragon et colibri pour l'instant ; sans image, le Veilleur garde son illustration de repos.
    Ajouter une espèce : déposer les images, compléter ILLUS et public/veilleurs/list.json (cache hors ligne, sw.js).
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "colibri-3-dodo": [27.6, 2, 76.5, 104, 54.1, 19.7, 15.6],
+  "colibri-3-malin": [6.2, 2, 110.8, 104, 41.6, 20.8, 16.6],
+  "colibri-3-boude": [18.7, 2, 86.2, 104, 58.2, 19.2, 15.6],
+  "colibri-3-surprise": [11.8, 2, 105.2, 104, 42.8, 18.3, 15.8],
+  "colibri-3-triste": [26.9, 2, 85.5, 104, 50.3, 20.2, 16.1],
+  "colibri-3-joie": [8, 2, 97.9, 104, 63.1, 74.3, 15.1],
+  "colibri-2-dodo": [16.3, 8, 100.7, 98, 45.3, 25.6, 16.4],
+  "colibri-2-malin": [5.6, 8, 111.4, 98, 41.8, 26.4, 18.1],
+  "colibri-2-boude": [17.8, 8, 87.8, 98, 58.3, 24.2, 15.9],
+  "colibri-2-surprise": [18.5, 8, 98.5, 98, 48, 23.3, 16],
+  "colibri-2-triste": [29.7, 8, 77.1, 98, 51.7, 25.2, 15.9],
+  "colibri-2-joie": [9.2, 8, 99.7, 98, 61, 67.8, 16.2],
+  "colibri-1-dodo": [21.6, 16, 95.4, 90, 47.4, 37.9, 16.2],
+  "colibri-1-malin": [8.5, 16, 107.1, 90, 58, 37.4, 18.2],
   "dragonperle-3-dodo": [5, 25.7, 112, 82.3, 39.2, 62.1, 15.4],
   "dragonperle-3-malin": [16.4, 6, 100.6, 102, 45.5, 31, 12.8],
   "dragonperle-3-boude": [17.4, 6, 98.3, 102, 53.4, 31, 12.8],
@@ -225,13 +239,13 @@ const ILLUS = {
   "cigale-1-triste": [30.4, 15, 56.6, 93, 61.3, 56.5, 20],
   "cigale-2": [22.1, 8, 70, 100, 62.9, 33, 11.4],
   "cigale-3": [36.5, 6, 51.6, 102, 57.7, 24.2, 9.1],
-  "colibri-1": [13, 15, 97.5, 93, 58.3, 41.1, 16.7],
-  "colibri-1-boude": [18.3, 15, 90.5, 93, 56.4, 41.5, 20.7],
-  "colibri-1-joie": [9.9, 15, 96.7, 93, 61.7, 37.4, 19],
-  "colibri-1-surprise": [5.5, 15, 105.3, 93, 61.9, 39.5, 20.6],
-  "colibri-1-triste": [10, 15, 101.8, 93, 59.1, 38.7, 18.9],
-  "colibri-2": [6.9, 8, 110.1, 100, 41.5, 37.5, 17.8],
-  "colibri-3": [15.9, 6, 101.1, 102, 46.9, 33.3, 12.8],
+  "colibri-1": [11.1, 16, 102.9, 90, 57.4, 41.2, 18.5],
+  "colibri-1-boude": [22, 16, 90.6, 90, 52.8, 34.1, 15.4],
+  "colibri-1-joie": [14.9, 16, 93.8, 90, 58.2, 65.7, 15.9],
+  "colibri-1-surprise": [22.4, 16, 87.3, 90, 53.9, 36.7, 15.8],
+  "colibri-1-triste": [32.4, 16, 75.3, 90, 50, 35.1, 15.3],
+  "colibri-2": [9.1, 8, 107.9, 98, 44.1, 30.1, 18.9],
+  "colibri-3": [17.3, 2, 99.7, 104, 50.1, 22.8, 16.9],
   "dragonperle-1": [21.4, 15, 74.7, 93, 61.2, 41.5, 23.2],
   "dragonperle-1-boude": [29.2, 15, 78.6, 93, 51.5, 42, 19.8],
   "dragonperle-1-joie": [9.8, 15, 104.4, 93, 58, 44.2, 22.2],
