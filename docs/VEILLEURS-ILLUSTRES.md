@@ -105,11 +105,12 @@ Chems fournit et valide les dessins d'un Veilleur ; il est intégré, contrôlé
 | Tigre (24 déc. : refait, chacun avec son ombre) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Aigle (25 déc. : stade 3 refait avec les lunettes d'aviateur) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Panda (25 déc. : stade 3 refait, emblème d'or à la ceinture) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
-| Fennec, tortue ninja | fait | fait | surprise et boude faits | images à fournir | images à fournir |
+| Fennec (25 déc. : stade 3 refait, gourde ornée d'or ; humeurs des stades 2 et 3 en correction) | fait | fait | les six humeurs au stade 1 | à fournir | images à fournir |
+| Tortue ninja | fait | fait | surprise et boude faits | images à fournir | images à fournir |
 | Lion (25 déc. : stade 3 refait, mèches dorées, étoile et rubis réunis) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Luciole | fait | fait | surprise | images à fournir | images à fournir |
 
-Renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents, dragon, colibri, éléphant, singe, baleine, araignée, cigale, aigle, panda et lion V5 : `scripts/veilleurs/4-renard-v5.py`, `5-tortue-v5.py`, `6-tigre-v5.py`, `7-loutre-v5.py`, `8-lapin-v5.py`, `9-ours-v5.py`, `10-koala-v5.py`, `11-paon-v5.py`, `12-faon-v5.py`, `13-chouette-v5.py`, `14-aigleair-v5.py`, `15-dragonperle-v5.py`, `16-colibri-v5.py`, `17-elephant-v5.py`, `18-singe-v5.py`, `19-baleine-v5.py`, `20-araignee-v5.py`, `21-cigale-v5.py`, `22-aigle-v5.py`, `23-panda-v5.py` et `24-lion-v5.py` (outils communs `v5_commun.py`), à lancer après `3-export.py`, qui réécrit sinon les anciens dessins.
+Renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents, dragon, colibri, éléphant, singe, baleine, araignée, cigale, aigle, panda, lion et fennec V5 : `scripts/veilleurs/4-renard-v5.py`, `5-tortue-v5.py`, `6-tigre-v5.py`, `7-loutre-v5.py`, `8-lapin-v5.py`, `9-ours-v5.py`, `10-koala-v5.py`, `11-paon-v5.py`, `12-faon-v5.py`, `13-chouette-v5.py`, `14-aigleair-v5.py`, `15-dragonperle-v5.py`, `16-colibri-v5.py`, `17-elephant-v5.py`, `18-singe-v5.py`, `19-baleine-v5.py`, `20-araignee-v5.py`, `21-cigale-v5.py`, `22-aigle-v5.py`, `23-panda-v5.py`, `24-lion-v5.py` et `25-fennec-v5.py` (outils communs `v5_commun.py`), à lancer après `3-export.py`, qui réécrit sinon les anciens dessins.
 
 **Textes du jeu à réaligner sur les dessins (à valider par Chems)** : descriptions de tortue ninja (masque rouge, deux katanas), chouette stade 2 (points de lumière sur les ailes), fennec stades 2 et 3 (écharpe, cercle d'or), panda stade 1 (poings bandés), koala stade 2 (feuilles aux oreilles, toujours absentes des nouveaux dessins), baleine stade 2 (points de lumière sur le dos, visibles seulement au stade 3), cigale stade 3 (sablier de cuivre, absent du dessin).
 

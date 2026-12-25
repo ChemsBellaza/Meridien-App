@@ -4,11 +4,13 @@
    Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
    Humeurs : joie et tristesse (opt.mood, réactions du jeu), et des humeurs fines réservées aux autocollants (opt.fine : malin, surprise, boude, dodo) ;
    une humeur fine sans image laisse la place à opt.mood.
-   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents, dragon, colibri, éléphant, singe, baleine, araignée, cigale, aigle, panda et lion pour l'instant ; sans image, le Veilleur garde son illustration de repos.
+   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents, dragon, colibri, éléphant, singe, baleine, araignée, cigale, aigle, panda, lion et fennec pour l'instant ; sans image, le Veilleur garde son illustration de repos.
    Ajouter une espèce : déposer les images, compléter ILLUS et public/veilleurs/list.json (cache hors ligne, sw.js).
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "fennec-1-dodo": [5, 20.5, 112, 87.5, 57.9, 68.1, 25.2],
+  "fennec-1-malin": [26.4, 15, 74.1, 93, 56.6, 55.5, 21.4],
   "lion-3-dodo": [5, 35, 112, 73, 35.2, 68, 25.8],
   "lion-3-malin": [20.2, 10, 90.6, 98, 54.5, 38.9, 22.5],
   "lion-3-boude": [22, 10, 70.8, 98, 62.6, 38.9, 22.5],
@@ -380,13 +382,13 @@ const ILLUS = {
   "faon-1-triste": [18, 15, 99, 93, 41.7, 41.2, 18.6],
   "faon-2": [21.4, 8, 75.3, 100, 60.9, 31.2, 16.2],
   "faon-3": [23.8, 6, 89.7, 102, 51.4, 38.9, 12.8],
-  "fennec-1": [24.7, 15, 74.5, 93, 58, 58.2, 19.3],
-  "fennec-1-boude": [5, 17.3, 112, 90.7, 48.2, 52.6, 24.1],
-  "fennec-1-joie": [13.6, 16, 92.8, 104, 60, 62.4, 24.1],
-  "fennec-1-surprise": [13, 16, 97.3, 104, 58.3, 63.5, 23.1],
-  "fennec-1-triste": [12.1, 48, 104, 72, 55.9, 80.7, 23],
-  "fennec-2": [23.5, 8, 78, 100, 57.5, 36.5, 16.1],
-  "fennec-3": [29.4, 6, 80, 102, 50.5, 28.6, 13.9],
+  "fennec-1": [18.3, 15, 72.5, 93, 65.5, 57.5, 22.1],
+  "fennec-1-boude": [9.9, 15, 93.4, 93, 63.4, 40.9, 22.2],
+  "fennec-1-joie": [15.8, 15, 77.2, 93, 65.6, 52.9, 20.9],
+  "fennec-1-surprise": [28.2, 15, 72.4, 93, 55.6, 54.1, 20.5],
+  "fennec-1-triste": [10.6, 15, 103.8, 93, 57.5, 42.5, 24.6],
+  "fennec-2": [29.2, 11, 77.2, 97, 52.2, 47.9, 19.9],
+  "fennec-3": [29.8, 10, 77.6, 98, 51.4, 42.3, 18.1],
   "koala-1": [3, 16, 112, 92, 64.9, 52.7, 22.4],
   "koala-1-boude": [7.3, 15, 103.7, 93, 60.9, 56.2, 18.1],
   "koala-1-joie": [11.9, 15, 99.8, 93, 58.3, 54.7, 17.5],
