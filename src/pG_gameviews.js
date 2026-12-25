@@ -57,26 +57,26 @@ function renderGame() {
       <p class="qsub">${fr(F.sub)}</p>
       <div class="rounds center">${g.manches.map((m, i) => roundChip(m, i)).join("")}</div>
       <div class="facts">
+        ${recordLine(g)}
         <div class="f"><span class="kicker">Difficulté</span><span><b>À choisir avant chaque manche.</b> Facile ${fmtMult(CONFIG.mult[0])}, Moyen ${fmtMult(CONFIG.mult[1])}, Difficile ${fmtMult(CONFIG.mult[2])}.</span></div>
         <div class="f"><span class="kicker">${g.practice ? "Entraînement" : "Essais"}</span><span>${g.practice ? "Contenu au hasard, sans effet sur ton classement." : g.catchup ? `<b>Rattrapage : un seul essai.</b> Ton score est classé face aux joueurs de ce jour-là, sans changer leur place. L'essai est compté dès que tu commences.` : `${triesOf(g.k) === 1 ? "<b>Un seul essai.</b> Jeu spécial du dimanche : boussoles doublées. L'essai est compté dès que tu commences." : `<b>Essai ${g.tryIdx + 1} sur ${CONFIG.tries}.</b> Seul ton meilleur score compte${g.tryIdx === 0 ? ", et le 2e essai change le contenu" : ""}. L'essai est compté dès que tu commences.`}`}</span></div>
         ${CHRONO[g.fmt] ? `<div class="f"><span class="kicker">Chrono</span><span><b>${chronoLabel(g.fmt)}</b> ${["connexions", "relier", "paysmystere", "plusmoins"].includes(g.fmt) ? "pour la manche" : "par question"}. Quand le temps est écoulé, ce qui est en cours est validé.</span></div>` : ""}
       </div>
       <div class="petsay static">${petAv(pet, "lg", petName(pet))}<span class="say2"><b>${esc(petName(pet))}</b><span>${fr(petLine(pet.species, "hello", g.k + "i" + g.tryIdx))}</span></span></div>
-      <button class="btn" data-g="start" style="margin-top:auto">C'est parti</button>`;
+      <button class="btn stickybtn" data-g="start" style="margin-top:auto">C'est parti</button>`;
   } else if (g.phase === "diff") {
     const m = g.manches[g.round];
     body = `${gameTop()}${sun ? sunRoute(g.round) : ""}
       <div class="theme-banner" style="--c:${bgOn(m.color)};--onc:${inkOn(m.color)}"><div><div class="kicker">Manche ${g.round + 1} sur 3</div><h2 class="display">${esc(m.label)}</h2></div><span class="bico">${mIcon(m, 58)}</span></div>
       ${tutoCoach(g)}
       <p class="qsub">Choisis ta difficulté pour cette manche.</p>
-      <div class="diffs">${DIFFS.map((d, i) => `<button class="diff ${g.tuto && i === 1 ? "pulse" : ""}" data-g="diff" data-v="${i}"><span class="mult num" style="--c:${bgOn(d.color)};--onc:${inkOn(d.color)}">${fmtMult(CONFIG.mult[i])}</span><span><span class="lbl">${d.label}</span><br><span class="s">${esc((E().diffHint && E().diffHint[i]) || d.sub)}</span></span>${pips(i)}</button>`).join("")}</div>`;
+      <div class="diffs">${DIFFS.map((d, i) => `<button class="diff ${g.tuto && i === 1 ? "pulse" : ""}" data-g="diff" data-v="${i}"><span class="mult num" style="--c:${bgOn(d.color)};--onc:${inkOn(d.color)}">${fmtMult(CONFIG.mult[i])}</span><span><span class="lbl">${d.label}</span><br><span class="s"><b>Jusqu'à ${fmtNum(Math.ceil(F.max * CONFIG.mult[i]))} pts</b><br>${esc((E().diffHint && E().diffHint[i]) || d.sub)}</span></span>${pips(i)}</button>`).join("")}</div>`;
   } else if (g.phase === "q" || g.phase === "reveal") {
     body = gameTop() + roundTag() + (g.phase === "q" ? tutoCoach(g) : "") + E().view(g) + (g.phase === "reveal" ? tutoCoach(g) + revealBox() : "");
   } else if (g.phase === "end") {
     body = vEnd();
   }
   $app.className = "";
-  if (g.phase === "end" && !g.evoShown && g.newUnlocks && g.newUnlocks.some(u => ["stage", "species", "shiny"].includes(u.cat))) { g.evoShown = true; openUnlockFx(g); } // évolution, nouveau familier, nouvelles couleurs : animation(s), une seule fois
   setAppHTML(`<div class="game"><div class="gwrap${enter ? " enter" : ""}${sun ? " sunday" : ""}">${body}</div></div>${ui.confirm ? vConfirm() : ""}${ui.evo ? vEvo() : ""}${ui.toast && ui.toast !== "copied" ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : ""}`);
   afterGameRender();
   syncBack();
@@ -89,11 +89,11 @@ function revealBox() {
   const g = game, a = g.answer, d = g.diffs[g.round];
   const last = g.qi === g.qs.length - 1;
   return `<div class="reveal" role="status">
-    <div class="gain"><b class="num" style="color:${a.base > 0 ? "var(--ok)" : "var(--bad)"}">+${fmtNum(a.pts)}</b><span class="mono muted num">${fmtNum(a.base)} × ${String(CONFIG.mult[d]).replace(".", ",")}</span></div>
+    <div class="gain"><b class="num" style="color:${a.base > 0 ? "var(--ok)" : "var(--bad)"}">+${fmtNum(a.pts)}</b><span class="mono muted num">${fmtNum(Math.round(a.base * ptScale(g) / CONFIG.mult[d]))} × ${String(CONFIG.mult[d]).replace(".", ",")}</span></div>
     ${a.ans ? `<div class="ans">${a.ans}</div>` : ""}
     ${a.extra || ""}
     ${a.fact ? `<div class="fact"><div class="mono">Le saviez-vous ?</div><p>${fr(a.fact)}</p></div>` : ""}
-    <button class="btn" data-g="next">${last ? (g.round === (g.tuto ? 0 : 2) ? "Voir mon score" : "Manche suivante") : (E().nextWord || "Question suivante")}</button>
+    <button class="btn stickybtn" data-g="next">${last ? (g.round === (g.tuto ? 0 : 2) ? "Voir mon score" : "Manche suivante") : (E().nextWord || "Question suivante")}</button>
     ${vReport()}
   </div>`;
 }
@@ -115,6 +115,18 @@ function endProgress() {
   return `<div class="nextcard"><div class="grow"><span class="mono">Prochain déblocage</span><b>${esc(ITEMS[nx.cat].label)} : ${esc(nx.it.label)}</b>${bar(have, nx.it.need.v, "Progression vers le prochain déblocage")}<span class="note">${esc(reqText(nx.it.need))}</span></div></div>`;
 }
 
+/* v152 : record personnel par jeu. Un jeu revient tous les 41 jours : le but est de se battre soi-même, pas seulement les autres.
+   store.best[jeu] = { s : score, d : jour } (facultatif, sur l'appareil) ; repris des parties déjà connues, sans celles qui avaient un boost. */
+function bestOf(fmt) {
+  let b = (store.best || {})[fmt] || null; const see = (s, d) => { if (s > 0 && (!b || s > b.s)) b = { s, d }; };
+  for (const k in store.plays || {}) if (Array.isArray(store.plays[k]) && fmtOf(k) === fmt) store.plays[k].forEach(p => see(p.score || 0, k));
+  if (srvOn()) (SRV.ov || []).forEach(r => { if (r.player_id === myUid() && !r.boost && fmtOf(r.play_day) === fmt) see(r.best || 0, r.play_day); });
+  return b;
+}
+function recordLine(g) {
+  if (g.practice || g.tuto) return ""; const b = bestOf(g.fmt);
+  return b ? `<div class="f"><span class="kicker">Ton record</span><span><b>${fmtNum(b.s)} pts</b> à ce jeu (${esc(shortDate(b.d))})</span></div>` : "";
+}
 function vEnd() {
   if (game.tuto) return vEndTuto();
   const g = game, F = FORMATS[g.fmt], mine = g.practice ? [] : g.online ? playsOf(g.k).map((p, i) => i === g.tryIdx ? { score: g.score } : p) : store.plays[g.k];
@@ -140,7 +152,10 @@ function vEnd() {
   // v125 : au-delà de 2 nouveautés, le reste se replie : le bouton d'action reste visible sans défiler
   const nMore = unlockList.length - 2;
   const unlocks = unlockList.slice(0, 2).join("") + (nMore > 0 ? `<div class="folds">${fold(`Et ${nMore} autre${nMore > 1 ? "s" : ""} nouveauté${nMore > 1 ? "s" : ""}`, unlockList.slice(2).join(""))}</div>` : "");
-  const bd =`<div class="breakdown">${g.manches.map((m, i) => `<div class="bd">${mancheChip({ ...m, label: g.mlabel[i] || m.label })}<span>${g.diffs[i] != null ? diffChip(g.diffs[i]) : ""}</span><span class="num">${fmtNum(g.roundPts[i])}</span></div>`).join("")}</div>`;
+  // v152 : le détail des points est visible d'emblée (c'est ce qui dit où progresser au 2e essai), et rien ne passe devant le score
+  const bd = `<section class="breakdown" aria-label="Détail par manche">${g.manches.map((m, i) => { const mx = Math.ceil(F.max * CONFIG.mult[g.diffs[i] ?? 0]), pc = Math.round(100 * g.roundPts[i] / mx);
+    return `<div class="bd">${mancheChip({ ...m, label: g.mlabel[i] || m.label })}<span class="muted bdd">${g.diffs[i] != null ? `<i style="background:${DIFFS[g.diffs[i]].color}"></i>${DIFFS[g.diffs[i]].label}` : ""}</span><span class="num">${fmtNum(g.roundPts[i])}<small> / ${fmtNum(mx)}</small></span><i class="bar" aria-hidden="true"><i style="width:${pc}%"></i></i></div>`; }).join("")}</section>`;
+  const fx = g.newUnlocks.some(u => ["stage", "species", "shiny"].includes(u.cat)) && !g.evoShown ? `<button class="btn ghost fxbtn" data-g="unlockfx">Découvrir ${g.newUnlocks.some(u => u.cat === "stage") ? "son évolution" : g.newUnlocks.some(u => u.cat === "species") ? "ton nouveau familier" : "ses nouvelles couleurs"}</button>` : ""; // l'animation se lance quand le joueur le veut
   const stampsHtml = stamps.length ? `<div class="stamps">${stamps.slice(0, 18).map(id => `<span class="stamp" title="${esc(CBY[id] ? CBY[id].name : id)}">${CBY[id] ? flagOf(CBY[id]) : ""}</span>`).join("")}${stamps.length > 18 ? `<span class="stamp more num">+${stamps.length - 18}</span>` : ""}</div><span class="note">${Object.keys(store.carnet).length} pays tamponnés sur ${COUNTRIES.length}.</span>` : "";
   const learnedHtml = g.learned.length ? `<ul class="learnedlist">${g.learned.slice(0, 14).map(l => `<li><b>${fr(l.t)}</b>${l.f ? ` : ${fr(l.f)}` : ""}</li>`).join("")}</ul>` : "";
   const actions = left > 0
@@ -151,17 +166,20 @@ function vEnd() {
     <section class="endhero" aria-label="Ton score">
       <div class="react"><span class="rtile" role="img" aria-label="${esc(petName(pet))}, ${kind === "good" ? "tout content" : kind === "bad" ? "un peu triste" : "attentif"}">${petSVG(pet, { mood: kind === "good" ? "joy" : kind === "bad" ? "sad" : null })}</span><div class="say3"><b>${esc(petName(pet))}</b><span>${fr(petLine(pet.species, kind, g.k + g.tryIdx))}</span></div></div>
       <div class="endscore"><div class="v num">${fmtNum(g.score)}</div><div class="u">points</div>
-        ${record ? `<span class="recordtag">${I.trophy(16)}Nouveau record du jour</span>` : ""}
+        ${record && !g.newBest ? `<span class="recordtag">${I.trophy(16)}Nouveau record du jour</span>` : ""}
+        ${g.newBest ? `<span class="recordtag">${I.trophy(16)}Nouveau record à ce jeu</span>` : g.prevBest > g.score ? `<p class="muted endnote">Ton record à ce jeu : ${fmtNum(g.prevBest)} pts.</p>` : ""}
         ${!g.practice && !record && best > g.score ? `<p class="muted endnote">Ton meilleur score du jour reste ${fmtNum(best)} pts.</p>` : ""}
       </div>
     </section>
     ${me && me.boost ? `<p class="boostnote on" role="status"><span aria-hidden="true">⚡</span> Boost ×1,5 : ton score compte ${fmtNum(Math.round(g.score * 1.5))} pts dans le classement.</p>` : ""}
     ${g.online && srvSubmitNote(g) ? `<p class="note center" role="status">${esc(srvSubmitNote(g))}</p>` : ""}
     ${tiles}
+    ${bd}
+    ${fx}
     ${unlocks}
     ${g.newChap >= 0 ? chapUnlockCard(g.newChap) : ""}
     <div class="endactions">${actions}</div>
     ${g.practice ? "" : `<section class="endrank" aria-label="Classement du jour"><div class="kicker">Classement · ${esc(F.name)}</div>${vRanking(g.k)}</section>`}
-    <div class="folds">${fold("Ta prochaine étape", endProgress(), true)}${fold("Temps forts et rival", endRecap(g, res, me, record))}${fold("Détail par manche", bd)}${fold(`Ce que tu as appris (${g.learned.length})`, learnedHtml)}${fold(`Carnet de voyage · +${stamps.length} pays`, stampsHtml)}</div>
+    <div class="folds">${fold("Ta prochaine étape", endProgress())}${fold("Temps forts et rival", endRecap(g, res, me, record))}${fold(`Ce que tu as appris (${g.learned.length})`, learnedHtml)}${fold(`Carnet de voyage · +${stamps.length} pays`, stampsHtml)}</div>
     ${g.newUnlocks.length ? `<button class="btn ghost" data-g="topet">Voir mon familier</button>` : ""}`;
 }

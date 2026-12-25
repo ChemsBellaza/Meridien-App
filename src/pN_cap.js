@@ -163,7 +163,7 @@ ENG.cap = {
       <input type="range" id="capr" min="${q.min}" max="${q.max}" step="${q.step}" value="${st.cap}" aria-label="Ton cap">
       <div class="yearctl two"><button data-g="cap" data-v="-1" aria-label="Moins">−${fmtNum(q.step)}</button><button data-g="cap" data-v="1" aria-label="Plus">+${fmtNum(q.step)}</button></div>
       <p class="note center" id="captext" aria-live="polite">Ton cap : ${r.text}.</p>
-      <div class="seg light three capopen" role="group" aria-label="Ouverture du cap">${CAP_OPEN.map((o, i) => `<button data-g="capopen" data-v="${i}" aria-pressed="${st.open === i}">${o.label}<b class="num">${Math.round(o.gain * 100)}\u00a0%</b><small>${Math.round(unitOf(g) * o.gain * CONFIG.mult[g.diffs[g.round]])} pts</small></button>`).join("")}</div>
+      <div class="seg light three capopen" role="group" aria-label="Ouverture du cap">${CAP_OPEN.map((o, i) => `<button data-g="capopen" data-v="${i}" aria-pressed="${st.open === i}">${o.label}<b class="num">${Math.round(o.gain * 100)}\u00a0%</b><small>${Math.round(unitOf(g) * o.gain * ptScale(g))} pts</small></button>`).join("")}</div>
       <p class="note center capnote">Le pourcentage : la part des points de la question que tu gagnes si la réponse est dans ton cap.</p>
       <button class="btn stickybtn" data-g="capok">Fixer le cap</button>`;
   },

@@ -26,6 +26,11 @@ const CONFIG = {
 const MULT_OLD = CONFIG.mult.slice(), MULT_NEW = [1, 1.5, 2], MULT_FROM = "2026-11-30";
 const multAt = k => (k >= MULT_FROM ? MULT_NEW : MULT_OLD);
 Object.defineProperty(CONFIG, "mult", { enumerable: true, get() { const k = (typeof game !== "undefined" && game && game.k) || (typeof today === "function" ? today() : "0"); return multAt(k); } });
+/* v152 : barèmes de Relier et de Classement, à partir du début de la saison qui suit (11 janvier 2027). Côté appli seulement : le serveur ne vérifie que
+   le maximum d'une manche, inchangé. Relier : trois erreurs et la manche s'arrête (avant, tout relier au hasard rapportait 75 % des points).
+   Classement : chaque paire dans le mauvais ordre coûte 20 % (avant, seules les places exactes comptaient : un seul élément décalé pouvait tout annuler). */
+const BAREME_FROM = "2027-01-11", PAIR_ERR = 3;
+const newBareme = g => g.k >= BAREME_FROM;
 const THEMES = {
   hist:     { label: "Histoire",       color: "#E8664F" },
   geopo:    { label: "Géopolitique",   color: "#4A72E0" },

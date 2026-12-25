@@ -13,6 +13,7 @@ function startGame(practice, fmtForced, catchDay) {
   const seed = practice ? "p" + Date.now() : k;
   game = { k, fmt, seed, practice, online, tryIdx, catchup: !!catchDay, manches: manchesOf(seed, fmt), round: 0, phase: "intro", diffs: [], qs: [], qi: 0, score: 0, roundPts: [0, 0, 0],
     learned: [], answer: null, playIdx: null, newUnlocks: [], newAch: [], jokers: [false, false, false], stamps: [], mlabel: [], grid: [], usedLetters: [] };
+  game.prevBest = practice ? 0 : (bestOf(fmt) || { s: 0 }).s; // v152 : record personnel à ce jeu, avant cette partie
   expSetup(game); // v133 : dimanche, trois mini-jeux
   renderGame();
 }
@@ -56,6 +57,8 @@ function startQuestion() {
   if (E().start) E().start(g);
   renderGame();
 }
+// le dimanche, chaque manche est ramenée à 400 points : les points ANNONCÉS avant de répondre doivent en tenir compte (v152)
+const ptScale = g => (g.exp ? g.exp.scale[g.round] : 1) * CONFIG.mult[g.diffs[g.round]];
 /* attribue les points d'une question ou d'une manche et passe à la correction */
 function award(base, o = {}) {
   const g = game; if (g.phase !== "q") return;
@@ -149,6 +152,10 @@ function finishTry() {
   const g = game;
   stopTimer();
   if (g.tuto || g.essai) { g.newStamps = []; g.newUnlocks = []; g.newAch = []; return; } // manche d'essai : rien ne compte (ni carnet, ni stats, ni évolution)
+  if (!g.practice && g.score > 0) { // record personnel par jeu (pG_gameviews.js)
+    g.newBest = g.prevBest > 0 && g.score > g.prevBest;
+    if (g.score > g.prevBest) (store.best = store.best || {})[g.fmt] = { s: g.score, d: g.k };
+  }
   // carnet de voyage (aussi en entraînement)
   g.newStamps = g.stamps.filter(id => !store.carnet[id]);
   g.newStamps.forEach(id => store.carnet[id] = g.k);

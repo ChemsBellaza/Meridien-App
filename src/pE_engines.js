@@ -593,7 +593,7 @@ ENG.order = {
   view(g) {
     const q = g.qs[g.qi], st = g.st, rev = g.phase === "reveal";
     const sorted = q.items.slice().sort((a, b) => q.stat === "chrono" ? a.v - b.v : b.v - a.v);
-    return `<h2 class="qtitle">${ORD_TXT[q.stat]}</h2><p class="qsub">${rev ? "Le bon ordre :" : "Touche les éléments dans l'ordre. Touche à nouveau pour retirer."}</p>
+    return `<h2 class="qtitle">${ORD_TXT[q.stat]}</h2><p class="qsub">${rev ? "Le bon ordre :" : `Touche les éléments dans l'ordre. Touche à nouveau pour retirer.${newBareme(g) ? " Chaque paire mal ordonnée coûte 20 %." : ""}`}</p>
       <div class="ord">${(rev ? sorted : q.items).map(x => {
         const i = q.items.indexOf(x), pos = st.order.indexOf(i), truePos = sorted.indexOf(x);
         const cls = rev ? (pos === truePos ? "ok" : "bad") : pos >= 0 ? "on" : "";
@@ -608,8 +608,13 @@ ENG.order = {
     if (a === "ordreset") { st.order = []; renderGame(); return true; }
     if (a === "ordok" && st.order.length === g.qs[g.qi].items.length) {
       const q = g.qs[g.qi], sorted = q.items.slice().sort((a2, b) => q.stat === "chrono" ? a2.v - b.v : b.v - a2.v);
-      const good = st.order.filter((i, p) => sorted.indexOf(q.items[i]) === p).length;
-      const n = q.items.length;
+      const rk = st.order.map(i => sorted.indexOf(q.items[i])), good = rk.filter((x, p) => x === p).length, n = q.items.length;
+      if (newBareme(g)) {
+        const inv = rk.reduce((s, x, p) => s + rk.slice(p + 1).filter(y => y < x).length, 0); // paires dans le mauvais ordre
+        award(Math.round(unitOf(g) * Math.max(0, 1 - .2 * inv)), { ans: inv ? `${inv} inversion${inv > 1 ? "s" : ""} : ${Math.max(0, 100 - 20 * inv)} % des points.` : "Ordre parfait !",
+          learn: [{ t: ORD_TXT[q.stat], f: sorted.map(x => `${x.name} (${statFmt(q.stat, x.v)})`).join(", ") }] });
+        return true;
+      }
       award(Math.round(unitOf(g) * good / n), { ans: good === n ? "Ordre parfait !" : `${good} élément${good > 1 ? "s" : ""} sur ${n} à la bonne place.`,
         learn: [{ t: ORD_TXT[q.stat], f: sorted.map(x => `${x.name} (${statFmt(q.stat, x.v)})`).join(", ") }] });
       return true;
@@ -867,7 +872,7 @@ ENG.pairs = {
     return `<p class="qsub">Touche un élément de gauche, puis son partenaire à droite.</p>
       <div class="pairs"><div class="pcol"><span class="mono">${esc(q.h[0])}</span>${q.pairs.map((p, i) => `<button class="pbtn ${st.done.includes(i) ? "done" : st.selL === i ? "on" : ""} ${st.bad && st.bad[0] === i ? "bad" : ""}" ${colOf(i)} data-g="pl" data-v="${i}" ${st.done.includes(i) || rev ? "disabled" : ""}>${esc(p[0])}</button>`).join("")}</div>
       <div class="pcol"><span class="mono">${esc(q.h[1])}</span>${st.right.map(j => `<button class="pbtn ${st.done.includes(j) ? "done" : st.selR === j ? "on" : ""} ${st.bad && st.bad[1] === j ? "bad" : ""}" ${colOf(j)} data-g="pr" data-v="${j}" ${st.done.includes(j) || rev ? "disabled" : ""}>${esc(q.pairs[j][1])}</button>`).join("")}</div></div>
-      ${rev ? "" : `<p class="note center">Erreurs : ${st.mist}</p>`}`;
+      ${rev ? "" : `<p class="note center">Erreurs : ${st.mist}${newBareme(g) ? ` sur ${PAIR_ERR}. À la troisième, la manche s'arrête.` : ""}</p>`}`;
   },
   act(g, a, v) {
     if (g.phase !== "q" || (a !== "pl" && a !== "pr")) return;
@@ -877,6 +882,7 @@ ENG.pairs = {
     if (st.selL != null && st.selR != null) {
       if (st.selL === st.selR) st.done.push(st.selL); else { st.mist++; st.bad = [st.selL, st.selR]; }
       st.selL = st.selR = null;
+      if (newBareme(g) && st.mist >= PAIR_ERR) { award(Math.max(0, st.done.length * 60 - st.mist * 15), { ans: `Trois erreurs : ${st.done.length} paire${st.done.length > 1 ? "s" : ""} sur ${q.pairs.length}.`, extra: `<div class="lrows">${q.pairs.map((p, i) => `<div class="lrow ${st.done.includes(i) ? "ok" : "miss"}"><span>${esc(p[0])}</span><b>${esc(p[1])}</b></div>`).join("")}</div>`, learn: q.pairs.map(p => ({ t: p[0], f: p[1] })) }); return true; }
       if (st.done.length === q.pairs.length) { award(Math.max(0, FORMATS.relier.max - st.mist * 15), { ans: st.mist ? `Tout relié, avec ${st.mist} erreur${st.mist > 1 ? "s" : ""}.` : "Sans faute !", learn: q.pairs.map(p => ({ t: p[0], f: p[1] })) }); return true; }
     }
     renderGame(); return true;

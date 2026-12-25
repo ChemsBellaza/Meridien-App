@@ -22,6 +22,7 @@ document.addEventListener("click", e => {
   if (a === "exit") { exitGame(); return; }
   if (a === "replay") { const on = g.online; exitGame(); if (on) playToday(); else startGame(false); return; }
   if (a === "tochap") { exitGame(); ui.prevView = "group"; ui.view = "pet"; openChap(+v); window.scrollTo(0, 0); render(); return; }
+  if (a === "unlockfx") { game.evoShown = true; openUnlockFx(game); renderGame(); return; }
   if (a === "topet") { exitGame(); go("pet", { prevView: "group" }); return; }
   if (a === "share" || a === "challenge") { shareResult(a === "challenge"); return; }
   if (a === "joker") { useJoker(); return; }
@@ -212,6 +213,10 @@ function drawPins() {
 }
 
 function afterGameRender() {
+  { // v152 : la correction arrive sous la question ; si elle est hors de l'écran, on descend juste assez pour voir les points et « Suivant », une seule fois
+    const g = game, box = document.querySelector(".game"), rv = box && document.querySelector(".reveal"), key = g && g.round + "|" + g.qi;
+    if (g && g.phase === "reveal" && rv && g.revKey !== key) { g.revKey = key; const over = rv.getBoundingClientRect().top - (innerHeight - Math.min(220, rv.offsetHeight + 24)); if (over > 0) box.scrollTop += over; }
+  }
   const g = game; if (!g) return;
   if (!g._keepScroll) window.scrollTo(0, 0);
   if ((g.phase === "q" || g.phase === "reveal") && E().after) E().after(g);

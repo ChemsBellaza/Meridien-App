@@ -428,7 +428,7 @@ input[type=range]{width:100%;accent-color:var(--purple);height:34px}
 .tag{display:inline-flex;align-items:center;gap:4px;background:var(--card-2);border-radius:999px;font-weight:900}
 .breakdown{display:flex;flex-direction:column;gap:8px}
 .bd{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 14px}
-.bd .num{font-family:var(--fd);font-weight:800;font-size:17px}
+.bd .num{font-family:var(--fd);font-weight:800;font-size:17px}.bd .num small{font-family:inherit;font-size:12.5px;color:var(--ink-2)}.bd>.bar{grid-column:1/-1;margin:0;height:6px}.bd>.bar>i{height:100%}
 .unlock{display:flex;align-items:center;gap:12px;background:var(--yellow-soft);border:2px solid var(--yellow-line);border-radius:20px;padding:10px 14px 10px 10px}
 .unlock .mono{color:var(--gold-t)}
 .unlock b{display:block;font-weight:900;font-size:17px;line-height:1.2}
@@ -1250,6 +1250,8 @@ html.hasvv .composer{bottom:auto;top:var(--vvb,100%);transform:translateY(-100%)
 .mrow{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;min-height:44px}
 .plainlink{color:var(--ink-2);text-decoration:underline;font-weight:800}
 .stickybtn{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:4}
+.miselv .mult{font-size:16px}
+.bdd{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px}.bdd i{width:8px;height:8px;border-radius:50%;flex:none}.bd>.num{white-space:nowrap}
 /* v129 : première ouverture (bienvenue, choix du familier, création du profil) : bouton principal toujours visible, collé au bas de l'écran */
 .onbfoot{position:sticky;bottom:0;z-index:4;display:flex;flex-direction:column;gap:2px;padding:18px 0 calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--paper) 76%,transparent)}
 .app:has(>.onb){padding-bottom:0}

@@ -30,8 +30,8 @@ const { chromium, URL: APP } = require("./lib");
   await ev(() => startGame(true, "nature")); await tap('[data-g="start"]');
   for (let r = 0; r < 3; r++) { await tap('[data-g="diff"][data-v="0"]');
     for (let n = await ev(() => game.qs.length); n--;) { await tap('[data-g="opt"][data-v="0"]'); await tap('[data-g="next"]'); } }
-  await p.waitForTimeout(300); ok("évolution jouée", await p.$(".confirm.evo"));
-  await p.waitForTimeout(400); await tap(".evoskip");
+  await p.waitForTimeout(300); ok("rien devant le score", !(await p.$(".confirm.evo")));
+  await tap('[data-g="unlockfx"]'); await p.waitForTimeout(400); ok("évolution au choix du joueur", await p.$(".confirm.evo")); await tap(".evoskip");
   ok("chapitre annoncé en fin de partie", await p.$('[data-g="tochap"]'));
   const L = await ev(() => store.learned); ok("souvenirs avec leur question", L.length >= 3 && L.every(l => l.q && l.a && l.o.length === 3), L[0]);
   await tap('[data-g="tochap"]'); await p.waitForTimeout(200);
