@@ -4,11 +4,26 @@
    Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
    Humeurs : joie et tristesse (opt.mood, réactions du jeu), et des humeurs fines réservées aux autocollants (opt.fine : malin, surprise, boude, dodo) ;
    une humeur fine sans image laisse la place à opt.mood.
-   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents, dragon, colibri, éléphant, singe, baleine, araignée, cigale, aigle, panda, lion, fennec et tortue ninja pour l'instant ; sans image, le Veilleur garde son illustration de repos.
+   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents, dragon, colibri, éléphant, singe, baleine, araignée, cigale, aigle, panda, lion, fennec, tortue ninja et luciole : la collection est complète ; sans image, le Veilleur garde son illustration de repos.
    Ajouter une espèce : déposer les images, compléter ILLUS et public/veilleurs/list.json (cache hors ligne, sw.js).
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "luciole-3-dodo": [5, 36.2, 112, 71.8, 40.6, 59.2, 17.1],
+  "luciole-3-malin": [33.9, 10, 60.5, 98, 55.8, 34.3, 12.4],
+  "luciole-3-boude": [17, 10, 84.9, 98, 60.5, 43.6, 17.1],
+  "luciole-3-surprise": [24, 10, 75.8, 98, 58.1, 36.9, 12.5],
+  "luciole-3-triste": [21.3, 10, 83.9, 98, 56.8, 37.6, 19.3],
+  "luciole-3-joie": [19.6, 10, 76, 98, 62.4, 36.7, 12.4],
+  "luciole-2-dodo": [5, 21.4, 112, 86.6, 49.7, 58.5, 25.4],
+  "luciole-2-malin": [25.3, 11, 61.8, 97, 63.8, 44.9, 20.1],
+  "luciole-2-boude": [23.4, 11, 68.5, 97, 62.3, 47.1, 21.4],
+  "luciole-2-surprise": [21.1, 11, 82.9, 97, 57.5, 47.7, 20.2],
+  "luciole-2-triste": [15.3, 11, 83.6, 97, 62.9, 44.6, 23.6],
+  "luciole-2-joie": [17.2, 11, 82, 97, 61.8, 45.2, 20],
+  "luciole-1-dodo": [11.8, 15, 103.3, 93, 56.6, 51.5, 26.6],
+  "luciole-1-malin": [30.2, 15, 53.5, 93, 63, 48.1, 19.9],
+  "luciole-1-boude": [28.7, 15, 59.8, 93, 61.4, 52, 21.4],
   "tortueninja-3-dodo": [5, 42, 112, 66, 41.4, 74.2, 19.6],
   "tortueninja-3-malin": [21.4, 10, 73.4, 98, 61.9, 24.7, 15.2],
   "tortueninja-3-boude": [11.3, 10, 91.8, 98, 62.8, 28.4, 19.1],
@@ -438,12 +453,12 @@ const ILLUS = {
   "loutre-1-triste": [17.7, 15, 78.4, 93, 63.1, 49.4, 20.9],
   "loutre-2": [19.7, 8, 77.1, 100, 61.7, 38.5, 17],
   "loutre-3": [5, 6, 93.5, 102, 68.3, 23.9, 10.7],
-  "luciole-1": [20.6, 15, 78, 93, 60.4, 48.2, 20.6],
-  "luciole-1-joie": [29.7, 15, 61.2, 93, 59.7, 46.5, 20.6],
-  "luciole-1-surprise": [34.3, 15, 59.9, 93, 55.8, 53.2, 19.3],
-  "luciole-1-triste": [25, 15, 70.1, 93, 59.9, 44.9, 21.6],
-  "luciole-2": [20.9, 8, 77.8, 100, 60.2, 39.4, 18.5],
-  "luciole-3": [35.4, 6, 58.2, 102, 55.5, 29.7, 11.6],
+  "luciole-1": [19.4, 15, 80.8, 93, 60.1, 49.9, 19.8],
+  "luciole-1-joie": [25.7, 15, 67.2, 93, 60.7, 49.5, 20.4],
+  "luciole-1-surprise": [29.3, 15, 63.3, 93, 59, 50.7, 20.1],
+  "luciole-1-triste": [20.9, 15, 76.1, 93, 61, 47.5, 24.1],
+  "luciole-2": [21.6, 11, 71.3, 97, 62.8, 42.5, 19.4],
+  "luciole-3": [35.6, 10, 56, 98, 56.4, 31.6, 11.3],
   "ours-1": [28.3, 15, 69.3, 93, 57.1, 43.8, 20.9],
   "ours-1-joie": [25.3, 15, 73, 93, 58.3, 47.1, 20.5],
   "ours-1-triste": [22.7, 15, 72.1, 93, 61.3, 52, 20.9],
