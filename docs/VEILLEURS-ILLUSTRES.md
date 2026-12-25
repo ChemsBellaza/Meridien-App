@@ -104,7 +104,7 @@ Chems fournit et valide les dessins d'un Veilleur ; il est intégré, contrôlé
 | Koala (24 déc. : stade 3 refait) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Tigre (24 déc. : refait, chacun avec son ombre) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Aigle (25 déc. : stade 3 refait avec les lunettes d'aviateur) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
-| Panda (25 déc. : humeurs faites ; portrait du nouveau stade 3 à fournir) | fait | à fournir | les six humeurs aux trois stades | fait | images à fournir |
+| Panda (25 déc. : stade 3 refait, emblème d'or à la ceinture) | fait | fait | les six humeurs aux trois stades | fait | images à fournir |
 | Fennec, tortue ninja | fait | fait | surprise et boude faits | images à fournir | images à fournir |
 | Lion, luciole | fait | fait | lion : boude ; luciole : surprise | images à fournir | images à fournir |
 

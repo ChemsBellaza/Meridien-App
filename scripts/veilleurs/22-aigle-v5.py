@@ -28,7 +28,7 @@ TETES = {'1-joie': (188, 120, 85), '1-triste': (112, 105, 88), '1-surprise': (16
     '2-joie': (208, 78, 75), '2-triste': (85, 95, 80), '2-surprise': (162, 88, 75), '2-boude': (146, 88, 78), '2-malin': (146, 88, 78), '2-dodo': (100, 90, 78),
     '3': (202, 82, 62), '3-joie': (216, 75, 62), '3-triste': (72, 78, 70), '3-surprise': (170, 80, 62), '3-boude': (146, 72, 70), '3-malin': (160, 72, 70), '3-dodo': (85, 82, 70)}
 def cadre(n, w, h):
-    k = min({'1': 93, '2': 100, '3': 106}[n[0]] / h, 112 / w); return k, 108 - h * k
+    k = min({'1': 93, '2': 100, '3': 97.3}[n[0]] / h, 112 / w); return k, 108 - h * k
 exporte('aigle', TETES, cadre)
 # Altaïgle : la planche coupe le bout de son aile droite ; le dessin est décalé pour que la coupe tombe hors du cadre
 p = APP + '/src/pP6_illustres.js'; s = open(p).read(); a = '"aigle-3": [3.7, 10.8, 112, 97.2, 60.3,'; assert a in s
