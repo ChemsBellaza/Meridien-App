@@ -4,11 +4,25 @@
    Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
    Humeurs : joie et tristesse (opt.mood, réactions du jeu), et des humeurs fines réservées aux autocollants (opt.fine : malin, surprise, boude, dodo) ;
    une humeur fine sans image laisse la place à opt.mood.
-   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents, dragon et colibri pour l'instant ; sans image, le Veilleur garde son illustration de repos.
+   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents, dragon, colibri et éléphant pour l'instant ; sans image, le Veilleur garde son illustration de repos.
    Ajouter une espèce : déposer les images, compléter ILLUS et public/veilleurs/list.json (cache hors ligne, sw.js).
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "elephant-3-dodo": [5, 28.2, 112, 79.8, 49.8, 69.6, 17.4],
+  "elephant-3-malin": [9.7, 4, 107.3, 104, 51.3, 25.5, 16.6],
+  "elephant-3-boude": [3, 4.8, 112, 103.2, 72.4, 28.9, 16.8],
+  "elephant-3-surprise": [5, 7.5, 112, 100.5, 50.4, 29.9, 17.4],
+  "elephant-3-triste": [5, 8.8, 112, 99.2, 34.4, 35.7, 17.4],
+  "elephant-3-joie": [3.3, 8, 112, 100, 60.7, 38.2, 17.4],
+  "elephant-2-dodo": [5, 35.8, 112, 72.2, 41.4, 73.3, 19.6],
+  "elephant-2-malin": [18.8, 8, 83.9, 100, 59.3, 32, 18],
+  "elephant-2-boude": [22.8, 8, 81.4, 100, 56.5, 32, 18],
+  "elephant-2-surprise": [16.5, 8, 93.1, 100, 57, 32, 18],
+  "elephant-2-triste": [24.1, 8, 76, 100, 57.9, 32, 18],
+  "elephant-2-joie": [11.1, 8, 105.9, 100, 52.2, 33.4, 19.1],
+  "elephant-1-dodo": [5, 31.5, 112, 76.5, 45.6, 67.9, 21.3],
+  "elephant-1-malin": [14.4, 15, 98.6, 93, 56.3, 42.1, 18.7],
   "colibri-3-dodo": [27.6, 2, 76.5, 104, 54.1, 19.7, 15.6],
   "colibri-3-malin": [6.2, 2, 110.8, 104, 41.6, 20.8, 16.6],
   "colibri-3-boude": [18.7, 2, 86.2, 104, 58.2, 19.2, 15.6],
@@ -253,13 +267,13 @@ const ILLUS = {
   "dragonperle-1-triste": [14.8, 15, 80.3, 93, 65, 40.1, 19.8],
   "dragonperle-2": [20.6, 8, 78.7, 100, 60.1, 35.5, 15.5],
   "dragonperle-3": [18.3, 6, 86.2, 102, 58.6, 31.5, 13.3],
-  "elephant-1": [9, 15, 102.8, 93, 59.6, 49.8, 27.5],
-  "elephant-1-boude": [13.7, 15, 94.2, 93, 59.2, 52, 25.3],
-  "elephant-1-joie": [8, 29.7, 104, 90.3, 60, 65, 29.8],
-  "elephant-1-surprise": [10.4, 35.2, 104, 84.8, 57.6, 74.2, 29.8],
-  "elephant-1-triste": [12.6, 29.3, 104, 90.7, 55.4, 70.1, 29.7],
-  "elephant-2": [18.8, 8, 80.4, 100, 61, 34.8, 21.5],
-  "elephant-3": [23.6, 6, 80.2, 102, 56.4, 37, 14.6],
+  "elephant-1": [8.4, 15, 103.2, 93, 60, 45.4, 23.7],
+  "elephant-1-boude": [17.4, 15, 90.4, 93, 57.4, 41, 17.7],
+  "elephant-1-joie": [17.4, 15, 91.2, 93, 57, 40.6, 17.7],
+  "elephant-1-surprise": [19.8, 15, 91.2, 93, 54.6, 40.6, 17.7],
+  "elephant-1-triste": [19.9, 15, 86.1, 93, 57.1, 42, 18.6],
+  "elephant-2": [18.4, 8, 83.6, 100, 59.9, 32, 19],
+  "elephant-3": [6.6, 4, 110.4, 104, 50.8, 28.3, 18.8],
   "faon-1": [33.8, 15, 61.7, 93, 55.4, 40.1, 20.9],
   "faon-1-boude": [14.5, 15, 79.8, 93, 65.6, 39.6, 17.4],
   "faon-1-joie": [14.9, 15, 84.2, 93, 63, 41, 17.4],
