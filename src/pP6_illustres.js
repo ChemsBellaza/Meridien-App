@@ -4,11 +4,25 @@
    Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
    Humeurs : joie et tristesse (opt.mood, réactions du jeu), et des humeurs fines réservées aux autocollants (opt.fine : malin, surprise, boude, dodo) ;
    une humeur fine sans image laisse la place à opt.mood.
-   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette et aigle des vents pour l'instant ; sans image, le Veilleur garde son illustration de repos.
+   Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents et dragon pour l'instant ; sans image, le Veilleur garde son illustration de repos.
    Ajouter une espèce : déposer les images, compléter ILLUS et public/veilleurs/list.json (cache hors ligne, sw.js).
    ILLUS[image] = [x, y, largeur, hauteur, centre x de la tête, centre y, rayon] dans la vignette 120 × 120 (pieds à y = 108, bustes posés à y = 120).
    Placé entre pP4_mascottes.js et pP5_souvenirs.js. */
 const ILLUS = {
+  "dragonperle-3-dodo": [5, 25.7, 112, 82.3, 39.2, 62.1, 15.4],
+  "dragonperle-3-malin": [16.4, 6, 100.6, 102, 45.5, 31, 12.8],
+  "dragonperle-3-boude": [17.4, 6, 98.3, 102, 53.4, 31, 12.8],
+  "dragonperle-3-surprise": [10.3, 6, 98.8, 102, 60.3, 27.7, 12.8],
+  "dragonperle-3-triste": [13.9, 6, 103.1, 102, 36.5, 33.8, 12.9],
+  "dragonperle-3-joie": [19.5, 6, 89, 102, 56, 29.5, 12.8],
+  "dragonperle-2-dodo": [7.7, 8, 109.3, 100, 37.7, 38.1, 19.1],
+  "dragonperle-2-malin": [31.3, 8, 70.7, 100, 53.3, 35, 16.2],
+  "dragonperle-2-boude": [22.2, 8, 66.2, 100, 64.7, 35, 16.2],
+  "dragonperle-2-surprise": [16.1, 8, 89.7, 100, 59.1, 35, 16.2],
+  "dragonperle-2-triste": [30.1, 8, 79.7, 100, 50.1, 35, 16.2],
+  "dragonperle-2-joie": [10.5, 8, 100.3, 100, 59.4, 33.1, 16.3],
+  "dragonperle-1-dodo": [23.1, 15, 93.9, 93, 48.9, 42.7, 19.9],
+  "dragonperle-1-malin": [28.5, 15, 82.7, 93, 50.1, 43.8, 19.8],
   "aigleair-3-dodo": [5, 25.2, 112, 82.8, 36.4, 75.6, 16.8],
   "aigleair-3-malin": [29.3, 6, 73.8, 102, 53.8, 26.9, 14],
   "aigleair-3-boude": [33.8, 6, 71.8, 102, 50.3, 26.9, 14],
@@ -218,13 +232,13 @@ const ILLUS = {
   "colibri-1-triste": [10, 15, 101.8, 93, 59.1, 38.7, 18.9],
   "colibri-2": [6.9, 8, 110.1, 100, 41.5, 37.5, 17.8],
   "colibri-3": [15.9, 6, 101.1, 102, 46.9, 33.3, 12.8],
-  "dragonperle-1": [22.2, 15, 74.7, 93, 60.4, 44.9, 19.9],
-  "dragonperle-1-boude": [17.2, 15, 88.2, 93, 58.7, 51.5, 22.6],
-  "dragonperle-1-joie": [8, 18.6, 104, 101.4, 60, 59.4, 26],
-  "dragonperle-1-surprise": [11.7, 16, 96.6, 104, 60, 55, 26],
-  "dragonperle-1-triste": [20.7, 16, 86.3, 104, 56.1, 64.2, 27.9],
-  "dragonperle-2": [28.7, 8, 78.6, 100, 52, 40.2, 11.5],
-  "dragonperle-3": [26.5, 6, 76, 102, 55.6, 38, 11.7],
+  "dragonperle-1": [21.4, 15, 74.7, 93, 61.2, 41.5, 23.2],
+  "dragonperle-1-boude": [29.2, 15, 78.6, 93, 51.5, 42, 19.8],
+  "dragonperle-1-joie": [9.8, 15, 104.4, 93, 58, 44.2, 22.2],
+  "dragonperle-1-surprise": [19.5, 15, 96.8, 93, 52.1, 44.5, 20.6],
+  "dragonperle-1-triste": [14.8, 15, 80.3, 93, 65, 40.1, 19.8],
+  "dragonperle-2": [20.6, 8, 78.7, 100, 60.1, 35.5, 15.5],
+  "dragonperle-3": [18.3, 6, 86.2, 102, 58.6, 31.5, 13.3],
   "elephant-1": [9, 15, 102.8, 93, 59.6, 49.8, 27.5],
   "elephant-1-boude": [13.7, 15, 94.2, 93, 59.2, 52, 25.3],
   "elephant-1-joie": [8, 29.7, 104, 90.3, 60, 65, 29.8],
