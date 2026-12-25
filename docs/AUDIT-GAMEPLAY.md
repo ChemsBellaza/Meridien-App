@@ -14,7 +14,7 @@ Branche `claude/veilleurs-illustres`, version 152, pas encore sur `main`.
 | Haute | La Mise : comparer les trois seuils avant de parier donnait la bonne réponse, 70 % des points sans rien savoir | Corrigé |
 | Haute | La Mise : la mise prudente (40 % au plus) rapportait moins qu'une audacieuse au hasard (50 % en moyenne) | Corrigé |
 | Haute | Relier : tout relier au hasard en éliminant rapporte 75 % | Corrigé dès le 11 janvier |
-| Haute | 20 des 41 jeux de la semaine sont le même QCM. Les groupes d'origine en ont 13 d'affilée, dès le 2 janvier hors dimanches | Décision à prendre |
+| Haute | 20 des 41 jeux de la semaine sont le même QCM. Pour les groupes d'origine, tous les jeux de semaine du 2 au 14 janvier sont des QCM : 11 jours, coupés par deux dimanches | Décision à prendre |
 | Moyenne | Classement : un seul élément déplacé peut donner 0 sur 5 | Corrigé dès le 11 janvier |
 | Moyenne | Les animations du familier s'affichaient devant le score | Corrigé : lancées par le joueur |
 | Moyenne | Le détail par manche était replié, alors qu'il dit où progresser au 2e essai | Corrigé |
@@ -166,7 +166,7 @@ Tous réutilisent des données déjà présentes et peuvent commencer le dimanch
 ## F. Feuille de route
 
 1. **Avant dimanche 27 décembre, 14 h 30** : mettre en ligne la correction de La Mise.
-2. **Avant le 2 janvier** : casser la suite de 13 QCM. Il faut une migration datée, car changer l'ordre d'un groupe changerait aussi ses jours passés.
+2. **Avant le 2 janvier** : casser la suite de 11 QCM. Il faut une migration datée, car changer l'ordre d'un groupe changerait aussi ses jours passés.
 3. Lire les vraies réussites par difficulté (bloc 7), puis décider des coefficients.
 4. Plus ou moins : seconde chance, au début d'une saison.
 5. Pilote de L'Interrogatoire, un dimanche.
