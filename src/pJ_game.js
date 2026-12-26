@@ -87,6 +87,7 @@ const CHRONO = { carte: 30, frise: 25, plusmoins: 60, classement: 45, connexions
 const chronoLabel = fmt => CHRONO[fmt] ? (CHRONO[fmt] >= 60 ? `${Math.floor(CHRONO[fmt] / 60)} min${CHRONO[fmt] % 60 ? " " + CHRONO[fmt] % 60 + " s" : ""}` : `${CHRONO[fmt]} s`) : "";
 function chronoTimeout(g) { // temps écoulé : on valide ce qui est en cours, ou 0 point
   const q = g.qs[g.qi], st = g.st || {}, eng = FORMATS[g.fmt].eng, out = { ans: "Temps écoulé." };
+  if (E().timeout) { E().timeout(g); return; } // jeux récents : chacun sait finir sa manche
   if (eng === "carte") { if (g.pin) answerCarte(); else award(0, { ...out, fact: q[5] }); }
   else if (eng === "piste") { if (g.pin) answerPiste(); else award(0, { ...out, fact: q[5], learn: [{ t: q[0], f: q[5] }] }); }
   else if (eng === "frise") E().act(g, "validate");
