@@ -10,7 +10,7 @@
 /* ---------- 1) les chapitres : une seule liste pour la fiche, le lecteur et les annonces ---------- */
 function petChapters(pet) {
   const S = STORY[pet.species]; if (!S) return [];
-  const names = SPECIES[pet.species].names, prog = petProg(pet.species), got = ITEMS.stage.list.filter(it => isUnlocked(it, prog)).length, games = prog.games || 0;
+  const names = SPECIES[pet.species].names, prog = petProg(pet.species), got = stageMax(pet.species), games = prog.games || 0;
   const byGames = (v, title, txt) => ({ title, txt, open: got >= 3 && games >= v, need: v, why: `S'ouvre après ${v} parties ensemble. Encore ${Math.max(0, v - games)}.` });
   const list = S.c.map((txt, i) => ({ title: names[i], txt, open: i < got, need: EVO_NEED[i] ? EVO_NEED[i].v : 0, why: EVO_NEED[i] ? `S'ouvre à sa prochaine évolution, dans ${Math.max(1, EVO_NEED[i].v - games)} partie${EVO_NEED[i].v - games > 1 ? "s" : ""}.` : "" }));
   (STORY_MORE[pet.species] || []).forEach((txt, i) => list.push(byGames(STORY_NEED[i].v, STORY_TITLES[i], txt)));
@@ -197,7 +197,7 @@ function lienInvite(pet) {
 }
 // barre de la fiche : la prochaine chose que vous gagnez à jouer ensemble
 function lienNext(pet) {
-  const g = petProg(pet.species).games || 0, S = SPECIES[pet.species], step = [[EVO_NEED[1].v, `Évolution en ${S.names[1]}`], [EVO_NEED[2].v, `Évolution en ${S.names[2]}`], ...STORY_NEED.map((n, i) => [n.v, `Chapitre ${i + 4} : ${STORY_TITLES[i]}`]), ...LATE_NEED.map((n, i) => [n.v, `Chapitre ${i + 7} : ${LATE_TITLES[i]}`])].find(x => g < x[0]);
+  const g = petProg(pet.species).games || 0, S = SPECIES[pet.species], m = stageMax(pet.species), step = [[m > 1 ? 0 : EVO_NEED[1].v, `Évolution en ${S.names[1]}`], [m > 2 ? 0 : EVO_NEED[2].v, `Évolution en ${S.names[2]}`], ...STORY_NEED.map((n, i) => [n.v, `Chapitre ${i + 4} : ${STORY_TITLES[i]}`]), ...LATE_NEED.map((n, i) => [n.v, `Chapitre ${i + 7} : ${LATE_TITLES[i]}`])].find(x => g < x[0]);
   if (!step) return `<div class="lnext"><b>${g} parties ensemble</b></div>`;
   const left = step[0] - g;
   return `<div class="lnext"><span><b>${esc(step[1])}</b><small>encore ${left} partie${left > 1 ? "s" : ""}</small></span><div class="bar" role="progressbar" aria-label="${esc(step[1])}" aria-valuemin="0" aria-valuemax="${step[0]}" aria-valuenow="${g}"><i style="width:${Math.round(g / step[0] * 100)}%"></i></div><small>${g} partie${g > 1 ? "s" : ""} ensemble${filOf(pet.species) ? ` · ${filOf(pet.species)} souvenir${filOf(pet.species) > 1 ? "s" : ""} retrouvé${filOf(pet.species) > 1 ? "s" : ""}` : ""}</small></div>`;

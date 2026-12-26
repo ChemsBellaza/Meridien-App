@@ -2,7 +2,7 @@
    Stratégie « réseau d'abord, cache en secours » : en ligne, le joueur a toujours la dernière version ;
    sans réseau, la dernière version vue s'ouvre quand même. Aucune donnée du joueur n'y transite
    (la sauvegarde reste dans localStorage). Pour forcer un vidage du cache, changer CACHE. */
-const CACHE = "meridien-v41";
+const CACHE = "meridien-v42";
 const BASE = self.registration.scope;
 const PRECACHE = ["./", "index.html", "manifest.webmanifest", "logo.svg", "icons/favicon-64.png", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "fonts/nunito-latin.woff2", "fonts/nunito-latin-ext.woff2", "fonts/unbounded-latin.woff2"];
 

@@ -101,18 +101,18 @@ function revealBox() {
 /* carte « prochaine étape » : progression vers l'évolution du familier, puis vers le prochain déblocage une fois au stade 3 */
 function endProgress() {
   const pet = store.profile.pet, Sp = SPECIES[pet.species], prog = petProg(pet.species); // expérience de CE familier
-  const maxStage = ITEMS.stage.list.filter(it => isUnlocked(it, prog)).length; // dernier stade débloqué (on peut en choisir un plus bas)
+  const maxStage = stageMax(pet.species), ap = approche(progress()), apLine = ap ? `<p class="note center">${ap}</p>` : ""; // dernier stade débloqué (on peut en choisir un plus bas)
   const bar = (have, total, label) => `<div class="bar" role="progressbar" aria-label="${esc(label)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${have}"><i style="--w:${Math.round(have / total * 100)}%"></i></div>`;
   if (maxStage < 3) {
     const n = EVO_NEED[maxStage], have = Math.min(prog.games, n.v), left = n.v - prog.games;
     const from = Sp.names[maxStage - 1], to = Sp.names[maxStage];
     return `<div class="nextcard" style="--c:${TYPES[Sp.type].color}"><span class="evopair">${petAv({ ...pet, stage: String(maxStage) }, "md", from)}<i aria-hidden="true">›</i>${petAv({ ...pet, stage: String(maxStage + 1) }, "md", to)}</span>
       <div class="grow"><span class="mono">Prochaine évolution</span><b>${esc(from)} évolue en ${esc(to)}</b>${bar(have, n.v, "Progression vers l'évolution")}
-      <span class="note">${have} sur ${n.v} parties terminées · plus que ${left} partie${left > 1 ? "s" : ""}</span></div></div>`;
+      <span class="note">${have} sur ${n.v} parties terminées · plus que ${left} partie${left > 1 ? "s" : ""}</span></div></div>${apLine}`;
   }
-  const nx = nextUnlock(prog); if (!nx) return "";
+  const nx = nextUnlock(progress()); if (!nx) return "";
   const have = Math.min(nx.have, nx.it.need.v);
-  return `<div class="nextcard"><div class="grow"><span class="mono">Prochain déblocage</span><b>${esc(ITEMS[nx.cat].label)} : ${esc(nx.it.label)}</b>${bar(have, nx.it.need.v, "Progression vers le prochain déblocage")}<span class="note">${esc(reqText(nx.it.need))}</span></div></div>`;
+  return `<div class="nextcard"><div class="grow"><span class="mono">Prochain déblocage</span><b>${nx.cat === "species" ? "Quelqu’un approche" : `${esc(ITEMS[nx.cat].label)} : ${esc(nx.it.label)}`}</b>${bar(have, nx.it.need.v, "Progression vers le prochain déblocage")}<span class="note">${esc(reqText(nx.it.need))}</span></div></div>`;
 }
 
 /* v152 : record personnel par jeu. Un jeu revient tous les 41 jours : le but est de se battre soi-même, pas seulement les autres.

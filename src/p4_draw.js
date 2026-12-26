@@ -370,7 +370,7 @@ function avatar(p, cls = "") {
   return `<span class="av ${cls}" role="img" aria-label="${esc(p.name)}"><span class="in">${inner}</span>${badge}</span>`;
 }
 const petAv = (pet, cls = "", label = "Familier", opt = {}) => `<span class="av ${cls}" role="img" aria-label="${esc(label)}"><span class="in">${petSVG(pet, { head: true, plain: true, ...opt })}</span></span>`;
-const speciesOpen = (k, prog) => !SPECIES[k].need || (prog && isUnlocked(SPECIES[k], prog));
+const speciesOpen = (k, prog) => !SPECIES[k].need || (prog && isUnlocked(SPECIES[k], prog)) || isKept("species", k); // un familier gagné le reste
 // ordre du choix : d'abord les familiers débloqués (numéro de fiche), puis les verrouillés du plus proche au plus lointain à débloquer
 const SPECIES_ORDER = () => {
   const prog = store.profile ? progress() : null, open = k => (speciesOpen(k, prog) ? 1 : 0);

@@ -23,7 +23,7 @@ function render() {
   if (store.profile && store.profile.pet && !srvOn()) keepUnlocks();
   petBookSeed(); // v77 : expérience par familier (sans effet une fois initialisée)
   if (store.profile && store.profile.pet && !store.profile.pet.stage) { // anciens familiers : on garde l'espèce, on calcule l'évolution
-    const pp = progress(); Object.assign(store.profile.pet, { stage: String(ITEMS.stage.list.filter(it => isUnlocked(it, pp)).length), shiny: "normal", bg: "type" }); save();
+    const pp = progress(); Object.assign(store.profile.pet, { stage: String(Math.max(stageMax(store.profile.pet.species), ITEMS.stage.list.filter(it => isUnlocked(it, pp)).length)), shiny: "normal", bg: "type" }); save();
   }
   // v99 : « hub » est l'accueil (mes groupes) ; « season » est devenu l'onglet Classement
   if (ui.view === "season") Object.assign(ui, { view: "group", tab: "scores", rsub: "season" });
@@ -264,7 +264,7 @@ function vPet() {
   const pet = store.profile.pet, S = SPECIES[pet.species], prog = progress(), pp = petProg(pet.species), cat = ["species", "shiny", "bg", "acc"].includes(ui.petTab) ? ui.petTab : "species";
   const me = meP(), st = stageOf(pet), T = TYPES[S.type];
   const evo = [1, 2, 3].map(n => {
-    const it = ITEMS.stage.list[n - 1], open = isUnlocked(it, pp), on = st === n, p2 = { ...pet, stage: String(n) };
+    const it = ITEMS.stage.list[n - 1], open = n <= stageMax(pet.species), on = st === n, p2 = { ...pet, stage: String(n) };
     return `${n > 1 ? `<span class="evoarr" aria-hidden="true">›</span>` : ""}<${open ? "button" : "div"} class="evo ${on ? "on" : ""} ${open ? "" : "locked"}" ${open ? `data-act="equip" data-v="stage|${n}" aria-pressed="${on}"` : ""}>
       ${petAv(p2, "lg", S.names[n - 1], { sil: !open })}<b>${open ? esc(S.names[n - 1]) : "???"}</b><span>${open ? `Stade ${n}` : reqText(it.need)}</span></${open ? "button" : "div"}>`;
   }).join("");
@@ -329,7 +329,7 @@ function vProfile() {
   <div class="homerow"><button class="hrow" data-act="trophees">${I.medal(24)}<span class="grow"><b>Succès</b></span><b class="num">${Object.keys(store.ach).length}<small>/${ACH.length}</small></b></button><button class="hrow" data-act="carnet">${I.book(24)}<span class="grow"><b>Carnet</b></span><b class="num">${prog.carnet}</b></button></div>
   <div class="homerow one"><button class="hrow" data-act="planches">${I.book(24)}<span class="grow"><b>Planches</b><small>Les Veilleurs du Méridien</small></span><span class="nchev" aria-hidden="true">›</span></button></div>
   ${vLearned()}
-  ${nx ? `<div class="nextup"><span class="kicker">Prochain déblocage</span><b>${esc(nx.cat === "species" ? `${SPECIES[nx.it.id].names[0]} · nouveau familier` : nx.cat === "stage" ? `Évolution en ${S.names[+nx.it.id - 1]}` : `${nx.it.label} · ${ITEMS[nx.cat].label.toLowerCase()}`)}</b><span class="note">${reqText(nx.it.need)} : encore ${fmtNum(nx.left)}.</span><div class="bar" aria-hidden="true"><i style="width:${Math.min(100, Math.round(100 * nx.have / nx.it.need.v))}%"></i></div></div>` : `<div class="nextup"><b>Tout est débloqué. Bravo !</b></div>`}
+  ${nx ? `<div class="nextup"><span class="kicker">Prochain déblocage</span><b>${esc(nx.cat === "species" ? "Quelqu’un approche" : nx.cat === "stage" ? `Évolution en ${S.names[+nx.it.id - 1]}` : `${nx.it.label} · ${ITEMS[nx.cat].label.toLowerCase()}`)}</b><span class="note">${reqText(nx.it.need)} : encore ${fmtNum(nx.left)}.</span><div class="bar" aria-hidden="true"><i style="width:${Math.min(100, Math.round(100 * nx.have / nx.it.need.v))}%"></i></div></div>` : `<div class="nextup"><b>Tout est débloqué. Bravo !</b></div>`}
 `;
 }
 
@@ -548,7 +548,7 @@ document.addEventListener("click", e => {
       if (c === "species") { // chaque familier garde son évolution, ses couleurs et son fond
         const cur = P.pet, X = petXPOf(cur.species); Object.assign(X, { stage: cur.stage, shiny: cur.shiny, bg: cur.bg });
         P.pet = { ...petStateOf(id), species: id }; if (cur.acc) P.pet.acc = cur.acc; // le souvenir porté suit le joueur
-        P.seen = [...new Set([...(P.seen || []), ...unlockedIds(progress())])]; // pas de faux « nouveau déblocage » au changement
+        P.seen = [...new Set([...(P.seen || []), `species:${id}`, ...unlockedIds(progress()).filter(x => x.includes("@"))])]; // pas de faux « nouveau déblocage » au changement ; un nouveau familier, lui, reste à annoncer (v153)
       } else P.pet[c] = id;
       save(); if (srvOn()) srvPushPet(); render(); break;
     }
@@ -557,7 +557,9 @@ document.addEventListener("click", e => {
       to.games = from.games || 0; to.days = (from.days || []).slice();
       Object.assign(P.pet, { stage: from.stage || "1", shiny: from.shiny || "normal", bg: from.bg || "type" });
       Object.assign(from, { games: 0, days: [], stage: "1", shiny: "normal", bg: "type" });
-      P.seen = [...new Set([...(P.seen || []), ...unlockedIds(progress())])];
+      for (const l of [P.kept, P.seen]) (l || []).filter(x => x.endsWith("@" + v)).forEach(x => { const y = x.replace("@" + v, "@" + P.pet.species); if (!l.includes(y)) l.push(y); }); // les stades gardés suivent
+      P.kept = (P.kept || []).filter(x => !x.startsWith("stage:") || !x.endsWith("@" + v)); P.seen = (P.seen || []).filter(x => !x.startsWith("stage:") || !x.endsWith("@" + v));
+      P.seen = [...new Set([...(P.seen || []), ...unlockedIds(progress()).filter(x => x.includes("@"))])];
       save(); if (srvOn()) srvPushPet(); announce("Expérience déplacée."); render(); break;
     }
     case "caresse": caresse(); break;

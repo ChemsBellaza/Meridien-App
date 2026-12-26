@@ -118,7 +118,13 @@ const SHINY = {
   lion:   { main: "#A3D5F2", shade: "#73B2DE", mane: "#3E5FCB", maneS: "#2B4399", wing: "#E06AA0", wingS: "#B5477C" }
 };
 const BGS = { type: null, pine: "#2FA36B", cobalt: "#4F78E8", vermil: "#EF7262", sky: "#45B2E2", saffron: "#F2B33E", violet: "#8C79EE", night: "#33334A", podium: "#C0527A", gold: "#E3A72F" };
-const EVO_NEED = [null, { k: "games", v: 8 }, { k: "games", v: 30 }];
+/* v153 : nouveaux seuils de déblocage et d'évolution, à partir du début de la saison 5. Avant cette date, les anciens s'appliquent.
+   À la première ouverture qui suit, keepUnlocks() enregistre d'abord tout ce qui était gagné avec les anciens seuils, puis note `profile.debloc` :
+   personne ne perd un familier, un stade ou un chapitre. Un besoin qui change est un objet { k, v } dont la valeur dépend de deblocV2(). */
+const DEBLOC_FROM = "2027-01-11";
+function deblocV2() { const P = store.profile; return today() >= DEBLOC_FROM && (!P || !!P.debloc); }
+const debloc = (o, n) => ({ get k() { return deblocV2() ? n.k : o.k; }, get v() { return deblocV2() ? n.v : o.v; } });
+const EVO_NEED = [null, debloc({ k: "games", v: 8 }, { k: "games", v: 12 }), debloc({ k: "games", v: 30 }, { k: "games", v: 40 })];
 const defaultPet = sp => ({ species: sp, stage: "1", shiny: "normal", bg: "type" });
 const stageOf = pet => Math.max(1, Math.min(3, +pet.stage || 1));
 const petName = pet => SPECIES[pet.species in SPECIES ? pet.species : "renard"].names[stageOf(pet) - 1];
@@ -138,7 +144,7 @@ const ITEMS = {
 const PET_CATS = ["species", "stage", "shiny", "bg"];
 // description textuelle pour les lecteurs d'écran : espèce, type, stade, couleurs, caractère
 const petDesc = pet => { const S = SPECIES[pet.species in SPECIES ? pet.species : "renard"]; return `${petName(pet)}, familier de type ${TYPES[S.type].label}, stade ${stageOf(pet)} sur 3${pet.shiny === "shiny" ? ", aux couleurs chromatiques" : ""}.${S.traits && S.traits.length ? " Caractère : " + S.traits.join(", ") + "." : ""}`; };
-const reqText = n => n.k === "games" ? `${n.v} parties terminées` : n.k === "gems" ? `${n.v} boussoles` : n.k === "streak" ? `Série de ${n.v} jours` : n.k === "wins" ? `${n.v} victoire${n.v > 1 ? "s" : ""} du jour` : n.k === "champ" ? "Gagne une saison" : n.k === "podium" ? "Monte sur un podium de saison" : n.k === "carnet" ? `${n.v} pays au carnet` : n.k === "fmts" ? `${n.v} jeux différents` : `${n.v} parties jouées`;
+const reqText = n => n.k === "games" ? `${n.v} parties terminées` : n.k === "gems" ? `${n.v} boussoles` : n.k === "streak" ? `Série de ${n.v} jours` : n.k === "wins" ? `${n.v} victoire${n.v > 1 ? "s" : ""} du jour` : n.k === "champ" ? "Gagne une saison" : n.k === "podium" ? "Monte sur un podium de saison" : n.k === "carnet" ? `${n.v} pays au carnet` : n.k === "fmts" ? `${n.v} jeux différents` : `${n.v} jours joués`;
 
 const BOTS = [
   { id: "b1", name: "Yasmine", skill: .80, color: "#EF6F68", pet: { species: "tigre",  stage: "3", shiny: "normal", bg: "type" } },

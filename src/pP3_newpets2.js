@@ -146,6 +146,14 @@ Object.assign(SPECIES, {
     { eye: "round", iris: "#46B5A0", lid: .1, mouth: "calm" },
     { hello: ["Te revoilà. Je comptais.", "Je chante pour que tu saches que je suis là."], good: ["Chant d'été, victoire d'été.", "Ça valait le réveil."], mid: ["Quelques jours à rattraper, mais ça va.", "Je retourne ranger mes ailes."], bad: ["Rien de grave. Le temps reviendra.", "Je compte sur toi demain."] }, { k: "streak", v: 17 })
 });
+// v153 : conditions de déblocage à partir du 11 janvier 2027 (voir deblocV2) ; un familier absent de cette table garde la sienne
+const NEED_V2 = {
+  panda: ["plays", 3], fennec: ["plays", 20], chouette: ["plays", 30], cigale: ["plays", 45],
+  colibri: ["games", 45], faon: ["games", 80], tortueninja: ["games", 120],
+  tigre: ["gems", 1000], aigleair: ["gems", 3000], baleine: ["gems", 7000],
+  aigle: ["fmts", 15], araignee: ["fmts", 35], lion: ["wins", 5]
+};
+Object.entries(NEED_V2).forEach(([id, [k, v]]) => { SPECIES[id].need = debloc(SPECIES[id].need, { k, v }); });
 ITEMS.species.list = Object.entries(SPECIES).map(([id, S]) => ({ id, label: S.names[0], need: S.need }));
 
 /* ---------- histoire : chapitres 1 à 5, chapitre de saison, répliques, relations ---------- */

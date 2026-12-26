@@ -174,8 +174,8 @@ function finishTry() {
       if (!X.days.includes(g.k)) { X.days.push(g.k); X.days.sort(); if (X.days.length > 60) X.days.splice(0, X.days.length - 60); }
     }
     const prog = progress(), seen = store.profile.seen || [];
-    const now = unlockedIds(prog);
-    g.newUnlocks = now.filter(id => !seen.includes(id)).map(id => { const [cat, iid] = id.split("@")[0].split(":"); return { cat, it: ITEMS[cat].list.find(i => i.id === iid) }; });
+    const now = [...new Set([...unlockedIds(prog), ...(store.profile.attente || [])])]; delete store.profile.attente;
+    g.newUnlocks = now.filter(id => !seen.includes(id) && !(id.startsWith("stage:") && (store.profile.kept || []).includes(id))).map(id => { const [cat, iid] = id.split("@")[0].split(":"); return { cat, it: ITEMS[cat].list.find(i => i.id === iid) }; });
     store.profile.seen = [...new Set([...seen, ...now])]; // rien ne se retire (v88)
     keepUnlocks();
     g.newChap = petChapters(store.profile.pet).findIndex((c, i) => c.open && !chapsAvant[i]); // un chapitre qui s'ouvre s'annonce à la fin de la partie

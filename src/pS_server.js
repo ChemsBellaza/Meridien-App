@@ -267,7 +267,7 @@ async function srvRestoreProfile() {
   store.profile = { name: p.pseudo, group: grp ? grp.name : "Sans groupe", code: grp ? grp.code : "", created: (p.created_at || "").slice(0, 10) || today(), pet: p.pet, tuto: { done: true, seen: { joker: true, carnet: true, trophees: true } }, srv: { uid }, seen: [] };
   if (p.photo) store.profile.photo = p.photo; // ma photo suit mon compte
   if (p.pet_book) petBookMerge(p.pet_book); // expérience de chaque familier, retrouvée sur le nouvel appareil
-  store.profile.seen = unlockedIds(progress());
+  store.profile.seen = [...new Set([...(store.profile.kept || []), ...unlockedIds(progress())])];
   save(); SRV.group = grp; SRV.members = null;
   return { ok: true };
 }
@@ -463,6 +463,8 @@ function petBookFull() {
   const X = B[c.species] = B[c.species] || { games: 0, days: [] };
   Object.assign(X, { stage: c.stage, shiny: c.shiny, bg: c.bg });
   B._kept = P.kept || [];
+  B._fmts = Object.keys(store.stats.fmts || {}).join(","); B._carnet = Object.keys(store.carnet || {}).join(","); if (P.debloc) B._debloc = 1; // v153 : jeux et pays suivent le compte
+  for (let n = 40; JSON.stringify(B).length > 15000 && n >= 0; n -= 10) for (const sp in B) if (sp !== c.species && Array.isArray((B[sp] || {}).days)) B[sp].days = n ? B[sp].days.slice(-n) : []; // la base refuse un carnet de plus de 20 000 octets
   return B;
 }
 let petPushT = 0;
@@ -478,6 +480,10 @@ function petBookMerge(rem) {
   const P = store.profile; if (!P || !P.pet || !rem || typeof rem !== "object") return false;
   const B = P.petBook = P.petBook || {}; let changed = false;
   if (Array.isArray(rem._kept)) { const s = new Set([...(P.kept || []), ...rem._kept.filter(x => typeof x === "string")]); if (s.size !== (P.kept || []).length) { P.kept = [...s]; changed = true; } }
+  if (rem._debloc && !P.debloc) { P.debloc = 1; changed = true; } // passage aux nouveaux seuils déjà fait sur un autre appareil (v153)
+  store.stats.fmts = store.stats.fmts || {}; store.carnet = store.carnet || {};
+  String(rem._fmts || "").split(",").forEach(f => { if (f in FORMATS && !(f in store.stats.fmts)) { store.stats.fmts[f] = 0; changed = true; } });
+  String(rem._carnet || "").split(",").forEach(c => { if (CBY[c] && !store.carnet[c]) { store.carnet[c] = today(); changed = true; } });
   for (const sp in rem) {
     if (!(sp in SPECIES)) continue;
     const r = rem[sp] || {}, l = B[sp] = B[sp] || { games: 0, days: [] };
@@ -500,6 +506,7 @@ function petBookMerge(rem) {
 async function srvPullPet() {
   const r = await srvGet("/rest/v1/profiles?select=pet_book&id=eq." + myUid());
   if (!r.ok || !Array.isArray(r.data) || !r.data[0]) return; // colonne absente (migration pas encore appliquée) : tout reste local
+  SRV.petOk = true; // carnet du compte vraiment lu : le passage aux nouveaux seuils peut se faire (v153)
   const changed = r.data[0].pet_book ? petBookMerge(r.data[0].pet_book) : false;
   if (changed) { save(); if (!game && ["pet", "profile", "group", "hub", "me"].includes(ui.view) && !ui.sheet) render(); }
   srvPushPet();
@@ -547,7 +554,7 @@ function onlineFeed(k) {
 function dayOfIso(iso) { try { return gameDayOfParts(srvParts(Date.parse(String(iso).replace(/(\.\d{3})\d+/, "$1")))); } catch (e) { return ""; } }
 function onlineProgress() {
   const s = SRV.sum || { gems_total: 0, wins: 0, days: 0, wallet: 0, streak: 0 };
-  return { champ: (SRV.trophies || []).filter(t => t.rank === 1).length, podium: (SRV.trophies || []).length, gems: s.gems_total, wins: s.wins, streak: s.streak, plays: s.days, games: Object.values(store.stats.fmts || {}).reduce((n, v) => n + v, 0), carnet: Object.keys(store.carnet || {}).length, fmts: Object.keys(store.stats.fmts || {}).length };
+  return { champ: (SRV.trophies || []).filter(t => t.rank === 1).length, podium: (SRV.trophies || []).length, gems: s.gems_total, wins: s.wins, streak: s.streak, plays: s.days, games: gamesTotal(), carnet: Object.keys(store.carnet || {}).length, fmts: Object.keys(store.stats.fmts || {}).length };
 }
 const onlineWallet = () => (SRV.sum ? SRV.sum.wallet : 0);
 // essais du jour (liste de { score }) : serveur en ligne, sauvegarde locale sinon ; l'essai en cours compte avec son score actuel
