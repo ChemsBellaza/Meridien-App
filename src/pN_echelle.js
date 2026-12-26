@@ -136,4 +136,4 @@ document.addEventListener("input", e => { const g = game; if (g && g.phase === "
 // essais des trois pilotes, avant toute arrivée au calendrier : rien n'est compté (g.essai : voir finishTry)
 const PILOTES = { interrogatoire: "interro", grandtour: "grandtour", echelle: "echelle" };
 function piloteTry(fmt) { if (!store.profile || !store.profile.pet || game) return; startGame(true, fmt); game.essai = true; renderGame(); }
-{ const p = (/[?&]essai=(interrogatoire|grandtour|echelle)\b/.exec(location.search) || [])[1]; if (p) window.addEventListener("load", () => setTimeout(() => { history.replaceState(null, "", location.pathname); piloteTry(PILOTES[p]); }, 600)); }
+{ const p = (/[?&]essai=([a-z]+)\b/.exec(location.search) || [])[1]; if (p) window.addEventListener("load", () => setTimeout(() => { history.replaceState(null, "", location.pathname); if (PILOTES[p]) piloteTry(PILOTES[p]); }, 600)); }

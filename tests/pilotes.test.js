@@ -27,7 +27,7 @@ const SIZES = [[375, 667], [390, 844], [320, 568]], FMTS = ["interro", "grandtou
       ok("tour : la deuxième route perd", tourShare(q, all[2].km) < 1 && q.v[0] === q.v[k + 1]); hz.push(avg(all.map(x => tourShare(q, x.km)))); near.push(tourShare(q, tourNear(q.v)));
     }
     const E = { hasard: [], milieu: [] };
-    for (const c of Object.keys(ECH_MAP)) for (const d of [0, 1, 2]) for (let i = 0; i < 40; i++) {
+    for (const c of Object.keys(FORMATS.echelle.kinds)) for (const d of [0, 1, 2]) for (let i = 0; i < 40; i++) {
       const id = echPick(c, d, R, new Set()); ok("échelle : pays d’un autre continent", id && echShape(id) && CBY[id].cont !== ECH_MAP[c][3], [c, d, id]);
       const lo = -(.12 + .76 * R()) * ECH_W; E.hasard.push(echShare(lo + R() * ECH_W, d)); E.milieu.push(echShare(lo + ECH_W / 2, d));
     }

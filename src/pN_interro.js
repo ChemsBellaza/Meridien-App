@@ -18,7 +18,7 @@ ART2.interro = (r, rot) => bgr("#3B4A8C", "#475798", rot) + `
 const INT_N = [9, 12, 16], INT_MAXQ = [4, 5, 6], INT_HAND = 4, INT_PTS = [1, 1, 1, 1, .9, .8, .7], INT_SECOND = .4;
 const INT_REALM = ["CAN", "AUS", "NZL", "JAM", "BHS", "BLZ", "PNG", "SLB", "ATG", "GRD", "KNA", "LCA", "VCT"]; // même souverain que le Royaume-Uni : « monarchie » se discute
 const INT_NOBORD = ["FRA NLD", "ESP GBR", "MAR MRT", "AFG IND", "ALB SRB"]; // frontières qui se discutent (territoires lointains ou contestés)
-const intDe = n => `de ${n}`.replace(/^de le /, "du ").replace(/^de les /, "des ").replace(/^de (?=[AEIOUÉÈÎ])/, "d’");
+const intDe = n => `de ${n}`.replace(/^de le /, "du ").replace(/^de les /, "des ").replace(/^de (?=[AEIOUÉÈÎ]|Haï)/, "d’");
 // faits qui parlent d'un pays : [famille, continents où la question a un sens, question, à barrer si oui, à barrer si non, pays pour qui c'est vrai, pays où cela se discute]
 const INT_FACTS = [
   ["lang", "af am eu", "Le français est-il officiel chez toi ?", "les pays sans français officiel", "les pays où le français est officiel", "FRA BEL CHE LUX CAN HTI SEN CIV BEN TGO GIN CMR GAB COG COD CAF TCD DJI BDI RWA MDG COM GNQ", "MLI BFA NER MAR DZA TUN MRT LBN VUT MUS SYC"],

@@ -49,12 +49,12 @@ const tourNames = (q, o) => [0, ...o, q.v.length - 1].map(i => esc(q.v[i][0]));
 
 // carte : points (numérotés si besoin) et routes. pts : villes à montrer ; lines : [ordre complet, classe]
 function tourMap(q, pts, lines, num, fit) {
-  const box = TOUR_BOX[q.kind], RV = boxView(box), c = RV.c, P = q.v.map(x => ({ x: x[2] * c, y: -x[1] })); let view = { x: RV.vb[0], y: RV.vb[1], w: RV.vb[2], h: RV.vb[3] };
+  const box = q.box || TOUR_BOX[q.kind], RV = boxView(box), c = RV.c, P = q.v.map(x => ({ x: x[2] * c, y: -x[1] })); let view = { x: RV.vb[0], y: RV.vb[1], w: RV.vb[2], h: RV.vb[3] };
   if (fit) { // cadrage sur le voyage, à la correction ou quand les villes sont déjà montrées
     const xs = P.map(p => p.x), ys = P.map(p => p.y), ratio = view.h / view.w, x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
     const w = Math.min(view.w * 1.2, Math.max((x1 - x0) * 1.35, (y1 - y0) * 1.45 / ratio, view.w / 3)), h = w * ratio; view = { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h };
   }
-  { const k = .55, w = Math.max(view.w, view.h / k), h = w * k; view = { x: view.x + (view.w - w) / 2, y: view.y + (view.h - h) / 2, w, h }; } // toujours le même format : rien n'est coupé
+  { const k = q.k || .55, w = Math.max(view.w, view.h / k), h = w * k; view = { x: view.x + (view.w - w) / 2, y: view.y + (view.h - h) / 2, w, h }; } // toujours le même format : rien n'est coupé
   const s = view.w / 343 * 11.5, seg = (a, b, cls) => {
     const d = (p, z) => `<line x1="${f1(p.x)}" y1="${f1(p.y)}" x2="${f1(z.x)}" y2="${f1(z.y)}" class="${cls}" vector-effect="non-scaling-stroke"/>`;
     if (Math.abs(q.v[a][2] - q.v[b][2]) <= 180) return d(P[a], P[b]);
@@ -67,7 +67,7 @@ function tourMap(q, pts, lines, num, fit) {
     boxes.push(at.b);
     return `<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(s * (end || n >= 0 ? .72 : .5))}" fill="${end ? "#FFC24A" : n >= 0 ? "#2845D6" : "#fff"}" stroke="#2A2333" stroke-width="2" vector-effect="non-scaling-stroke"/>${n >= 0 ? `<text x="${f1(p.x)}" y="${f1(p.y + s * .36)}" text-anchor="middle" font-size="${f1(s)}" font-weight="900" font-family="Nunito, sans-serif" fill="#fff">${n + 1}</text>` : ""}<text x="${f1(at.X)}" y="${f1(at.Y)}" text-anchor="middle" font-size="${f1(s * 1.15)}" font-weight="900" font-family="Nunito, sans-serif" style="fill:var(--ink);stroke:var(--paper);stroke-width:${f1(s * .3)}px;paint-order:stroke">${esc(name)}</text>`;
   });
-  return `<svg viewBox="${view.x} ${view.y} ${view.w} ${view.h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(FORMATS.grandtour.kinds[q.kind].label)}"><rect x="-2000" y="-2000" width="4000" height="4000" fill="var(--ocean)"/><g transform="scale(${c} 1)">${mapGrat()}<use href="#landp" fill="var(--land)" stroke="var(--border-c)" stroke-width="1"/><use href="#bordp" stroke="var(--border-c)" stroke-width=".7" stroke-dasharray="3 2"/></g>${lines.map(([o, cls]) => o.slice(1).map((x, i) => seg(o[i], x, cls)).join("")).join("")}${dots.join("")}</svg>`;
+  return `<svg viewBox="${view.x} ${view.y} ${view.w} ${view.h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(q.lab || FORMATS.grandtour.kinds[q.kind].label)}"><rect x="-2000" y="-2000" width="4000" height="4000" fill="var(--ocean)"/><g transform="scale(${c} 1)">${mapGrat()}<use href="#landp" fill="var(--land)" stroke="var(--border-c)" stroke-width="1"/><use href="#bordp" stroke="var(--border-c)" stroke-width=".7" stroke-dasharray="3 2"/></g>${q.under ? q.under(view, c, s) : ""}${lines.map(([o, cls]) => o.slice(1).map((x, i) => seg(o[i], x, cls)).join("")).join("")}${dots.join("")}</svg>`;
 }
 
 ENG.tour = {
