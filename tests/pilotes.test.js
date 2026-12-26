@@ -42,7 +42,7 @@ const SIZES = [[375, 667], [390, 844], [320, 568]], FMTS = ["interro", "grandtou
     out["tour hasard"] = avg(hz); out["tour au plus proche"] = avg(near); ok("tour : hasard sous 17 %", avg(hz) < .17, avg(hz)); ok("tour : au plus proche sous 66 %", avg(near) < .66, avg(near));
     ok("pas en semaine", ["interro", "grandtour", "echelle"].every(f => !CONFIG.formatOrder.includes(f) && FORMATS[f].special));
     { const T = [...Array(120)].map((_, i) => expTrio(addDays("2026-12-20", i * 7))), neuf = t => t.filter(f => ["interro", "grandtour", "echelle"].includes(f)).join();
-      ok("dimanches d’avant inchangés", JSON.stringify(T.slice(0, 4)) === JSON.stringify([["carte", "distance", "classement"], ["douanier", "convoi", "lamise"], ["piste", "standard", "lecap"], ["paysmystere", "boussole", "frisev"]]), T.slice(0, 4));
+      ok("dimanches d’avant inchangés", JSON.stringify(T.slice(0, 4)) === JSON.stringify([["carte", "distance", "classement"], ["piste", "standard", "lamise"], ["douanier", "convoi", "lecap"], ["paysmystere", "boussole", "frisev"]]), T.slice(0, 4));
       ok("un nouveau jeu par dimanche", neuf(T[4]) === "interro" && neuf(T[5]) === "grandtour" && neuf(T[6]) === "echelle", T.slice(4, 7)); ok("promesses du 17 janvier", T[4].includes("derive") && T[4].includes("fleuve"));
       ok("jamais deux dimanches de suite", T.every((t, i) => new Set(t).size === 3 && t.every(f => FORMATS[f]) && (!i || !t.some(f => T[i - 1].includes(f)))), T.findIndex((t, i) => i && t.some(f => T[i - 1].includes(f)))); }
     // même partie pour tout le groupe : une graine, un résultat

@@ -42,12 +42,12 @@ const SIZES = [[375, 667], [390, 844], [320, 568]], FMTS = ["douanier", "standar
     ok("pas en semaine", ["douanier", "standard"].every(f => !CONFIG.formatOrder.includes(f) && FORMATS[f].special));
     { const T = [...Array(140)].map((_, i) => expTrio(addDays("2026-12-20", i * 7))), neuf = t => t.filter(f => ["douanier", "standard"].includes(f)).join();
       ok("dimanches : trois jeux différents qui existent", T.every(t => new Set(t).size === 3 && t.every(f => FORMATS[f])));
-      ok("premiers dimanches", neuf(T[0]) === "" && neuf(T[1]) === "douanier" && neuf(T[2]) === "standard" && T.slice(3, 7).every(t => !neuf(t)), T.slice(0, 7)); ok("un nouveau jeu par dimanche", neuf(T[7]) === "douanier" && neuf(T[8]) === "standard", T.slice(7, 9));
+      ok("premiers dimanches", neuf(T[0]) === "" && neuf(T[1]) === "standard" && neuf(T[2]) === "douanier" && T.slice(3, 7).every(t => !neuf(t)), T.slice(0, 7)); ok("un nouveau jeu par dimanche", neuf(T[7]) === "douanier" && neuf(T[8]) === "standard", T.slice(7, 9));
       ok("janvier inchangé", JSON.stringify(T.slice(4, 7)) === JSON.stringify([["derive", "fleuve", "interro"], ["carte", "grandtour", "classement"], ["echelle", "itineraire", "lamise"]]), T.slice(4, 7));
       ok("jamais un jeu de l'un des deux dimanches d'avant", T.every((t, i) => i < 2 || t.every(f => !T[i - 1].includes(f) && !T[i - 2].includes(f))), T.findIndex((t, i) => i >= 2 && t.some(f => T[i - 1].includes(f) || T[i - 2].includes(f))));
       ok("tous les jeux passent", EXPED3_SLOTS.every(s => s.pool.every(f => T.slice(7, 20).some(t => t.includes(f)))));
       out["trio identique au bout de (dimanches)"] = Math.min(...T.slice(7).map((t, i, A) => { const j = A.findIndex((u, z) => z > i && u.join() === t.join()); return j < 0 ? 999 : j - i; })) / 100;
-      for (let w = 0; w < 60; w++) for (const kind of Object.keys(STD_HOME)) for (const d of [0, 1, 2]) ok("standard : tous les dimanches", stdMake(kind, addDays("2027-01-03", w * 7), d, R), [w, kind, d]); }
+      for (let w = 0; w < 60; w++) for (const kind of Object.keys(STD_HOME)) for (const d of [0, 1, 2]) ok("standard : tous les dimanches", stdMake(kind, addDays("2026-12-27", w * 7), d, R), [w, kind, d]); }
     const J = f => JSON.stringify(f(rng("graine"))); ok("même partie pour tous", [r => douMake("af", 1, r), r => stdMake("paris", "2027-01-20", 1, r)].every(f => J(f) === J(f)));
     return { n, bad, out };
   });

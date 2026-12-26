@@ -20,7 +20,7 @@ const EXPED2_SLOTS = [
   { slot: "Sommet", pool: ["lecap", "frisev", "interro", "classement", "lamise"] }
 ];
 // Le Douanier et Le Standard entrent tout de suite, en cours de saison (décision de Chems, 26 déc. 2026) : deux dimanches fixés à la main.
-const EXP_DAYS = { "2026-12-27": ["douanier", "convoi", "lamise"], "2027-01-03": ["piste", "standard", "lecap"] };
+const EXP_DAYS = { "2026-12-27": ["piste", "standard", "lamise"], "2027-01-03": ["douanier", "convoi", "lecap"] };
 // À partir du 7 février 2027 (saison du 1er février), ils rejoignent la réserve : Le Douanier revient le 7, Le Standard le 14. Mêmes garanties.
 const EXPED3_FROM = "2027-02-07";
 const EXPED3_SLOTS = [

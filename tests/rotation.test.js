@@ -19,7 +19,7 @@ const fs = require("fs"), path = require("path"), { chromium, URL: APP } = requi
     G.forEach(g => { let c = 0; D(0, 246).forEach(k => { const f = rotFmt(k, g); c = mcq(f) ? c + 1 : 0; pire = Math.max(pire, c); if (!g) orig = Math.max(orig, c); }); });
     ok("QCM de suite, groupes d'origine", orig === 1, orig); ok("QCM de suite, tous les groupes", pire === 1, pire);
     ok("chaque jeu une fois en 46 jours", G.every(g => new Set(D(0, 46).map(k => rotFmt(k, g))).size === 46));
-    ok("groupes d'origine : les cinq nouveaux avant le 8 janvier", NEW.every(f => D(0, 11).some(k => fmtOfFor(k, null) === f)) && fmtOfFor(from, null) === "standard" && fmtOfFor("2027-01-01", null) === "douanier");
+    ok("groupes d'origine : les cinq nouveaux avant le 8 janvier", NEW.every(f => D(0, 11).some(k => fmtOfFor(k, null) === f)) && fmtOfFor(from, null) === "douanier" && fmtOfFor("2027-01-01", null) === "standard");
     ok("trois manches différentes en semaine", NEW.every(f => D(0, 90).every(k => new Set(manchesOf(k, f).map(m => m.key)).size === 3)));
     // tranches de questions : +1 à chaque passage réel jusqu'à la bascule, jamais deux fois la même ensuite
     let rep = 0; G.forEach(g => { const last = {}; D(-40, 123).forEach(k => { if (isSunday(k)) return; const f = fmtOfFor(k, g), x = rotPass(f, k, g); if (last[f] !== undefined && k >= from && x <= last[f]) rep++; last[f] = x; }); });
