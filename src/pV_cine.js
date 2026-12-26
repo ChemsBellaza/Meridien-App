@@ -18,7 +18,8 @@ const CINE = {
 };
 // étapes, en secondes : fin de l'appel, fin des souvenirs, début de la ligne, fin de la ligne, son nom, fin
 const CINE_T = { 2: [1.6, 4.4, 4.4, 6.5, 7.5, 8.4], 3: [1.8, 4.8, 5.7, 8.7, 10, 11] };
-const cineOn = e => !!e && (e.kind || "stage") === "stage" && e.shiny !== "shiny" && e.species in CINE && e.to === e.from + 1;
+const cineOn = e => !!e && (e.kind === "species" ? rencOn(e) : cineStade(e));
+const cineStade = e => (e.kind || "stage") === "stage" && e.shiny !== "shiny" && e.species in CINE && e.to === e.from + 1;
 
 /* trois souvenirs courts, d'abord ceux des jours joués avec ce familier ; moins de deux : on montre le nombre de parties */
 function cineMots(sp) {
@@ -29,6 +30,7 @@ function cineMots(sp) {
 }
 
 function vCine() {
+  if (rencOn(ui.evo)) return vRenc(); // un nouveau familier : pV_rencontre.js
   const e = ui.evo, S = SPECIES[e.species], D = CINE[e.species], q = (ui.evoQueue || []).length, i = e.to - 2;
   if (!e.mots) e.mots = e.demo ? ["Canberra", "1969", "Le Danube"] : cineMots(e.species);
   const pose = (st, m) => { const o = { noFX: true, ...(m === "joie" ? { mood: "joy" } : m ? { fine: m } : {}) }; return `<svg viewBox="0 0 120 120" aria-hidden="true">${creatureSVG({ species: e.species, stage: String(st), shiny: "normal", bg: "type" }, o).svg}</svg>`; };
@@ -70,6 +72,7 @@ function cineStart(e) {
 // animations réduites : trois images tenues 2,5 s chacune
 function cineCalme(e, dt, T) { const K = [T[1] - 1.1, T[4] - .2, T[5]]; e.k = e.k || 0; e.hold = (e.hold || 0) + dt; if (e.hold > 2.5 && e.k < 2) { e.k++; e.hold = 0; } return K[e.k]; }
 function cineNext(e) { // un toucher avance d'une étape
+  if (rencOn(e)) return rencNext(e);
   if (!e.ready) return; const T = CINE_T[e.to];
   if (reduceMotion()) { e.k = Math.min(2, (e.k || 0) + 1); e.hold = 0; if (e.t >= T[5]) return; cineStart(e); return; }
   const n = [T[0], T[1], T[3], T[4], T[5]].find(x => x > e.t + .05); if (n) e.t = n;
@@ -87,6 +90,7 @@ function cineGlow(c) { // halo doux, dessiné une fois puis recopié
   r.addColorStop(0, `rgba(${c},1)`); r.addColorStop(.35, `rgba(${c},.55)`); r.addColorStop(1, `rgba(${c},0)`); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return cineGlows[c] = k;
 }
 function cineDraw(e) {
+  if (rencOn(e)) return rencDraw(e);
   const box = document.querySelector(".cinebox"); if (!box) return;
   const q = n => box.querySelector(`[data-c="${n}"]`), w = box.clientWidth, h = box.clientHeight, bas = h < 420 ? .42 : h < 600 ? .52 : .6, S = Math.min(w * .96, h * .5, h * bas, 460), foot = h * cLerp(Math.min(.7, bas + .1), bas, e.t === undefined ? 0 : cInOut(cK(e.t, CINE_T[e.to][4] - .6, CINE_T[e.to][4]))), left = (w - S) / 2, top = foot - S * 113 / 120;
   const cv = q("C"), dpr = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
@@ -204,8 +208,9 @@ function cineLuciole(x) {
 }
 
 /* ---------- page d'essai : ?essai=evolution ---------- */
-const cineEssai = () => window.ESSAI === "evolution" || /[?&]essai=evolution/.test(location.search);
+const cineEssai = () => /^(evolution|rencontre)$/.test(window.ESSAI || "") || /[?&]essai=(evolution|rencontre)/.test(location.search);
 function vCineEssai() {
+  if (window.ESSAI === "rencontre" || /essai=rencontre/.test(location.search)) return vRencEssai();
   return `<div class="onb cineessai"><div class="ohead"><h1 class="display">Pilote : l’évolution</h1><p class="qsub">Trois familiers, deux évolutions chacun. Touche l’écran pour avancer.</p></div>
     ${Object.keys(CINE).map(k => { const S = SPECIES[k]; return `<section><h2>${esc(S.names.join(" › "))}</h2><div class="cinech">${[2, 3].map(n => `<button data-act="cineplay" data-v="${k}:${n}"><span>${petSVG({ species: k, stage: String(n), shiny: "normal", bg: "type" }, { plain: true, noFX: true })}</span><b>${esc(S.names[n - 1])}</b><small>${n === 2 ? "8" : "11"} secondes</small></button>`).join("")}</div></section>`; }).join("")}
     <p class="note">Les trois souvenirs sont des exemples. Dans l’appli, ce seront les tiens.</p></div>`;

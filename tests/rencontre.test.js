@@ -1,0 +1,37 @@
+// Cinématique de rencontre (pV_rencontre.js) : partie qui débloque, geste, choix du familier, passer, animations réduites, petits écrans.
+// Usage : node tests/rencontre.test.js <adresse de la page, servie en http avec le dossier veilleurs>
+const { chromium, URL: APP } = require("./lib");
+(async () => {
+  const url = process.argv[2] || APP, b = await chromium.launch({}), bad = [], errs = []; let n = 0;
+  const ok = (nom, v, i) => { n++; if (!v) bad.push(nom + (i !== undefined ? " : " + JSON.stringify(i) : "")); };
+  const page = async o => { const p = await (await b.newContext({ viewport: { width: 360, height: 740 }, serviceWorkers: "block", ...o })).newPage(); p.on("pageerror", e => errs.push(e.message)); await p.route(/^https?:\/\/(?!localhost)/, r => r.abort()); await p.goto(url); await p.waitForTimeout(300); return p; };
+  const fin = (p, sp) => p.evaluate(sp => { // vraie fin de partie, un familier à annoncer
+    try { stopTimer(); } catch (e) {} ui.evo = null; ui.evoQueue = []; if (game) game = null;
+    store.profile = { name: "Alex", group: "Les Amis", code: "ABCD12", created: addDays(today(), -40), debloc: 1, pet: { species: "loutre", stage: "2", shiny: "normal", bg: "type" }, petBook: { loutre: { games: 14, days: [], lu: [0, 1] } }, petBookV: 1, tuto: { done: true }, kept: ["stage:2@loutre"] };
+    store.stats.fmts = { quiz: 14 }; store.profile.seen = [...new Set(["stage:2@loutre", ...Object.keys(SPECIES).map(k => "species:" + k), ...unlockedIds(progress())])].filter(x => x !== "species:" + sp); store.profile.attente = ["species:" + sp];
+    startGame(true, "lamise"); chooseDiff(0); game.phase = "end"; game.roundPts = [50, 50, 50]; finishTry(); renderGame(); }, sp);
+  const pret = p => p.waitForFunction(() => ui.evo && ui.evo.ready, null, { timeout: 8000 });
+  await Promise.all([
+    (async () => { // vrai temps, geste, « jouer avec »
+      const p = await page(); await fin(p, "panda"); ok("le score d'abord", !(await p.$(".cine"))); await p.click('[data-g="unlockfx"]'); await pret(p); ok("rencontre ouverte", await p.$(".renc"));
+      const t0 = Date.now(); await p.waitForFunction(() => ui.evo.t > 8.4, null, { timeout: 25000 }); await p.mouse.click(100, 420);
+      ok("le geste se pose là où on touche", JSON.stringify(await p.evaluate(() => ui.evo.main)) === "[100,420]"); await p.waitForSelector(".cend:not([hidden])", { timeout: 9000 }); ok("durée avec le geste : 8 à 14 s", Date.now() - t0 > 8000 && Date.now() - t0 < 14000, Date.now() - t0);
+      ok("rien ne change sans choix", (await p.evaluate(() => store.profile.pet.species)) === "loutre"); ok("deux choix", /Garder .*Jouer avec Pandoux/s.test(await p.textContent(".cbtn")), await p.textContent(".cbtn"));
+      await p.click('[data-act="rencjouer"]'); const r = await p.evaluate(() => ({ s: store.profile.pet.species, st: store.profile.pet.stage, l: store.profile.petBook.loutre, e: !ui.evo, g: !!game })); ok("jouer avec Pandoux : loutre gardée au stade 2", r.s === "panda" && r.st === "1" && r.l.stage === "2" && r.l.games === 15 && r.e && r.g, r);
+      ok("pas de nouvelle annonce", !(await p.$('[data-g="unlockfx"]')));
+    })(),
+    (async () => { // sans geste, il vient tout seul ; garder ; étapes ; réaffichage
+      const p = await page(); await fin(p, "tigre"); await p.click('[data-g="unlockfx"]'); await pret(p); await p.evaluate(() => { ui.evo.t = 10.6; }); await p.waitForSelector(".cend:not([hidden])", { timeout: 8000 }); ok("sans geste, il vient quand même", !(await p.evaluate(() => ui.evo.main)));
+      ok("ancien seuil : pas de chiffre faux", (await p.evaluate(() => rencExploit({ species: "faon" })[1])) === "Tu as fait tout ce chemin."); await p.click('.cbtn [data-act="evoclose"]'); ok("garder son familier", await p.evaluate(() => store.profile.pet.species === "loutre" && !ui.evo));
+      await fin(p, "aigleair"); await p.click('[data-g="unlockfx"]'); await pret(p); let k = 0; while (!(await p.$(".cend:not([hidden])")) && k < 12) { await p.mouse.click(180, 300); await p.waitForTimeout(110); k++; } ok("quelques touchers mènent à la fin", k >= 4 && k <= 7, k);
+      await fin(p, "panda"); await p.click('[data-g="unlockfx"]'); await p.waitForFunction(() => ui.evo.t > .6); const a = await p.evaluate(() => { const t = ui.evo.t; renderGame(); return t; }); await p.waitForTimeout(200); ok("reprise après réaffichage", (await p.evaluate(() => ui.evo.t)) >= a);
+      await p.click('[data-act="cineskip"]'); await p.waitForSelector(".cend:not([hidden])"); ok("passer mène au résultat", true); await p.keyboard.press("Escape"); ok("Échap ferme sans changer", await p.evaluate(() => !ui.evo && store.profile.pet.species === "loutre"));
+      await fin(p, "koala"); await p.click('[data-g="unlockfx"]'); ok("les autres gardent l'ancienne animation", !(await p.$(".cine")) && await p.$(".evobox")); 
+    })(),
+    (async () => { const p = await page({ reducedMotion: "reduce" }); for (const sp of ["panda", "tigre", "aigleair"]) { await fin(p, sp); await p.click('[data-g="unlockfx"]'); await pret(p); await p.waitForTimeout(150); await p.screenshot({ path: `renc-calme-${sp}.png` }); let k = 0; while (!(await p.$(".cend:not([hidden])")) && k < 6) { await p.mouse.click(180, 300); await p.waitForTimeout(150); k++; } ok("animations réduites " + sp, k >= 1 && k <= 3, k); } })(),
+    ...[[320, 568], [360, 640], [430, 932], [740, 360], [1200, 800]].map(async ([width, height]) => { const p = await page({ viewport: { width, height }, reducedMotion: "reduce" });
+      for (const sp of ["panda", "tigre", "aigleair"]) { await fin(p, sp); await p.click('[data-g="unlockfx"]'); await pret(p); await p.click('[data-act="cineskip"]'); await p.waitForSelector(".cend:not([hidden])"); await p.waitForTimeout(150);
+        const r = await p.evaluate(() => { const B = [...document.querySelectorAll(".cbtn .btn")].map(b => b.getBoundingClientRect()), H = document.querySelector(".cend h2"), hr = H.getBoundingClientRect(); return { bas: Math.max(...B.map(b => b.bottom)), h: Math.min(...B.map(b => b.height)), dx: H.scrollWidth - H.clientWidth, g: hr.left, d: hr.right }; }); ok(`tient à l'écran ${width}×${height} ${sp}`, r.bas <= height && r.h >= 44 && r.dx <= 0 && r.g >= 0 && r.d <= width, r); if (sp === "aigleair") await p.screenshot({ path: `renc-${width}.png` }); } })
+  ]);
+  if (errs.length) bad.push("erreurs : " + [...new Set(errs)].join(" | ")); console.log(JSON.stringify({ ok: !bad.length, n, bad }, null, 1)); await b.close(); process.exit(bad.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

@@ -260,6 +260,13 @@ function vSeasonBody() {
   ${pointsLink()}</div>`;
 }
 
+// change de familier : chaque familier garde son évolution, ses couleurs et son fond
+function equipSpecies(id) {
+  const P = store.profile;
+  const cur = P.pet, X = petXPOf(cur.species); Object.assign(X, { stage: cur.stage, shiny: cur.shiny, bg: cur.bg });
+  P.pet = { ...petStateOf(id), species: id }; if (cur.acc) P.pet.acc = cur.acc; // le souvenir porté suit le joueur
+  P.seen = [...new Set([...(P.seen || []), `species:${id}`, ...unlockedIds(progress()).filter(x => x.includes("@"))])]; // pas de faux « nouveau déblocage » au changement ; un nouveau familier, lui, reste à annoncer (v153)
+}
 function vPet() {
   const pet = store.profile.pet, S = SPECIES[pet.species], prog = progress(), pp = petProg(pet.species), cat = ["species", "shiny", "bg", "acc"].includes(ui.petTab) ? ui.petTab : "species";
   const me = meP(), st = stageOf(pet), T = TYPES[S.type];
@@ -456,7 +463,9 @@ document.addEventListener("click", e => {
     case "cineskip": if (cineOn(ui.evo)) cineSkip(ui.evo); break;
     case "cinechap": { const i = +v || 0; evoNext(); if (game) exitGame(); ui.prevView = "group"; ui.view = "pet"; openChap(i); window.scrollTo(0, 0); render(); break; }
     case "cineplay": { const [sp, n] = v.split(":"); ui.evo = { ...evoState({ ...defaultPet(sp), stage: n }, +n - 1, +n), demo: true }; render(); break; }
-    case "cinereplay": ui.evo = { ...evoState({ ...defaultPet(ui.evo.species), stage: String(ui.evo.to) }, ui.evo.from, ui.evo.to), demo: true }; render(); break;
+    case "rencplay": ui.rencVus = { ...ui.rencVus, [v]: 1 }; ui.evo = { ...evoState(defaultPet(v), 1, 1, "species"), demo: true }; render(); break;
+    case "rencjouer": equipSpecies(v); save(); if (srvOn()) srvPushPet(); evoNext(); announce(`${petName(store.profile.pet)} joue avec toi.`); game ? renderGame() : render(); break; // le choix reste au joueur : l'expérience va au familier équipé
+    case "cinereplay": if (rencOn(ui.evo)) { ui.evo = { ...evoState(defaultPet(ui.evo.species), 1, 1, "species"), demo: true }; render(); break; } ui.evo = { ...evoState({ ...defaultPet(ui.evo.species), stage: String(ui.evo.to) }, ui.evo.from, ui.evo.to), demo: true }; render(); break;
     case "evoclose": evoNext(); game ? renderGame() : render(); break;
     case "evoskipall": ui.evoQueue = []; evoNext(); game ? renderGame() : render(); break; // v125 : ferme toute la file d'animations d'un coup
     case "evoreplay": { const pet = store.profile.pet, st = stageOf(pet); if (st > 1) { openEvo(pet, st - 1, st); render(); } break; }
@@ -545,11 +554,7 @@ document.addEventListener("click", e => {
     case "react": { if (srvOn()) { const [rid, remo] = v.split("|"); srvReact(rid, remo); break; } const [id, emo] = v.split("|"), k = today(), m = store.react[k] = store.react[k] || {}; m[id] = m[id] === emo ? undefined : emo; if (!m[id]) delete m[id]; ui.reactOpen = null; save(); render(); break; }
     case "equip": {
       const [c, id] = v.split("|"), P = store.profile;
-      if (c === "species") { // chaque familier garde son évolution, ses couleurs et son fond
-        const cur = P.pet, X = petXPOf(cur.species); Object.assign(X, { stage: cur.stage, shiny: cur.shiny, bg: cur.bg });
-        P.pet = { ...petStateOf(id), species: id }; if (cur.acc) P.pet.acc = cur.acc; // le souvenir porté suit le joueur
-        P.seen = [...new Set([...(P.seen || []), `species:${id}`, ...unlockedIds(progress()).filter(x => x.includes("@"))])]; // pas de faux « nouveau déblocage » au changement ; un nouveau familier, lui, reste à annoncer (v153)
-      } else P.pet[c] = id;
+      if (c === "species") equipSpecies(id); else P.pet[c] = id;
       save(); if (srvOn()) srvPushPet(); render(); break;
     }
     case "petmove": { // l'expérience a été rattachée au mauvais familier : on la déplace sur celui qui est équipé
