@@ -14,9 +14,10 @@ const SIZES = [[375, 667], [390, 844], [320, 568]], FMTS = ["interro", "grandtou
   const p0 = await open(390, 844);
   const r = await p0.evaluate(() => {
     const bad = [], R = Math.random, avg = L => L.reduce((s, x) => s + x, 0) / L.length, out = {}; let n = 0; const ok = (k, v, i) => { n++; if (!v) bad.push([k, i]); };
-    for (const kind of Object.keys(INT_POOL)) for (const d of [0, 1, 2]) for (let i = 0; i < 40; i++) {
+    for (const kind of Object.keys(FORMATS.interro.kinds)) for (const d of [0, 1, 2]) for (let i = 0; i < 40; i++) {
       const q = intCase(kind, d, R), s = intSolve(q);
       ok("interro : suspects tous différents", new Set(q.ids).size === INT_N[d]); ok("interro : réponse nette partout", q.deck.every(c => c.a.every(x => x === true || x === false)));
+      { const H = intHand(q, [], []); ok("interro : questions liées au panel", H.filter(k => !q.deck[k].loc).length <= 1, [kind, d, H.map(k => q.deck[k].t)]); ok("interro : suspects de la région", q.ids.every(id => CBY[id].cont === kind)); }
       ok("interro : soluble", s.left === 1 && s.n <= q.maxq, [kind, d, s]); ok("interro : pioche", q.deck.length >= 8 && q.deck.every(c => c.si.length === 2 && c.si.every(Boolean)) && intHand(q, [], []).length === INT_HAND);
     }
     const hz = [], near = [];
@@ -35,12 +36,17 @@ const SIZES = [[375, 667], [390, 844], [320, 568]], FMTS = ["interro", "grandtou
     // l'atlas est à la même échelle que le pays posé : la France dessinée sur l'atlas a sa vraie surface
     { const [lo, la] = ECH_MAP.eu, pr = echProj(lo, la), a = echRings(MAP.shapes.FRA.main).reduce((n, r) => n + echArea(r.map(p => pr(p[0], p[1]))), 0); ok("échelle : atlas à l’échelle", Math.abs(a / 551 - 1) < .05, a); }
     ok("échelle : surfaces dessinées exactes", Math.max(...cv) < .02, Math.max(...cv));
-    ok("échelle : score", echShare(0, 2) === 1 && echShare(Math.log(1.02) / 2, 2) === 1 && echShare(Math.log(1.5) / 2, 2) === 0);
+    { const ids = new Set(COUNTRIES.map(c => c.id)), bad = INT_FACTS.flatMap(x => (x[5] + " " + x[6]).split(" ")).filter(x => x && !ids.has(x)); ok("interro : codes connus", !bad.length, bad); const two = INT_FACTS.filter(x => x[6] && x[5].split(" ").some(y => x[6].split(" ").includes(y))); ok("interro : oui et discuté séparés", !two.length, two.map(x => x[2])); }
+    ok("échelle : score", echShare(0) === 1 && Math.abs(echShare(Math.log(1.1) / 2) - .8) < .001 && Math.abs(echShare(Math.log(.8) / 2) - .6) < .001 && echShare(Math.log(1.5) / 2) === 0);
     for (const k of Object.keys(E)) { out["échelle " + k] = avg(E[k]); ok("échelle : " + k + " sous 24 %", avg(E[k]) < .24, avg(E[k])); }
     out["tour hasard"] = avg(hz); out["tour au plus proche"] = avg(near); ok("tour : hasard sous 17 %", avg(hz) < .17, avg(hz)); ok("tour : au plus proche sous 66 %", avg(near) < .66, avg(near));
-    ok("hors calendrier", ["interro", "grandtour", "echelle"].every(f => !CONFIG.formatOrder.includes(f) && FORMATS[f].special));
+    ok("pas en semaine", ["interro", "grandtour", "echelle"].every(f => !CONFIG.formatOrder.includes(f) && FORMATS[f].special));
+    { const T = [...Array(120)].map((_, i) => expTrio(addDays("2026-12-20", i * 7))), neuf = t => t.filter(f => ["interro", "grandtour", "echelle"].includes(f)).join();
+      ok("dimanches d’avant inchangés", JSON.stringify(T.slice(0, 4)) === JSON.stringify([["carte", "distance", "classement"], ["piste", "convoi", "lamise"], ["sprint", "capitales", "lecap"], ["paysmystere", "boussole", "frisev"]]), T.slice(0, 4));
+      ok("un nouveau jeu par dimanche", neuf(T[4]) === "interro" && neuf(T[5]) === "grandtour" && neuf(T[6]) === "echelle", T.slice(4, 7)); ok("promesses du 17 janvier", T[4].includes("derive") && T[4].includes("fleuve"));
+      ok("jamais deux dimanches de suite", T.every((t, i) => new Set(t).size === 3 && t.every(f => FORMATS[f]) && (!i || !t.some(f => T[i - 1].includes(f)))), T.findIndex((t, i) => i && t.some(f => T[i - 1].includes(f)))); }
     // même partie pour tout le groupe : une graine, un résultat
-    const J = (f, a) => JSON.stringify(f(...a, rng("graine"))); ok("même partie pour tous", J(intCase, ["monde", 1]) === J(intCase, ["monde", 1]) && JSON.stringify(tourMake("europe", 5, rng("g"), new Set())) === JSON.stringify(tourMake("europe", 5, rng("g"), new Set())));
+    const J = (f, a) => JSON.stringify(f(...a, rng("graine"))); ok("même partie pour tous", J(intCase, ["eu", 1]) === J(intCase, ["eu", 1]) && JSON.stringify(tourMake("europe", 5, rng("g"), new Set())) === JSON.stringify(tourMake("europe", 5, rng("g"), new Set())));
     return { n, bad, out };
   });
   n += r.n; bad.push(...r.bad); await p0.context().close();
@@ -75,7 +81,7 @@ const SIZES = [[375, 667], [390, 844], [320, 568]], FMTS = ["interro", "grandtou
           const bb = await p.locator("#echwrap").boundingBox(), x = bb.x + bb.width / 2, y = bb.y + bb.height / 2, u0 = await p.evaluate(() => game.st.u);
           await p.mouse.move(x + 40, y); await p.mouse.down(); await p.mouse.move(x + 60, y, { steps: 3 }); await p.mouse.up(); const u1 = await p.evaluate(() => game.st.u); ok(tag + " glisser déplace sans changer la taille", u1 === u0 && (await p.evaluate(() => game.st.x)) > 0 && await p.evaluate(() => document.getElementById("echok").disabled));
           await p.tap('[data-g=echs][data-v="1"]'); ok(tag + " bouton +", (await p.evaluate(() => game.st.u)) > u1);
-          if (good) await p.evaluate(() => { const q = game.qs[game.qi], e = document.getElementById("echr"); e.value = Math.round(-q.lo / ECH_W * 200); e.dispatchEvent(new Event("input", { bubbles: true })); });
+          if (good) await p.evaluate(() => { const q = game.qs[game.qi], e = document.getElementById("echr"); e.value = Math.round(-q.lo / ECH_W * 800); e.dispatchEvent(new Event("input", { bubbles: true })); });
           await p.tap("[data-g=echok]"); if (good) ok(tag + " points", await p.evaluate(() => game.answer.base === 100), await p.evaluate(() => game.answer.base));
         }
         ok(tag + " correction", await p.evaluate(() => game.phase === "reveal" && !/undefined|NaN|\bnull\b|de le |de les /.test(document.querySelector(".gwrap").textContent) && document.documentElement.scrollWidth <= innerWidth), await p.evaluate(() => document.querySelector(".gwrap").textContent.slice(0, 200)));

@@ -1,6 +1,7 @@
 /* ============ ÉCRANS DU JEU ============ */
 const mancheChip = m => `<span class="chip" style="--c:${m.color}">${mIcon(m, 14)}${esc(m.label)}</span>`;
 const pips = d => `<span class="pips" aria-hidden="true">${[0, 1, 2].map(i => `<i class="${i <= d ? "on" : ""}"></i>`).join("")}</span>`;
+const howList = F => `<ol class="ghow" aria-label="Comment jouer">${F.how.map((t, i) => `<li><i class="num" aria-hidden="true">${i + 1}</i><span>${fr(t)}</span></li>`).join("")}</ol>`; // mode d'emploi en trois étapes
 const diffChip = d => `<span class="chip d" style="--c:${DIFFS[d].color}">${DIFFS[d].label} ${fmtMult(CONFIG.mult[d])}</span>`;
 
 function gameTop() {
@@ -55,7 +56,7 @@ function renderGame() {
       ${sun ? sunBanner() : ""}
       <div class="hcard static">${art(g.fmt, g.k)}${labels("3 manches", F.name)}</div>
       <p class="qsub">${fr(F.sub)}</p>
-      ${F.how ? `<ol class="ghow" aria-label="Comment jouer">${F.how.map((t, i) => `<li><i class="num" aria-hidden="true">${i + 1}</i><span>${fr(t)}</span></li>`).join("")}</ol>` : ""}
+      ${F.how ? howList(F) : ""}
       <div class="rounds center">${g.manches.map((m, i) => roundChip(m, i)).join("")}</div>
       <div class="facts">
         <div class="f"><span class="kicker">Difficulté</span><span><b>À choisir avant chaque manche.</b> Facile ${fmtMult(CONFIG.mult[0])}, Moyen ${fmtMult(CONFIG.mult[1])}, Difficile ${fmtMult(CONFIG.mult[2])}.</span></div>
@@ -67,8 +68,9 @@ function renderGame() {
   } else if (g.phase === "diff") {
     const m = g.manches[g.round];
     body = `${gameTop()}${sun ? sunRoute(g.round) : ""}
-      <div class="theme-banner" style="--c:${bgOn(m.color)};--onc:${inkOn(m.color)}"><div><div class="kicker">Manche ${g.round + 1} sur 3</div><h2 class="display">${esc(m.label)}</h2></div><span class="bico">${mIcon(m, 58)}</span></div>
+      <div class="theme-banner" style="--c:${bgOn(m.color)};--onc:${inkOn(m.color)}"><div><div class="kicker">Manche ${g.round + 1} sur 3</div><h2 class="display"${m.label.split(" ").some(w => w.length > 14) ? ` style="font-size:23px"` : ""}>${esc(m.label)}</h2></div><span class="bico">${mIcon(m, 58)}</span></div>
       ${tutoCoach(g)}
+      ${g.exp && F.how ? howList(F) : ""}
       <p class="qsub">Choisis ta difficulté pour cette manche.</p>
       <div class="diffs">${DIFFS.map((d, i) => `<button class="diff ${g.tuto && i === 1 ? "pulse" : ""}" data-g="diff" data-v="${i}"><span class="mult num" style="--c:${bgOn(d.color)};--onc:${inkOn(d.color)}">${fmtMult(CONFIG.mult[i])}</span><span><span class="lbl">${d.label}</span><br><span class="s">${esc((E().diffHint && E().diffHint[i]) || d.sub)}</span></span>${pips(i)}</button>`).join("")}</div>`;
   } else if (g.phase === "q" || g.phase === "reveal") {
@@ -90,7 +92,7 @@ function revealBox() {
   const g = game, a = g.answer, d = g.diffs[g.round];
   const last = g.qi === g.qs.length - 1;
   return `<div class="reveal" role="status">
-    <div class="gain"><b class="num" style="color:${a.base > 0 ? "var(--ok)" : "var(--bad)"}">+${fmtNum(a.pts)}</b><span class="mono muted num">${fmtNum(a.base)} × ${String(CONFIG.mult[d]).replace(".", ",")}</span></div>
+    <div class="gain"><b class="num" style="color:${a.base > 0 ? "var(--ok)" : "var(--bad)"}">+${fmtNum(a.pts)}</b><span class="mono muted num">${fmtNum(Math.round(a.base * (g.exp ? g.exp.scale[g.round] : 1)))} × ${String(CONFIG.mult[d]).replace(".", ",")}</span></div>
     ${a.ans ? `<div class="ans">${a.ans}</div>` : ""}
     ${a.extra || ""}
     ${a.fact ? `<div class="fact"><div class="mono">Le saviez-vous ?</div><p>${fr(a.fact)}</p></div>` : ""}
