@@ -15,6 +15,7 @@ document.addEventListener("pointerdown", ev => { if (rencOn(ui.evo)) ui.evo.pt =
 
 /* l'exploit qui l'a fait venir : [nombre, texte]. Gagné avec les anciens seuils et annoncé après le 11 janvier : pas de chiffre qui serait faux */
 function rencExploit(e) {
+  if (RENC[e.species].seul) return [0, "Ton voyage commence."]; // le tout premier familier
   const n = e.demo && NEED_V2[e.species] ? { k: NEED_V2[e.species][0], v: NEED_V2[e.species][1] } : SPECIES[e.species].need || { k: "", v: 0 };
   if (!n.k || (!e.demo && (progress()[n.k] || 0) < n.v)) return [0, "Tu as fait tout ce chemin."];
   const v = fmtNum(n.v), s = n.v > 1 ? "s" : "";
@@ -38,7 +39,7 @@ function vRenc() {
     <canvas data-c="C" aria-hidden="true"></canvas><span class="cmot rnum" data-c="X" aria-hidden="true"></span>
     <div class="ctxt" data-c="T"><p class="csay" data-c="S" aria-hidden="true"></p>
       <div class="cend" data-c="E" hidden><h2>${esc(nm)} te rejoint</h2><div class="rcases" role="img" aria-label="${esc(nm)} prend sa place dans ta collection">${cases}</div>
-        <div class="cbtn"><button class="btn ghost" data-act="evoclose">Garder ${esc(mnom)}</button><button class="btn" data-act="${e.demo ? "evoclose" : "rencjouer"}" data-v="${e.species}">Jouer avec ${esc(nm)}</button></div>${e.demo ? `<button class="linkbtn rrevoir" data-act="cinereplay">Revoir la rencontre</button>` : ""}</div></div>
+        <div class="cbtn">${D.seul ? "" : `<button class="btn ghost" data-act="evoclose">Garder ${esc(mnom)}</button>`}<button class="btn" data-act="${e.demo ? "evoclose" : "rencjouer"}" data-v="${e.species}">${D.seul ? "Partir" : "Jouer"} avec ${esc(nm)}</button></div>${e.demo ? `<button class="linkbtn rrevoir" data-act="cinereplay">Revoir la rencontre</button>` : ""}</div></div>
     <div class="evoskips" data-c="K"><button class="linkbtn evoskip" data-act="cineskip">Passer</button>${q ? `<button class="linkbtn evoskip" data-act="evoskipall">Tout passer (${q + 1})</button>` : ""}</div>
   </div></div>`;
 }
@@ -69,9 +70,9 @@ function rencDraw(e) {
   if (x.reveal === "all") { if (D.amb === "vent") rencVent(x, .5); else if (typeof D.amb === "function" || D.amb === "feuille") rencFeuilles(x, D.amb, D.monte); else if (D.amb) cineAmb(x, D.amb); }
   g.globalCompositeOperation = "source-over"; if (t >= RT.car && !calm) rencLien(x);
   // les deux familiers côte à côte, à la fin
-  const pose = t < D.gene ? 0 : t < RT.main + .25 + (D.ret || 0) && !calm ? 1 : D.apres !== undefined && t >= RT.main + .7 ? D.apres : 2, zf = 1 - .18 * fin, xf = -w * .02 - Math.min(w * .22, S * .21) * fin;
+  const pose = t < D.gene ? 0 : t < RT.main + .25 + (D.ret || 0) && !calm ? 1 : D.apres !== undefined && t >= RT.main + .7 ? D.apres : 2, zf = 1 - .18 * fin, xf = D.seul ? 0 : -w * .02 - Math.min(w * .22, S * .21) * fin;
   [0, 1, 2].forEach(i => { const n = q("n" + i), on = i === pose; n.style.opacity = on ? 1 : 0; if (D.org) n.style.transformOrigin = D.org; n.style.clipPath = x.vol ? "inset(-20% -20% 17.5% -20%)" : "none"; n.style.transform = `translate(${x.px + xf * fin}px,${x.py}px) rotate(${x.rot}deg) scale(${x.sx * zf * x.ech},${x.sy * zf * x.ech})`; });
-  const M = q("mien"), a = cOut(cK(t, RT.nom - .35, RT.nom + .15)), hop = calm ? 0 : Math.abs(Math.sin(cK(t, RT.nom - .35, RT.nom + .55) * Math.PI * 2)) * S * .05; M.style.opacity = a; M.style.transform = `translate(${Math.min(w * .25, S * .3) + (1 - a) * w * .4}px,${-hop}px) scale(.62)`;
+  const M = q("mien"), a = cOut(cK(t, RT.nom - .35, RT.nom + .15)), hop = calm ? 0 : Math.abs(Math.sin(cK(t, RT.nom - .35, RT.nom + .55) * Math.PI * 2)) * S * .05; M.style.opacity = D.seul ? 0 : a; M.style.transform = `translate(${Math.min(w * .25, S * .3) + (1 - a) * w * .4}px,${-hop}px) scale(.62)`;
   A.style.transform = `scale(${x.za})`; N.style.transform = `scale(${x.zn})`;
   N.style.visibility = x.reveal === "none" ? "hidden" : "visible"; N.style.clipPath = x.reveal === "none" || x.reveal === "all" ? "none" : x.reveal; G.style.color = x.sol || (x.reveal === "all" ? D.ground : "#130D29");
   const s = x.mot !== undefined ? x.mot : t < RT.vide ? e.exp[1] : t < RT.ind ? x.dit !== undefined ? x.dit : D.say[0] : t < D.gene + .1 ? "" : t < RT.car + .25 ? D.say[1] : t < RT.main ? "Touche l’écran pour lui tendre la main." : "", se = q("S");
@@ -121,7 +122,7 @@ function rencVent(x, a) { const { g, t, w, foot } = x; if (x.calm) return; g.str
 
 /* ---------- page d'essai : ?essai=rencontre ---------- */
 function vRencEssai() {
-  return `<div class="onb cineessai"><div class="ohead"><h1 class="display">Les rencontres</h1><p class="qsub">Les 19 familiers à débloquer, et leur façon de venir te trouver. Touche l’écran pour avancer, et pour leur tendre la main.</p></div>
-    <div class="cinech renc3">${Object.keys(SPECIES).filter(k => k in RENC).map(k => `<button data-act="rencplay" data-v="${k}"><span>${petSVG(defaultPet(k), { plain: true, noFX: true, sil: !(ui.rencVus || {})[k] })}</span><b>${(ui.rencVus || {})[k] ? esc(SPECIES[k].names[0]) : "Quelqu’un t’attend"}</b><small>${esc(rencExploit({ demo: true, species: k })[1].replace(/\.$/, ""))}</small></button>`).join("")}</div>
-    <p class="note">Environ 17 secondes, moins si tu touches. Dans l’appli, la scène viendra après ton score. Ici, le familier déjà avec toi est Braisille.</p></div>`;
+  return `<div class="onb cineessai"><div class="ohead"><h1 class="display">Les rencontres</h1><p class="qsub">Les cinq familiers du départ, puis les 19 à débloquer, et leur façon de venir te trouver. Touche l’écran pour avancer, et pour leur tendre la main.</p></div>
+    <div class="cinech renc3">${Object.keys(SPECIES).filter(k => k in RENC).sort((a, b) => !RENC[a].seul - !RENC[b].seul).map(k => `<button data-act="rencplay" data-v="${k}"><span>${petSVG(defaultPet(k), { plain: true, noFX: true, sil: !(ui.rencVus || {})[k] })}</span><b>${(ui.rencVus || {})[k] ? esc(SPECIES[k].names[0]) : "Quelqu’un t’attend"}</b><small>${RENC[k].seul ? "Au départ" : esc(rencExploit({ demo: true, species: k })[1].replace(/\.$/, ""))}</small></button>`).join("")}</div>
+    <p class="note">Environ 17 secondes, moins si tu touches. Dans l’appli, celle du départ viendra quand tu choisis ton premier familier, les autres après ton score. Ici, le familier déjà avec toi est Braisille.</p></div>`;
 }

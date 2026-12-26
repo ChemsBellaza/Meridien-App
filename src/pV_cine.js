@@ -65,6 +65,7 @@ function cineStart(e) {
   };
   if (e.t === undefined) { // les images d'abord : jamais de vignette vide ; au plus 2,5 s d'attente
     e.t = 0; const im = [...document.querySelectorAll(".cine image")].map(n => { const i = new Image(); i.src = n.getAttribute("href"); return i.decode ? i.decode().catch(() => {}) : 0; });
+    cineDraw(e); for (const i of [...Object.values(dImgs), ...Object.values(oukiIm)]) if (!i.complete) im.push(new Promise(ok => { i.onload = i.onerror = ok; })); // et les dessins qui jouent dans le décor
     Promise.race([Promise.all(im), new Promise(ok => setTimeout(ok, 2500))]).then(() => { e.ready = true; });
   }
   cineRAF = requestAnimationFrame(loop);
