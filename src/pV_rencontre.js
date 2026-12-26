@@ -9,7 +9,7 @@ const RENC = {}; // une scène par familier : pV_scenes1 à 3.js, Ouki dans pV_o
 const RT = { vide: 2, ind: 7.7, app: 9.7, car: 12, main: 15, nom: 16, fin: 16.8, pas: [5.1] };
 CINE_T[1] = [RT.vide, RT.ind, RT.ind, RT.app, RT.nom, RT.fin];
 const rencT = e => RENC[e.species].rt || RT; // une scène peut avoir son propre rythme
-const cineT = e => { if (!rencOn(e) || !RENC[e.species].rt) return CINE_T[e.to]; const r = rencT(e); return [r.vide, r.ind, r.ind, r.app, r.nom, r.fin]; };
+const cineT = e => { if (!rencOn(e)) return evolT(e); if (!RENC[e.species].rt) return CINE_T[e.to]; const r = rencT(e); return [r.vide, r.ind, r.ind, r.app, r.nom, r.fin]; };
 const rencOn = e => !!e && e.kind === "species" && e.species in RENC;
 document.addEventListener("pointerdown", ev => { if (rencOn(ui.evo)) ui.evo.pt = [ev.clientX, ev.clientY]; }, true); // là où le joueur tend la main
 
