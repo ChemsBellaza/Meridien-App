@@ -56,7 +56,7 @@ let cineRAF = 0;
 function cineStart(e) {
   if (ui.evo !== e) return;
   cancelAnimationFrame(cineRAF); let last = 0;
-  const T = CINE_T[e.to], calm = reduceMotion();
+  const T = cineT(e), calm = reduceMotion();
   const loop = now => {
     if (ui.evo !== e || !document.querySelector(".cine")) return;
     const dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
@@ -77,7 +77,7 @@ function cineNext(e) { // un toucher avance d'une étape
   if (reduceMotion()) { e.k = Math.min(2, (e.k || 0) + 1); e.hold = 0; if (e.t >= T[5]) return; cineStart(e); return; }
   const n = [T[0], T[1], T[3], T[4], T[5]].find(x => x > e.t + .05); if (n) e.t = n;
 }
-function cineSkip(e) { const T = CINE_T[e.to]; e.ready = true; e.k = 2; e.hold = 0; e.t = T[5]; if (reduceMotion()) cineStart(e); }
+function cineSkip(e) { const T = cineT(e); e.ready = true; e.k = 2; e.hold = 0; e.t = T[5]; if (reduceMotion()) cineStart(e); }
 
 const cK = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
 const cOut = x => 1 - Math.pow(1 - x, 3), cInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;

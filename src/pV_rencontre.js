@@ -3,7 +3,7 @@
    le joueur lui tend la main, il prend sa place dans la collection. Le contraire de l'évolution, qui part du familier déjà là.
    Même moteur que pV_cine.js (temps unique e.t, images prêtes avant de partir, passer, revoir, animations réduites) : CINE_T[1] et rencDraw().
    Seuls les dessins officiels du stade 1 apparaissent ; l'ombre du tigre est son propre dessin, en noir. Panda, tigre et aigle des vents sont ici,
-   les 16 autres dans pV_rencontre2.js ; un familier absent de RENC garderait l'animation de pV_evo.js. Rien n'est écrit dans la sauvegarde, sauf « Jouer avec… » qui change de familier. Placé après pV_cine.js. Essai : ?essai=rencontre */
+   les autres dans pV_rencontre2.js, Ouki dans pV_ouki.js ; un familier absent de RENC garderait l'animation de pV_evo.js. Rien n'est écrit dans la sauvegarde, sauf « Jouer avec… » qui change de familier. Placé après pV_cine.js. Essai : ?essai=rencontre */
 const RENC = {
   panda: { sky: ["#EEF3CE", "#93BF78", "#3F7355"], ground: "#234A38", amb: "feuille", say: ["", "Oh. Tu en voulais ?"], pose: ["", "surprise"], gene: 6.8, de: [84, 60], don: (g, X, Y, s, f, a) => rencBambou(g, X, Y, s, s * .28, -.7 + f * 5.6, 1, a), draw: rencPanda },
   tigre: { sky: ["#A99BEA", "#5B4AA6", "#2A1F5A"], ground: "#1D1443", amb: "lueur", say: ["Quelqu’un t’observe.", "Plus petit que prévu."], pose: ["", "malin"], gene: 7.3, ombre: "rombre", lum: "rlum", draw: rencTigre },
@@ -12,6 +12,8 @@ const RENC = {
 // étapes, en secondes : fin de la place vide, fin de l'indice, en place, tends la main, il vient de lui-même, son nom, fin
 const RT = { vide: 2, ind: 4.6, app: 6.2, car: 8.2, main: 11.2, nom: 12.2, fin: 13 };
 CINE_T[1] = [RT.vide, RT.ind, RT.ind, RT.app, RT.nom, RT.fin];
+const rencT = e => RENC[e.species].rt || RT; // une scène peut avoir son propre rythme (Ouki)
+const cineT = e => { if (!rencOn(e) || !RENC[e.species].rt) return CINE_T[e.to]; const r = rencT(e); return [r.vide, r.ind, r.ind, r.app, r.nom, r.fin]; };
 const rencOn = e => !!e && e.kind === "species" && e.species in RENC;
 document.addEventListener("pointerdown", ev => { if (rencOn(ui.evo)) ui.evo.pt = [ev.clientX, ev.clientY]; }, true); // là où le joueur tend la main
 
@@ -35,7 +37,7 @@ function vRenc() {
   setTimeout(() => cineStart(e), 0);
   return `<div class="confirm cine" data-act="cinenext"><div class="cinebox renc" role="dialog" aria-label="${esc(`Nouveau familier : ${nm}`)}" style="--g:${D.ground}">
     <div class="clay" data-c="A">${globe}${D.lum ? `<div class="${D.lum}" data-c="lum"></div>` : ""}${D.ombre ? `<div class="cpet ${D.ombre}" data-c="o0">${lui("")}</div>` : ""}${e.species === "tigre" ? `<div class="cpet" data-c="o1">${lui("")}</div>` : ""}</div>
-    <div class="clay" data-c="N"><div class="csky" style="background:radial-gradient(circle at 50% 46%,${D.sky[0]},${D.sky[1]} 48%,${D.sky[2]})">${hills}</div><div class="cpet" data-c="mien">${svg(mien, "joie")}</div><div class="cpet lui" data-c="n0">${lui(D.pose[0])}</div><div class="cpet lui" data-c="n1">${lui(D.pose[1])}</div><div class="cpet lui" data-c="n2">${lui(D.joie || "joie")}</div></div>
+    <div class="clay" data-c="N"><div class="csky" style="background:radial-gradient(circle at 50% 46%,${D.sky[0]},${D.sky[1]} 48%,${D.sky[2]})">${hills}</div>${D.fond ? `<canvas data-c="B" aria-hidden="true"></canvas>` : ""}<div class="cpet" data-c="mien">${svg(mien, "joie")}</div><div class="cpet lui" data-c="n0">${lui(D.pose[0])}</div><div class="cpet lui" data-c="n1">${lui(D.pose[1])}</div><div class="cpet lui" data-c="n2">${lui(D.joie || "joie")}</div></div>
     <svg class="cground" data-c="G" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9Q200 -7 400 9V100H0Z"/></svg>
     <canvas data-c="C" aria-hidden="true"></canvas><span class="cmot rnum" data-c="X" aria-hidden="true"></span>
     <div class="ctxt" data-c="T"><p class="csay" data-c="S" aria-hidden="true"></p>
@@ -45,22 +47,22 @@ function vRenc() {
   </div></div>`;
 }
 function rencNext(e) { // un toucher avance d'une étape ; au moment du lien, c'est le geste
-  if (!e.ready) return;
+  if (!e.ready) return; const RT = rencT(e);
   if (reduceMotion()) { e.k = Math.min(2, (e.k || 0) + 1); e.hold = 0; if (e.t < RT.fin) cineStart(e); return; }
-  const n = [RT.vide, RT.ind, RT.app, RT.car].find(x => x > e.t + .05); if (n) { e.t = n; return; }
+  const n = [RT.vide, ...(RT.pas || []), RT.ind, RT.app, RT.car].find(x => x > e.t + .05); if (n) { e.t = n; return; }
   if (e.t < RT.main) { e.main = e.pt || null; e.t = RT.main; buzz([12]); } else if (e.t < RT.fin) e.t = RT.fin;
 }
 
 /* ---------- une image de la scène, à l'instant e.t ---------- */
 function rencDraw(e) {
   const box = document.querySelector(".cinebox"); if (!box) return;
-  const q = n => box.querySelector(`[data-c="${n}"]`), w = box.clientWidth, h = box.clientHeight, t = e.t || 0, D = RENC[e.species], calm = reduceMotion();
+  const q = n => box.querySelector(`[data-c="${n}"]`), w = box.clientWidth, h = box.clientHeight, t = e.t || 0, D = RENC[e.species], RT = rencT(e), calm = reduceMotion();
   const bas = h < 420 ? .42 : h < 600 ? .5 : .6, S = Math.min(w * .96, h * .5, h * bas, 460), fin = cInOut(cK(t, RT.nom - .5, RT.nom + .1)), foot = h * cLerp(Math.min(.7, bas + .1), bas, fin), left = (w - S) / 2, top = foot - S * 113 / 120;
   const cv = q("C"), dpr = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
   box.querySelectorAll(".cpet").forEach(n => { n.style.width = n.style.height = S + "px"; n.style.left = left + "px"; n.style.top = top + "px"; });
   const G = q("G"), A = q("A"), N = q("N"), org = `${w / 2}px ${foot}px`; G.style.top = foot + "px"; G.style.height = h - foot + 2 + "px"; q("T").style.top = foot + Math.min(46, h * .045) + "px"; box.style.setProperty("--f", h - foot + "px"); A.style.transformOrigin = org; N.style.transformOrigin = org;
-  const x = { e, t, w, h, S, g, calm, foot, st3: false, T: [0, 0, 0, RT.app - .3, RT.app + .6], za: 1, zn: cLerp(1.5, 1, cOut(cK(t, RT.app - .7, RT.app))), reveal: "none", px: 0, py: 0, rot: 0, sx: 1, sy: 1, ech: 1,
+  const x = { e, t, RT, w, h, S, g, calm, foot, st3: false, T: [0, 0, 0, RT.app - .3, RT.app + .6], za: 1, zn: cLerp(1.5, 1, cOut(cK(t, RT.app - .7, RT.app))), reveal: "none", px: 0, py: 0, rot: 0, sx: 1, sy: 1, ech: 1,
     glow: (c, px, py, r, a) => { if (a <= 0 || r <= 0) return; g.globalAlpha = Math.min(1, a); g.drawImage(cineGlow(c), px - r, py - r, r * 2, r * 2); },
     P: (px, py, z = 1) => [w / 2 + (left + px / 120 * S - w / 2) * z, foot + (top + py / 120 * S - foot) * z], q };
   x.L = (px, py) => `${(w / 2 + (px - w / 2) / x.zn).toFixed(1)}px ${(foot + (py - foot) / x.zn).toFixed(1)}px`;
@@ -75,15 +77,15 @@ function rencDraw(e) {
   [0, 1, 2].forEach(i => { const n = q("n" + i), on = i === pose; n.style.opacity = on ? 1 : 0; if (D.org) n.style.transformOrigin = D.org; n.style.clipPath = x.vol ? "inset(-20% -20% 17.5% -20%)" : "none"; n.style.transform = `translate(${x.px + xf * fin}px,${x.py}px) rotate(${x.rot}deg) scale(${x.sx * zf * x.ech},${x.sy * zf * x.ech})`; });
   const M = q("mien"), a = cOut(cK(t, RT.nom - .35, RT.nom + .15)), hop = calm ? 0 : Math.abs(Math.sin(cK(t, RT.nom - .35, RT.nom + .55) * Math.PI * 2)) * S * .05; M.style.opacity = a; M.style.transform = `translate(${Math.min(w * .25, S * .3) + (1 - a) * w * .4}px,${-hop}px) scale(.62)`;
   A.style.transform = `scale(${x.za})`; N.style.transform = `scale(${x.zn})`;
-  N.style.visibility = x.reveal === "none" ? "hidden" : "visible"; N.style.clipPath = x.reveal === "none" || x.reveal === "all" ? "none" : x.reveal; G.style.color = x.reveal === "all" ? D.ground : "#130D29";
-  const s = t < RT.vide ? e.exp[1] : t < RT.ind ? x.dit !== undefined ? x.dit : D.say[0] : t < D.gene + .1 ? "" : t < RT.car + .25 ? D.say[1] : t < RT.main ? "Touche l’écran pour lui tendre la main." : "", se = q("S");
+  N.style.visibility = x.reveal === "none" ? "hidden" : "visible"; N.style.clipPath = x.reveal === "none" || x.reveal === "all" ? "none" : x.reveal; G.style.color = x.sol || (x.reveal === "all" ? D.ground : "#130D29");
+  const s = x.mot !== undefined ? x.mot : t < RT.vide ? e.exp[1] : t < RT.ind ? x.dit !== undefined ? x.dit : D.say[0] : t < D.gene + .1 ? "" : t < RT.car + .25 ? D.say[1] : t < RT.main ? "Touche l’écran pour lui tendre la main." : "", se = q("S");
   if (se.textContent !== s) { se.textContent = s; se.classList.remove("in"); void se.offsetWidth; se.classList.add("in"); }
   const E = q("E"); if (t >= RT.nom - .1 && E.hidden) { E.hidden = false; q("K").hidden = true; const b = E.querySelector(".btn"); if (b) b.focus({ preventScroll: true }); if (!e.dit) { e.dit = true; announce(`Nouveau familier : ${SPECIES[e.species].names[0]} te rejoint.`); } }
   if (t >= RT.app - .4 && !e.buzz) { e.buzz = true; if (!calm) buzz([20, 60, 90]); }
 }
 // la place vide : l'exploit allume les méridiens, un par jour pour un petit nombre, tous à la suite pour un grand total
 function rencVide(x) {
-  const { g, t, w, h, foot, e, calm } = x, W = Math.min(w, h * .52, 470), R = W * .48, cx = w / 2, cy = foot - Math.min(w * .94, h * .48, 440) + W / 2, v = e.exp[0], tot = RENC[e.species].lum ? 1 - .85 * cK(t, 2.5, 3.3) : 1, un = v > 0 && v <= 7, n = un ? v : 7, pas = un ? Math.min(.42, 1.3 / n) : .13;
+  const { g, t, w, h, foot, e, calm, RT } = x, W = Math.min(w, h * .52, 470), R = W * .48, cx = w / 2, cy = foot - Math.min(w * .94, h * .48, 440) + W / 2, v = e.exp[0], tot = RENC[e.species].rt ? 1 - cK(t, 1.8, 2.5) : RENC[e.species].lum ? 1 - .85 * cK(t, 2.5, 3.3) : 1, un = v > 0 && v <= 7, n = un ? v : 7, pas = un ? Math.min(.42, 1.3 / n) : .13;
   const out = tot * (1 - cK(t, RT.ind - .1, RT.ind + .5)), bas = cK(t, RT.vide, RT.vide + .5); let lit = 0;
   g.lineCap = "round";
   for (let i = 0; i < n; i++) { const s = .2 + i * pas, on = calm ? 1 : cInOut(cK(t, s, s + (un ? .4 : .55))); if (on <= 0) continue; if (t > s + .15) lit = i + 1;
@@ -96,7 +98,7 @@ function rencVide(x) {
 }
 // le lien : un cercle attend la main ; le point d'or se pose là où le joueur a touché
 function rencLien(x) {
-  const { g, t, e, S } = x, [ax, ay] = x.P(60, 106), [cx, cy] = e.main || [ax, ay - S * .1];
+  const { g, t, e, S, RT } = x, [ax, ay] = x.P(60, 106), [cx, cy] = e.main || [ax, ay - S * .1];
   if (t < RT.main) { const a = cK(t, RT.car, RT.car + .3), k = (t - RT.car) % 1.1 / 1.1; g.strokeStyle = "#FFE2A0"; for (const z of [k, (k + .5) % 1]) { g.globalAlpha = a * (1 - z) * .95; g.lineWidth = 3.5; g.beginPath(); g.ellipse(ax, ay, S * (.1 + z * .3), S * (.03 + z * .085), 0, 0, 7); g.stroke(); } g.globalAlpha = 1; return; }
   const u = cK(t, RT.main, RT.main + .55), a = 1 - cK(t, RT.main + .6, RT.nom); g.globalCompositeOperation = "lighter"; x.glow("255,220,130", cx, cy, 34 + 26 * u, a); g.globalCompositeOperation = "source-over"; g.strokeStyle = "#FFE2A0"; g.lineWidth = 3; g.globalAlpha = 1 - u; g.beginPath(); g.arc(cx, cy, 14 + u * 60, 0, 7); g.stroke();
   const D = RENC[e.species]; if (!D.don) return; const f = cInOut(cK(t, RT.main + .15, RT.main + .7)), [dx, dy] = D.surplace ? [cx, cy] : D.de ? x.P(...D.de) : [cx + 40, -30]; g.globalAlpha = 1; // ce qu'il offre va de lui à la main du joueur

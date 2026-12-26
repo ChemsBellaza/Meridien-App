@@ -1,4 +1,4 @@
-/* =================== RENCONTRES : LES 16 AUTRES FAMILIERS (suite de pV_rencontre.js) ===================
+/* =================== RENCONTRES : LES AUTRES FAMILIERS (suite de pV_rencontre.js ; Ouki : pV_ouki.js) ===================
    Même scène en six temps ; chaque familier a son indice, sa façon d'entrer, sa réplique et ce qu'il offre. Répliques et indices viennent
    de leur description et de leur chapitre 1. Feuillon ne se réveille jamais : il n'ouvre les yeux qu'à sa dernière évolution.
    Ouvertures partagées : rBalai (de gauche à droite), rMonte (du sol au ciel), rCercle (depuis un point), rFente (l'écran s'écarte).
@@ -34,13 +34,12 @@ const rLueur = (x, c, X, Y, r, a) => { x.g.globalCompositeOperation = "lighter";
 const rPop = (t, a, d = .3) => { const u = cK(t, a, a + d); return u <= 0 ? 0 : u >= 1 ? 1 : 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2); }; // apparaît avec un petit rebond
 const rSaut = (x, a, d, k) => { const u = cK(x.t, a, a + d); if (!x.calm && u > 0 && u < 1) x.py = -Math.sin(u * Math.PI) * x.S * k; };
 
-/* ---------- les seize ---------- */
+/* ---------- les quinze ---------- */
 Object.assign(RENC, {
   aigle: { sky: ["#F6F3FF", "#A9B4F0", "#4A56A8"], ground: "#2B3270", say: ["Une plume… de très loin.", "Ah ! Tu étais tout près."], pose: ["surprise", ""], gene: 6.6, amb: (g, X, Y, r, k, a) => rPlume(g, X, Y, r * 1.8, k, a, "#fff"), don: (g, X, Y, s, f, a) => rPlume(g, X, Y, s * 1.3, .5 - f * .3, a), draw: rencAigleBlanc },
   luciole: { sky: ["#5A6FB5", "#2C3A7A", "#171B47"], ground: "#0F1233", amb: "lueur", say: ["Toujours le même battement.", "Oh. Tu me regardais ?"], pose: ["surprise", ""], gene: 6.7, don: (g, X, Y, s, f, a, x) => rLueur(x, "255,226,120", X, Y, s * (.7 + .3 * Math.sin(x.t * 9)), a), de: [44, 80], draw: rencLuciole },
   fennec: { sky: ["#FFF0CC", "#EDB469", "#B06A3A"], ground: "#6B3B22", say: ["Chut. Ça écoute.", "J’entendais tes pas."], pose: ["", "malin"], gene: 6.9, ombre: "roreille", amb: (g, X, Y, r, k, a) => { g.globalAlpha = a * .8; g.fillStyle = "#FFF3D6"; g.fillRect(X, Y, 3, 3); }, don: (g, X, Y, s, f, a) => rGoutte(g, X, Y, s * .36, 0, a), de: [60, 104], draw: rencFennec },
   cigale: { sky: ["#D6F1E6", "#5FB5A8", "#1F5F62"], ground: "#123F45", say: ["Ça chante… sous la terre ?", "Encore cinq minutes…"], pose: ["surprise", "dodo"], gene: 7, amb: (g, X, Y, r, k, a) => rNote(g, X, Y, r * .8, Math.sin(k) * .3, a * .8, "#F4FFF8"), monte: true, don: (g, X, Y, s, f, a) => rNote(g, X, Y, s * .6, Math.sin(f * 8) * .3, a, "#FFF1C4"), de: [62, 62], draw: rencCigale },
-  singe: { sky: ["#FFE9CC", "#F0A070", "#A8433A"], ground: "#5E2326", say: ["Un caillou ?", "Et derrière toi, il y a quoi ?"], pose: ["", "malin"], gene: 6.9, amb: "", don: (g, X, Y, s, f, a) => rPeche(g, X, Y, s * .42, f * 6.28, a), de: [80, 66], draw: rencSinge },
   koala: { sky: ["#E6F2BE", "#7DB87A", "#2F6B58"], ground: "#1F4A3E", say: ["Un rêve qui passe.", "Il dort déjà. Fais comme chez toi."], pose: ["", "dodo"], joie: "dodo", gene: 6.9, amb: "feuille", don: (g, X, Y, s, f, a) => cineFeuille(g, X, Y, s * .6, .6 + f * 5, 1, a, false), de: [54, 24], draw: rencKoala },
   chouette: { sky: ["#FFDCC4", "#9A78C4", "#3A2A78"], ground: "#241A52", say: ["Une étoile ne veut pas dormir.", "Je ne dormais pas !"], pose: ["dodo", "surprise"], gene: 7, amb: (g, X, Y, r, k, a) => rEtoile(g, X, Y, r * .5, k, a * .8, "#FFE9A8", "#FFE9A8"), don: (g, X, Y, s, f, a) => rEtoile(g, X, Y, s * .5, f * 6.28, a), de: [62, 24], draw: rencChouette },
   colibri: { sky: ["#FFF2F4", "#A8DEC0", "#3E8F78"], ground: "#1F5548", say: ["Elle a bougé toute seule ?", "Je ne m’arrête jamais. Sauf là."], pose: ["", ""], gene: 6.6, org: "50% 45%", apres: 0, amb: (g, X, Y, r, k, a) => rPetale(g, X, Y, r * .6, k, a), don: (g, X, Y, s, f, a) => rFleur(g, X, Y, s * .55, f * 3, a), de: [90, 60], draw: rencColibri },
@@ -88,16 +87,6 @@ function rencCigale(x) {
   if (t < R0 + .32) { g.save(); g.beginPath(); g.rect(0, foot - d * foot, w, d * h); g.clip(); rTrait(g, h, y => w / 2 + zig(y), "#FFC24A", 7); g.restore(); }
   if (f) for (const [k, s] of [[0, -1], [1, 1]]) { rTrait(g, h, y => f[k](y) + s * 30, "#7A3F1E", 62); rTrait(g, h, y => f[k](y) + s * 40, "#A65F2E", 34); rTrait(g, h, y => f[k](y), "#FFC24A", 5); }
   if (!calm && t > 7.3 && t < RT.main) for (let i = 0; i < 3; i++) { const u = (t * .55 + i / 3) % 1, [zx, zy] = x.P(72, 40); g.globalAlpha = Math.sin(u * Math.PI); g.fillStyle = "#fff"; g.font = `800 ${14 + u * 18}px ${getComputedStyle(document.body).fontFamily}`; g.fillText("z", zx + u * S * .3, zy - u * S * .4); }
-}
-/* Ouki : un œuf de pierre qui remue, se fendille et éclate ; il regarde déjà plus loin */
-function rencSinge(x) {
-  const { g, t, w, S, foot, calm } = x, r = S * .2, cx = w / 2, cy = foot - r * 1.1, C = [3.1, 3.7, 4.15], n = C.filter(c => t >= c).length;
-  if (t > RT.vide && t < R0 + .2) { const last = C[n - 1] || 0, sh = calm || !n ? 0 : Math.sin((t - last) * 46) * Math.exp(-(t - last) * 7) * .16, ch = cOut(cK(t, RT.vide, 2.5)); rObj(g, cx, cLerp(-r, cy, ch * ch) + r, sh, 1, () => { g.translate(0, -r); g.fillStyle = "#9A93A6"; g.lineWidth = 3.5; g.beginPath(); g.moveTo(0, -r * 1.3); g.bezierCurveTo(r * .95, -r * 1.2, r * 1.25, r, 0, r); g.bezierCurveTo(-r * 1.25, r, -r * .95, -r * 1.2, 0, -r * 1.3); g.fill(); g.stroke(); g.fillStyle = "#7B7489"; for (const [a, b, c] of [[-.45, .35, .16], [.4, -.35, .13], [.25, .6, .1]]) { g.beginPath(); g.ellipse(a * r, b * r, c * r, c * r * .8, 0, 0, 7); g.fill(); }
-      g.strokeStyle = "#FFC24A"; g.lineWidth = 4; [[[0, -1.25], [-.18, -.8], [.12, -.55], [-.1, -.2]], [[.12, -.55], [.45, -.3], [.35, .05]], [[-.1, -.2], [-.5, .05], [-.35, .4], [-.6, .6]]].slice(0, calm ? 2 : n).forEach(p => { g.beginPath(); p.forEach(([a, b]) => g.lineTo(a * r, b * r)); g.stroke(); }); }); }
-  x.dit = t < 3.1 ? "Un caillou ?" : "Il a bougé."; if (t < R0) return; const R = rCercle(x, cx, cy, R0 + .05, 5.6);
-  if (R) { rTour(x, cx, cy, R, 60, (X, Y, a) => rLueur(x, "255,205,110", X, Y, 60, .4)); }
-  const u = cK(t, R0 + .05, 5.7); if (u > 0 && u < 1 && !calm) for (let i = 0; i < 16; i++) { const a = i / 16 * 6.28 + cH(i), k = r * (1 + u * 5 * (.6 + cH(i + 4))); rObj(g, cx + Math.cos(a) * k, cy + Math.sin(a) * k + u * u * S * .7, u * 9 + i, 1 - u * u, () => { const q = r * (.18 + cH(i + 8) * .26); g.fillStyle = i % 2 ? "#9A93A6" : "#7B7489"; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-q, -q * .5); g.lineTo(q * .3, -q); g.lineTo(q, q * .3); g.lineTo(-q * .2, q); g.closePath(); g.fill(); g.stroke(); }); }
-  rSaut(x, 5.3, .7, .16); if (t > 6.8) rSaut(x, 6.8, .3, .04);
 }
 /* Feuillon : son rêve passe tout seul ; on entre dedans, et lui dort */
 function rencKoala(x) {
