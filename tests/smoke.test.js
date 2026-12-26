@@ -1,4 +1,4 @@
-const { chromium, URL: APP, OUT } = require('./lib');
+const { chromium, URL: APP, OUT, profilLocal, ouvrirMenu, lancerJeu } = require('./lib');
 const fs = require('fs');
 (async () => {
   const browser = await chromium.launch({});
@@ -8,7 +8,12 @@ const fs = require('fs');
   page.on('pageerror', e => errs.push(e.message));
   await page.route('**/*', r => { const u = r.request().url(); if (u.startsWith('file:')) return r.continue(); return r.abort(); });
   await page.goto(APP); await page.waitForTimeout(300);
-  await page.click('[data-act=onbnext]'); await page.fill('#pseudo', 'Chems'); await page.click('button[type=submit]'); await page.waitForTimeout(300);
+  // premier lancement : bienvenue, familier, formulaire ; sans réseau, le formulaire l'explique et ne crée rien
+  await page.screenshot({ path: (dark ? 'd_' : '') + 'c_bienvenue.png' });
+  await page.click('[data-act=onbstart]'); await page.click('[data-act=onbnext]'); await page.fill('#pseudo', 'Chems'); await page.click('button[type=submit]');
+  await page.waitForFunction(() => /Pas de connexion/.test((document.getElementById('onbErr') || {}).textContent));
+  if (await page.evaluate(() => !!store.profile)) errs.push('profil créé sans le serveur');
+  await profilLocal(page); await page.waitForTimeout(300);
   const P = dark ? 'd_' : '';
   if (!dark) {
     const res = await page.evaluate(() => {
@@ -22,7 +27,7 @@ const fs = require('fs');
   }
   await page.screenshot({ path: P + 'c_home.png' });
   // compte est bon puzzle
-  await page.click('[data-act=menu]'); await page.click('[data-act=practice][data-v=comptebon]'); await page.click('[data-g=start]');
+  await lancerJeu(page, 'comptebon');
   for (let r = 0; r < 3; r++) {
     const key = await page.evaluate(() => game.manches[game.round].key);
     await page.click('[data-g=diff][data-v="1"]'); await page.waitForTimeout(60);
@@ -31,18 +36,18 @@ const fs = require('fs');
   }
   await page.evaluate(() => { stopTimer(); game = null; render(); });
   // distance reveal
-  await page.click('[data-act=menu]'); await page.click('[data-act=practice][data-v=distance]'); await page.click('[data-g=start]'); await page.click('[data-g=diff][data-v="0"]'); await page.click('[data-g=kmok]'); await page.waitForTimeout(80);
+  await lancerJeu(page, 'distance'); await page.click('[data-g=diff][data-v="0"]'); await page.click('[data-g=kmok]'); await page.waitForTimeout(80);
   await page.screenshot({ path: P + 'c_dist.png', fullPage: true });
   await page.evaluate(() => { stopTimer(); game = null; render(); });
   // neavant + petit bac moyen
-  await page.click('[data-act=menu]'); await page.click('[data-act=practice][data-v=neavant]'); await page.click('[data-g=start]'); await page.click('[data-g=diff][data-v="1"]'); await page.waitForTimeout(80);
+  await lancerJeu(page, 'neavant'); await page.click('[data-g=diff][data-v="1"]'); await page.waitForTimeout(80);
   await page.screenshot({ path: P + 'c_neavant.png' });
   await page.evaluate(() => { stopTimer(); game = null; render(); });
-  await page.click('[data-act=menu]'); await page.click('[data-act=practice][data-v=petitbac]'); await page.click('[data-g=start]'); await page.click('[data-g=diff][data-v="2"]'); await page.waitForTimeout(80);
+  await lancerJeu(page, 'petitbac'); await page.click('[data-g=diff][data-v="2"]'); await page.waitForTimeout(80);
   await page.screenshot({ path: P + 'c_pb10.png', fullPage: true });
   console.log(await page.evaluate(() => game.qs[0].L + ' ' + game.qs[0].cats.join(',')));
   await page.evaluate(() => { stopTimer(); game = null; render(); });
-  await page.click('[data-act=menu]'); await page.waitForTimeout(80); await page.screenshot({ path: P + 'c_menu.png' });
+  await ouvrirMenu(page); await page.waitForTimeout(80); await page.screenshot({ path: P + 'c_menu.png' });
   console.log(dark ? 'dark' : 'light', errs.length ? errs : 'no errors');
   await ctx.close();
   }

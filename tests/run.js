@@ -5,9 +5,9 @@ const run = (file, args = []) => { const r = spawnSync(process.execPath, [path.j
 const json = s => { const m = s.match(/\{[\s\S]*\}\s*$/); return m ? JSON.parse(m[0]) : null; };
 
 const SUITES = {
-  smoke: () => { const o = run("smoke.test.js"); return [/light no errors/.test(o) && /dark no errors/.test(o), o.split("\n").filter(l => /error/i.test(l)).join("\n")]; },
+  smoke: () => { const o = run("smoke.test.js"); return [/light no errors/.test(o) && /dark no errors/.test(o), o.slice(-600)]; },
   a11y: () => { const o = run("a11y.test.js"), j = json(o); if (!j) return [false, o.slice(-600)];
-    const ok = j.lang === "fr" && j.viewport && j.migrated[0] === 2 && j.dlgFocus[1] === "inside" && j.tabTrapped === "inside" && j.afterEsc[1] === "menu" && j.warn && j.warn[0] === "alert" && j.timerRole === "timer" && j.focusKept === "quit" && !j.errors.length;
+    const ok = j.lang === "fr" && j.viewport && j.migrated[0] === true && j.migrated[1] === "Ancien" && j.dlgFocus[1] === "inside" && j.tabTrapped === "inside" && j.afterEsc[1] === "menu" && j.warn && j.warn[0] === "alert" && j.timerRole === "timer" && j.focusKept === "quit" && !j.errors.length;
     return [ok, JSON.stringify(j)]; },
   maps: () => { const o = run("maps.test.js"), j = json(o); return [!!j && j.ready[0] === true && !j.ready[1] && !j.errors.length && !j.hosts.some(h => /cdnjs/.test(h)), o.slice(-400)]; },
   evolution: () => { const o = run("evolution.test.js"); return [/light no errors/.test(o) && /dark no errors/.test(o) && !/EVOLUTION ATTENDUE|Error/.test(o), o.slice(-500)]; },

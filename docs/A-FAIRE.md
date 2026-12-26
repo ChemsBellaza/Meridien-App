@@ -26,7 +26,9 @@
 - [ ] Agrandir les petites réserves : Rébus, Qui suis-je, Connexions, Top 10, Sigles.
 - [ ] Relecture factuelle des 432 nouvelles questions (un échantillon, ou avec Chems).
 - [ ] Ajouter des étapes manquantes dans le test serveur : jeu de la veille et rattrapage avec un vrai nouvel arrivant (en simulant une arrivée dans le passé).
-- [ ] Réparer les tests automatiques `tests/` (profil local injecté) quand Node portable sera disponible.
+- [x] Réparer les tests de `npm test` (`smoke`, `a11y`, `maps`) avec un profil local injecté (26 déc.).
+- [ ] Réparer de la même façon `tests/evolution.test.js` et `tests/formats.test.js` (`npm run test:full`), avec `profilLocal` de `tests/lib.js`.
+- [ ] **Défauts de focus dans les fenêtres (`src/pA_core.js`), accord de Chems attendu** : 1) quand l'écran se redessine avec une fenêtre ouverte, `setAppHTML` ne remet pas le focus dans la fenêtre (c'est ce qui fait échouer `a11y`) ; 2) « Nouveau jeu du jour » (`.rvroot`) n'est pas connue de `currentDialog()` : Échap ne la ferme pas et Tab atteint les boutons derrière.
 - [ ] Mettre à jour `ROADMAP.md` (ancien) ou le retirer, une fois ce fichier adopté.
 
 ## 3. Idées proposées, pas encore décidées

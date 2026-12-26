@@ -39,7 +39,7 @@
 - Regénérer la base complète : `python scripts/gen-supabase-seed.py` puis `scripts\gen-apply-all.ps1`.
 
 ## 5. Ce qui n'a pas été vérifié sur de vrais appareils
-Installation sur iPhone et Android, rappel `.ics`, clavier mobile, notification push reçue, lien d'invitation `?code=`, jeu de la veille et rattrapage avec un vrai nouvel arrivant, e-mail de récupération (SMTP), `apply_all.sql` sur un projet neuf, exactitude factuelle des questions (seule la structure est vérifiée), tests automatiques Node (`tests/`, en retard depuis le lot 3).
+Installation sur iPhone et Android, rappel `.ics`, clavier mobile, notification push reçue, lien d'invitation `?code=`, jeu de la veille et rattrapage avec un vrai nouvel arrivant, e-mail de récupération (SMTP), `apply_all.sql` sur un projet neuf, exactitude factuelle des questions (seule la structure est vérifiée), tests automatiques Node `evolution` et `formats` (en retard depuis le lot 3 ; `smoke`, `a11y` et `maps` remis à jour le 26 déc.).
 
 ## 6. Limites connues
 - Offre gratuite Supabase : **pas de sauvegardes automatiques** (voir `SAUVEGARDE.md`) ; le projet se met en pause après environ une semaine d'inactivité.
