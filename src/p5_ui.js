@@ -22,6 +22,7 @@ function render() {
   clearLater();
   if (store.profile && store.profile.pet && !srvOn()) keepUnlocks();
   petBookSeed(); // v77 : expérience par familier (sans effet une fois initialisée)
+  rencSeed();
   if (store.profile && store.profile.pet && !store.profile.pet.stage) { // anciens familiers : on garde l'espèce, on calcule l'évolution
     const pp = progress(); Object.assign(store.profile.pet, { stage: String(Math.max(stageMax(store.profile.pet.species), ITEMS.stage.list.filter(it => isUnlocked(it, pp)).length)), shiny: "normal", bg: "type" }); save();
   }
@@ -116,6 +117,7 @@ function vOnboard() {
   </div>`;
 }
 
+function choisirPet() { store.profile.pet = defaultPet(ui.draftPet); store.profile.seen = unlockedIds(progress()); store.profile.rencV = 1; save(); if (srvOn()) { srvPushPet(); go("hub"); srvLoadHub(); } else go("group"); }
 function vPickPet() {
   if (!ui.draftPet || !(ui.draftPet in SPECIES)) ui.draftPet = "renard";
   return `<div class="onb">
@@ -288,17 +290,17 @@ function vPet() {
   </div>
   ${petStory(pet)}
   ${vCarteCard(pet)}
-  <section class="lien" aria-label="Ses évolutions"><div class="lhead"><h2>Ses évolutions</h2><small>stade ${st} sur 3</small></div><div class="evos">${evo}</div>${st > 1 ? `<button class="smallbtn" data-act="evoreplay">Revoir l'évolution</button>` : ""}</section>
+  <section class="lien" aria-label="Ses évolutions"><div class="lhead"><h2>Ses évolutions</h2><small>stade ${st} sur 3</small></div><div class="evos">${evo}</div><div class="btnline">${st > 1 ? `<button class="smallbtn" data-act="evoreplay">Revoir l'évolution</button>` : ""}${pet.species in RENC ? `<button class="smallbtn" data-act="rencrevoir">Revoir votre rencontre</button>` : ""}</div></section>
   <div class="fold plus"><button type="button" class="foldhead" data-act="perso" aria-expanded="${!!ui.perso}" aria-controls="persobody"><span>Changer de familier ou de style</span><span class="fchev" aria-hidden="true">›</span></button><div id="persobody" class="foldbody" ${ui.perso ? "" : "hidden"}>
   <div class="chips" role="group" aria-label="Catégorie">${["species", "shiny", "bg", "acc"].map(c => `<button data-act="pettab" data-v="${c}" aria-pressed="${cat === c}">${ITEMS[c].label}</button>`).join("")}</div>
   ${(() => {
     const all = cat === "species" ? SPECIES_ORDER().map(id => ITEMS.species.list.find(i => i.id === id)) : ITEMS[cat].list;
     const card = it => {
-      const acct = cat === "species" || cat === "acc", open = isOpen(cat, it, acct ? prog : pp), on = cat === "species" ? pet.species === it.id : cat === "acc" ? (pet.acc || "none") === it.id : pet[cat] === it.id, sil = cat === "species" && !open;
+      const acct = cat === "species" || cat === "acc", open = isOpen(cat, it, acct ? prog : pp), on = cat === "species" ? pet.species === it.id : cat === "acc" ? (pet.acc || "none") === it.id : pet[cat] === it.id, att = cat === "species" && open && rencAttend(it.id, prog), sil = cat === "species" && (!open || att);
       const shown = cat === "species" ? petStateOf(it.id) : { ...pet, [cat]: it.id }; // chaque familier s'affiche avec SON évolution et SES couleurs
       const lbl = cat === "species" ? SPECIES[it.id].names[stageOf(shown) - 1] : it.label;
       return `<${open ? "button" : "div"} class="item ${open ? "" : "locked"}" ${open ? `data-act="equip" data-v="${cat}|${it.id}" aria-pressed="${on}"` : ""}>
-      ${petAv(shown, "", lbl, { sil })}<span class="lbl">${esc(sil ? "???" : lbl)}</span>${it.rar ? `<span class="rar ${it.rar}">${RAR_LABEL[it.rar]}</span>` : ""}${cat === "species" && !sil ? `<span class="req">${esc(TYPES[SPECIES[it.id].type].label)}</span>` : ""}${open ? (on ? `<span class="req on">Choisi</span>` : "") : `<span class="req">${reqText(it.need)}</span><span class="lock">${I.lock}</span>`}</${open ? "button" : "div"}>`;
+      ${petAv(shown, "", lbl, { sil })}<span class="lbl">${esc(att ? "Quelqu’un t’attend" : sil ? "???" : lbl)}</span>${it.rar ? `<span class="rar ${it.rar}">${RAR_LABEL[it.rar]}</span>` : ""}${cat === "species" && !sil ? `<span class="req">${esc(TYPES[SPECIES[it.id].type].label)}</span>` : ""}${open ? (on ? `<span class="req on">Choisi</span>` : "") : `<span class="req">${reqText(it.need)}</span><span class="lock">${I.lock}</span>`}</${open ? "button" : "div"}>`;
     };
     const pr = cat === "species" || cat === "acc" ? prog : pp, opened = all.filter(it => isOpen(cat, it, pr)), locked = all.filter(it => !isOpen(cat, it, pr));
     // les familiers et options à débloquer sont repliés : la fiche reste courte
@@ -455,9 +457,9 @@ document.addEventListener("click", e => {
     case "installpage": ui.sheet = "install"; render(); break;
     case "installlater": if (store.profile) { store.profile.installLater = addDays(today(), 7); save(); } render(); break;
     case "onbwelcome": ui.onbStep = "welcome"; render(); break;
-    case "onbnext": ui.onbStep = "form"; render(); break;
+    case "onbnext": if (rencDepart(ui.draftPet, "onbnext")) { render(); break; } ui.onbStep = "form"; render(); break;
     case "onbback": captureDrafts(); ui.onbStep = "pet"; render(); break;
-    case "pickpet-ok": store.profile.pet = defaultPet(ui.draftPet); store.profile.seen = unlockedIds(progress()); save(); if (srvOn()) { srvPushPet(); go("hub"); srvLoadHub(); } else go("group"); break;
+    case "pickpet-ok": if (rencDepart(ui.draftPet, "pickpet-ok")) { render(); break; } choisirPet(); break;
     case "photo-rm": captureDrafts(); if (store.profile) { delete store.profile.photo; save(); srvPushPhoto(); } else ui.draftPhoto = null; render(); break;
     case "cinenext": if (cineOn(ui.evo)) cineNext(ui.evo); break;
     case "cineskip": if (cineOn(ui.evo)) cineSkip(ui.evo); break;
@@ -465,7 +467,9 @@ document.addEventListener("click", e => {
     case "cineplay": { const [sp, n] = v.split(":"); ui.evo = { ...evoState({ ...defaultPet(sp), stage: n }, +n - 1, +n), demo: true }; render(); break; }
     case "rencplay": ui.rencVus = { ...ui.rencVus, [v]: 1 }; ui.evo = { ...evoState(defaultPet(v), 1, 1, "species"), demo: true }; render(); break;
     case "rencjouer": equipSpecies(v); save(); if (srvOn()) srvPushPet(); evoNext(); announce(`${petName(store.profile.pet)} joue avec toi.`); game ? renderGame() : render(); break; // le choix reste au joueur : l'expérience va au familier équipé
-    case "cinereplay": if (rencOn(ui.evo)) { ui.evo = { ...evoState(defaultPet(ui.evo.species), 1, 1, "species"), demo: true }; render(); break; } ui.evo = { ...evoState({ ...defaultPet(ui.evo.species), stage: String(ui.evo.to) }, ui.evo.from, ui.evo.to), demo: true }; render(); break;
+    case "rencpart": { if (!ui.evo) break; const n = ui.evo.suite; ui.draftPet = ui.evo.species; ui.evo = null; if (n === "pickpet-ok") choisirPet(); else { ui.onbStep = "form"; window.scrollTo(0, 0); render(); } break; }
+    case "rencrevoir": openRenc(store.profile.pet.species, { revoir: true }); render(); break;
+    case "cinereplay": if (rencOn(ui.evo)) { if (ui.evo.revoir) { const sp = ui.evo.species; ui.evo = null; openRenc(sp, { revoir: true }); render(); break; } ui.evo = { ...evoState(defaultPet(ui.evo.species), 1, 1, "species"), demo: true }; render(); break; } ui.evo = { ...evoState({ ...defaultPet(ui.evo.species), stage: String(ui.evo.to) }, ui.evo.from, ui.evo.to), demo: true }; render(); break;
     case "evoclose": evoNext(); game ? renderGame() : render(); break;
     case "evoskipall": ui.evoQueue = []; evoNext(); game ? renderGame() : render(); break; // v125 : ferme toute la file d'animations d'un coup
     case "evoreplay": { const pet = store.profile.pet, st = stageOf(pet); if (st > 1) { openEvo(pet, st - 1, st); render(); } break; }
@@ -554,6 +558,7 @@ document.addEventListener("click", e => {
     case "react": { if (srvOn()) { const [rid, remo] = v.split("|"); srvReact(rid, remo); break; } const [id, emo] = v.split("|"), k = today(), m = store.react[k] = store.react[k] || {}; m[id] = m[id] === emo ? undefined : emo; if (!m[id]) delete m[id]; ui.reactOpen = null; save(); render(); break; }
     case "equip": {
       const [c, id] = v.split("|"), P = store.profile;
+      if (c === "species" && rencAttend(id)) { openRenc(id); render(); break; } // il l’attend : la rencontre d’abord
       if (c === "species") equipSpecies(id); else P.pet[c] = id;
       save(); if (srvOn()) srvPushPet(); render(); break;
     }

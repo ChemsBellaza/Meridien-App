@@ -34,7 +34,7 @@ document.addEventListener("submit", e => {
       if (!r.ok) return fail(srvMsg(r.error));
       store.profile = { name, group: r.group.name, code: r.group.code, created: today(), pet, tuto: { done: false, seen: {} }, srv: { uid: SRV.sess.user.id } };
       if (ui.draftPhoto) store.profile.photo = ui.draftPhoto;
-      store.profile.seen = unlockedIds(progress());
+      store.profile.seen = unlockedIds(progress()); store.profile.rencV = 1;
       save(); SRV.members = null; srvSync(true); if (store.profile.photo) srvPushPhoto(); // horloge et données du serveur dès la création du profil ; photo partagée
       if (!mail) return go("welcome");
       // e-mail donné dès le départ : un code de confirmation est envoyé, à saisir tout de suite (ou plus tard depuis le menu)
@@ -77,7 +77,7 @@ function bindAfterRender() {
         const mid = c.scrollLeft + c.clientWidth / 2; let best = null, bd = 1e9;
         c.querySelectorAll(".gtile").forEach(n => { const d = Math.abs(n.offsetLeft - c.offsetLeft + n.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = n; } });
         const k = best && best.dataset.v;
-        if (k && k !== ui.draftPet && speciesOpen(k, store.profile ? progress() : null)) { try { captureDrafts(); } catch (e) {} ui.draftPet = k; render(); }
+        if (k && !ui.evo && k !== ui.draftPet && speciesOpen(k, store.profile ? progress() : null)) { try { captureDrafts(); } catch (e) {} ui.draftPet = k; render(); }
       }, 140);
     }, { passive: true });
   }

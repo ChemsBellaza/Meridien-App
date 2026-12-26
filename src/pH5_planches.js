@@ -4,7 +4,7 @@
    Dérivé de ce qui existe (SPECIES, ITEMS, petBook, STORY) : le texte lu reste celui des chapitres, aucun secret du lore ici (dépôt public).
    Placé après pH4_story_late.js. */
 function plancheInfo(k) {
-  const prog = progress(), S = SPECIES[k], open = speciesOpen(k, prog);
+  const prog = progress(), S = SPECIES[k], open = speciesOpen(k, prog) && !rencAttend(k, prog); // un familier qui attend garde sa surprise (pV_rdv.js)
   const B = (store.profile && store.profile.petBook && store.profile.petBook[k]) || { games: 0 }; // lecture seule : ne crée pas d'entrée
   const games = B.games || 0, mine = store.profile && store.profile.pet && store.profile.pet.species === k;
   const got = open ? stageMax(k) : 0;

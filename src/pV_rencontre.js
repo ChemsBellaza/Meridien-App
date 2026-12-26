@@ -24,13 +24,13 @@ function rencExploit(e) {
 function vRenc() {
   const e = ui.evo, S = SPECIES[e.species], D = RENC[e.species], nm = S.names[0], q = (ui.evoQueue || []).length;
   if (!e.exp) e.exp = rencExploit(e);
-  const mien = e.demo ? defaultPet("renard") : store.profile.pet, mnom = petName(mien);
+  const mien = e.demo || !store.profile || !store.profile.pet ? defaultPet("renard") : store.profile.pet, mnom = petName(mien);
   const svg = (p, m) => `<svg viewBox="0 0 120 120" aria-hidden="true">${creatureSVG(p, { noFX: true, ...(m === "joie" ? { mood: "joy" } : m ? { fine: m } : {}) }).svg}</svg>`, lui = m => svg({ species: e.species, stage: "1", shiny: "normal", bg: "type" }, m);
   const hills = `<svg class="chill" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90Q70 30 150 74T300 50T400 84V200H0Z" fill="${D.sky[2]}" opacity=".45"/><path d="M0 130Q90 84 190 116T400 104V200H0Z" fill="${D.sky[2]}" opacity=".8"/></svg>`;
   const globe = `<svg class="cglobe" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#B4AAFF" stroke-width=".8"><circle cx="100" cy="100" r="96"/>${[24, 58, 84].map(a => `<ellipse cx="100" cy="100" rx="${a}" ry="96"/>`).join("")}<path d="M100 4V196M4 100H196M17 52H183M17 148H183"/></g></svg>`;
   // sa place dans la collection : ses voisins, connus ou en ombre, et sa case qui passe de l'ombre à la couleur
-  const ids = Object.keys(SPECIES), i0 = Math.max(0, Math.min(ids.length - 5, ids.indexOf(e.species) - 2)), pr = e.demo ? null : progress();
-  const cases = ids.slice(i0, i0 + 5).map(k => { const un = e.species === k, v = sil => petSVG(defaultPet(k), { plain: true, noFX: true, sil }); return un ? `<span class="rcase lui">${v(true)}<i>${v(false)}</i></span>` : `<span class="rcase">${v(e.demo ? !!SPECIES[k].need : !speciesOpen(k, pr))}</span>`; }).join("");
+  const ids = Object.keys(SPECIES), i0 = Math.max(0, Math.min(ids.length - 5, ids.indexOf(e.species) - 2)), pr = e.demo || !store.profile ? null : progress(), seul = D.seul || e.revoir;
+  const cases = ids.slice(i0, i0 + 5).map(k => { const un = e.species === k, v = sil => petSVG(defaultPet(k), { plain: true, noFX: true, sil }); return un ? `<span class="rcase lui">${v(true)}<i>${v(false)}</i></span>` : `<span class="rcase">${v(!pr || !store.profile.pet ? !!SPECIES[k].need : !speciesOpen(k, pr) || !rencVu(k))}</span>`; }).join("");
   setTimeout(() => cineStart(e), 0);
   return `<div class="confirm cine" data-act="cinenext"><div class="cinebox renc" role="dialog" aria-label="${esc(`Nouveau familier : ${nm}`)}" style="--g:${D.ground}">
     <div class="clay" data-c="A">${globe}</div>
@@ -39,7 +39,7 @@ function vRenc() {
     <canvas data-c="C" aria-hidden="true"></canvas><span class="cmot rnum" data-c="X" aria-hidden="true"></span>
     <div class="ctxt" data-c="T"><p class="csay" data-c="S" aria-hidden="true"></p>
       <div class="cend" data-c="E" hidden><h2>${esc(nm)} te rejoint</h2><div class="rcases" role="img" aria-label="${esc(nm)} prend sa place dans ta collection">${cases}</div>
-        <div class="cbtn">${D.seul ? "" : `<button class="btn ghost" data-act="evoclose">Garder ${esc(mnom)}</button>`}<button class="btn" data-act="${e.demo ? "evoclose" : "rencjouer"}" data-v="${e.species}">${D.seul ? "Partir" : "Jouer"} avec ${esc(nm)}</button></div>${e.demo ? `<button class="linkbtn rrevoir" data-act="cinereplay">Revoir la rencontre</button>` : ""}</div></div>
+        <div class="cbtn">${seul ? "" : `<button class="btn ghost" data-act="evoclose">Garder ${esc(mnom)}</button>`}<button class="btn" data-act="${e.demo || e.revoir ? "evoclose" : e.suite ? "rencpart" : "rencjouer"}" data-v="${e.species}">${e.revoir ? "Fermer" : `${D.seul ? "Partir" : "Jouer"} avec ${esc(nm)}`}</button></div>${e.demo || e.revoir ? `<button class="linkbtn rrevoir" data-act="cinereplay">Revoir la rencontre</button>` : ""}</div></div>
     <div class="evoskips" data-c="K"><button class="linkbtn evoskip" data-act="cineskip">Passer</button>${q ? `<button class="linkbtn evoskip" data-act="evoskipall">Tout passer (${q + 1})</button>` : ""}</div>
   </div></div>`;
 }
@@ -70,9 +70,9 @@ function rencDraw(e) {
   if (x.reveal === "all") { if (D.amb === "vent") rencVent(x, .5); else if (typeof D.amb === "function" || D.amb === "feuille") rencFeuilles(x, D.amb, D.monte); else if (D.amb) cineAmb(x, D.amb); }
   g.globalCompositeOperation = "source-over"; if (t >= RT.car && !calm) rencLien(x);
   // les deux familiers côte à côte, à la fin
-  const pose = t < D.gene ? 0 : t < RT.main + .25 + (D.ret || 0) && !calm ? 1 : D.apres !== undefined && t >= RT.main + .7 ? D.apres : 2, zf = 1 - .18 * fin, xf = D.seul ? 0 : -w * .02 - Math.min(w * .22, S * .21) * fin;
+  const pose = t < D.gene ? 0 : t < RT.main + .25 + (D.ret || 0) && !calm ? 1 : D.apres !== undefined && t >= RT.main + .7 ? D.apres : 2, zf = 1 - .18 * fin, xf = D.seul || e.revoir ? 0 : -w * .02 - Math.min(w * .22, S * .21) * fin;
   [0, 1, 2].forEach(i => { const n = q("n" + i), on = i === pose; n.style.opacity = on ? 1 : 0; if (D.org) n.style.transformOrigin = D.org; n.style.clipPath = x.vol ? "inset(-20% -20% 17.5% -20%)" : "none"; n.style.transform = `translate(${x.px + xf * fin}px,${x.py}px) rotate(${x.rot}deg) scale(${x.sx * zf * x.ech},${x.sy * zf * x.ech})`; });
-  const M = q("mien"), a = cOut(cK(t, RT.nom - .35, RT.nom + .15)), hop = calm ? 0 : Math.abs(Math.sin(cK(t, RT.nom - .35, RT.nom + .55) * Math.PI * 2)) * S * .05; M.style.opacity = D.seul ? 0 : a; M.style.transform = `translate(${Math.min(w * .25, S * .3) + (1 - a) * w * .4}px,${-hop}px) scale(.62)`;
+  const M = q("mien"), a = cOut(cK(t, RT.nom - .35, RT.nom + .15)), hop = calm ? 0 : Math.abs(Math.sin(cK(t, RT.nom - .35, RT.nom + .55) * Math.PI * 2)) * S * .05; M.style.opacity = D.seul || e.revoir ? 0 : a; M.style.transform = `translate(${Math.min(w * .25, S * .3) + (1 - a) * w * .4}px,${-hop}px) scale(.62)`;
   A.style.transform = `scale(${x.za})`; N.style.transform = `scale(${x.zn})`;
   N.style.visibility = x.reveal === "none" ? "hidden" : "visible"; N.style.clipPath = x.reveal === "none" || x.reveal === "all" ? "none" : x.reveal; G.style.color = x.sol || (x.reveal === "all" ? D.ground : "#130D29");
   const s = x.mot !== undefined ? x.mot : t < RT.vide ? e.exp[1] : t < RT.ind ? x.dit !== undefined ? x.dit : D.say[0] : t < D.gene + .1 ? "" : t < RT.car + .25 ? D.say[1] : t < RT.main ? "Touche l’écran pour lui tendre la main." : "", se = q("S");

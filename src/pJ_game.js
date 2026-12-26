@@ -167,7 +167,7 @@ function finishTry() {
   const st = store.stats; st.fmts[g.fmt] = (st.fmts[g.fmt] || 0) + 1;
   g.manches.forEach((m, i) => { if (g.roundPts[i] >= FORMATS[g.fmt].max * CONFIG.mult[g.diffs[i] ?? 0] * .999) st.perfect++; });
   { // déblocages et évolution : aussi après une partie d'entraînement
-    petBookSeed();
+    petBookSeed(); rencSeed(); g.evoSp = store.profile.pet.species;
     chapsRead(store.profile.pet); const chapsAvant = petChapters(store.profile.pet).map(c => c.open);
     { // l'expérience va au familier équipé, et à lui seul
       const X = petXPOf(store.profile.pet.species); X.games++;

@@ -463,7 +463,7 @@ function petBookFull() {
   const X = B[c.species] = B[c.species] || { games: 0, days: [] };
   Object.assign(X, { stage: c.stage, shiny: c.shiny, bg: c.bg });
   B._kept = P.kept || [];
-  B._fmts = Object.keys(store.stats.fmts || {}).join(","); B._carnet = Object.keys(store.carnet || {}).join(","); if (P.debloc) B._debloc = 1; // v153 : jeux et pays suivent le compte
+  B._fmts = Object.keys(store.stats.fmts || {}).join(","); B._carnet = Object.keys(store.carnet || {}).join(","); if (P.debloc) B._debloc = 1; if (P.rencV) B._renc = 1; // v153 : jeux et pays suivent le compte
   for (let n = 40; JSON.stringify(B).length > 15000 && n >= 0; n -= 10) for (const sp in B) if (sp !== c.species && Array.isArray((B[sp] || {}).days)) B[sp].days = n ? B[sp].days.slice(-n) : []; // la base refuse un carnet de plus de 20 000 octets
   return B;
 }
@@ -481,6 +481,7 @@ function petBookMerge(rem) {
   const B = P.petBook = P.petBook || {}; let changed = false;
   if (Array.isArray(rem._kept)) { const s = new Set([...(P.kept || []), ...rem._kept.filter(x => typeof x === "string")]); if (s.size !== (P.kept || []).length) { P.kept = [...s]; changed = true; } }
   if (rem._debloc && !P.debloc) { P.debloc = 1; changed = true; } // passage aux nouveaux seuils déjà fait sur un autre appareil (v153)
+  if (rem._renc && !P.rencV) { P.rencV = 1; changed = true; } // rencontres déjà suivies sur un autre appareil (pV_rdv.js)
   store.stats.fmts = store.stats.fmts || {}; store.carnet = store.carnet || {};
   String(rem._fmts || "").split(",").forEach(f => { if (f in FORMATS && !(f in store.stats.fmts)) { store.stats.fmts[f] = 0; changed = true; } });
   String(rem._carnet || "").split(",").forEach(c => { if (CBY[c] && !store.carnet[c]) { store.carnet[c] = today(); changed = true; } });
@@ -489,6 +490,7 @@ function petBookMerge(rem) {
     const r = rem[sp] || {}, l = B[sp] = B[sp] || { games: 0, days: [] };
     const g = Math.max(l.games || 0, r.games || 0); if (g !== l.games) { l.games = g; changed = true; }
     const days = [...new Set([...(l.days || []), ...(Array.isArray(r.days) ? r.days : [])])].sort().slice(-60); if (days.length !== (l.days || []).length) { l.days = days; changed = true; }
+    if (r.vu && !l.vu) { l.vu = 1; changed = true; }
     if ((r.fil || 0) > (l.fil || 0)) { l.fil = r.fil; changed = true; } // souvenirs retrouvés et chapitres lus (pH7_lien.js)
     if (Array.isArray(r.lu)) { const lu = [...new Set([...(l.lu || []), ...r.lu.filter(Number.isInteger)])].sort((a, b) => a - b); if (lu.length !== (l.lu || []).length) { l.lu = lu; changed = true; } }
     if (sp === P.pet.species) {

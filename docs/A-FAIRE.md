@@ -20,8 +20,8 @@
 - [ ] **Push v110 → v119 (2 déc.)** : aucune migration SQL ni fonction Edge à appliquer (`supabase/` identique à ce qui est en ligne depuis la v109). Un seul Push origin dans GitHub Desktop (15 commits), puis ~25 s de déploiement, puis ouvrir l'appli sur un téléphone : ancien profil intact (la sauvegarde locale passe seule de la version 4 à 5), « Quoi de neuf ? » (bouton Retour), Moi > Planches, un familier verrouillé en silhouette.
 
 ## 2. À faire par Claude (prochaines semaines)
-- [ ] **Nouveaux seuils (v153, branche `claude/deblocage-familiers`)** : à mettre en ligne avec les familiers avant le 11 janvier 2027 (la date `DEBLOC_FROM` fait le changement toute seule). Reste à faire avec les cinématiques : une rencontre par jour au plus.
-- [ ] **Les 48 évolutions (branche `claude/evolutions-48`)** : validées le 26 déc. 2026, pas encore en ligne ; mesurer la fluidité sur un vrai téléphone ; décider si les couleurs chromatiques ont aussi leur cinématique ; entrée de Nouveautés au moment de la mise en ligne.
+- [ ] **Nouveaux seuils (v153, branche `claude/deblocage-familiers`)** : à mettre en ligne avec les familiers avant le 11 janvier 2027 (la date `DEBLOC_FROM` fait le changement toute seule). Rencontres branchées dans le jeu (v156, branche `claude/rencontres-en-jeu`).
+- [ ] **Les 48 évolutions (branche `claude/evolutions-48`)** : validées le 26 déc. 2026, pas encore en ligne ; mesurer la fluidité sur un vrai téléphone ; décider si les couleurs chromatiques ont aussi leur cinématique.
 - [ ] **Audit produit v2** : `docs/audit-v2/MERIDIEN_EXECUTIVE_SUMMARY.md`, puis la feuille de route (17 projets). Rien n'est commencé sans l'accord de Chems.
 - [ ] **Audit du gameplay (v152)** : décisions de Chems dans `docs/AUDIT-GAMEPLAY.md`, partie F. Urgent : La Mise avant le dimanche 27 décembre 14 h 30, puis la suite de 11 QCM avant le 2 janvier.
 - [ ] **Le lien avec le familier (v151, même branche)** : attendre l'accord de Chems, puis entrée `NEWS`, HISTORIQUE et PR. Suite proposée dans `docs/AUDIT-LIEN.md`.

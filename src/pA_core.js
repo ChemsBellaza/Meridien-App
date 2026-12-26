@@ -146,7 +146,7 @@ document.addEventListener("keydown", e => {
   const d = currentDialog(); if (!d) return;
   if (e.key === "Escape") {
     e.preventDefault();
-    const b = d.querySelector('[data-act="confirm-no"],[data-act="closesheet"],[data-act="evoclose"],[data-act="cerclose"]'); if (b) b.click();
+    const b = d.querySelector('[data-act="confirm-no"],[data-act="closesheet"],[data-act="evoclose"],[data-act="rencpart"],[data-act="cerclose"]'); if (b) b.click();
   } else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && ui.sheet === "cer" && ui.cer) {
     e.preventDefault(); const b = d.querySelector(e.key === "ArrowRight" ? ".rczone.r" : ".rczone.l"); if (b) b.click(); // v147 : flèches dans la cérémonie
   } else if (e.key === "Tab") {

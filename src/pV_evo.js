@@ -48,9 +48,9 @@ function openEvo(pet, from, to) {
 }
 // à la fin d'une partie : évolution, nouveau familier, nouvelles couleurs, l'un après l'autre (le fond n'a qu'une petite animation sur sa carte)
 function openUnlockFx(g) {
-  const pet = store.profile.pet, list = [], ev = g.newUnlocks.find(u => u.cat === "stage");
+  const sp = g.evoSp || store.profile.pet.species, pet = { ...petStateOf(sp), species: sp }, list = [], ev = g.newUnlocks.find(u => u.cat === "stage");
   if (ev) list.push(evoState(pet, +ev.it.id - 1, +ev.it.id));
-  g.newUnlocks.filter(u => u.cat === "species").forEach(u => list.push(evoState({ ...pet, species: u.it.id, stage: "1" }, 1, 1, "species")));
+  // un nouveau familier a son propre bouton « Quelqu’un t’attend » (pV_rdv.js)
   if (g.newUnlocks.some(u => u.cat === "shiny")) list.push(evoState(pet, 1, 1, "shiny"));
   if (!list.length || ui.evo) return;
   ui.evoQueue = list.slice(1); evoShow(list[0]);
@@ -60,4 +60,4 @@ function evoShow(st) {
   setTimeout(() => announce(st.kind === "species" ? "Nouveau familier débloqué !" : st.kind === "shiny" ? "Nouvelles couleurs débloquées !" : "Ton familier évolue !"), 300);
   setTimeout(() => { if (ui.evo === st) buzz([30, 50, 30, 50, 160]); }, 2200);
 }
-function evoNext() { ui.evo = null; const n = (ui.evoQueue || []).shift(); if (n) evoShow(n); }
+function evoNext() { rencFin(ui.evo); ui.evo = null; const n = (ui.evoQueue || []).shift(); if (n) evoShow(n); }

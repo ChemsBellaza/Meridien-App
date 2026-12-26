@@ -22,6 +22,7 @@ document.addEventListener("click", e => {
   if (a === "exit") { exitGame(); return; }
   if (a === "replay") { const on = g.online; exitGame(); if (on) playToday(); else startGame(false); return; }
   if (a === "tochap") { exitGame(); ui.prevView = "group"; ui.view = "pet"; openChap(+v); window.scrollTo(0, 0); render(); return; }
+  if (a === "renc") { const sp = rencProchain(game); if (sp) { openRenc(sp, { jour: true }); renderGame(); } return; } // pV_rdv.js
   if (a === "unlockfx") { game.evoShown = true; openUnlockFx(game); renderGame(); return; }
   if (a === "topet") { exitGame(); go("pet", { prevView: "group" }); return; }
   if (a === "share" || a === "challenge") { shareResult(a === "challenge"); return; }

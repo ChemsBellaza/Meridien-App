@@ -27,7 +27,7 @@ function vCine() {
     <svg class="cground" data-c="G" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9Q200 -7 400 9V100H0Z"/></svg>
     <div class="ctxt" data-c="T"><p class="csay" data-c="S" aria-hidden="true"></p>
       <div class="cend" data-c="E" hidden><small>${esc(from)} devient</small><h2>${esc(to)}</h2><p>${fr(S.dex[e.to - 1])}</p>
-        <div class="cbtn">${e.demo ? `<button class="btn ghost" data-act="cinereplay">Revoir</button>` : !q && STORY[e.species] ? `<button class="btn ghost" data-act="cinechap" data-v="${e.to - 1}">Lire son chapitre ${e.to}</button>` : ""}<button class="btn" data-act="evoclose">Continuer</button></div></div></div>
+        <div class="cbtn">${e.demo ? `<button class="btn ghost" data-act="cinereplay">Revoir</button>` : !q && STORY[e.species] && store.profile.pet.species === e.species ? `<button class="btn ghost" data-act="cinechap" data-v="${e.to - 1}">Lire son chapitre ${e.to}</button>` : ""}<button class="btn" data-act="evoclose">Continuer</button></div></div></div>
     <div class="evoskips" data-c="K"><button class="linkbtn evoskip" data-act="cineskip">Passer</button>${q ? `<button class="linkbtn evoskip" data-act="evoskipall">Tout passer (${q + 1})</button>` : ""}</div>
   </div></div>`;
 }
