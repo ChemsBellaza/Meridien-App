@@ -6,6 +6,7 @@ function evoState(pet, from, to, kind) { return { kind: kind || "stage", species
 
 // trois sortes d'animations, même mise en scène : « stage » (évolution), « species » (nouveau familier : la silhouette se révèle), « shiny » (nouvelles couleurs)
 function vEvo() {
+  if (cineOn(ui.evo)) return vCine(); // cinématique (pV_cine.js)
   const e = ui.evo, S = SPECIES[e.species], col = TYPES[S.type].color, kind = e.kind || "stage";
   let before, after, aria, t1, t2;
   if (kind === "species") {
@@ -41,6 +42,7 @@ function openEvo(pet, from, to) {
   if (ui.evo) return;
   ui.evo = evoState(pet, from, to);
   const S = SPECIES[pet.species];
+  if (cineOn(ui.evo)) return; // annonce et vibration : pV_cine.js
   setTimeout(() => announce(`Évolution ! ${S.names[from - 1]} évolue en ${S.names[to - 1]}.`), 300);
   setTimeout(() => { if (ui.evo) buzz([30, 50, 30, 50, 160]); }, 2200); // vibration au moment du flash (Android)
 }
@@ -54,7 +56,7 @@ function openUnlockFx(g) {
   ui.evoQueue = list.slice(1); evoShow(list[0]);
 }
 function evoShow(st) {
-  ui.evo = st;
+  ui.evo = st; if (cineOn(st)) return;
   setTimeout(() => announce(st.kind === "species" ? "Nouveau familier débloqué !" : st.kind === "shiny" ? "Nouvelles couleurs débloquées !" : "Ton familier évolue !"), 300);
   setTimeout(() => { if (ui.evo === st) buzz([30, 50, 30, 50, 160]); }, 2200);
 }

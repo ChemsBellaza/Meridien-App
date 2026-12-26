@@ -15,6 +15,7 @@ const meP = () => players()[0];
 /* ============ RENDUS ============ */
 function render() {
   if (game) { renderGame(); return; }
+  if (cineEssai()) { setAppHTML(vCineEssai() + (ui.evo ? vEvo() : "")); return; } // pilote de la cinématique d'évolution
   if (typeof vGalerie === "function" && /[?&]galerie/.test(location.search)) { setAppHTML(vGalerie()); return; } // page de présentation des familiers (propositions)
   if (typeof vBestiaire === "function" && /[?&]bestiaire/.test(location.search)) { setAppHTML(vBestiaire()); return; } // bestiaire : familiers, évolutions, histoires
   if (typeof vRecap === "function" && /[?&]recap/.test(location.search)) { setAppHTML(vRecap()); return; } // récap de saison (aperçu)
@@ -451,6 +452,11 @@ document.addEventListener("click", e => {
     case "onbback": captureDrafts(); ui.onbStep = "pet"; render(); break;
     case "pickpet-ok": store.profile.pet = defaultPet(ui.draftPet); store.profile.seen = unlockedIds(progress()); save(); if (srvOn()) { srvPushPet(); go("hub"); srvLoadHub(); } else go("group"); break;
     case "photo-rm": captureDrafts(); if (store.profile) { delete store.profile.photo; save(); srvPushPhoto(); } else ui.draftPhoto = null; render(); break;
+    case "cinenext": if (cineOn(ui.evo)) cineNext(ui.evo); break;
+    case "cineskip": if (cineOn(ui.evo)) cineSkip(ui.evo); break;
+    case "cinechap": { const i = +v || 0; evoNext(); if (game) exitGame(); ui.prevView = "group"; ui.view = "pet"; openChap(i); window.scrollTo(0, 0); render(); break; }
+    case "cineplay": { const [sp, n] = v.split(":"); ui.evo = { ...evoState({ ...defaultPet(sp), stage: n }, +n - 1, +n), demo: true }; render(); break; }
+    case "cinereplay": ui.evo = { ...evoState({ ...defaultPet(ui.evo.species), stage: String(ui.evo.to) }, ui.evo.from, ui.evo.to), demo: true }; render(); break;
     case "evoclose": evoNext(); game ? renderGame() : render(); break;
     case "evoskipall": ui.evoQueue = []; evoNext(); game ? renderGame() : render(); break; // v125 : ferme toute la file d'animations d'un coup
     case "evoreplay": { const pet = store.profile.pet, st = stageOf(pet); if (st > 1) { openEvo(pet, st - 1, st); render(); } break; }
