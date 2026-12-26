@@ -1,13 +1,13 @@
-/* =================== CINÉMATIQUE DE RENCONTRE (pilote : panda, tigre, aigle des vents) ===================
+/* =================== CINÉMATIQUE DE RENCONTRE ===================
    Un familier débloqué n'est pas « ouvert » : c'est lui qui vient. La place est vide, un indice, il apparaît, il montre son caractère,
    le joueur lui tend la main, il prend sa place dans la collection. Le contraire de l'évolution, qui part du familier déjà là.
    Même moteur que pV_cine.js (temps unique e.t, images prêtes avant de partir, passer, revoir, animations réduites) : CINE_T[1] et rencDraw().
-   Seuls les dessins officiels du stade 1 apparaissent ; l'ombre du tigre est son propre dessin, en noir. Un familier absent de RENC garde
-   l'animation de pV_evo.js. Rien n'est écrit dans la sauvegarde, sauf « Jouer avec… » qui change de familier. Placé après pV_cine.js. Essai : ?essai=rencontre */
+   Seuls les dessins officiels du stade 1 apparaissent ; l'ombre du tigre est son propre dessin, en noir. Panda, tigre et aigle des vents sont ici,
+   les 16 autres dans pV_rencontre2.js ; un familier absent de RENC garderait l'animation de pV_evo.js. Rien n'est écrit dans la sauvegarde, sauf « Jouer avec… » qui change de familier. Placé après pV_cine.js. Essai : ?essai=rencontre */
 const RENC = {
-  panda: { sky: ["#EEF3CE", "#93BF78", "#3F7355"], ground: "#234A38", amb: "feuille", say: ["", "Oh. Tu en voulais ?"], pose: ["", "surprise"], gene: 6.8, draw: rencPanda },
-  tigre: { sky: ["#A99BEA", "#5B4AA6", "#2A1F5A"], ground: "#1D1443", amb: "lueur", say: ["Quelqu’un t’observe.", "Plus petit que prévu."], pose: ["", "malin"], gene: 7.3, draw: rencTigre },
-  aigleair: { sky: ["#E6F4FF", "#8FC3EC", "#3F6FAF"], ground: "#25477D", amb: "vent", say: ["Du courrier ?", "J’en ai perdu la moitié !"], pose: ["surprise", "surprise"], gene: 6.4, draw: rencAigle }
+  panda: { sky: ["#EEF3CE", "#93BF78", "#3F7355"], ground: "#234A38", amb: "feuille", say: ["", "Oh. Tu en voulais ?"], pose: ["", "surprise"], gene: 6.8, de: [84, 60], don: (g, X, Y, s, f, a) => rencBambou(g, X, Y, s, s * .28, -.7 + f * 5.6, 1, a), draw: rencPanda },
+  tigre: { sky: ["#A99BEA", "#5B4AA6", "#2A1F5A"], ground: "#1D1443", amb: "lueur", say: ["Quelqu’un t’observe.", "Plus petit que prévu."], pose: ["", "malin"], gene: 7.3, ombre: "rombre", lum: "rlum", draw: rencTigre },
+  aigleair: { sky: ["#E6F4FF", "#8FC3EC", "#3F6FAF"], ground: "#25477D", amb: "vent", say: ["Du courrier ?", "J’en ai perdu la moitié !"], pose: ["surprise", "surprise"], gene: 6.4, don: (g, X, Y, s, f, a) => rencLettre(g, X, Y, s, Math.sin(f * 7) * .5 * (1 - f) - .12, a), draw: rencAigle }
 };
 // étapes, en secondes : fin de la place vide, fin de l'indice, en place, tends la main, il vient de lui-même, son nom, fin
 const RT = { vide: 2, ind: 4.6, app: 6.2, car: 8.2, main: 11.2, nom: 12.2, fin: 13 };
@@ -17,7 +17,7 @@ document.addEventListener("pointerdown", ev => { if (rencOn(ui.evo)) ui.evo.pt =
 
 /* l'exploit qui l'a fait venir : [nombre, texte]. Gagné avec les anciens seuils et annoncé après le 11 janvier : pas de chiffre qui serait faux */
 function rencExploit(e) {
-  const n = e.demo ? { k: NEED_V2[e.species][0], v: NEED_V2[e.species][1] } : SPECIES[e.species].need || { k: "", v: 0 };
+  const n = e.demo && NEED_V2[e.species] ? { k: NEED_V2[e.species][0], v: NEED_V2[e.species][1] } : SPECIES[e.species].need || { k: "", v: 0 };
   if (!n.k || (!e.demo && (progress()[n.k] || 0) < n.v)) return [0, "Tu as fait tout ce chemin."];
   const v = fmtNum(n.v), s = n.v > 1 ? "s" : "";
   return [n.v, { plays: `${v} jours joués.`, streak: `${v} jours de suite.`, games: `${v} parties terminées.`, gems: `${v} boussoles.`, wins: `${v} victoire${s}.`, fmts: `${v} jeux différents.`, carnet: `${v} pays tamponnés.`, podium: "Un podium de saison.", champ: "Une saison gagnée." }[n.k] || ""];
@@ -34,8 +34,8 @@ function vRenc() {
   const cases = ids.slice(i0, i0 + 5).map(k => { const un = e.species === k, v = sil => petSVG(defaultPet(k), { plain: true, noFX: true, sil }); return un ? `<span class="rcase lui">${v(true)}<i>${v(false)}</i></span>` : `<span class="rcase">${v(e.demo ? !!SPECIES[k].need : !speciesOpen(k, pr))}</span>`; }).join("");
   setTimeout(() => cineStart(e), 0);
   return `<div class="confirm cine" data-act="cinenext"><div class="cinebox renc" role="dialog" aria-label="${esc(`Nouveau familier : ${nm}`)}" style="--g:${D.ground}">
-    <div class="clay" data-c="A">${globe}${e.species === "tigre" ? `<div class="rlum" data-c="lum"></div><div class="cpet rombre" data-c="o0">${lui("")}</div><div class="cpet" data-c="o1">${lui("")}</div>` : ""}</div>
-    <div class="clay" data-c="N"><div class="csky" style="background:radial-gradient(circle at 50% 46%,${D.sky[0]},${D.sky[1]} 48%,${D.sky[2]})">${hills}</div><div class="cpet" data-c="mien">${svg(mien, "joie")}</div><div class="cpet lui" data-c="n0">${lui(D.pose[0])}</div><div class="cpet lui" data-c="n1">${lui(D.pose[1])}</div><div class="cpet lui" data-c="n2">${lui("joie")}</div></div>
+    <div class="clay" data-c="A">${globe}${D.lum ? `<div class="${D.lum}" data-c="lum"></div>` : ""}${D.ombre ? `<div class="cpet ${D.ombre}" data-c="o0">${lui("")}</div>` : ""}${e.species === "tigre" ? `<div class="cpet" data-c="o1">${lui("")}</div>` : ""}</div>
+    <div class="clay" data-c="N"><div class="csky" style="background:radial-gradient(circle at 50% 46%,${D.sky[0]},${D.sky[1]} 48%,${D.sky[2]})">${hills}</div><div class="cpet" data-c="mien">${svg(mien, "joie")}</div><div class="cpet lui" data-c="n0">${lui(D.pose[0])}</div><div class="cpet lui" data-c="n1">${lui(D.pose[1])}</div><div class="cpet lui" data-c="n2">${lui(D.joie || "joie")}</div></div>
     <svg class="cground" data-c="G" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9Q200 -7 400 9V100H0Z"/></svg>
     <canvas data-c="C" aria-hidden="true"></canvas><span class="cmot rnum" data-c="X" aria-hidden="true"></span>
     <div class="ctxt" data-c="T"><p class="csay" data-c="S" aria-hidden="true"></p>
@@ -60,19 +60,19 @@ function rencDraw(e) {
   const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
   box.querySelectorAll(".cpet").forEach(n => { n.style.width = n.style.height = S + "px"; n.style.left = left + "px"; n.style.top = top + "px"; });
   const G = q("G"), A = q("A"), N = q("N"), org = `${w / 2}px ${foot}px`; G.style.top = foot + "px"; G.style.height = h - foot + 2 + "px"; q("T").style.top = foot + Math.min(46, h * .045) + "px"; box.style.setProperty("--f", h - foot + "px"); A.style.transformOrigin = org; N.style.transformOrigin = org;
-  const x = { e, t, w, h, S, g, calm, foot, st3: false, T: [0, 0, 0, RT.app - .3, RT.app + .6], za: 1, zn: cLerp(1.5, 1, cOut(cK(t, RT.app - .7, RT.app))), reveal: "none", px: 0, py: 0, rot: 0, sx: 1, sy: 1,
+  const x = { e, t, w, h, S, g, calm, foot, st3: false, T: [0, 0, 0, RT.app - .3, RT.app + .6], za: 1, zn: cLerp(1.5, 1, cOut(cK(t, RT.app - .7, RT.app))), reveal: "none", px: 0, py: 0, rot: 0, sx: 1, sy: 1, ech: 1,
     glow: (c, px, py, r, a) => { if (a <= 0 || r <= 0) return; g.globalAlpha = Math.min(1, a); g.drawImage(cineGlow(c), px - r, py - r, r * 2, r * 2); },
     P: (px, py, z = 1) => [w / 2 + (left + px / 120 * S - w / 2) * z, foot + (top + py / 120 * S - foot) * z], q };
   x.L = (px, py) => `${(w / 2 + (px - w / 2) / x.zn).toFixed(1)}px ${(foot + (py - foot) / x.zn).toFixed(1)}px`;
   // respiration, puis le saut de joie
-  if (!calm) { x.sy = 1 + Math.sin(t * 2.6) * .008; const j = cK(t, RT.main + .25, RT.main + .85); if (j > 0 && j < 1) { x.py = -Math.sin(j * Math.PI) * S * .13; x.sy = 1 + Math.sin(j * Math.PI * 2) * .06; x.sx = 2 - x.sy; } }
+  if (!calm) { x.sy = 1 + Math.sin(t * 2.6) * .008; const j = cK(t, RT.main + .25 + (D.ret || 0), RT.main + .85 + (D.ret || 0)); if (j > 0 && j < 1) { x.py = -Math.sin(j * Math.PI) * S * .13; x.sy = 1 + Math.sin(j * Math.PI * 2) * .06; x.sx = 2 - x.sy; } }
   if (t < RT.app) rencVide(x);
   D.draw(x);
-  if (x.reveal === "all") { if (D.amb === "vent") rencVent(x, .5); else if (D.amb === "feuille") rencFeuilles(x); else cineAmb(x, D.amb); }
+  if (x.reveal === "all") { if (D.amb === "vent") rencVent(x, .5); else if (typeof D.amb === "function" || D.amb === "feuille") rencFeuilles(x, D.amb, D.monte); else if (D.amb) cineAmb(x, D.amb); }
   g.globalCompositeOperation = "source-over"; if (t >= RT.car && !calm) rencLien(x);
   // les deux familiers côte à côte, à la fin
-  const pose = t < D.gene ? 0 : t < RT.main + .25 && !calm ? 1 : 2, zf = 1 - .18 * fin, xf = -w * .02 - Math.min(w * .22, S * .21) * fin;
-  [0, 1, 2].forEach(i => { const n = q("n" + i), on = i === pose; n.style.opacity = on ? 1 : 0; n.style.clipPath = x.vol ? "inset(-20% -20% 17.5% -20%)" : "none"; n.style.transform = `translate(${x.px + xf * fin}px,${x.py}px) rotate(${x.rot}deg) scale(${x.sx * zf},${x.sy * zf})`; });
+  const pose = t < D.gene ? 0 : t < RT.main + .25 + (D.ret || 0) && !calm ? 1 : D.apres !== undefined && t >= RT.main + .7 ? D.apres : 2, zf = 1 - .18 * fin, xf = -w * .02 - Math.min(w * .22, S * .21) * fin;
+  [0, 1, 2].forEach(i => { const n = q("n" + i), on = i === pose; n.style.opacity = on ? 1 : 0; if (D.org) n.style.transformOrigin = D.org; n.style.clipPath = x.vol ? "inset(-20% -20% 17.5% -20%)" : "none"; n.style.transform = `translate(${x.px + xf * fin}px,${x.py}px) rotate(${x.rot}deg) scale(${x.sx * zf * x.ech},${x.sy * zf * x.ech})`; });
   const M = q("mien"), a = cOut(cK(t, RT.nom - .35, RT.nom + .15)), hop = calm ? 0 : Math.abs(Math.sin(cK(t, RT.nom - .35, RT.nom + .55) * Math.PI * 2)) * S * .05; M.style.opacity = a; M.style.transform = `translate(${Math.min(w * .25, S * .3) + (1 - a) * w * .4}px,${-hop}px) scale(.62)`;
   A.style.transform = `scale(${x.za})`; N.style.transform = `scale(${x.zn})`;
   N.style.visibility = x.reveal === "none" ? "hidden" : "visible"; N.style.clipPath = x.reveal === "none" || x.reveal === "all" ? "none" : x.reveal; G.style.color = x.reveal === "all" ? D.ground : "#130D29";
@@ -83,7 +83,7 @@ function rencDraw(e) {
 }
 // la place vide : l'exploit allume les méridiens, un par jour pour un petit nombre, tous à la suite pour un grand total
 function rencVide(x) {
-  const { g, t, w, h, foot, e, calm } = x, W = Math.min(w, h * .52, 470), R = W * .48, cx = w / 2, cy = foot - Math.min(w * .94, h * .48, 440) + W / 2, v = e.exp[0], tot = e.species === "tigre" ? 1 - .85 * cK(t, 2.5, 3.3) : 1, un = v > 0 && v <= 7, n = un ? v : 7, pas = un ? Math.min(.42, 1.3 / n) : .13;
+  const { g, t, w, h, foot, e, calm } = x, W = Math.min(w, h * .52, 470), R = W * .48, cx = w / 2, cy = foot - Math.min(w * .94, h * .48, 440) + W / 2, v = e.exp[0], tot = RENC[e.species].lum ? 1 - .85 * cK(t, 2.5, 3.3) : 1, un = v > 0 && v <= 7, n = un ? v : 7, pas = un ? Math.min(.42, 1.3 / n) : .13;
   const out = tot * (1 - cK(t, RT.ind - .1, RT.ind + .5)), bas = cK(t, RT.vide, RT.vide + .5); let lit = 0;
   g.lineCap = "round";
   for (let i = 0; i < n; i++) { const s = .2 + i * pas, on = calm ? 1 : cInOut(cK(t, s, s + (un ? .4 : .55))); if (on <= 0) continue; if (t > s + .15) lit = i + 1;
@@ -91,7 +91,7 @@ function rencVide(x) {
     for (const [lw, al] of [[7, .16], [2.6, 1]]) { g.globalAlpha = a * al; g.strokeStyle = "#FFC24A"; g.lineWidth = lw; g.beginPath(); for (let j = 0; j <= m * on; j++) { const f = -Math.PI / 2 + Math.PI * j / m; g.lineTo(cx + R * k * Math.cos(f), cy + R * Math.sin(f)); } g.stroke(); }
     if (on < 1) { const f = -Math.PI / 2 + Math.PI * on; g.globalCompositeOperation = "lighter"; x.glow("255,214,120", cx + R * k * Math.cos(f), cy + R * Math.sin(f), 20, .9); g.globalCompositeOperation = "source-over"; } }
   g.save(); g.translate(cx, foot + 3); g.scale(1, .16); g.globalCompositeOperation = "lighter"; x.glow("255,205,120", 0, 0, x.S * .5, .34 * out * (.8 + .2 * Math.sin(t * 2.4))); g.restore(); // personne ici, pour l'instant
-  const X = x.q("X"), c = cK(t, .2, 1.5), val = un ? lit : Math.round(v * cOut(c)), tx = v && t < RT.vide + .4 ? fmtNum(calm ? v : val) : ""; if (X.textContent !== tx) X.textContent = tx;
+  const X = x.q("X"), c = cK(t, .2, 1.5), val = un ? lit : Math.round(v * cOut(c)), tx = v > 1 && t < RT.vide + .4 ? fmtNum(calm ? v : val) : ""; if (X.textContent !== tx) X.textContent = tx;
   X.style.opacity = t < .3 ? cK(t, .1, .3) : 1 - cK(t, RT.vide - .1, RT.vide + .3); X.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%) scale(${1 + (un ? .12 * Math.max(0, 1 - Math.abs(((t - .2) % pas) / pas - .4) * 4) * (c < 1 ? 1 : 0) : 0)})`;
 }
 // le lien : un cercle attend la main ; le point d'or se pose là où le joueur a touché
@@ -99,14 +99,14 @@ function rencLien(x) {
   const { g, t, e, S } = x, [ax, ay] = x.P(60, 106), [cx, cy] = e.main || [ax, ay - S * .1];
   if (t < RT.main) { const a = cK(t, RT.car, RT.car + .3), k = (t - RT.car) % 1.1 / 1.1; g.strokeStyle = "#FFE2A0"; for (const z of [k, (k + .5) % 1]) { g.globalAlpha = a * (1 - z) * .95; g.lineWidth = 3.5; g.beginPath(); g.ellipse(ax, ay, S * (.1 + z * .3), S * (.03 + z * .085), 0, 0, 7); g.stroke(); } g.globalAlpha = 1; return; }
   const u = cK(t, RT.main, RT.main + .55), a = 1 - cK(t, RT.main + .6, RT.nom); g.globalCompositeOperation = "lighter"; x.glow("255,220,130", cx, cy, 34 + 26 * u, a); g.globalCompositeOperation = "source-over"; g.strokeStyle = "#FFE2A0"; g.lineWidth = 3; g.globalAlpha = 1 - u; g.beginPath(); g.arc(cx, cy, 14 + u * 60, 0, 7); g.stroke();
-  if (e.species !== "tigre") { const f = cInOut(cK(t, RT.main + .15, RT.main + .7)), [dx, dy] = e.species === "panda" ? x.P(84, 60) : [cx + 40, -30], px = cLerp(dx, cx, f), py = cLerp(dy, cy, f) - Math.sin(f * Math.PI) * S * .16; g.globalAlpha = 1;
-    if (f > 0 && a > 0) { if (e.species === "panda") rencBambou(g, px, py, S * .15, S * .042, -.7 + f * 5.6, 1, a); else rencLettre(g, px, py, S * .15, Math.sin(f * 7) * .5 * (1 - f) - .12, a); } }
+  const D = RENC[e.species]; if (!D.don) return; const f = cInOut(cK(t, RT.main + .15, RT.main + .7)), [dx, dy] = D.surplace ? [cx, cy] : D.de ? x.P(...D.de) : [cx + 40, -30]; g.globalAlpha = 1; // ce qu'il offre va de lui à la main du joueur
+  if (f > 0 && a > 0) D.don(g, cLerp(dx, cx, f), cLerp(dy, cy, f) - (D.surplace ? 0 : Math.sin(f * Math.PI) * S * .16), S * .15, f, a, x);
 }
 
 /* ---------- le panda : un bambou dépasse du bord, et quelqu'un le mange ---------- */
-function rencFeuilles(x) { // quelques feuilles, jamais devant lui
+function rencFeuilles(x, f, monte) { // quelques feuilles, jamais devant lui
   if (x.calm) return; const { g, t, w, foot, S } = x, a = cK(t, RT.app - .2, RT.app + .6);
-  for (let i = 0; i < 10; i++) { const l = (t * (.07 + cH(i) * .05) + cH(i + 20)) % 1, cote = i % 2 ? 1 : -1, X = w / 2 + cote * (w * (.2 + .3 * cH(i + 7)) + l * S * .16) + Math.sin(t * 1.3 + i) * 12; cineFeuille(g, X, foot * .92 * l - 20, 10 + cH(i) * 7, t * .8 + i, i, a * (1 - cK(l, .5, .78)), false); }
+  for (let i = 0; i < 10; i++) { const l = (t * (.07 + cH(i) * .05) + cH(i + 20)) % 1, cote = i % 2 ? 1 : -1, X = w / 2 + cote * (w * (.2 + .3 * cH(i + 7)) + l * S * .16) + Math.sin(t * 1.3 + i) * 12; const vis = a * Math.min(1, l * 6) * (1 - cK(l, .5, .78)), Y = foot * .92 * (monte ? .8 - l : l) - 20; typeof f === "function" ? f(g, X, Y, 10 + cH(i) * 7, t * .8 + i, vis) : cineFeuille(g, X, Y, 10 + cH(i) * 7, t * .8 + i, i, vis, false); }
   g.globalAlpha = 1;
 }
 function rencBambou(g, px, py, len, r, rot, feuilles, a = 1, deb = 0, ton = 0) { // une tige couchée, du bout (px, py) vers la droite
@@ -172,7 +172,7 @@ function rencAigle(x) {
 
 /* ---------- page d'essai : ?essai=rencontre ---------- */
 function vRencEssai() {
-  return `<div class="onb cineessai"><div class="ohead"><h1 class="display">Pilote : la rencontre</h1><p class="qsub">Trois familiers qui viennent te trouver. Touche l’écran pour avancer, et pour leur tendre la main.</p></div>
+  return `<div class="onb cineessai"><div class="ohead"><h1 class="display">Pilote : la rencontre</h1><p class="qsub">Les 19 familiers à débloquer, et leur façon de venir te trouver. Touche l’écran pour avancer, et pour leur tendre la main.</p></div>
     <div class="cinech renc3">${Object.keys(RENC).map(k => `<button data-act="rencplay" data-v="${k}"><span>${petSVG(defaultPet(k), { plain: true, noFX: true, sil: !(ui.rencVus || {})[k] })}</span><b>${(ui.rencVus || {})[k] ? esc(SPECIES[k].names[0]) : "Quelqu’un t’attend"}</b><small>${esc(rencExploit({ demo: true, species: k })[1].replace(/\.$/, ""))}</small></button>`).join("")}</div>
     <p class="note">Environ 12 secondes, moins si tu touches. Dans l’appli, la scène viendra après ton score. Ici, le familier déjà avec toi est Braisille.</p></div>`;
 }
