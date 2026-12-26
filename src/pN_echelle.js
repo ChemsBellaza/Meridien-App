@@ -1,11 +1,13 @@
-/* =================== À L'ÉCHELLE (pilote) ===================
-   Un pays repère est posé à sa vraie taille ; un second, trop petit au départ, se superpose à lui. On l'agrandit jusqu'à sa vraie taille : en écartant le
-   doigt, au curseur ou aux boutons. Le score dépend du rapport entre les deux surfaces. Les tracés sont redressés à leur latitude et calés sur la surface
-   réelle : aucune déformation de carte. L'échelle du curseur glisse au hasard, la réponse n'a donc pas de place habituelle.
+/* =================== À L'ÉCHELLE (pilote, 2e version) ===================
+   Un atlas : l'Europe, l'Afrique, l'Asie ou l'Amérique du Sud, à sa vraie taille. Un pays venu d'ailleurs est posé dessus, à une taille fausse. On le
+   déplace au doigt pour le comparer, et on règle sa taille (curseur, boutons ou deux doigts). Le score dépend du rapport entre les deux surfaces.
+   Projection de Lambert, qui garde les surfaces : l'atlas et le pays posé sont exacts partout, contrairement à une carte de Mercator.
    Hors calendrier. Essai par l'adresse ?essai=echelle : rien ne compte. */
-FORMATS.echelle = { name: "À l'échelle", color: "#C2562F", eng: "echelle", per: 3, max: 300, man: "conts", conts: ["af", "eu", "as", "am"], map: true, special: true,
-  sub: "Un pays a perdu sa taille. Agrandis-le jusqu'à sa vraie taille, comparé au pays repère." };
-CHRONO.echelle = 30;
+FORMATS.echelle = { name: "À l'échelle", color: "#C2562F", eng: "echelle", per: 3, max: 300, man: "kinds", map: true, special: true,
+  kinds: { eu: { label: "Sur l’Europe", color: "#2F5AA8" }, af: { label: "Sur l’Afrique", color: "#C2562F" }, as: { label: "Sur l’Asie", color: "#8A4FA8" }, sa: { label: "Sur l’Amérique du Sud", color: "#1F7A6B" } },
+  sub: "Un pays est posé ailleurs dans l'atlas. Quelle place y prendrait-il vraiment ?",
+  how: ["Fais glisser le pays sur l'atlas pour le comparer aux autres.", "Règle sa taille avec le curseur, ou avec deux doigts.", "Pose-le quand il te semble à sa vraie taille."] };
+CHRONO.echelle = 40;
 ART2.echelle = (r, rot) => bgr("#C2562F", "#CF6640", rot) + `
   <g transform="translate(-24 0)">
   <path d="M226 74l58-30 70 12 40 52-18 66-72 28-62-18-34-54z" fill="none" stroke="#FFF6EC" stroke-width="6" stroke-dasharray="4 13" stroke-linecap="round" stroke-linejoin="round"/>
@@ -13,59 +15,75 @@ ART2.echelle = (r, rot) => bgr("#C2562F", "#CF6640", rot) + `
   <path d="M350 158l34 30m0-19v19h-19M264 94l-28-22m0 18V72h18" fill="none" stroke="#2A2333" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   ${spark(396, 38, 9, "#FFD45C")}${spark(206, 186, 7, "#F7CDB9")}</g>`;
 
-const ECH_ZERO = [1.65, 1.5, 1.4], ECH_FULL = 1.04, ECH_W = Math.log(5), ECH_OUT = ["RUS", "CAN", "USA", "GRL", "ATA", "FJI", "KIR", "NZL", "IDN", "JPN", "PHL", "MDV", "MYS", "CHL", "NOR"];
-let echCache = {};
-function echShape(id) { // tracé en milliers de km, centré, calé sur la surface réelle ; null si le tracé principal ne représente pas bien le pays
-  if (id in echCache) return echCache[id];
-  const s = MAP.shapes[id], c = CBY[id]; if (!s || !s.mb || !c || ECH_OUT.includes(id)) return (echCache[id] = null);
-  const cy = (s.mb[1] + s.mb[3]) / 2, k = Math.cos(cy * Math.PI / 180), raw = s.mainA * k * .111195 * .111195 * 1000; // milliers de km²
-  if (Math.abs(raw / c.area - 1) > .12) return (echCache[id] = null);
-  const f = .111195 * Math.sqrt(c.area / raw), cx = (s.mb[0] + s.mb[2]) / 2;
-  const w = (s.mb[2] - s.mb[0]) * k * f, h = (s.mb[3] - s.mb[1]) * f;
-  return (echCache[id] = { d: s.main, tr: `scale(${(k * f).toFixed(6)} ${f.toFixed(6)}) translate(${(-cx).toFixed(3)} ${cy.toFixed(3)})`, w, h, r: Math.max(w, h) / 2, lat: Math.abs(cy) });
+const ECH_ZERO = [1.75, 1.6, 1.5], ECH_FULL = 1.05, ECH_W = Math.log(5), ECH_R = 6.371; // milliers de km
+// [longitude, latitude du centre, demi-largeur montrée en milliers de km, continents que le pays posé ne doit pas habiter]
+const ECH_MAP = { eu: [13, 50, 2.9, "eu"], af: [17, 2, 5.3, "af"], as: [92, 30, 5.2, "as"], sa: [-60, -20, 4.9, "am"] }, ECH_RATIO = .78;
+// Lambert azimutale équivalente
+function echProj(lon0, lat0) {
+  const t = Math.PI / 180, s0 = Math.sin(lat0 * t), c0 = Math.cos(lat0 * t);
+  return (lon, lat) => { const s = Math.sin(lat * t), c = Math.cos(lat * t), dl = (lon - lon0) * t, k = ECH_R * Math.sqrt(2 / Math.max(.02, 1 + s0 * s + c0 * c * Math.cos(dl))); return [k * c * Math.sin(dl), -k * (c0 * s - s0 * c * Math.cos(dl))]; };
 }
-const echRatio = (a, b) => CBY[a].area / CBY[b].area;
+const echRings = d => d.split("M").filter(Boolean).map(r => (r.match(/-?[\d.]+ -?[\d.]+/g) || []).map(p => { const x = p.split(" "); return [+x[0], -x[1]]; })); // sous-tracés en longitude, latitude
+const echPath = P => "M" + P.map(p => p[0].toFixed(3) + " " + p[1].toFixed(3)).join("L") + "Z";
+const echArea = P => { let a = 0; P.forEach((p, i) => { const z = P[(i + 1) % P.length]; a += p[0] * z[1] - z[0] * p[1]; }); return Math.abs(a / 2) * 1000; }; // milliers de km²
+const echCache = {}, echAtl = {};
+function echShape(id) { // le pays seul, centré, calé sur sa surface réelle ; null si le tracé de la carte ne la représente pas bien
+  if (id in echCache) return echCache[id];
+  const s = MAP.shapes[id], c = CBY[id]; if (!s || !s.cen || !c) return (echCache[id] = null);
+  const pr = echProj(s.cen[0], s.cen[1]), go = d => echRings(d).map(R => R.map(p => pr(p[0], p[1]))), tot = L => L.reduce((n, P) => n + echArea(P), 0), near = L => Math.abs(tot(L) / c.area - 1);
+  const L = [go(s.main), go(s.d)].sort((x, y) => near(x) - near(y))[0]; if (near(L) > .12) return (echCache[id] = null);
+  const xs = L.flat().map(p => p[0]), ys = L.flat().map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), k = Math.sqrt(c.area / tot(L));
+  return (echCache[id] = { d: L.map(P => echPath(P.map(p => [(p[0] - (x0 + x1) / 2) * k, (p[1] - (y0 + y1) / 2) * k]))).join(""), w: (x1 - x0) * k, h: (y1 - y0) * k, lat: Math.abs(s.cen[1]) });
+}
+function echAtlas(kind) { // le fond : tous les pays qui entrent dans le cadre, et les noms des plus grands
+  if (echAtl[kind]) return echAtl[kind];
+  const [lo, la, H] = ECH_MAP[kind], V = H * ECH_RATIO, pr = echProj(lo, la), names = []; let d = "";
+  const out = P => P.every(p => p[0] < -H * 1.1) || P.every(p => p[0] > H * 1.1) || P.every(p => p[1] < -V * 1.1) || P.every(p => p[1] > V * 1.1);
+  for (const id in MAP.shapes) {
+    const s = MAP.shapes[id]; if (!s.cen || id === "ATA") continue;
+    echRings(s.d).forEach(R => { const P = R.map(p => pr(p[0], p[1])); if (!out(P)) d += echPath(P); });
+    const c = CBY[id], p = pr(s.cen[0], s.cen[1]); if (c && Math.abs(p[0]) < H * .82 && Math.abs(p[1]) < V * .9) names.push({ id, x: p[0], y: p[1], a: c.area });
+  }
+  const f = H * 2 / 343 * 11.5, box = [], keep = [];
+  names.sort((x, y) => y.a - x.a).forEach(n => { const w = CBY[n.id].name.length * f * .56, b = [n.x - w / 2, n.y - f, n.x + w / 2, n.y + f * .3]; if (keep.length < 11 && CBY[n.id].name.length < 17 && Math.sqrt(n.a / 1000) > w * .55 && !box.some(z => b[0] < z[2] && b[2] > z[0] && b[1] < z[3] && b[3] > z[1])) { box.push(b); keep.push(n); } });
+  return (echAtl[kind] = { d, names: keep.map(n => `<text x="${n.x.toFixed(2)}" y="${n.y.toFixed(2)}" font-size="${f.toFixed(3)}">${esc(CBY[n.id].name)}</text>`).join(""), H, V });
+}
 const echScale = st => Math.exp(st.u); // rapport entre la largeur montrée et la vraie
 function echStage(q, st, rev) {
-  const R = echShape(q.ref), T = echShape(q.id), half = Math.max(R.r, .001) * 1.95; // le cadre ne dépend que du repère : il ne donne aucun indice
-  const vw = rev ? Math.max(half * 1, T.r * 1.15, R.r * 1.15) : half, put = (S, k, cls) => `<g transform="scale(${k})" class="${cls}"><path d="${S.d}" transform="${S.tr}" vector-effect="non-scaling-stroke"/></g>`;
-  return `<svg id="echsvg" viewBox="${-vw} ${-vw * .8} ${vw * 2} ${vw * 1.6}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(CBY[q.id].name)} posé sur ${esc(leN(CBY[q.ref]))}">
-    ${put(R, 1, "eref")}<g id="echt">${put(T, echScale(st), "etar")}</g>${rev ? put(T, 1, "etrue") : ""}</svg>`;
+  const A = echAtlas(q.kind), T = echShape(q.id), at = `translate(${st.x.toFixed(3)} ${st.y.toFixed(3)})`, put = (k, cls) => `<path d="${T.d}" transform="scale(${k})" class="${cls}" vector-effect="non-scaling-stroke"/>`;
+  return `<svg id="echsvg" viewBox="${-A.H} ${-A.V} ${A.H * 2} ${A.V * 2}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(CBY[q.id].name)} posé ${esc(FORMATS.echelle.kinds[q.kind].label.toLowerCase())}">
+    <path class="eatl" d="${A.d}" vector-effect="non-scaling-stroke"/>${q.d < 2 || rev ? `<g class="enam" aria-hidden="true">${A.names}</g>` : ""}
+    <g id="echt" transform="${at}">${put(echScale(st), "etar")}${rev ? put(1, "etrue") : ""}</g></svg>`;
 }
-function echPick(cont, d, r, used) {
-  const ok = COUNTRIES.filter(c => c.tier <= Math.min(3, d + 1) && c.area >= 20 && echShape(c.id)), T = shuffle(ok.filter(c => c.cont === cont && !used.has(c.id)), r);
-  for (const t of T) {
-    const refs = (d === 0 ? ok.filter(c => c.id === "FRA") : shuffle(ok.filter(c => c.tier === 1 || d === 2), r)).filter(c => c.id !== t.id && !used.has(c.id + "*"));
-    for (const c of refs) { const x = echRatio(t.id, c.id); if (x > .2 && x < 4.5) return { id: t.id, ref: c.id }; }
-  }
-  return null;
+function echPick(kind, d, r, used) { // un pays d'un autre continent, ni minuscule ni plus grand que le cadre
+  const A = ECH_MAP[kind], V = A[2] * ECH_RATIO, fit = c => { const S = echShape(c.id); return S && Math.max(S.w, S.h) > V * .3 && S.h < V * 1.7 && S.w < A[2] * 1.7; };
+  const L = COUNTRIES.filter(c => c.cont !== A[3] && c.tier <= d + 1 && !used.has(c.id) && fit(c)); return L.length ? shuffle(L, r)[0].id : null;
 }
 ENG.echelle = {
   needsMap: true,
-  diffHint: ["Comparé à la France", "Comparé à un pays connu", "Tous les pays, marge serrée"],
-  build(g, m, d) { return [0, 1, 2].map(i => ({ cont: m.key, d, i })); },
+  diffHint: ["Pays connus, noms sur l’atlas", "Plus de pays, noms sur l’atlas", "Atlas sans noms, marge serrée"],
+  build(g, m, d) { return [0, 1, 2].map(i => ({ kind: m.key, d, i })); },
   start(g) {
     const q = g.qs[g.qi]; if (!MAP.ready) { g.st = { wait: !MAP.failed }; return; }
     if (!q.id) {
-      const r = roundRng(g, "ech" + q.i), used = new Set(g.qs.slice(0, g.qi).flatMap(x => [x.id, ...(q.d ? [x.ref + "*"] : [])]));
-      Object.assign(q, echPick(q.cont, q.d, r, used) || echPick(q.cont, 1, r, new Set()));
-      q.lo = -(.12 + .76 * r()) * ECH_W;
+      const r = roundRng(g, "ech" + q.i); q.id = echPick(q.kind, q.d, r, new Set(g.qs.slice(0, g.qi).map(x => x.id))) || echPick(q.kind, 2, r, new Set());
+      q.lo = -(.12 + .76 * r()) * ECH_W; // l'échelle du curseur glisse au hasard : la réponse n'a pas de place habituelle
     }
-    g.st = { u: q.lo, moved: false };
+    g.st = { u: q.lo, x: 0, y: 0, moved: false };
   },
   view(g) {
     const q = g.qs[g.qi], st = g.st, rev = g.phase === "reveal";
-    if (!MAP.ready || st.u === undefined) return `<div class="mapwrap"><div class="mapfail">${MAP.failed ? `Les pays n'ont pas pu se charger.<br><br><button class="smallbtn" data-g="echfail">Passer (0 pt)</button>` : "Chargement…"}</div></div>`;
+    if (!MAP.ready || st.u === undefined) return `<div class="mapwrap"><div class="mapfail">${MAP.failed ? `L'atlas n'a pas pu se charger.<br><br><button class="smallbtn" data-g="echfail">Passer (0 pt)</button>` : "L’atlas s’ouvre…"}</div></div>`;
     const head = `<div><div class="mono muted" style="margin-bottom:4px">Quelle est sa vraie taille ?</div><h2 class="qtitle">${flagOf(CBY[q.id])} ${esc(CBY[q.id].name)}</h2></div>`;
-    const key = `<p class="note center colegend"><span class="elr">Repère : ${esc(CBY[q.ref].name)}</span><span class="elt">${rev ? "Ta taille" : esc(CBY[q.id].name)}</span>${rev ? `<span class="elv">Vraie taille</span>` : ""}</p>`;
-    if (rev) return `${head}<div class="mapwrap ewrap">${echStage(q, st, true)}</div>${key}`;
-    return `${head}<div class="mapwrap ewrap" id="echwrap">${echStage(q, st)}</div>${key}
+    if (rev) return `${head}<div class="mapwrap ewrap">${echStage(q, st, true)}</div><p class="note center colegend"><span class="elt">Ta taille</span><span class="elv">Vraie taille</span></p>`;
+    return `${head}<div class="mapwrap ewrap" id="echwrap">${echStage(q, st)}</div>
+      <p class="note center">Fais-le glisser pour comparer, puis règle sa taille.</p>
       <div class="echrow"><button data-g="echs" data-v="-1" aria-label="Plus petit">−</button><input type="range" id="echr" min="0" max="200" step="1" value="${echPos(q, st)}" aria-label="Taille de ${esc(leN(CBY[q.id]))}" aria-valuetext="${echText(q, st)}"><button data-g="echs" data-v="1" aria-label="Plus grand">+</button></div>
-      <button class="btn stickybtn" data-g="echok" id="echok"${st.moved ? "" : " disabled"}>C’est sa taille</button>`;
+      <button class="btn stickybtn" data-g="echok" id="echok"${st.moved ? "" : " disabled"}>Poser le pays</button>`;
   },
   act(g, a, v) {
     if (g.phase !== "q") return;
-    const q = g.qs[g.qi], st = g.st;
+    const st = g.st;
     if (a === "echfail") { award(0, { ans: "Question passée." }); return true; }
     if (a === "echs") { echSet(st.u + (+v) * ECH_W / 80); return true; }
     if (a === "echok" && st.u !== undefined && st.moved) { echEnd(g); return true; }
@@ -75,37 +93,40 @@ ENG.echelle = {
 };
 const echPos = (q, st) => Math.round((st.u - q.lo) / ECH_W * 200);
 const echTimes = x => (x >= 10 ? Math.round(x) : Math.round(x * 10) / 10).toString().replace(".", ",");
-const echText = (q, st) => { const x = echRatio(q.id, q.ref) * Math.exp(2 * st.u); return x >= 1 ? `${echTimes(x)} fois ${esc(leN(CBY[q.ref]))}` : `${Math.round(x * 100)} % ${esc(CBY[q.ref].name)}`; }; // pour les lecteurs d'écran, qui ne voient pas les formes
-const echDe = c => ("de " + leN(c)).replace(/^de le /, "du ").replace(/^de les /, "des ");
-function echTruth(q) {
-  const x = echRatio(q.id, q.ref), B = esc(echDe(CBY[q.ref]));
-  return Math.abs(x - 1) < .05 ? `En vrai : presque la même surface que ${esc(leN(CBY[q.ref]))}.` : x > 1 ? `En vrai : ${echTimes(x)} fois la surface ${B}.` : `En vrai : ${Math.round(x * 100)} % de la surface ${B}.`;
-}
+const echVsFr = a => (a / 551 >= 1.05 ? `${echTimes(a / 551)} fois la France` : a / 551 > .95 ? "presque comme la France" : `${Math.round(a / 551 * 100)} % de la France`); // France métropolitaine
+const echText = (q, st) => echVsFr(CBY[q.id].area * Math.exp(2 * st.u)); // pour les lecteurs d'écran, qui ne voient pas les formes
+const echTruth = q => `Sa vraie surface : ${echVsFr(CBY[q.id].area)}.`;
 function echShare(u, d) { const e = Math.abs(2 * u), z = Math.log(ECH_ZERO[d]), f = Math.log(ECH_FULL); return e <= f ? 1 : Math.max(0, 1 - (e - f) / (z - f)); }
-function echSet(u) {
-  const g = game, q = g.qs[g.qi], st = g.st; st.u = Math.max(q.lo, Math.min(q.lo + ECH_W, u)); st.moved = true;
-  const el = document.querySelector("#echt > g"), rg = document.getElementById("echr"), ok = document.getElementById("echok");
-  if (el) el.setAttribute("transform", `scale(${echScale(st)})`);
-  if (rg) { const p = echPos(q, st); if (+rg.value !== p) rg.value = p; rg.setAttribute("aria-valuetext", echText(q, st).replace(/&#39;/g, "'")); }
-  if (ok) ok.disabled = false;
+function echSync() {
+  const st = game.st, q = game.qs[game.qi], el = document.getElementById("echt"), rg = document.getElementById("echr"), ok = document.getElementById("echok");
+  if (el) { el.setAttribute("transform", `translate(${st.x} ${st.y})`); el.firstElementChild.setAttribute("transform", `scale(${echScale(st)})`); }
+  if (rg) { const p = echPos(q, st); if (+rg.value !== p) rg.value = p; rg.setAttribute("aria-valuetext", echText(q, st)); }
+  if (ok) ok.disabled = !st.moved;
 }
+function echSet(u) { const q = game.qs[game.qi], st = game.st; st.u = Math.max(q.lo, Math.min(q.lo + ECH_W, u)); st.moved = true; echSync(); }
 function echEnd(g, time) {
-  const q = g.qs[g.qi], st = g.st, k = Math.exp(2 * st.u), T = CBY[q.id], R = CBY[q.ref], m = 1 / Math.cos(echShape(q.id).lat * Math.PI / 180) ** 2, pc = Math.round(Math.abs(k - 1) * 100);
+  const q = g.qs[g.qi], st = g.st, k = Math.exp(2 * st.u), T = CBY[q.id], m = 1 / Math.cos(echShape(q.id).lat * Math.PI / 180) ** 2, pc = Math.round(Math.abs(k - 1) * 100);
   award(Math.round(unitOf(g) * echShare(st.u, q.d)), {
     ans: `${time ? "Temps écoulé. " : ""}${pc < 1 ? "Pile la bonne taille !" : `Tu l’as vu ${pc} % trop ${k > 1 ? "grand" : "petit"}.`} ${echTruth(q)}`,
-    fact: `${T.name} : ${fmtNum(Math.round(T.area) * 1000)} km². ${R.name} : ${fmtNum(Math.round(R.area) * 1000)} km².${m > 1.6 ? ` Sur une carte de Mercator, sa surface est multipliée par ${echTimes(m)} par rapport à l’équateur.` : ""}`,
-    stamps: [q.id], learn: [{ t: `${flagOf(T)} ${T.name}`, f: `${fmtNum(Math.round(T.area) * 1000)} km²` }]
+    fact: `${T.name} : ${fmtNum(Math.round(T.area) * 1000)} km².${m > 1.5 ? ` Sur une carte de Mercator, sa surface est multipliée par ${echTimes(m)} par rapport à l’équateur.` : " Les cartes de Mercator montrent les pays proches de l’équateur trop petits par rapport à ceux du nord."}`,
+    stamps: [q.id], learn: [{ t: `${flagOf(T)} ${T.name}`, f: `${fmtNum(Math.round(T.area) * 1000)} km², ${echVsFr(T.area)}` }]
   });
 }
 document.addEventListener("input", e => { const g = game; if (g && g.phase === "q" && e.target.id === "echr") echSet(g.qs[g.qi].lo + e.target.value / 200 * ECH_W); });
-// le doigt s'éloigne du centre : le pays grandit d'autant ; à deux doigts, l'écart entre les doigts
+// un doigt déplace le pays, deux doigts changent sa taille
 {
   const pts = new Map(); let last = 0;
-  const size = () => { const p = [...pts.values()]; if (p.length > 1) return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); const s = document.getElementById("echwrap"); if (!s || !p.length) return 0; const r = s.getBoundingClientRect(); return Math.max(24, Math.hypot(p[0].x - r.left - r.width / 2, p[0].y - r.top - r.height / 2)); };
+  const gap = () => { const p = [...pts.values()]; return p.length > 1 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) : 0; };
   const on = () => game && game.phase === "q" && FORMATS[game.fmt].eng === "echelle" && game.st.u !== undefined;
-  document.addEventListener("pointerdown", e => { const s = e.target.closest && e.target.closest("#echwrap"); if (!s || !on()) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); last = size(); try { s.setPointerCapture(e.pointerId); } catch (x) { /* sans effet */ } });
-  document.addEventListener("pointermove", e => { if (!pts.has(e.pointerId)) return; if (!on()) { pts.clear(); return; } pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const n = size(); if (last > 0 && n > 0) echSet(game.st.u + Math.log(n / last)); last = n; });
-  const end = e => { if (pts.delete(e.pointerId)) last = size(); };
+  document.addEventListener("pointerdown", e => { const s = e.target.closest && e.target.closest("#echwrap"); if (!s || !on()) { if (!on()) pts.clear(); return; } pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); last = gap(); try { s.setPointerCapture(e.pointerId); } catch (x) { /* sans effet */ } });
+  document.addEventListener("pointermove", e => {
+    const p = pts.get(e.pointerId); if (!p) return; if (!on()) { pts.clear(); return; }
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size > 1) { const n = gap(); if (last > 0 && n > 0) echSet(game.st.u + Math.log(n / last)); last = n; return; }
+    const svg = document.getElementById("echsvg"), m = svg && svg.getScreenCTM(); if (!m) return; const A = echAtlas(game.qs[game.qi].kind), st = game.st;
+    st.x = Math.max(-A.H, Math.min(A.H, st.x + (e.clientX - p.x) / m.a)); st.y = Math.max(-A.V, Math.min(A.V, st.y + (e.clientY - p.y) / m.d)); echSync();
+  });
+  const end = e => { if (pts.delete(e.pointerId)) last = gap(); };
   document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
 }
 

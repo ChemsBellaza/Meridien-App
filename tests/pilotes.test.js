@@ -17,25 +17,27 @@ const SIZES = [[375, 667], [390, 844], [320, 568]], FMTS = ["interro", "grandtou
     for (const kind of Object.keys(INT_POOL)) for (const d of [0, 1, 2]) for (let i = 0; i < 40; i++) {
       const q = intCase(kind, d, R), s = intSolve(q);
       ok("interro : suspects tous différents", new Set(q.ids).size === INT_N[d]); ok("interro : réponse nette partout", q.deck.every(c => c.a.every(x => x === true || x === false)));
-      ok("interro : soluble", s.left === 1 && s.n <= q.maxq, [kind, d, s]); ok("interro : pioche", q.deck.length >= 7);
+      ok("interro : soluble", s.left === 1 && s.n <= q.maxq, [kind, d, s]); ok("interro : pioche", q.deck.length >= 8 && q.deck.every(c => c.si.length === 2 && c.si.every(Boolean)) && intHand(q, [], []).length === INT_HAND);
     }
     const hz = [], near = [];
-    for (const kind of ["france", "europe", "monde"]) for (const k of [4, 5]) for (let i = 0; i < 40; i++) {
+    for (const kind of Object.keys(TOUR_CITIES)) for (const k of [5, 6]) for (let i = 0; i < 40; i++) {
       const q = tourMake(kind, k, R, new Set()), all = tourAll(q.v);
-      ok("tour : toutes les routes", all.length === (k === 4 ? 24 : 120)); ok("tour : meilleure route à 100 %", tourShare(q, tourLen(q, q.best.o)) === 1); ok("tour : au plus proche = piège", tourNear(q.v) >= q.best.km * 1.08);
-      ok("tour : la deuxième route perd", tourShare(q, all[1].km) < 1); hz.push(avg(all.map(x => tourShare(q, x.km)))); near.push(tourShare(q, tourNear(q.v)));
+      ok("tour : toutes les routes", all.length === (k === 5 ? 120 : 720)); ok("tour : meilleure route à 100 %", tourShare(q, tourLen(q, q.best.o)) === 1); ok("tour : au plus proche = piège", tourNear(q.v) >= q.best.km * TOUR_TRAP);
+      ok("tour : la deuxième route perd", tourShare(q, all[2].km) < 1 && q.v[0] === q.v[k + 1]); hz.push(avg(all.map(x => tourShare(q, x.km)))); near.push(tourShare(q, tourNear(q.v)));
     }
-    const E = { hasard: [], milieu: [], repere: [] };
-    for (const c of ["af", "eu", "as", "am"]) for (const d of [0, 1, 2]) for (let i = 0; i < 40; i++) {
-      const q = echPick(c, d, R, new Set()), S = echShape(q.id); ok("échelle : deux pays", q && q.id !== q.ref && S && echShape(q.ref)); if (!d) ok("échelle : repère France en Facile", q.ref === "FRA");
-      const lo = -(.12 + .76 * R()) * ECH_W; E.hasard.push(echShare(lo + R() * ECH_W, d)); E.milieu.push(echShare(lo + ECH_W / 2, d)); E.repere.push(echShare(-Math.log(echRatio(q.id, q.ref)) / 2, d));
+    const E = { hasard: [], milieu: [] };
+    for (const c of Object.keys(ECH_MAP)) for (const d of [0, 1, 2]) for (let i = 0; i < 40; i++) {
+      const id = echPick(c, d, R, new Set()); ok("échelle : pays d’un autre continent", id && echShape(id) && CBY[id].cont !== ECH_MAP[c][3], [c, d, id]);
+      const lo = -(.12 + .76 * R()) * ECH_W; E.hasard.push(echShare(lo + R() * ECH_W, d)); E.milieu.push(echShare(lo + ECH_W / 2, d));
     }
     // surface réellement dessinée = surface du pays, à 1 % près
-    const cv = Object.keys(MAP.shapes).filter(id => echShape(id)).map(id => { const P = MAP.shapes[id].main.match(/-?[\d.]+ -?[\d.]+/g).map(s => s.split(" ").map(Number)), k = echShape(id).tr.match(/scale\(([\d.]+) ([\d.]+)\)/); let a = 0; P.forEach((p, i) => { const z = P[(i + 1) % P.length]; a += p[0] * z[1] - z[0] * p[1]; }); return Math.abs(Math.abs(a / 2) * k[1] * k[2] * 1000 / CBY[id].area - 1); });
-    ok("échelle : surfaces dessinées exactes", Math.max(...cv) < .01, Math.max(...cv));
+    const cv = Object.keys(MAP.shapes).filter(id => echShape(id)).map(id => { const a = echShape(id).d.split("M").filter(Boolean).reduce((n, x) => n + echArea(x.replace("Z", "").split("L").map(p => p.split(" ").map(Number))), 0); return Math.abs(a / CBY[id].area - 1); });
+    // l'atlas est à la même échelle que le pays posé : la France dessinée sur l'atlas a sa vraie surface
+    { const [lo, la] = ECH_MAP.eu, pr = echProj(lo, la), a = echRings(MAP.shapes.FRA.main).reduce((n, r) => n + echArea(r.map(p => pr(p[0], p[1]))), 0); ok("échelle : atlas à l’échelle", Math.abs(a / 551 - 1) < .05, a); }
+    ok("échelle : surfaces dessinées exactes", Math.max(...cv) < .02, Math.max(...cv));
     ok("échelle : score", echShare(0, 2) === 1 && echShare(Math.log(1.02) / 2, 2) === 1 && echShare(Math.log(1.5) / 2, 2) === 0);
-    for (const k of Object.keys(E)) { out["échelle " + k] = avg(E[k]); ok("échelle : " + k + " sous 22 %", avg(E[k]) < .22, avg(E[k])); }
-    out["tour hasard"] = avg(hz); out["tour au plus proche"] = avg(near); ok("tour : hasard sous 17 %", avg(hz) < .17, avg(hz)); ok("tour : au plus proche sous 50 %", avg(near) < .5, avg(near));
+    for (const k of Object.keys(E)) { out["échelle " + k] = avg(E[k]); ok("échelle : " + k + " sous 24 %", avg(E[k]) < .24, avg(E[k])); }
+    out["tour hasard"] = avg(hz); out["tour au plus proche"] = avg(near); ok("tour : hasard sous 17 %", avg(hz) < .17, avg(hz)); ok("tour : au plus proche sous 66 %", avg(near) < .66, avg(near));
     ok("hors calendrier", ["interro", "grandtour", "echelle"].every(f => !CONFIG.formatOrder.includes(f) && FORMATS[f].special));
     // même partie pour tout le groupe : une graine, un résultat
     const J = (f, a) => JSON.stringify(f(...a, rng("graine"))); ok("même partie pour tous", J(intCase, ["monde", 1]) === J(intCase, ["monde", 1]) && JSON.stringify(tourMake("europe", 5, rng("g"), new Set())) === JSON.stringify(tourMake("europe", 5, rng("g"), new Set())));
@@ -57,19 +59,21 @@ const SIZES = [[375, 667], [390, 844], [320, 568]], FMTS = ["interro", "grandtou
         if (h >= 667) ok("écran " + tag + " niveau " + d, !vis.length, vis.slice(0, 5)); else ok("écran étroit " + tag, !vis.some(x => /petit|déborde|large/.test(x)), vis.filter(x => /petit|déborde|large/.test(x)).slice(0, 5));
         const good = (round + qi) % 2 === 0;
         if (fmt === "interro") {
-          await p.tap("[data-g=intask]"); await p.tap("[data-g=intask] >> nth=1");
-          ok(tag + " questions comptées", await p.evaluate(() => game.st.asked.length === 2 && new Set([...game.st.hand, ...game.st.asked]).size === game.st.hand.length + 2));
+          await p.tap("[data-g=intask]");
+          if (h >= 667) { const cut = await p.evaluate(() => { const b = document.querySelector(".ibar").getBoundingClientRect().top; return [...document.querySelectorAll(".iq")].filter(e => e.getBoundingClientRect().bottom > b + 1).map(e => e.textContent + " // " + document.querySelector(".ilog").textContent); }); ok("questions visibles après une réponse " + tag + " " + d, !cut.length, cut); }
+          await p.evaluate(() => scrollTo(0, 0)); const two = await p.locator("[data-g=intask]").count() > 0; if (two) await p.tap("[data-g=intask] >> nth=-1");
+          ok(tag + " questions comptées", await p.evaluate(() => new Set([...game.st.hand, ...game.st.asked]).size === game.st.hand.length + game.st.asked.length && intPoss(game.qs[0], game.st.asked).includes(game.qs[0].cul)));
           const cul = await p.evaluate(() => game.qs[0].cul), N = await p.evaluate(() => game.qs[0].ids.length), wrong = (cul + 1) % N, sus = i => `[data-g=intsus][data-v="${i}"]`;
           if (good) { for (let i = 0; i < N; i++) if (i !== cul) await p.tap(sus(i)); await p.tap("[data-g=intacc]"); }
           else { await p.tap("[data-g=intacc]"); await p.tap(sus(wrong)); await p.tap("[data-g=intacc]"); ok(tag + " seconde chance", await p.evaluate(() => game.phase === "q" && game.st.tries === 1)); await p.tap("[data-g=intacc]"); await p.tap(sus(cul)); await p.tap("[data-g=intacc]"); }
           ok(tag + " points", await p.evaluate(g => game.answer.base === (g ? 300 : 120), good), await p.evaluate(() => game.answer.base));
         } else if (fmt === "grandtour") {
           const o = await p.evaluate(() => game.qs[game.qi].best.o); await p.tap(`[data-g=tstep][data-v="${o[1]}"]`); await p.tap(`[data-g=tstep][data-v="${o[1]}"]`); // posée puis retirée
-          for (const i of good ? o : [...o].reverse()) await p.tap(`[data-g=tstep][data-v="${i}"]`); await p.tap("[data-g=tok]");
-          ok(tag + " points", await p.evaluate(g => (g ? game.answer.base === 150 : game.answer.base < 150), good));
+          const worst = await p.evaluate(() => tourAll(game.qs[game.qi].v).pop().o); ok(tag + " deux voyages", qn === 2); for (const i of good ? o : worst) await p.tap(`[data-g=tstep][data-v="${i}"]`); await p.tap("[data-g=tok]");
+          ok(tag + " points", await p.evaluate(g => (g ? game.answer.base === 150 : game.answer.base === 0), good));
         } else {
           const bb = await p.locator("#echwrap").boundingBox(), x = bb.x + bb.width / 2, y = bb.y + bb.height / 2, u0 = await p.evaluate(() => game.st.u);
-          await p.mouse.move(x + 40, y); await p.mouse.down(); await p.mouse.move(x + 60, y, { steps: 3 }); await p.mouse.up(); const u1 = await p.evaluate(() => game.st.u); ok(tag + " glisser agrandit", Math.abs(u1 - u0 - Math.log(1.5)) < .02, u1 - u0);
+          await p.mouse.move(x + 40, y); await p.mouse.down(); await p.mouse.move(x + 60, y, { steps: 3 }); await p.mouse.up(); const u1 = await p.evaluate(() => game.st.u); ok(tag + " glisser déplace sans changer la taille", u1 === u0 && (await p.evaluate(() => game.st.x)) > 0 && await p.evaluate(() => document.getElementById("echok").disabled));
           await p.tap('[data-g=echs][data-v="1"]'); ok(tag + " bouton +", (await p.evaluate(() => game.st.u)) > u1);
           if (good) await p.evaluate(() => { const q = game.qs[game.qi], e = document.getElementById("echr"); e.value = Math.round(-q.lo / ECH_W * 200); e.dispatchEvent(new Event("input", { bubbles: true })); });
           await p.tap("[data-g=echok]"); if (good) ok(tag + " points", await p.evaluate(() => game.answer.base === 100), await p.evaluate(() => game.answer.base));

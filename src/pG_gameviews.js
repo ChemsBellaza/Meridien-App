@@ -55,6 +55,7 @@ function renderGame() {
       ${sun ? sunBanner() : ""}
       <div class="hcard static">${art(g.fmt, g.k)}${labels("3 manches", F.name)}</div>
       <p class="qsub">${fr(F.sub)}</p>
+      ${F.how ? `<ol class="ghow" aria-label="Comment jouer">${F.how.map((t, i) => `<li><i class="num" aria-hidden="true">${i + 1}</i><span>${fr(t)}</span></li>`).join("")}</ol>` : ""}
       <div class="rounds center">${g.manches.map((m, i) => roundChip(m, i)).join("")}</div>
       <div class="facts">
         <div class="f"><span class="kicker">Difficulté</span><span><b>À choisir avant chaque manche.</b> Facile ${fmtMult(CONFIG.mult[0])}, Moyen ${fmtMult(CONFIG.mult[1])}, Difficile ${fmtMult(CONFIG.mult[2])}.</span></div>
@@ -62,7 +63,7 @@ function renderGame() {
         ${CHRONO[g.fmt] ? `<div class="f"><span class="kicker">Chrono</span><span><b>${chronoLabel(g.fmt)}</b> ${["connexions", "relier", "paysmystere", "plusmoins"].includes(g.fmt) ? "pour la manche" : "par question"}. Quand le temps est écoulé, ce qui est en cours est validé.</span></div>` : ""}
       </div>
       <div class="petsay static">${petAv(pet, "lg", petName(pet))}<span class="say2"><b>${esc(petName(pet))}</b><span>${fr(petLine(pet.species, "hello", g.k + "i" + g.tryIdx))}</span></span></div>
-      <button class="btn" data-g="start" style="margin-top:auto">C'est parti</button>`;
+      <button class="btn${F.how ? " stickybtn" : ""}" data-g="start" style="margin-top:auto">C'est parti</button>`;
   } else if (g.phase === "diff") {
     const m = g.manches[g.round];
     body = `${gameTop()}${sun ? sunRoute(g.round) : ""}
