@@ -11,7 +11,7 @@
 
 ## 1. Les faiblesses
 
-Sept critères de l'audit sont à 5 ou moins dans les piliers du jeu, hors contenu :
+Neuf critères de l'audit sont à 5 ou moins dans les piliers du jeu, hors contenu :
 
 | Critère | Note | Un nouveau jeu peut-il aider ? |
 |---|---:|---|
