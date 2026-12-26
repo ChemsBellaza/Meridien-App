@@ -1,11 +1,11 @@
 /* =================== LE STANDARD (pilote) ===================
-   Cinq ou six proches dans le monde, chacun veut être appelé à un moment précis de SA journée. On a autant de créneaux dans la sienne : qui appeler à quelle
+   Cinq ou six proches dans le monde, chacun demande un appel à une heure de SA ville. On a autant de créneaux, à l'heure de chez soi : qui appeler à quelle
    heure ? Chaque créneau tombe juste pour une seule personne. Les décalages sont calculés pour le jour du jeu (heure d'été comprise), par le téléphone.
    Facile : les décalages sont écrits sur la carte ; Moyen : les villes seulement ; Difficile : six appels, sans les villes. Hors calendrier. Essai : ?essai=standard */
 FORMATS.standard = { name: "Le Standard", color: "#24608A", eng: "standard", per: 1, max: 300, man: "kinds", special: true, map: true,
   kinds: { paris: { label: "Depuis Paris", color: "#2F5AA8" }, montreal: { label: "Depuis Montréal", color: "#B0662A" }, dakar: { label: "Depuis Dakar", color: "#1F7A6B" }, tokyo: { label: "Depuis Tokyo", color: "#8A4FA8" } },
-  sub: "Tes proches sont aux quatre coins du monde. Appelle chacun au bon moment.",
-  how: ["Chaque proche veut ton appel à une heure précise chez lui.", "Les heures en haut sont celles de chez toi : choisis qui appeler à chacune.", "À l'est, il est plus tard que chez toi. À l'ouest, plus tôt."] };
+  sub: "Tes proches vivent partout dans le monde. Trouve à quelle heure de chez toi les appeler.",
+  how: ["Tes créneaux sont à l'heure de chez toi.", "Chaque proche demande un appel à l'heure de sa ville à lui.", "Exemple, l'hiver : Tokyo a 8 h d'avance sur Paris. Pour l'appeler à 16 h, heure de Tokyo, appelle à 8 h, heure de Paris."] };
 CHRONO.standard = 120;
 ART2.standard = (r, rot) => bgr("#24608A", "#317099", rot) + `
   <g transform="translate(-24 0)"><circle cx="266" cy="112" r="58" fill="#FFF6EC" stroke="#2A2333" stroke-width="6"/><path d="M266 112V74M266 112l28 16" stroke="#2A2333" stroke-width="8" stroke-linecap="round"/><circle cx="266" cy="112" r="6" fill="#E8483B"/>
@@ -19,7 +19,6 @@ const STD_CITIES = [["Paris", 48.86, 2.35, "Europe/Paris", 0], ["Montréal", 45.
   ["Moscou", 55.76, 37.62, "Europe/Moscow", 0], ["Rio de Janeiro", -22.91, -43.17, "America/Sao_Paulo", 0], ["Dubaï", 25.2, 55.27, "Asia/Dubai", 0], ["Le Cap", -33.92, 18.42, "Africa/Johannesburg", 0], ["Mexico", 19.43, -99.13, "America/Mexico_City", 0], ["Bangkok", 13.76, 100.5, "Asia/Bangkok", 0], ["Le Caire", 30.04, 31.24, "Africa/Cairo", 0],
   ["Istanbul", 41.01, 28.98, "Europe/Istanbul", 1], ["Nairobi", -1.29, 36.82, "Africa/Nairobi", 1], ["Lagos", 6.52, 3.38, "Africa/Lagos", 1], ["Buenos Aires", -34.6, -58.38, "America/Argentina/Buenos_Aires", 1], ["Lima", -12.05, -77.04, "America/Lima", 1], ["Séoul", 37.57, 126.98, "Asia/Seoul", 1], ["Singapour", 1.35, 103.82, "Asia/Singapore", 1], ["Hanoï", 21.03, 105.85, "Asia/Ho_Chi_Minh", 1], ["Vancouver", 49.28, -123.12, "America/Vancouver", 1], ["Chicago", 41.88, -87.63, "America/Chicago", 1], ["Auckland", -36.85, 174.76, "Pacific/Auckland", 1], ["Honolulu", 21.31, -157.86, "Pacific/Honolulu", 1],
   ["Karachi", 24.86, 67.01, "Asia/Karachi", 2], ["Dacca", 23.81, 90.41, "Asia/Dhaka", 2], ["Santiago", -33.45, -70.67, "America/Santiago", 2], ["Bogota", 4.71, -74.07, "America/Bogota", 2], ["Denver", 39.74, -104.99, "America/Denver", 2], ["Anchorage", 61.22, -149.9, "America/Anchorage", 2], ["Jakarta", -6.21, 106.85, "Asia/Jakarta", 2], ["Manille", 14.6, 120.98, "Asia/Manila", 2], ["Perth", -31.95, 115.86, "Australia/Perth", 2], ["Nouméa", -22.26, 166.45, "Pacific/Noumea", 2], ["Tachkent", 41.3, 69.24, "Asia/Tashkent", 2], ["Reykjavik", 64.15, -21.94, "Atlantic/Reykjavik", 2], ["Riyad", 24.71, 46.68, "Asia/Riyadh", 2]];
-const STD_WISH = { 7: "au réveil, 7 h", 9: "au bureau, 9 h", 12: "à midi", 16: "au goûter, 16 h", 20: "après dîner, 20 h", 22: "avant de dormir, 22 h" };
 function stdOff(tz, k) { // décalage avec l'heure universelle, en heures, ce jour-là à midi
   const t = new Date(k + "T12:00:00Z"), p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(t).forEach(x => { p[x.type] = +x.value; });
   return (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - t) / 36e5;
@@ -42,7 +41,7 @@ function stdMake(kind, k, d, r) {
 }
 const stdGot = (q, st) => q.slots.filter((s, i) => st.at[i] >= 0 && q.F[st.at[i]].s === s).length;
 function stdMap(q, rev) {
-  const Q = { v: [q.home, ...q.F.map(f => f.v)], box: [-128, 186, -46, 62], k: .46, lab: "Le monde", under: (view, c, s) => { // décalages en bas de la carte, sur deux lignes si deux villes sont proches
+  const Q = { v: [q.home, ...q.F.map(f => f.v)], box: [-136, 186, -46, 62], k: .46, lab: "Le monde", under: (view, c, s) => { // décalages en bas de la carte, sur deux lignes si deux villes sont proches
     if (q.d && !rev) return ""; let last = -999, up = false;
     return [...q.F].sort((a, b) => a.v[2] - b.v[2]).map(f => { const x = f.v[2] * c; up = x - last < s * 3.1 && !up; last = x; const y = view.y + view.h - s * (up ? 1.7 : .6);
       return `<path d="M${f1(x)} ${f1(-f.v[1] + s * .7)}V${f1(y - s)}" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/><text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" font-size="${f1(s * .92)}" font-weight="900" font-family="Nunito, sans-serif" fill="var(--ink)" stroke="var(--ocean)" stroke-width="3" paint-order="stroke" vector-effect="non-scaling-stroke">${stdDiff(f.o)}</text>`; }).join("");
@@ -61,9 +60,10 @@ ENG.standard = {
     if (rev) return map;
     const slot = (s, i) => { const f = q.F[st.at[i]]; return `<button class="sslot${i === st.cur ? " cur" : ""}${f ? " on" : ""}" data-g="stdslot" data-v="${i}" aria-pressed="${i === st.cur}" aria-label="${stdH(s)} chez toi${f ? `, appel : ${esc(f.v[0])}` : ", libre"}"><b class="num">${stdH(s)}</b><small>${f ? esc(f.v[0]) : "libre"}</small></button>`; };
     const full = st.at.every(x => x >= 0);
-    return `${map}<div class="sslots" style="--n:${q.slots.length}" role="group" aria-label="Tes créneaux, heure ${esc(intDe(q.home[0]))}">${q.slots.map(slot).join("")}</div>
-      <p class="note center" role="status">${full ? "Tous les appels sont placés." : `Il est <b>${stdH(q.slots[st.cur])}</b> à ${esc(q.home[0])}. Qui appelles-tu ?`}</p>
-      <div class="tsteps">${q.F.map((f, i) => { const a = st.at.indexOf(i); return `<button class="tstep sfr${a >= 0 ? " on" : ""}" data-g="stdwho" data-v="${i}" aria-pressed="${a >= 0}"><span><b>${esc(f.v[0])}</b><small>${STD_WISH[f.w]}</small></span>${a >= 0 ? `<i class="num">${q.slots[a]}</i>` : ""}</button>`; }).join("")}</div>
+    const now = q.slots[st.cur], H = esc(q.home[0]);
+    return `${map}<p class="slab">Chez toi, heure de ${H}</p><div class="sslots" style="--n:${q.slots.length}" role="group" aria-label="Tes créneaux, heure de ${H}">${q.slots.map(slot).join("")}</div>
+      <p class="slab" role="status">${full ? "Tous les appels sont placés." : `Quand il est ${stdH(now)} à ${H}, qui appeler ?`}</p>
+      <div class="tsteps">${q.F.map((f, i) => { const a = st.at.indexOf(i); return `<button class="tstep sfr${a >= 0 ? " on" : ""}" data-g="stdwho" data-v="${i}" aria-pressed="${a >= 0}"><span><b>${esc(f.v[0])}</b><small>${a >= 0 ? `${stdH(q.slots[a])} ici = ${stdH(f.w)} là\u2011bas` : `à ${stdH(f.w)}, heure de là\u2011bas`}</small></span></button>`; }).join("")}</div>
       <div class="ibar"><button class="btn ghost" data-g="stdclear"${st.at.some(x => x >= 0) ? "" : " disabled"}>Effacer</button><button class="btn" data-g="stdok"${full ? "" : " disabled"}>Valider</button></div>`;
   },
   act(g, a, v) {
@@ -82,7 +82,7 @@ ENG.standard = {
 function stdEnd(g, time) {
   const q = g.qs[g.qi], st = g.st, n = q.slots.length, ok = stdGot(q, st);
   const row = (s, i) => { const f = q.F.find(x => x.s === s), m = st.at[i] >= 0 ? q.F[st.at[i]] : null, good = m === f;
-    return `<li><span><b>${stdH(s)}</b> ${esc(q.home[0])} = ${stdH(f.w)} à ${esc(f.v[0]).replace(/^Le /, "")}</span><small>${good ? `Bon appel : ${stdDiff(f.o)}.` : `C’était pour ${esc(f.v[0])} (${stdDiff(f.o)}).${m ? ` Tu as appelé ${esc(m.v[0])}, où il était ${stdH(s + m.o)}.` : ""}`}</small></li>`.replace(/ à (?=Caire|Cap\b)/, " au "); };
+    return `<li><span>Quand il est <b>${stdH(s)}</b> à ${esc(q.home[0])}, il est ${stdH(f.w)} à ${esc(f.v[0]).replace(/^Le /, "")}</span><small>${good ? `Bon appel : ${stdDiff(f.o)}.` : `C’était pour ${esc(f.v[0])} (${stdDiff(f.o)}).${m ? ` Tu as appelé ${esc(m.v[0])}, où il était ${stdH(s + m.o)}.` : ""}`}</small></li>`.replace(/ à (?=Caire|Cap\b)/, " au "); };
   award(Math.round(unitOf(g) * ok / n), {
     ans: `${time ? "Temps écoulé. " : ""}${ok === n ? "Tout le monde a décroché." : `${ok} appel${ok > 1 ? "s" : ""} sur ${n} au bon moment.`}`, extra: `<ol class="intsteps">${q.slots.map(row).join("")}</ol>`,
     fact: "La Terre tourne vers l’est : le soleil se lève d’abord à l’est, et l’heure y avance d’environ 1 h tous les 15 degrés.", learn: q.F.slice(0, 2).map(f => ({ t: `Décalage : ${f.v[0]}`, f: `${stdDiff(f.o)} par rapport à ${q.home[0]}` }))

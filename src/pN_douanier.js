@@ -1,12 +1,11 @@
 /* =================== LE DOUANIER (pilote) ===================
-   Cinq voyageurs présentent leur passeport : drapeau, carte, capitale et deux affirmations. Un seul détail peut être faux. On laisse passer, on montre
-   le détail faux, ou (Moyen et Difficile) on refuse parce que la consigne du jour ferme la frontière à ce pays.
-   Une seule bonne réponse par voyageur : un faux passeport respecte toujours la consigne, un pays interdit a toujours des papiers vrais.
+   Cinq voyageurs présentent leur passeport : drapeau, carte, capitale et affirmations. Un seul détail peut être faux : on le montre,
+   ou on laisse passer si tout est vrai. Moyen : erreurs proches (pays voisins, grande ville au lieu de la capitale) ; Difficile : une affirmation de plus.
    Les faits viennent de L'Interrogatoire (INT_FACTS) : un fait qui se discute n'est jamais affirmé. Hors calendrier. Essai : ?essai=douanier */
 FORMATS.douanier = { name: "Le Douanier", color: "#7A3E2E", eng: "douane", per: 5, max: 300, man: "kinds", special: true, map: true,
   kinds: { eu: { label: "Voyageurs d’Europe", color: "#3B4A8C" }, af: { label: "Voyageurs d’Afrique", color: "#C2562F" }, as: { label: "Voyageurs d’Asie", color: "#8A4FA8" }, am: { label: "Voyageurs d’Amérique", color: "#1F7A6B" } },
   sub: "Cinq voyageurs, cinq passeports. À toi de repérer les faux.",
-  how: ["Lis le passeport : au plus un détail est faux.", "Touche ce détail pour refuser, ou laisse passer si tout est vrai.", "En Moyen et en Difficile, une consigne ferme aussi la frontière à certains pays."] };
+  how: ["Le nom du pays est toujours le bon. Vérifie le reste : drapeau, carte, capitale, affirmations.", "Un détail est faux ? Touche-le, puis confirme.", "Tout est vrai ? Laisse passer."] };
 CHRONO.douanier = 30;
 ART2.douanier = (r, rot) => bgr("#7A3E2E", "#8C4B39", rot) + `
   <g transform="translate(-20 0)"><rect x="216" y="42" width="112" height="146" rx="12" fill="#5A2A1E"/><rect x="208" y="34" width="112" height="146" rx="12" fill="#24407A" stroke="#2A2333" stroke-width="5"/>
@@ -37,22 +36,15 @@ const DOU_SKIP = ["ISR", "PSE", "TWN", "CYP"]; // capitale, statut ou drapeau co
 const DOU_SAME = ["ROU TCD", "IDN MCO", "LUX NLD"]; // drapeaux impossibles à distinguer en petit
 const DOU_NEARF = ["MLI GIN SEN", "IRL CIV", "SVN SVK RUS", "NOR ISL DNK FIN SWE", "ECU COL VEN", "HND SLV NIC GTM", "EGY SYR IRQ YEM", "LVA AUT", "HUN ITA BGR", "AUS NZL", "NLD HRV", "BEL DEU", "CMR SEN GHA", "BOL GHA ETH", "ARE KWT JOR SDN", "LTU GAB", "ARG URY", "PRY HRV", "CRI THA", "IND NER"]; // drapeaux proches, pour Difficile
 const DOU_CITY = { TUR: "Istanbul", BRA: "Rio de Janeiro", CAN: "Toronto", USA: "New York", CHE: "Zurich", MAR: "Casablanca", NGA: "Lagos", KAZ: "Almaty", VNM: "Hô Chi Minh-Ville", PAK: "Karachi", IND: "Bombay", CHN: "Shanghai", ECU: "Guayaquil", DEU: "Munich", ITA: "Milan", ESP: "Barcelone", SYR: "Alep", ARE: "Dubaï", SAU: "Djeddah", LBY: "Benghazi", CMR: "Douala", JPN: "Osaka", POL: "Cracovie", AUT: "Salzbourg", PRT: "Porto", GBR: "Manchester", RUS: "Saint-Pétersbourg", SWE: "Göteborg", GRC: "Thessalonique", EGY: "Alexandrie", KEN: "Mombasa", GHA: "Kumasi", COL: "Medellín", MEX: "Guadalajara", FRA: "Marseille" }; // grande ville qu'on prend pour la capitale
-const DOU_RULE = ["mer", "roi", "club"]; // familles dont la consigne peut aussi viser les pays pour qui la réponse est non
 const douPool = (kind, d) => COUNTRIES.filter(c => c.cont === kind && c.tier <= d + 1 && !DOU_SKIP.includes(c.id) && c.cap && c.name.length <= 22 && echShape(c.id));
 const douAll = kind => intAll(kind, []).filter(q => DOU_SAY[q.t]);
 const douSep = (a, b) => DOU_SAME.includes([a, b].sort().join(" "));
 const douTouch = (a, b) => { const G = itinGraph(); return INT_NOBORD.includes([a, b].sort().join(" ")) ? null : !!(G[a] && G[a].has(b)); };
 const douAdj = id => [...(itinGraph()[id] || [])].filter(x => CBY[x] && CBY[x].cont === CBY[id].cont && douTouch(id, x));
-// la consigne : un groupe net de pays de la région, ni minuscule ni majoritaire
-function douRule(kind, pool, r) {
-  const L = [];
-  douAll(kind).forEach(q => { if (q.f === "foot") return; [true, false].forEach(v => { if (!v && !DOU_RULE.includes(q.f)) return; const n = pool.filter(c => q.fn(c) === v).length, m = pool.filter(c => q.fn(c) === !v).length; if (n >= 3 && n <= pool.length * .5 && m >= 7) L.push({ q, v, t: q.si[v ? 1 : 0].replace(/^les /, "") }); }); });
-  return L.length ? shuffle(L, r)[0] : null;
-}
-function douSay(c, kind, d, pool, rule, ok, r) { // affirmations vraies (ok) ou fausses sur un pays : [famille, texte, correction]
+function douSay(c, kind, d, pool, ok, r) { // affirmations vraies (ok) ou fausses sur un pays : [famille, texte, correction]
   const L = [], G = douAdj(c.id), big = pool.filter(x => x.id !== c.id && x.tier === 1);
   douAll(kind).forEach(q => {
-    if (rule && rule.q.t === q.t) return; const v = q.fn(c);
+    const v = q.fn(c);
     if (ok ? v === true : v === false && (d === 0 || q.f === "mer" || q.f === "roi" || q.f === "club" || G.some(x => q.fn(CBY[x]) === true))) L.push([q.f, DOU_SAY[q.t], ""]);
   });
   const near = ok ? G : d === 0 ? pool.map(x => x.id).filter(x => x !== c.id && douTouch(c.id, x) === false) : [...new Set(G.flatMap(douAdj))].filter(x => x !== c.id && douTouch(c.id, x) === false);
@@ -60,30 +52,29 @@ function douSay(c, kind, d, pool, rule, ok, r) { // affirmations vraies (ok) ou 
   shuffle(big.filter(x => (ok ? c.area > x.area * 1.4 : x.area > c.area * (d === 0 ? 3 : 1.7))), r).slice(0, 2).forEach(x => L.push(["taille", `Mon pays est plus grand que ${leN(x)}.`, `${fmtNum(Math.round(c.area) * 1000)} km² contre ${fmtNum(Math.round(x.area) * 1000)}.`]));
   return shuffle(L, r);
 }
-function douOne(kind, d, role, pool, rule, used, r) {
+function douOne(kind, d, role, pool, used, r) {
+  const N = d === 2 ? 3 : 2; // nombre d'affirmations
   for (const c of shuffle(pool, r)) {
     if (used.has(c.id)) continue;
-    if (rule) { const v = rule.q.fn(c); if (v === null || (v === rule.v) !== (role === "ban")) continue; }
-    const yes = douSay(c, kind, d, pool, rule, true, r), s = []; yes.forEach(x => { if (s.length < 2 && !s.some(y => y[0] === x[0])) s.push(x); });
-    if (s.length < 2) continue;
-    const L = [{ k: "flag", id: c.id }, { k: "map", id: c.id }, { k: "cap", t: c.cap }, { k: "say", t: s[0][1] }, { k: "say", t: s[1][1] }]; let bad = -1;
+    const yes = douSay(c, kind, d, pool, true, r), s = []; yes.forEach(x => { if (s.length < N && !s.some(y => y[0] === x[0])) s.push(x); });
+    if (s.length < N) continue;
+    const L = [{ k: "flag", id: c.id }, { k: "map", id: c.id }, { k: "cap", t: c.cap }, ...s.map(x => ({ k: "say", t: x[1] }))]; let bad = -1;
     if (role === "faux") {
-      bad = Math.floor(r() * 5);
+      bad = Math.floor(r() * (3 + N));
       const near = douAdj(c.id).filter(x => pool.some(p => p.id === x)), others = pool.filter(x => x.id !== c.id).map(x => x.id), mix = d && near.length ? near : others;
       if (bad === 0) { const g = d === 2 && DOU_NEARF.map(x => x.split(" ")).find(x => x.includes(c.id)), F = shuffle((g || mix).filter(x => x !== c.id && CBY[x] && !douSep(x, c.id)), r); if (!F.length) continue; L[0] = { k: "flag", id: F[0], fix: `Ce drapeau est celui ${intDe(leN(CBY[F[0]]))}.` }; }
       else if (bad === 1) { const F = shuffle(mix, r)[0]; L[1] = { k: "map", id: F, fix: `Cette silhouette est celle ${intDe(leN(CBY[F]))}.` }; }
       else if (bad === 2) { const F = d && DOU_CITY[c.id] ? DOU_CITY[c.id] : CBY[shuffle(mix, r)[0]].cap; if (F === c.cap || c.capAlt.includes(F)) continue; L[2] = { k: "cap", t: F, fix: `La capitale est ${c.cap}, pas ${F}.` }; }
-      else { const keep = s[bad === 3 ? 1 : 0], no = douSay(c, kind, d, pool, rule, false, r).filter(x => x[0] !== keep[0])[0]; if (!no) continue; L[bad] = { k: "say", t: no[1], fix: `« ${no[1].replace(/\.$/, "")} » est faux. ${no[2]}`.trim() }; }
+      else { const keep = s.filter((_, i) => i !== bad - 3).map(x => x[0]), no = douSay(c, kind, d, pool, false, r).filter(x => !keep.includes(x[0]))[0]; if (!no) continue; L[bad] = { k: "say", t: no[1], fix: `« ${no[1].replace(/\.$/, "")} » est faux. ${no[2]}`.trim() }; }
     }
-    used.add(c.id); return { id: c.id, L, bad, role, kind, rule: rule && { t: rule.t } };
+    used.add(c.id); return { id: c.id, L, bad, role, kind };
   }
   return null;
 }
 function douMake(kind, d, r) {
   for (let t = 0; t < 60; t++) {
-    const pool = douPool(kind, d), rule = d ? douRule(kind, pool, r) : null; if (d && !rule) continue;
-    const roles = shuffle(d ? ["ok", "ban", "faux", "faux", r() < .5 ? "ban" : r() < .5 ? "ok" : "faux"] : ["ok", "faux", "faux", "faux", r() < .5 ? "ok" : "faux"], r), used = new Set();
-    const L = roles.map(x => douOne(kind, d, x, pool, rule, used, r)); if (L.every(Boolean)) return L;
+    const pool = douPool(kind, d), used = new Set(), roles = shuffle(["ok", "faux", "faux", "faux", r() < .4 ? "ok" : "faux"], r);
+    const L = roles.map(x => douOne(kind, d, x, pool, used, r)); if (L.every(Boolean)) return L;
   }
   return null;
 }
@@ -91,7 +82,7 @@ const DOU_NAME = { flag: "Drapeau", map: "Carte", cap: "Capitale", say: "Affirma
 
 ENG.douane = {
   needsMap: true, stepWord: "Voyageur", nextWord: "Voyageur suivant",
-  diffHint: ["Pays connus, erreurs franches", "Une consigne en plus, erreurs proches", "Tous les pays, drapeaux et villes pièges"],
+  diffHint: ["Pays connus, erreurs franches", "Plus de pays, erreurs proches", "Tous les pays, une affirmation de plus"],
   build(g, m, d) { return [0, 1, 2, 3, 4].map(i => ({ kind: m.key, d, i })); },
   start(g) {
     const q = g.qs[g.qi]; if (!MAP.ready) { g.st = { wait: !MAP.failed }; return; }
@@ -106,9 +97,8 @@ ENG.douane = {
       const lab = x.k === "flag" || x.k === "map" ? `${DOU_NAME[x.k]} : ${CBY[x.id].name}` : x.k === "cap" ? `Capitale : ${x.t}` : x.t, cls = `dcell d-${x.k}${rev ? (i === q.bad ? " bad" : "") + (st.said === i && i !== q.bad ? " mine" : "") : st.pick === i ? " pick" : ""}`;
       return rev ? `<div class="${cls}">${inner}${i === q.bad ? `<em>faux</em>` : ""}</div>` : `<button class="${cls}" data-g="doupick" data-v="${i}" aria-pressed="${st.pick === i}" aria-label="${esc(lab)}">${inner}</button>`;
     };
-    const rule = q.rule ? `<p class="drule${rev && q.role === "ban" ? " hot" : ""}"><b>Consigne :</b> frontière fermée aux ${esc(q.rule.t)}.</p>` : "";
-    return `${rule}<div class="dpass"><div class="dhead"><span class="mono">Passeport</span><h2 class="qtitle">${esc(C.name)}</h2></div><div class="dgrid">${q.L.map(cell).join("")}</div></div>
-      ${rev ? "" : `<div class="ibar">${st.pick >= 0 ? `<button class="btn ghost" data-g="doupick" data-v="${st.pick}">Annuler</button><button class="btn dno" data-g="douno">Ce détail est faux</button>` : `${q.rule ? `<button class="btn dban" data-g="douban">Interdit</button>` : ""}<button class="btn" data-g="douok">Laisser passer</button>`}</div>`}`;
+    return `<div class="dpass"><div class="dhead"><span class="mono">Passeport</span><h2 class="qtitle">${esc(C.name)}</h2></div><div class="dgrid">${q.L.map(cell).join("")}</div></div>
+      ${rev ? "" : `<div class="ibar">${st.pick >= 0 ? `<button class="btn ghost" data-g="doupick" data-v="${st.pick}">Annuler</button><button class="btn dno" data-g="douno">Ce détail est faux</button>` : `<button class="btn" data-g="douok">Tout est vrai, laisser passer</button>`}</div>`}`;
   },
   act(g, a, v) {
     if (g.phase !== "q") return; const st = g.st;
@@ -116,7 +106,6 @@ ENG.douane = {
     if (!st.go) return;
     if (a === "doupick") { st.pick = st.pick === +v ? -1 : +v; g._keepScroll = true; renderGame(); g._keepScroll = false; return true; }
     if (a === "douno" && st.pick >= 0) { douEnd(g, st.pick); return true; }
-    if (a === "douban") { douEnd(g, "ban"); return true; }
     if (a === "douok") { douEnd(g, "ok"); return true; }
   },
   timeout(g) { if (g.qs[g.qi].L) douEnd(g, null); else award(0, { ans: "Temps écoulé." }); },
@@ -125,7 +114,7 @@ ENG.douane = {
 function douShape(id) { const S = echShape(id), m = Math.max(S.w, S.h) * 1.12; return `<svg viewBox="${-m / 2} ${-m / 2} ${m} ${m}" aria-hidden="true"><path d="${S.d}"/></svg>`; }
 function douEnd(g, said) {
   const q = g.qs[g.qi], C = CBY[q.id], n = leN(C), up = n[0].toUpperCase() + n.slice(1), ok = said === (q.role === "faux" ? q.bad : q.role); g.st.said = said;
-  const many = /^les /.test(n), why = q.role === "faux" ? q.L[q.bad].fix : q.role === "ban" ? `Papiers vrais, mais la frontière est fermée aux ${q.rule.t} : ${n} en ${many ? "font" : "fait"} partie.` : ok ? "Tout était vrai." : "Tout était vrai : il fallait laisser passer.";
+  const why = q.role === "faux" ? q.L[q.bad].fix : ok ? "Tout était vrai." : "Tout était vrai : il fallait laisser passer.";
   award(ok ? unitOf(g) : 0, {
     ans: `${said === null ? "Temps écoulé." : ok ? "Bien vu." : "Raté."} ${fr(why)}`,
     fact: `${up} : capitale ${C.cap}, ${intNum(C).pop}, ${intNum(C).area}.`, stamps: [C.id], learn: [{ t: `${flagOf(C)} ${C.name}`, f: `capitale ${C.cap}` }]
