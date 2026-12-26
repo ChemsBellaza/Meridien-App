@@ -83,7 +83,7 @@ Décision : **garder**, **améliorer** (petit changement), **repenser**, **limit
 | Le Fleuve | – | Apprend vraiment | 3 fleuves par continent et niveau | Améliorer : plus de fleuves |
 
 ### Hors calendrier
-- **Itinéraire** : ne pas ajouter, Le Convoi fait mieux.
+- **Itinéraire** : joué le dimanche (correction du 26 décembre) ; Le Convoi fait mieux, à fusionner. Voir `docs/audit-v2/`.
 - **Coalition** : bon candidat pour remplacer un QCM.
 - **Le compte est bon** : retiré le 6 décembre, ne pas y revenir.
 
