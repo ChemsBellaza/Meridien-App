@@ -19,6 +19,15 @@ const EXPED2_SLOTS = [
   { slot: "Traversée", pool: ["capitales", "fleuve", "grandtour", "itineraire", "distance", "convoi", "boussole"] },
   { slot: "Sommet", pool: ["lecap", "frisev", "interro", "classement", "lamise"] }
 ];
+// À partir du 7 février 2027 (saison du 1er février) : Le Douanier le 7, Le Standard le 14. Mêmes garanties.
+const EXPED3_FROM = "2027-02-07";
+const EXPED3_SLOTS = [
+  { slot: "Départ", pool: ["douanier", "piste", "sprint", "paysmystere", "derive", "carte", "echelle"] },
+  { slot: "Traversée", pool: ["itineraire", "distance", "standard", "convoi", "boussole", "capitales", "fleuve", "grandtour"] },
+  { slot: "Sommet", pool: ["classement", "lamise", "lecap", "frisev", "interro"] }
+];
+// réserve du jour, et dimanche à partir duquel on la parcourt
+const expReserve = k => (k >= EXPED3_FROM ? [EXPED3_FROM, EXPED3_SLOTS] : k >= EXPED2_FROM ? [EXPED2_FROM, EXPED2_SLOTS] : [EXPED_FROM, EXPED_SLOTS]);
 FORMATS.megaquiz.name = "La Grande Expédition";
 FORMATS.megaquiz.sub = "Le rendez-vous du dimanche : trois mini-jeux différents chaque semaine, un seul essai, boussoles doublées.";
 const isExped = k => k >= EXPED_FROM;
@@ -27,8 +36,8 @@ const isExped = k => k >= EXPED_FROM;
 // emplacement, et le trio complet ne revient qu'au bout de 9 dimanches (plus quand la réserve grandira). Sans hasard : même résultat pour tous.
 const EXP_STEP = [1, 0, 1];
 function expTrio(k) {
-  const two = k >= EXPED2_FROM, n = Math.max(0, Math.round(diffDays(two ? EXPED2_FROM : EXPED_FROM, k) / 7));
-  return (two ? EXPED2_SLOTS : EXPED_SLOTS).map((s, i) => { const L = s.pool.length, c = Math.floor(n / L); return s.pool[(n % L + i + c * EXP_STEP[i]) % L]; });
+  const [from, slots] = expReserve(k), n = Math.max(0, Math.round(diffDays(from, k) / 7));
+  return slots.map((s, i) => { const L = s.pool.length, c = Math.floor(n / L); return s.pool[(n % L + i + c * EXP_STEP[i]) % L]; });
 }
 // v145 : les 3 manches d'un jour pour l'AFFICHAGE (écran « Aujourd'hui », détail d'un jour de l'historique). Un dimanche d'expédition, ce sont les
 // 3 mini-jeux (comme dans expSetup) ; sinon, les manches habituelles du format. Toujours passer par ici pour afficher les manches d'un jour.
@@ -45,7 +54,7 @@ function manchesAffichees(k, fmt) {
 function expSetup(g) {
   if (g.fmt !== "megaquiz" || g.tuto || !(g.practice || isExped(g.k))) return;
   try {
-    const fmts = (window.EXP_FORCE && g.practice) ? window.EXP_FORCE : g.practice ? (g.k >= EXPED2_FROM ? EXPED2_SLOTS : EXPED_SLOTS).map(s => s.pool[Math.floor(Math.random() * s.pool.length)]) : expTrio(g.k);
+    const fmts = (window.EXP_FORCE && g.practice) ? window.EXP_FORCE : g.practice ? expReserve(g.k)[1].map(s => s.pool[Math.floor(Math.random() * s.pool.length)]) : expTrio(g.k);
     if (fmts.length !== 3 || fmts.some(f => !FORMATS[f])) return;
     const manches = fmts.map((f, i) => {
       const m = manchesOf(g.seed + "|x" + i, f)[0], F = FORMATS[f];
