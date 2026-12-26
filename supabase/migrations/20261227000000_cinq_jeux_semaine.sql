@@ -25,8 +25,8 @@ grant select on public.rotations to authenticated;
 
 do $$
 begin
-  if exists (select 1 from public.rotations where from_day = date '2026-12-28') then return; end if; -- déjà fait
   if public.game_day() >= date '2026-12-28' and exists (select 1 from public.groups) then
+    if exists (select 1 from public.rotations where from_day = date '2026-12-28') then return; end if; -- déjà en cours : on n'y touche plus
     raise exception 'Trop tard : le jeu du 28 décembre 2026 a commencé. Rien n''a été modifié. Demande une nouvelle date.';
   end if;
   insert into public.formats (position, key, max_points, special) values
@@ -34,56 +34,57 @@ begin
     (42, 'grandtour', 300, false),
     (43, 'echelle', 300, false),
     (44, 'douanier', 300, false),
-    (45, 'standard', 300, false);
-  delete from public.rotations where from_day = date '2027-01-02'; -- ancien ordre à 41 jeux, s'il avait été lancé : jamais encore joué
+    (45, 'standard', 300, false)
+  on conflict (position) do update set key = excluded.key, max_points = excluded.max_points, special = excluded.special;
+  delete from public.rotations where from_day in (date '2026-12-28', date '2027-01-02'); -- ordre déjà lancé mais pas encore joué : remplacé
   insert into public.rotations (from_day, position, format)
   select date '2026-12-28', v.p, v.f from (values
     (0, 'lecap'),
-    (1, 'capitales'),
+    (1, 'monuments'),
     (2, 'neavant'),
     (3, 'intrus'),
-    (4, 'plusmoins'),
-    (5, 'mythes'),
-    (6, 'paysmystere'),
+    (4, 'blocs'),
+    (5, 'sports'),
+    (6, 'chaine'),
     (7, 'top10'),
     (8, 'distance'),
     (9, 'silhouettes'),
     (10, 'relier'),
     (11, 'sigles'),
-    (12, 'vraifaux'),
-    (13, 'monuments'),
-    (14, 'chaine'),
-    (15, 'sports'),
-    (16, 'carte'),
-    (17, 'langues'),
-    (18, 'interro'),
-    (19, 'quiz'),
-    (20, 'grandtour'),
-    (21, 'expressions'),
-    (22, 'echelle'),
-    (23, 'popculture'),
-    (24, 'sprint'),
-    (25, 'gastronomie'),
-    (26, 'anagrammes'),
-    (27, 'histoiremonde'),
-    (28, 'douanier'),
+    (12, 'voisins'),
+    (13, 'histoiremonde'),
+    (14, 'vraifaux'),
+    (15, 'drapeaux'),
+    (16, 'connexions'),
+    (17, 'classement'),
+    (18, 'standard'),
+    (19, 'popculture'),
+    (20, 'interro'),
+    (21, 'gastronomie'),
+    (22, 'douanier'),
+    (23, 'langues'),
+    (24, 'quisuisje'),
+    (25, 'mythes'),
+    (26, 'grandtour'),
+    (27, 'corps'),
+    (28, 'echelle'),
     (29, 'chanson'),
-    (30, 'petitbac'),
+    (30, 'anagrammes'),
     (31, 'histoirefr'),
-    (32, 'quisuisje'),
-    (33, 'standard'),
+    (32, 'sprint'),
+    (33, 'quiz'),
     (34, 'motdujour'),
     (35, 'nature'),
-    (36, 'voisins'),
-    (37, 'citations'),
-    (38, 'classement'),
+    (36, 'frise'),
+    (37, 'paysmystere'),
+    (38, 'petitbac'),
     (39, 'rebus'),
-    (40, 'blocs'),
+    (40, 'carte'),
     (41, 'inventions'),
-    (42, 'frise'),
-    (43, 'drapeaux'),
-    (44, 'connexions'),
-    (45, 'corps')
+    (42, 'plusmoins'),
+    (43, 'citations'),
+    (44, 'capitales'),
+    (45, 'expressions')
   ) as v (p, f);
 end $$;
 
