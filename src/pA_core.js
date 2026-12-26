@@ -168,12 +168,25 @@ function setAppHTML(html) {
 // jeu du jour : en ligne, chaque groupe a sa rotation (décalage + pas) ; sinon la rotation d'origine
 const isSunday = k => new Date(k + "T12:00:00").getDay() === 0;
 const triesOf = k => (isSunday(k) ? 1 : CONFIG.tries); // le dimanche : jeu spécial, un seul essai
-const fmtCountOn = k => (k < CONFIG.rotFrom ? CONFIG.rotOld : CONFIG.formatOrder.length); // nombre de jeux en rotation ce jour-là (35 avant rotFrom, 41 ensuite)
-const fmtOfFor = (k, g) => {
-  if (isSunday(k)) return "megaquiz"; // le dimanche, tous les groupes jouent le méga-quiz
-  const n = fmtCountOn(k);
-  return CONFIG.formatOrder[mod((g ? +g.fmt_offset || 0 : 0) + (g ? +g.fmt_stride || 1 : 1) * diffDays(CONFIG.formatAnchor, k), n)];
+// v149c : rotations datées. Le serveur est seul maître de l'ordre des jeux (table rotations, copiée dans store.rots par srvLoadRots) : appli et serveur
+// changent donc ensemble, et sans la migration rien ne bouge. Les jours d'avant une rotation gardent l'ordre qu'ils avaient.
+const rotAt = k => (store.rots || []).filter(r => r.from <= k).sort((a, b) => (a.from < b.from ? 1 : -1))[0] || null; // { from, order } ou null
+const fmtCountOn = k => (k < CONFIG.rotFrom ? CONFIG.rotOld : (rotAt(k) || { order: CONFIG.formatOrder }).order.length); // nombre de jeux en rotation ce jour-là
+const rotFmt = (k, g) => { // place dans la rotation, sans tenir compte du dimanche
+  const R = rotAt(k), n = fmtCountOn(k);
+  return (R ? R.order : CONFIG.formatOrder)[mod((g ? +g.fmt_offset || 0 : 0) + (g ? +g.fmt_stride || 1 : 1) * diffDays(CONFIG.formatAnchor, k), n)];
 };
+const fmtOfFor = (k, g) => (isSunday(k) ? "megaquiz" : rotFmt(k, g)); // le dimanche, tous les groupes jouent la même expédition
+// combien de fois ce jeu est déjà revenu avant le jour k (choisit la tranche de questions, voir fromPool). Après un changement d'ordre, on repart de la
+// dernière fois que le groupe a VRAIMENT eu ce jeu : aucune tranche répétée ni sautée. Le dimanche garde l'ancien calcul.
+function rotPass(fmt, k, g) {
+  const R = isSunday(k) ? null : rotAt(k);
+  if (!R) return Math.max(0, Math.floor(diffDays(CONFIG.formatAnchor, k) / (k < CONFIG.rotFrom ? CONFIG.rotOld : CONFIG.formatOrder.length)));
+  let d = addDays(R.from, -1), i = 0;
+  while (i < 90 && d >= CONFIG.formatAnchor && fmtOfFor(d, g) !== fmt) { d = addDays(d, -1); i++; }
+  const before = i < 90 && d >= CONFIG.formatAnchor ? rotPass(fmt, d, g) + 1 : 0;
+  return before + Math.floor(diffDays(R.from, k) / R.order.length);
+}
 const fmtOf = k => fmtOfFor(k, typeof srvGroupNow === "function" && srvOn() ? srvGroupNow() : null);
 // v85 : chaque groupe a sa propre saison de 21 jours, qui commence à son lancement (groups.season_anchor ; repli : l'ancre globale)
 const sAnchorOf = g => (g && g.season_anchor) || CONFIG.seasonAnchor;

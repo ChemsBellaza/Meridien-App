@@ -383,6 +383,18 @@ async function srvSyncClock() {
 
 /* données de la saison du groupe, lues sur le serveur et mises en cache (SRV.ov, SRV.members, SRV.attempts, SRV.sum) */
 SRV.attempts = {}; SRV.ov = null; SRV.sum = null;
+// v149c : ordre des jeux par date (table rotations), relu une fois par jour de jeu et par lancement. Table absente (migration pas lancée) = ancien ordre.
+// Réponse illisible ou réseau coupé : on garde la dernière copie connue.
+async function srvLoadRots(day) {
+  if (SRV.rotDay === day) return;
+  const r = await srvGet("/rest/v1/rotations?select=from_day,position,format&order=from_day,position");
+  if (!r.ok && r.status !== 404) return;
+  const by = {}; if (r.ok && Array.isArray(r.data)) r.data.forEach(x => { (by[x.from_day] = by[x.from_day] || [])[x.position] = x.format; });
+  const rots = Object.keys(by).map(from => ({ from, order: Array.from(by[from]) }));
+  if (rots.some(R => R.order.some(f => !FORMATS[f]))) return; // jeu inconnu de cette version de l'appli
+  SRV.rotDay = day;
+  if (JSON.stringify(rots) !== JSON.stringify(store.rots || [])) { store.rots = rots; save(); }
+}
 async function srvSync(force) {
   if (!srvOn() || srvLost()) return false;
   if (SRV.syncing) return SRV.syncing;
@@ -393,7 +405,7 @@ async function srvSync(force) {
       if (!(await srvSyncClock())) return false;
       await srvFlushPending();
       const day = srvToday();
-      await srvLoadGroups(); // tous mes groupes + groupe actif (SRV.gid)
+      await Promise.all([srvLoadGroups(), srvLoadRots(day)]); // tous mes groupes + groupe actif (SRV.gid) ; ordre des jeux
       const gid = SRV.gid;
       if (ui.view === "hub" || (ui.view === "group" && SRV.groups.length > 1 && (!SRV.hub || performance.now() - (SRV.hubAt || 0) > 60000))) { SRV.hubAt = performance.now(); srvLoadHub(); } // points « à jouer » des autres groupes
       if (!gid) { SRV.members = []; SRV.ov = []; SRV.attempts = {}; SRV.msgs = []; SRV.reacts = []; SRV.syncedAt = performance.now(); const s0 = await srvRpc("my_summary"); if (s0 && s0.gems_total !== undefined) SRV.sum = s0; return true; }

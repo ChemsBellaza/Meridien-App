@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v149c", date: "26 déc.", title: "Des jeux mieux mélangés", text: "À partir du 2 janvier, les jeux de la semaine changent d’ordre : les quiz à quatre réponses ne se suivent plus en longue série. Ce sont les mêmes jeux, et tes jours déjà joués ne bougent pas." },
   { id: "v149b", date: "26 déc.", title: "La Mise, corrigée", text: "Dans ce mini-jeu du dimanche, comparer les trois seuils donnait la réponse. Tu poses maintenant ta mise d’abord, puis le seuil apparaît. La mise prudente rapporte 65 % des points, l’équilibrée 80 %, et tu as 25 secondes par question." },
   { id: "v149", date: "21 déc.", title: "Des souvenirs pour ton Veilleur", text: "Six souvenirs de voyage à gagner en jouant, jamais à acheter : écharpe, boussole de cou, plume, ruban, médaille, couronne de laurier. Ton Veilleur en porte un à la fois, sur la tête ou au cou, et ton groupe le voit. Fiche du familier, onglet « Souvenirs »." },
   { id: "v148", date: "21 déc.", title: "Une appli plus simple à parcourir", text: "Le nom de ton groupe est le titre de l’écran, et tes autres groupes sont juste à côté, à un toucher. Dès que tu as joué, ton score et le podium du jour s’affichent sous le jeu. Dans Classement, « Jour » remonte le temps avec ‹ ›. La Course s’anime pour de vrai, et l’accueil tient tous tes groupes sur un écran." },
