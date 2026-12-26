@@ -29,6 +29,7 @@ const SIZES = [[375, 667], [390, 844], [320, 568]], FMTS = ["douanier", "standar
       });
     }
     out["douanier toujours laisser passer"] = same / all; ok("douanier : laisser passer ne paie pas", same / all < .35, same / all);
+    ok("standard : chaque heure a son moment", [7, 9, 12, 16, 20, 22].every(h => STD_MOM[h]));
     // Le Standard : chaque créneau tombe juste pour une seule personne, été comme hiver
     const rd = [];
     for (const kind of Object.keys(STD_HOME)) for (const d of [0, 1, 2]) for (const k of ["2027-01-20", "2027-03-20", "2027-07-14", "2027-10-30"]) for (let i = 0; i < 10; i++) {

@@ -5,7 +5,7 @@
 FORMATS.douanier = { name: "Le Douanier", color: "#7A3E2E", eng: "douane", per: 5, max: 300, man: "kinds", special: true, map: true,
   kinds: { eu: { label: "Voyageurs d’Europe", color: "#3B4A8C" }, af: { label: "Voyageurs d’Afrique", color: "#C2562F" }, as: { label: "Voyageurs d’Asie", color: "#8A4FA8" }, am: { label: "Voyageurs d’Amérique", color: "#1F7A6B" } },
   sub: "Cinq voyageurs, cinq passeports. À toi de repérer les faux.",
-  how: ["Le nom du pays est toujours le bon. Vérifie le reste : drapeau, carte, capitale, affirmations.", "Un détail est faux ? Touche-le, puis confirme.", "Tout est vrai ? Laisse passer."] };
+  how: ["Le nom du pays est toujours le bon. Vérifie le reste : drapeau, carte, capitale, affirmations.", "Un détail te semble faux ? Touche-le pour refuser l'entrée.", "Tout est vrai ? Laisse passer."] };
 CHRONO.douanier = 30;
 ART2.douanier = (r, rot) => bgr("#7A3E2E", "#8C4B39", rot) + `
   <g transform="translate(-20 0)"><rect x="216" y="42" width="112" height="146" rx="12" fill="#5A2A1E"/><rect x="208" y="34" width="112" height="146" rx="12" fill="#24407A" stroke="#2A2333" stroke-width="5"/>
@@ -98,7 +98,7 @@ ENG.douane = {
       return rev ? `<div class="${cls}">${inner}${i === q.bad ? `<em>faux</em>` : ""}</div>` : `<button class="${cls}" data-g="doupick" data-v="${i}" aria-pressed="${st.pick === i}" aria-label="${esc(lab)}">${inner}</button>`;
     };
     return `<div class="dpass"><div class="dhead"><span class="mono">Passeport</span><h2 class="qtitle">${esc(C.name)}</h2></div><div class="dgrid">${q.L.map(cell).join("")}</div></div>
-      ${rev ? "" : `<div class="ibar">${st.pick >= 0 ? `<button class="btn ghost" data-g="doupick" data-v="${st.pick}">Annuler</button><button class="btn dno" data-g="douno">Ce détail est faux</button>` : `<button class="btn" data-g="douok">Tout est vrai, laisser passer</button>`}</div>`}`;
+      ${rev ? "" : `<p class="slab center" role="status">${st.pick >= 0 ? "Refuser l’entrée à cause de ce détail ?" : "Touche ce qui semble faux pour refuser."}</p><div class="ibar">${st.pick >= 0 ? `<button class="btn ghost" data-g="doupick" data-v="${st.pick}">Annuler</button><button class="btn dno" data-g="douno">Refuser l’entrée</button>` : `<button class="btn" data-g="douok">Tout est vrai, laisser passer</button>`}</div>`}`;
   },
   act(g, a, v) {
     if (g.phase !== "q") return; const st = g.st;
