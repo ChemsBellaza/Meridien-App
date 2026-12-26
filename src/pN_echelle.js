@@ -2,7 +2,7 @@
    Un atlas : l'Europe, l'Afrique, l'Asie ou l'Amérique du Sud, à sa vraie taille. Un pays venu d'ailleurs est posé dessus, à une taille fausse. On le
    déplace au doigt pour le comparer, et on règle sa taille (curseur, boutons ou deux doigts). Le score dépend du rapport entre les deux surfaces.
    Projection de Lambert, qui garde les surfaces : l'atlas et le pays posé sont exacts partout, contrairement à une carte de Mercator.
-   Dimanche seulement (pQ_exped.js), dès le 31 janvier 2027. Essai par l'adresse ?essai=echelle : rien ne compte. */
+   En semaine dès le 28 décembre 2026, et le dimanche (pQ_exped.js). Essai par l'adresse ?essai=echelle : rien ne compte. */
 FORMATS.echelle = { name: "À l'échelle", color: "#C2562F", eng: "echelle", per: 3, max: 300, man: "kinds", map: true, special: true,
   kinds: { eu: { label: "Sur l’Europe", color: "#2F5AA8" }, af: { label: "Sur l’Afrique", color: "#C2562F" }, as: { label: "Sur l’Asie", color: "#8A4FA8" }, sa: { label: "Sur l’Amérique du Sud", color: "#1F7A6B" } },
   sub: "Un pays est posé ailleurs dans l'atlas. Quelle place y prendrait-il vraiment ?",

@@ -1,7 +1,7 @@
 /* =================== LE DOUANIER (v154) ===================
    Cinq voyageurs présentent leur passeport : drapeau, carte, capitale et affirmations. Un seul détail peut être faux : on le montre,
    ou on laisse passer si tout est vrai. Moyen : erreurs proches (pays voisins, grande ville au lieu de la capitale) ; Difficile : une affirmation de plus.
-   Les faits viennent de L'Interrogatoire (INT_FACTS) : un fait qui se discute n'est jamais affirmé. Le dimanche seulement, dès le 27 décembre 2026. Essai : ?essai=douanier */
+   Les faits viennent de L'Interrogatoire (INT_FACTS) : un fait qui se discute n'est jamais affirmé. En semaine dès le 28 décembre 2026, et le dimanche (pQ_exped.js). Essai : ?essai=douanier */
 FORMATS.douanier = { name: "Le Douanier", color: "#7A3E2E", eng: "douane", per: 5, max: 300, man: "kinds", special: true, map: true,
   kinds: { eu: { label: "Voyageurs d’Europe", color: "#3B4A8C" }, af: { label: "Voyageurs d’Afrique", color: "#C2562F" }, as: { label: "Voyageurs d’Asie", color: "#8A4FA8" }, am: { label: "Voyageurs d’Amérique", color: "#1F7A6B" } },
   sub: "Cinq voyageurs, cinq passeports. À toi de repérer les faux.",

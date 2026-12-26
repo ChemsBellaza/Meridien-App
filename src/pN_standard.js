@@ -1,7 +1,7 @@
 /* =================== LE STANDARD (v154) ===================
    Cinq ou six proches dans le monde, chacun demande un appel à une heure de SA ville. On a autant de créneaux, à l'heure de chez soi : qui appeler à quelle
    heure ? Chaque créneau tombe juste pour une seule personne. Les décalages sont calculés pour le jour du jeu (heure d'été comprise), par le téléphone.
-   Facile : les décalages sont écrits sur la carte ; Moyen : les villes seulement ; Difficile : six appels, sans les villes. Le dimanche seulement, dès le 3 janvier 2027. Essai : ?essai=standard */
+   Facile : les décalages sont écrits sur la carte ; Moyen : les villes seulement ; Difficile : six appels, sans les villes. En semaine dès le 28 décembre 2026, et le dimanche (pQ_exped.js). Essai : ?essai=standard */
 FORMATS.standard = { name: "Le Standard", color: "#24608A", eng: "standard", per: 1, max: 300, man: "kinds", special: true, map: true,
   kinds: { paris: { label: "Depuis Paris", color: "#2F5AA8" }, montreal: { label: "Depuis Montréal", color: "#B0662A" }, dakar: { label: "Depuis Dakar", color: "#1F7A6B" }, tokyo: { label: "Depuis Tokyo", color: "#8A4FA8" } },
   sub: "Tes proches vivent partout dans le monde. Trouve à quelle heure de chez toi les appeler.",

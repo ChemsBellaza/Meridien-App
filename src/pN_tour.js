@@ -2,7 +2,7 @@
    Une boucle dans une seule région : 5 ou 6 villes à visiter, retour au départ, le moins de kilomètres possible (à vol d'oiseau). Toutes les routes sont calculées :
    100 % pour la plus courte, puis de moins en moins selon les kilomètres en trop. Les voyages sont choisis pour qu'« aller toujours à la ville la plus
    proche » soit un piège. Facile : toutes les villes sur la carte ; Moyen et Difficile : seulement le départ.
-   Mêmes villes que Distance (CITIES). Dimanche seulement (pQ_exped.js), dès le 24 janvier 2027. Essai par l'adresse ?essai=grandtour : rien ne compte. */
+   Mêmes villes que Distance (CITIES). En semaine dès le 28 décembre 2026, et le dimanche (pQ_exped.js). Essai par l'adresse ?essai=grandtour : rien ne compte. */
 FORMATS.grandtour = { name: "Le Grand Tour", color: "#1F7A6B", eng: "tour", per: 2, max: 300, man: "kinds", kinds: { france: { label: "France", color: "#1F7A6B" }, europe: { label: "Europe", color: "#2F5AA8" }, ameriques: { label: "Amériques", color: "#B0662A" }, asie: { label: "Asie", color: "#8A4FA8" } }, map: true, special: true,
   sub: "Tu pars en voyage : toutes les villes à visiter, puis retour à la maison, avec le moins de kilomètres possible.",
   how: ["Tu pars d'une ville et tu y reviens à la fin.", "Touche les villes dans l'ordre où tu veux les visiter.", "Évite les allers-retours : la boucle la plus courte rapporte tout."] };

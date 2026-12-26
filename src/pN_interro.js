@@ -2,7 +2,7 @@
    Un pays coupable se cache parmi 9, 12 ou 16 suspects. On choisit ses questions, le coupable répond oui ou non, on barre SOI-MÊME les innocents
    (l'appli ne corrige rien avant la fin), puis on accuse. Une seconde accusation est possible, pour 40 % des points.
    Une question n'est proposée que si la réponse est nette pour TOUS les suspects : un pays trop près d'un seuil, ou dont le cas se discute, l'écarte.
-   Dimanche seulement (pQ_exped.js), dès le 17 janvier 2027. Essai par l'adresse ?essai=interrogatoire : rien ne compte. Placé après pN_itin.js (itinGraph). */
+   En semaine dès le 28 décembre 2026, et le dimanche (pQ_exped.js). Essai par l'adresse ?essai=interrogatoire : rien ne compte. Placé après pN_itin.js (itinGraph). */
 FORMATS.interro = { name: "L'Interrogatoire", color: "#3B4A8C", eng: "interro", per: 1, max: 300, man: "kinds", special: true, map: true,
   kinds: { eu: { label: "Europe", color: "#3B4A8C" }, af: { label: "Afrique", color: "#C2562F" }, as: { label: "Asie", color: "#8A4FA8" }, am: { label: "Amériques", color: "#1F7A6B" } },
   sub: "Un pays coupable se cache parmi les suspects. Démasque-le en quelques questions.",
