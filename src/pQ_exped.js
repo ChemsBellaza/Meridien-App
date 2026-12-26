@@ -19,7 +19,9 @@ const EXPED2_SLOTS = [
   { slot: "Traversée", pool: ["capitales", "fleuve", "grandtour", "itineraire", "distance", "convoi", "boussole"] },
   { slot: "Sommet", pool: ["lecap", "frisev", "interro", "classement", "lamise"] }
 ];
-// À partir du 7 février 2027 (saison du 1er février) : Le Douanier le 7, Le Standard le 14. Mêmes garanties.
+// Le Douanier et Le Standard entrent tout de suite, en cours de saison (décision de Chems, 26 déc. 2026) : deux dimanches fixés à la main.
+const EXP_DAYS = { "2026-12-27": ["douanier", "convoi", "lamise"], "2027-01-03": ["piste", "standard", "lecap"] };
+// À partir du 7 février 2027 (saison du 1er février), ils rejoignent la réserve : Le Douanier revient le 7, Le Standard le 14. Mêmes garanties.
 const EXPED3_FROM = "2027-02-07";
 const EXPED3_SLOTS = [
   { slot: "Départ", pool: ["douanier", "piste", "sprint", "paysmystere", "derive", "carte", "echelle"] },
@@ -36,6 +38,7 @@ const isExped = k => k >= EXPED_FROM;
 // emplacement, et le trio complet ne revient qu'au bout de 9 dimanches (plus quand la réserve grandira). Sans hasard : même résultat pour tous.
 const EXP_STEP = [1, 0, 1];
 function expTrio(k) {
+  if (EXP_DAYS[k]) return EXP_DAYS[k].slice();
   const [from, slots] = expReserve(k), n = Math.max(0, Math.round(diffDays(from, k) / 7));
   return slots.map((s, i) => { const L = s.pool.length, c = Math.floor(n / L); return s.pool[(n % L + i + c * EXP_STEP[i]) % L]; });
 }
