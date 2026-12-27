@@ -15,30 +15,30 @@ def m(src, r, **o): return dict(src=src, r=r.split(), **{k: (v.split() if k == "
 clair = lambda teinte, **o: dict(clair=1, r=[teinte], **o)
 R = {
  # nom, règles, motifs
- "renard": ("Aurore boréale", [m("#D9762F", "#120F38 #232C72 #3560A6 #74BCCB", h=26, r2="#0E3040 #168A78 #56D292 #D4FFB0", g="large", ga=(.35, .8), res=.05), clair("#CFEAE0"), m("#3F9A90", "#8A2A5A #E0508A #FFB4C0", h=40, c=(.018, .032)), m("#F5B54A", "#7A2FA0 #E0509A #FFB0C8", h=30, c=(.07, .1), feu=1)], []),
- "loutre": ("Caño Cristales", [m("#4F8FBE", "#4A1242 #A81F5E #E2476A #FFA873", h=34, r2="#6B1A2E #D0533A #F2A03D #FFDF8A", g="bruit", ga=(.5, .72), a=(.12, .42), st="12"), m("#4F8FBE", "#4A1242 #A81F5E #E2476A #FFA873", h=15, r2="#6B1A2E #D0533A #F2A03D #FFDF8A", g="bruit", ga=(.5, .72), a=(.12, .42), st="3"), clair("#FFE6B8", c=(.012, .03))], []),
- "lapin": ("Cuivre et vert-de-gris", [m("#86BBDC", "#2C0C18 #7E2A20 #BE5026 #EE9450", h=48, r2="#0D3440 #1A746E #3FA890 #9CE0BE", g="bas", ga=(.62, .9), a=(.08, .3)), m("#F0CF62", "#0A5A60 #18A090 #66EBC4", h=26, c=(.045, .07)), clair("#B4E2C6")], []),
- "ours": ("Pierre réparée à l'or", [m("#A9794A", "#1D2130 #3A4156 #5B647C #8F98AC", h=40, res=.05), dict(gris=1, r="#7A4E12 #D29A2C #FFE08A".split(), l=(.78, .88))], [("veines", "#F2BE4A", .9)]),
- "tortue": ("Soleil de minuit", [m("#8DBCDD", "#1C1440 #45347E #7A5EB0 #C8A4D8", h=42, a=(.05, .25)), m("#6E9CC6", "#5A1048 #CC2F5E #FF7A3E #FFD27E", hs=264, h=16, b=14, c=(.025, .04), a=(.05, .25)), clair("#FFE0B4")], []),
- "panda": ("Jade et thé", [dict(noir=1, r="#0A2B28 #12564A #2C8C70 #7CC7A0".split()), clair("#F9E6C2"), m("#C8452F", "#6B3A08 #D08A1E #FFD468", h=22, c=(.1, .13)), m("#D9A24E", "#5A1530 #A02C48 #DE6A6A", h=16, c=(.09, .11), st="3")], []),
- "koala": ("Eucalyptus arc-en-ciel", [m("#8D9C8C", "#2D1B45 #6A3A78 #A9628F #EBA8A0", h=70, c=(.012, .024), cmax=(.05, .075), a=(.0, .2), r2="#0F3F44 #1F7F78 #58B58C #CBE59A", g="stries", ga=(.5, .66)), m("#7F9A3E", "#8A2A18 #E0692A #FFC25A", h=26, c=(.075, .095)), clair("#FFDDB0")], []),
- "tigre": ("Lune d'éclipse", [m("#8A74B4", "#26081C #701436 #B62C4C #F2857A", h=45, r2="#1A0C30 #41205E #7C3A86 #D084B4", g="haut", ga=(.5, .9), a=(.12, .4)), clair("#FFC9A8", c=(.02, .035))], []),
- "aigle": ("Atlas des frontières", [m("#3B4260", "#08282C #0F4F50 #2C8076 #86BFA0", h=60, c=(.006, .014), a=(.0, .25)), clair("#F6DCA6", l0=.7)], [("courbes", "#E9BE5C", .8)]),
- "lion": ("Rubis offert", [m("#E9B35E", "#38081F #7E1838 #B83048 #EE8574", hs=84, h=26, b=8, res=.0, a=(.1, .35)), m("#DD7A35", "#8A4A08 #DE921A #FFCE48 #FFF0A6", hs=48, h=17, b=5, vote=1, criniere=1), m("#C8283C", "#0E5A5A #22A89A #8CF0DC", hs=22, h=9, b=6, c=(.15, .17), l=(.62, .68), st="23")], []),
- "fennec": ("Oasis sous le sable", [m("#DDB27C", "#0E3F50 #1E7C86 #3FB0A2 #B2E6C0", h=30, a=(.22, .55), res=.05, r2="#0C2F4A #1B5F8C #3E98B8 #A4DCD8", g="bas", ga=(.5, .95)), clair("#FFE7BE", c=(.0, .001), l0=.86), m("#D9634A", "#8A2A18 #E8603C #FFB27A", h=14, c=(.1, .12), st="3")], []),
- "tortueninja": ("Laque et clair de lune", [m("#7FA252", "#232A52 #4A5C98 #7F98C8 #C9DAEE", h=30), dict(noir=1, r="#1E0710 #6A1220 #A8242C #DE6A52".split(), hn=(250, 60)), m("#8A5A36", "#140E18 #33222E #6A3F3E #B47A56", h=22, l=(.58, .68)), clair("#F2D79A", l0=.72, sansvis=1)], []),
- "singe": ("Singe doré au visage bleu", [m("#A8733F", "#7A2408 #D2641A #F6A02E #FFDB7E", h=24, l=(.78, .86)), m("#E9B68E", "#2A5A9A #5C9AD0 #A6D4EE", h=24, c=(.03, .05), peau=1), m("#B0392E", "#2B1550 #5A2F9A #A078D8", h=16, c=(.09, .12), l=(.62, .7), st="23")], []),
- "paon": ("Couronne solaire", [m("#EBBF52", "#17164E #2A3FA6 #4F7FDC #FFD27A", h=28, res=.05, r2="#2A1250 #5A2C9C #A05CC8 #FFC078", g="bord", ga=(.3, .8)), clair("#FFE0A0", c=(.03, .04))], []),
- "aigleair": ("Vent de mousson", [m("#6FA8CE", "#6A2C08 #BE6E14 #EDA52E #FFDC82", h=48, c=(.008, .02), a=(.05, .25), r2="#14223E #2C4C78 #5C82A4 #B4CCD2", g="bord", ga=(.7, .98)), dict(gris=1, r="#1C2C48 #44648A #9CBAC8".split(), c=(.02, .03), l=(.84, .92)), clair("#FFDFA0")], []),
- "chouette": ("Dernière étoile de l'aube", [m("#5D5077", "#3A1B4E #A23C6A #EE7F6A #FFCB8C", h=60, a=(.05, .3), r2="#231A4E #4A3A8C #8E68B4 #F0A8B4", g="bord", ga=(.35, .85)), clair("#FFE6C2")], []),
- "faon": ("Braises et renouveau", [m("#C08048", "#170F1C #3A2630 #64403F #A87256", h=30, a=(.4, .75), res=.0, r2="#4A0F14 #B03A1C #F27A2C #FFC766", g="bas", ga=(.55, .95)), clair("#FFBE6A", l0=.8), m("#EFA0AC", "#A01C4A #F0487A #FFB0A8", h=22, c=(.05, .07))], []),
- "dragonperle": ("Perle noire de Tahiti", [m("#6DB795", "#0E1424 #20384A #3C6A70 #9CCFB4", h=42, c=(.02, .04), a=(.1, .35), r2="#1E0F2C #4E2A58 #8C4C80 #E0A0B0", g="bruit", ga=(.42, .66)), m("#E4CB8A", "#7A3A30 #D88A6A #FFD9B8", h=20, c=(.035, .05))], []),
- "colibri": ("Nectar d'améthyste", [m("#5CB573", "#2A1060 #5E2CB0 #9A5CE0 #F0B0F0", h=50, c=(.03, .05), a=(.1, .4), r2="#0C3A6A #1880B0 #40C8CC #C0FFE0", g="bruit", ga=(.5, .7)), m("#E8708F", "#A02408 #F2641E #FFB83A", h=30, c=(.06, .09)), clair("#FFE8CC")], []),
- "luciole": ("Fantôme bleu", [m("#7A4B2A", "#1E0F2E #47244E #7E4468 #C88A88", h=28), m("#F5DC52", "#0E6A9A #28BCE0 #A8FFF0", h=26, c=(.05, .08), l0=.55)], []),
- "elephant": ("Terre rouge de Tsavo", [m("#A5AFC4", "#441418 #94392A #CC6A44 #F6B482", h=100, c=(.003, .01), a=(.0, .2)), dict(gris=1, r="#441418 #94392A #CC6A44 #F6B482".split(), c=(.022, .034), l=(.9, .96)), m("#F0B4A4", "#5E1638 #B83A58 #F0887A", h=22, c=(.045, .06)), m("#8E5A34", "#0E3E4A #1C7F86 #5CC4B4", h=24, c=(.05, .065), l=(.66, .76))], []),
- "baleine": ("Plancton lumineux", [m("#4D83B4", "#061C2C #0C4454 #1B7A7E #6CD0B8", h=60, c=(.03, .05), a=(.1, .35)), clair("#A8F0D4", c=(.0, .001), l0=.72, zone="bas")], [("etoiles", "#9CFFE0", 1.)]),
- "araignee": ("Soie d'or", [m("#8B5A94", "#071F1E #0F4A3C #23805A #7CC68C", hs=326, h=28, b=7, a=(.08, .3), res=.0), m("#D77F92", "#8A4E0A #E2A028 #FFE48A", hs=11, h=14, b=6, c=(.05, .065), l=(.88, .94))], []),
- "cigale": ("Cigale de dix-sept ans", [m("#8DBB98", "#141A38 #2E3C6C #5670A0 #A8C4D4", h=48, c=(.02, .035), a=(.08, .3)), m("#B2713D", "#3E1430 #A04438 #E08C42 #FFD88C", h=26, strates=1), m("#E89A2E", "#8A0E14 #E8321E #FF8A4A", hs=70, h=16, c=(.14, .16), l0=.68)], []),
+ "renard": ("Aurore boréale", [m("#D9762F", "#0E1236 #1E2E6E #2F5FA0 #7CB8CC", h=26, r2="#08262E #0F6A62 #2FB07E #BFF0A8", g="large", ga=(.4, .85), res=.0), clair("#C4DCD6"), m("#3F9A90", "#5A1444 #B8326E #F28A9A", h=40, c=(.018, .032)), m("#F5B54A", "#6A1F78 #C83C86 #FFA8B0", h=30, c=(.07, .1), feu=1)], [], dict(yeux="#E9A23A")),
+ "loutre": ("Rivière aux cinq couleurs", [m("#4F8FBE", "#260820 #62123C #A0285A #DC7C8A", h=34, b=8, a=(.02, .2), c=(.014, .028), res=.0, hs=245, st="12"), m("#4F8FBE", "#0C2E3A #17606A #3C9C98 #BFE4D0", hs=215, h=40, b=8, a=(.1, .3), res=.0, st="3"), m("#4F8FBE", "#260820 #62123C #A0285A #DC7C8A", hs=246, h=22, b=6, a=(.05, .2), c=(.034, .046), res=.0, st="3", vote=1, l=(.88, .94)), clair("#EFC79C", c=(.012, .03))], [], dict(yeux=1)),
+ "lapin": ("Cuivre et vert-de-gris", [m("#86BBDC", "#081C1E #14443F #326C5E #8AB598", h=48, a=(.05, .25), res=.0), m("#F0CF62", "#6A200A #D05A1E #FFB05E", h=26, c=(.045, .07)), dict(rose=1, r="#5A1C10 #A84A26 #E08A52".split()), clair("#E2AE80")], [], dict(yeux=1)),
+ "ours": ("Pierre réparée à l'or", [m("#A9794A", "#1D2130 #3A4156 #5B647C #8F98AC", h=40, res=.05), dict(gris=1, r="#7A4E12 #D29A2C #FFE08A".split(), l=(.78, .88))], [("veines", "#F2BE4A", .9)], dict(yeux=1)),
+ "tortue": ("Soleil de minuit", [m("#8DBCDD", "#171338 #332C62 #5C5088 #A692B4", h=60, a=(.0, .1), c=(.006, .016), res=.0), m("#6E9CC6", "#4A1020 #B0401E #EC8A2C #FFD98A", hs=262, h=24, b=12, c=(.05, .066), a=(.05, .2), res=.0, ferme=.05, horsvis=1), m("#B5CFE2", "#5A2340 #B4604E #F0A868 #FFE2AE", hs=235, h=60, c=(.01, .02), l0=.8, st="3", zonehaut=.42), clair("#E8BC86", c=(.006, .012))], [], dict(yeux=1)),
+ "panda": ("Jade et thé", [dict(noir=1, noirl=(.56, .72), noirc=(.07, .09), r="#06211F #0E4238 #1F6E58 #6FB491".split()), clair("#EFD5A2"), m("#C8452F", "#5A2E08 #B87A1E #F2C862", h=22, c=(.1, .13)), m("#D9A24E", "#3C0E22 #7A1E36 #BC4C54", h=16, c=(.09, .11), st="3")], [], {}),
+ "koala": ("Mimosa d'or", [m("#8D9C8C", "#141C16 #2C4028 #556B3A #A3AE66", hs=150, h=48, b=14, c=(.006, .014), cmax=(.05, .075), a=(.0, .15), res=.0), dict(rose=1, r="#4A1214 #9A3024 #D9704A".split()), m("#7F9A3E", "#4A2C0A #A06E1E #E6BC54", h=26, c=(.075, .095)), clair("#E3BE74"), dict(clair=1, r=["#F0B428"], couronne=1, st="3")], [], dict(yeux=1)),
+ "tigre": ("Lune d'éclipse", [m("#8A74B4", "#1C0614 #5C102C #A0283C #E87A62", h=45, r2="#120A26 #2C1748 #543070 #A070A0", g="haut", ga=(.5, .9), a=(.12, .4)), clair("#F0AE84", c=(.02, .035))], [], {}),
+ "aigle": ("Atlas des frontières", [m("#3B4260", "#06242A #0C4448 #23706A #74AE92", h=60, c=(.006, .014), a=(.0, .25)), clair("#E9BF7E", l0=.7)], [("courbes", "#E2B04E", .85)], dict(yeux=1)),
+ "lion": ("Rubis offert", [m("#E9B35E", "#20100E #5A2E1E #A36638 #DEA868", hs=84, h=26, b=8, res=.0, a=(.1, .35)), m("#DD7A35", "#2A0616 #74102C #B8263C #F07A5E", hs=48, h=17, b=5, vote=1, criniere=1, res=.0), clair("#E8BE8A"), m("#F3CF4E", "#7A4408 #DE9E22 #FFE27A", hs=94, h=9, b=4, c=(.128, .14), l0=.8, prescou=1)], [], dict(yeux=1)),
+ "fennec": ("Nuit des caravanes", [m("#DDB27C", "#120B28 #2C1E4C #523C70 #A07E9C", h=26, a=(.1, .35), c=(.04, .058), res=.0, r2="#34121E #843824 #CC7A38 #F4C478", g="bas", ga=(.68, .98)), dict(rose=1, r="#4A1428 #A0432E #E0925A".split()), clair("#EDBB6C", c=(.0, .001), l0=.8), m("#D9634A", "#5A1A08 #C8641A #F6B544", h=20, c=(.07, .09), st="3", l0=.5)], [], dict(yeux=1)),
+ "tortueninja": ("Laque d'or et clair de lune", [m("#7FA252", "#0F1426 #24304E #465A80 #9CB0CA", h=30, res=.0), dict(noir=1, r="#1A050A #4E0C16 #8E1C22 #D0584A".split(), hn=(250, 60), plein=1), m("#8A5A36", "#0C0A12 #1E1822 #3E2C34 #8A6448", h=22, l=(.58, .68)), clair("#DDB56C", l0=.72, sansvis=1)], [], dict(yeux=1)),
+ "singe": ("Lapis et or", [m("#A8733F", "#0E1238 #1E2F78 #3A58AE #92A8DA", h=24, l=(.8, .87), res=.0, peauhors=1), m("#C9A24A", "#4A2808 #A8701E #E8BE5C #FFF0B4", hs=88, h=12, b=8, c=(.07, .09), res=.0, st="23"), m("#B0392E", "#4A0A12 #A81E1C #EE6440", h=16, c=(.09, .12), l=(.62, .7), st="23")], [("paillettes", "#F2C45A", .95)], dict(yeux=1)),
+ "paon": ("Couronne solaire", [m("#EBBF52", "#0E0A26 #221848 #43307A #8C70B8", h=28, c=(.066, .078), vote=1, res=.0, st="2"), m("#EBBF52", "#0E0A26 #221848 #43307A #8C70B8", h=28, c=(.03, .045), vote=1, res=.0, st="1"), m("#EBBF52", "#0E0A26 #221848 #43307A #8C70B8", h=28, res=.0, r2="#5A1024 #C04A22 #F29A2E #FFE28E", g="roue", ga=(.62, 1.), st="3"), clair("#F0A850", c=(.03, .04))], [], dict(yeux=1)),
+ "aigleair": ("Vent de mousson", [m("#6FA8CE", "#3E1608 #96440E #D9861E #F8C868", h=48, c=(.025, .045), a=(.05, .25), r2="#121830 #2A3558 #51628A #A4B0C4", g="bord", ga=(.6, .95), res=.0), dict(gris=1, r="#161C32 #3A4668 #8E9CBC".split(), c=(.02, .03), l=(.84, .92)), clair("#8794B6")], [], dict(yeux=1)),
+ "chouette": ("Dernière étoile de l'aube", [m("#5D5077", "#3A1B4E #A23C6A #EE7F6A #FFCB8C", h=60, a=(.05, .3), r2="#231A4E #4A3A8C #8E68B4 #F0A8B4", g="bord", ga=(.35, .85)), clair("#FFE6C2")], [], dict(yeux=1)),
+ "faon": ("Braises et renouveau", [m("#C08048", "#120C16 #2C1E26 #543638 #987058", h=30, a=(.4, .75), res=.0, r2="#3A0C12 #8E2818 #D8601E #FFB454", g="bas", ga=(.62, 1.)), clair("#F09A4A", l0=.8), m("#EFA0AC", "#8A1440 #DC3A68 #FFA49A", h=22, c=(.05, .07))], [], dict(yeux=1)),
+ "dragonperle": ("Perle du fleuve profond", [m("#6DB795", "#0A0E2A #18285A #1F5F6E #6FBF9C", h=42, c=(.02, .04), a=(.1, .35), res=.0), m("#E4CB8A", "#3E2008 #8E5E1E #CF9C44 #F6DC98", h=22, c=(.035, .05), res=.0), dict(rose=1, r="#4A1428 #8E3440 #CC7460".split())], [], dict(yeux=1, perle=1)),
+ "colibri": ("Nectar d'améthyste", [m("#5CB573", "#1C0C44 #44208A #7A48C0 #B690E0", h=50, c=(.03, .05), a=(.1, .4), r2="#0A2450 #14549A #2C9CB4 #9CE6D0", g="lum", ga=(.74, .96), res=.0), m("#E8708F", "#7A1606 #D8481A #FFA53A", h=30, c=(.06, .09)), clair("#D9C0D8")], [], dict(yeux=1)),
+ "luciole": ("Fantôme bleu", [m("#7A4B2A", "#160A24 #341A3E #5C3454 #9A6A78", h=28, l=(.56, .64)), m("#C08A55", "#28305E #52609A #8E9ACA", hs=68, h=20, b=8, l0=.6, c=(.05, .07)), m("#F5DC52", "#0A4A86 #18A0D4 #9CF6F0", hs=103, h=14, b=8, c=(.05, .08), l0=.62), clair("#AEB8E6", c=(.0, .001))], [], {}),
+ "elephant": ("Terre rouge de Tsavo", [m("#A5AFC4", "#34101A #7A2C24 #B45638 #E8A070", h=100, c=(.003, .01), a=(.0, .2), r2="#2A0E1C #5A1E26 #8E3C2E #D08058", g="bas", ga=(.4, 1.)), dict(gris=1, r="#34101A #7A2C24 #B45638 #E8A070".split(), c=(.022, .034), l=(.9, .96)), dict(rose=1, r="#3E1024 #862C3A #C8605A".split()), m("#8E5A34", "#0C0E22 #1C2648 #3C4E7C #8C9ABA", h=24, c=(.05, .065), l=(.66, .76))], [], dict(yeux=1)),
+ "baleine": ("Plancton lumineux", [m("#4D83B4", "#050F26 #0A2E4A #12607A #58B8BC", h=60, c=(.012, .025), a=(.1, .35), res=.0), clair("#86DCCB", c=(.0, .001), l0=.72, zone="bas"), dict(rose=1, r="#5A2A5E #A0588A #E0A0B0".split())], [("etoiles", "#8CFFF0", 1.)], dict(yeux=1)),
+ "araignee": ("Soie d'or", [m("#8B5A94", "#05171A #0A382F #1A664A #64AE7C", hs=326, h=28, b=7, a=(.04, .2), res=.0), m("#D77F92", "#5E3208 #C08420 #F8D272", hs=9, h=13, b=6, c=(.035, .05), l=(.97, .99), res=.0)], [], dict(yeux=1)),
+ "cigale": ("Cigale de dix-sept ans", [m("#8DBB98", "#0A0A16 #181A26 #30343F #7A8286", h=60, c=(.012, .022), a=(.05, .2), res=.0, l=(.9, .95)), clair("#F0A848", l0=.86, sansvis=1, st="23", c=(.0, .001)), m("#B2713D", "#24101A #6A2C1C #B0642A #F0B85E", h=26, strates=1), m("#E89A2E", "#5A0410 #C0161C #F2543A", hs=76, h=14, c=(.105, .125), l0=.62)], [], {}),
 }
 A = np.array([[.4122214708, .5363325363, .0514459929], [.2119034982, .6806995451, .1073969566], [.0883024619, .2817188376, .6299787005]])
 B = np.array([[.2104542553, .793617785, -.0040720468], [1.9779984951, -2.428592205, .4505937099], [.0259040371, .7827717662, -.808675766]])
@@ -57,8 +57,9 @@ def flou(w, r): return np.asarray(Image.fromarray((np.clip(w, 0, 1) * 255).astyp
 def bruit(H, W, nx, ny, g): return np.asarray(Image.fromarray(g.random((ny + 3, nx + 3)).astype("float32")).resize((W, H), Image.BICUBIC))
 def rampe(u, stops):
     T = np.array([hx(s) for s in stops]); x = np.linspace(0, 1, len(T)); return np.stack([np.interp(u, x, T[:, j]) for j in range(3)], -1)
-def recolore(im, k, st, tete=None):
-    nom, regles, motifs = R[k]; a = np.asarray(im.convert("RGBA")) / 255.; L0 = lab(a[..., :3]); L, ab = L0[..., 0], L0[..., 1:]; al = a[..., 3]
+PERLES = {"dragonperle-1": (.431, .657, .137), "dragonperle-2": (.084, .507, .073), "dragonperle-3": (.148, .476, .070)}
+def recolore(im, k, st, tete=None, perle=None):
+    nom, regles, motifs, plus = R[k]; a = np.asarray(im.convert("RGBA")) / 255.; L0 = lab(a[..., :3]); L, ab = L0[..., 0], L0[..., 1:]; al = a[..., 3]
     C = np.hypot(ab[..., 0], ab[..., 1]); H = np.degrees(np.arctan2(ab[..., 1], ab[..., 0])); hh, ww = L.shape; e = max(hh, ww) / 380; g = np.random.default_rng(zlib.crc32(k.encode())) # même motif pour toutes les poses
     yy, xx = np.mgrid[0:hh, 0:ww]; Y, X = yy / hh, xx / ww; vis = np.zeros_like(L)
     if tete: tx, ty, tr = tete[0], tete[1], tete[2]; d = np.hypot((X * ww - tx * ww), (Y * hh - ty * hh)) / (tr * ww); vis = 1 - pas(d, .85, 1.25)
@@ -66,6 +67,8 @@ def recolore(im, k, st, tete=None):
     def zone(n):
         if n == "bas": return Y
         if n == "haut": return 1 - Y
+        if n == "lum": return L
+        if n == "roue": return np.hypot(X - .5, Y - .5) * 2
         if n == "bruit": return bruit(hh, ww, 3, 3, np.random.default_rng(zlib.crc32((k + "b").encode())))
         if n == "stries": return bruit(hh, ww, 9, 2, np.random.default_rng(zlib.crc32((k + "s").encode()))) * .7 + bruit(hh, ww, 22, 3, np.random.default_rng(7)) * .3
         dt = np.hypot(X - (tete[0] if tete else .5), Y - (tete[1] if tete else .5)); return dt / max(.35, dt[al > .5].max()) # bord, large : loin du visage
@@ -73,14 +76,18 @@ def recolore(im, k, st, tete=None):
         if st not in o.get("st", "123"): continue
         res = 0
         if o.get("noir"): # zones noires peu saturées
-            w = (1 - pas(L, .46, .64)) * (1 - pas(C, .05, .08)); p = np.ones_like(L)
+            w = (1 - pas(L, *o.get("noirl", (.46, .64)))) * (1 - pas(C, *o.get("noirc", (.05, .08)))); p = np.ones_like(L)
+            if o.get("plein"): w = np.maximum(w, (1 - pas(L, .76, .86)) * (1 - pas(C, .03, .045)))
+        elif o.get("rose"): # intérieur des oreilles, joues, langue
+            w = pas(ab[..., 0], .02, .038) * (1 - pas(np.abs(H - 28), 26, 36)) * pas(L, .5, .6); p = np.ones_like(L)
         elif o.get("gris"): # pierres, métal
             w = pas(L, .36, .48) * (1 - pas(C, *o.get("c", (.035, .055)))); p = np.ones_like(L)
         elif o.get("clair"): # blancs et crème : une teinte, les volumes gardés
             t = hx(o["r"][0]); c = o.get("c", (0, .001)); w = pas(L, o.get("l0", .74) - .08, o.get("l0", .74) + .06) * (1 - pas(C, .075, .1)); 
             w = w * (1 - pas(C, .012, .028) * (np.abs((H - 80 + 180) % 360 - 180) > 75)) # l'eau, la glace et le ciel gardent leur bleu
             if o.get("sansvis"): w = w * (1 - vis)
-            if corps is not None: w = w * (1 - corps)
+            if o.get("couronne"): w = (w * pas(d, .5, .62) * (1 - pas(d, 1.9, 2.1)) * (Y * hh < ty * hh - .35 * tr * ww) if tete else w * 0)
+            if corps is not None: w = w * (1 - corps * (not o.get("couronne")))
             if o.get("zone") == "bas": w = w * pas(Y, .3, .5)
             if o.get("zone") == "corps": w = w * pas(flou(corps, 9 * e), .45, .7) * (1 - vis) # taches entourées de pelage
             n = L0.copy(); n[..., 0] = L * (t[0] / .97); n[..., 1:] = ab * .25 + t[1:] * np.clip(L / .95, 0, 1)[..., None]; w = flou(w * (al > .02), .8 * e)[..., None]; out = out + (n - out) * w; continue
@@ -101,7 +108,13 @@ def recolore(im, k, st, tete=None):
         lo, hi = np.percentile(L[q], [4, 97]) if q.sum() > 60 else (.35, .85)
         lo, hi = (min(lo, .5), max(hi, lo + .25)); v = np.clip((L - lo) / (hi - lo), 0, 1); T = rampe(v, o["r"])
         if "r2" in o: z = pas(zone(o["g"]), *o["ga"])[..., None]; T = T + (rampe(v, o["r2"]) - T) * z
-        if o.get("strates"): b = np.sin((Y * 34 + bruit(hh, ww, 4, 3, g) * 6)) ; T = T + (rampe(v, "#16203E #2E5670 #6FA39A #DCE0B0".split()) - T) * pas(b, .1, .5)[..., None] * .85
+        if o.get("strates"): b = np.sin((Y * 34 + bruit(hh, ww, 4, 3, g) * 6)) ; T = T + (rampe(v, "#1A0C16 #4A2230 #8A5A44 #D8AC78".split()) - T) * pas(b, .1, .5)[..., None] * .7
+        if o.get("prescou") and tete: w = w * (np.abs(X - tx) * ww < .5 * tr * ww) * ((Y * hh - ty * hh) > .9 * tr * ww) * ((Y * hh - ty * hh) < 1.9 * tr * ww)
+        if o.get("horsvis"): w = w * (1 - vis)
+        if o.get("zonehaut"): w = w * (1 - vis) * (1 - pas(Y, o["zonehaut"], o["zonehaut"] + .08))
+        if o.get("ferme"): # bouche les facettes claires prises dans la matière, sans déborder
+            z = 240 / max(hh, ww); q = Image.fromarray((w * (al > .5) > .5).astype("uint8") * 255).resize((max(1, int(ww * z)), max(1, int(hh * z)))); n = 2 * int(240 * o["ferme"]) + 1; q = q.filter(ImageFilter.MaxFilter(n)).filter(ImageFilter.MinFilter(n)).resize((ww, hh), Image.BICUBIC); w = np.maximum(w, pas(np.asarray(q) / 255., .35, .65)); p = np.ones_like(L) * w
+        if o.get("peauhors") and tete: w = w * (1 - pas(L, .79, .84) * vis) * (1 - pas(L, .6, .7) * (1 - pas(d, .68, .85)))
         n = T + 0; n[..., 1:] += res
         if not o.get("noir"): n = L0 * [1, .5, .5] + (n - L0 * [1, .5, .5]) * pas(L, .2, .36)[..., None] # les traits restent des traits
         w = flou(w * (al > .02), 1.1 * e)
@@ -115,8 +128,19 @@ def recolore(im, k, st, tete=None):
             elif t == "courbes": z = (bruit(hh, ww, 4, 4, G(1)) + .3 * bruit(hh, ww, 10, 10, G(2))) * 7; gy, gx = np.gradient(z); w = 1 - pas(np.abs(z - np.round(z)) / (np.hypot(gx, gy) + 1e-5), .45 * e, 1.3 * e)
             else:
                 w = np.zeros_like(L); q = G(4)
-                for _ in range(70): X0, Y0, r = q.random() * ww, q.random() * hh, (.8 + 2.2 * q.random() ** 3) * e; w = np.maximum(w, 1 - pas(np.hypot(xx - X0, yy - Y0), r * .6, r * 1.5))
+                for _ in range(170 if t == "paillettes" else 70): X0, Y0, r = q.random() * ww, q.random() * hh, (.8 + 2.2 * q.random() ** 3) * e; w = np.maximum(w, 1 - pas(np.hypot(xx - X0, yy - Y0), r * .6, r * 1.5))
             out = out + (c * [.82 + 0, 1, 1] + [.18 * 1, 0, 0] * pas(L, .4, .8)[..., None] - out) * (w * M * f)[..., None]
+    if plus.get("yeux") and tete: # l'œil garde sa couleur d'origine : c'est le regard du Veilleur
+        z = min(1, 420 / max(hh, ww)); f = lambda im, n: im.filter(ImageFilter.MaxFilter(2 * n + 1) if n > 0 else ImageFilter.MinFilter(1 - 2 * n))
+        q = Image.fromarray(((L < .37) & (d < .9) & (al > .9)).astype("uint8") * 255).resize((round(ww * z), round(hh * z)), Image.BILINEAR).point(lambda v: 255 * (v > 110)); n = max(2, round(tr * ww * z / 30))
+        for v in (n, -n, -(n + 1), n + 1, 2): q = f(q, v) # pupille, iris et bouche : bouchés, isolés des traits, puis rendus
+        P = np.asarray(q.resize((ww, hh), Image.BICUBIC)) > 127
+        iris = flou(P, .8 * e)[..., None]; out = out + (L0 - out) * iris
+        if plus["yeux"] != 1: out[..., 1:] += (hx(plus["yeux"])[1:] * np.clip(C / .1, 0, 1)[..., None] - out[..., 1:]) * flou(P * (C > .05) * (L > .3) * (L < .85), .8 * e)[..., None]
+    if plus.get("perle") and perle: # nacre sombre : le vert, l'aubergine et l'or tournent avec la courbe de la perle
+        px, py, pr = [v * max(hh, ww) for v in perle]; dx, dy = (xx - px) / pr, (yy - py) / pr; rr = np.hypot(dx, dy); w = (1 - pas(rr, .93, 1.0)) * (C < .07) * (L > .55); w = flou(w, .7 * e)
+        t = np.clip(.5 + .42 * dx + .5 * dy + .06 * np.sin(5 * rr + 2 * dx), 0, 1); T = rampe(t, "#E8D8B0 #7FB8A4 #2E6E72 #4A3A6A #7A3E62 #C08A6A".split()); T[..., 0] = T[..., 0] * .72 + .3 * pas(L, .82, .985) + .06
+        out = out + (T - out) * w[..., None]; h2 = pas(L, .975, .992) * w; out = out + (np.array([.97, 0, .015]) - out) * h2[..., None]
     return Image.fromarray((np.dstack([rgb(out), al]) * 255).round().astype("uint8"))
 def tetes():
     T = {}; s = open("src/pP6_illustres.js").read()
@@ -125,7 +149,7 @@ def tetes():
 def un(z):
     f, out, T = z; n = os.path.basename(f)[:-5]; k, st = n.split("-")[:2]; im = Image.open(f).convert("RGBA"); t = int(os.environ.get("TAILLE", 0))
     if t: im.thumbnail((t, t))
-    recolore(im, k, st, T).save(f"{out}/{n}.webp", quality=82, method=2 if t else 6)
+    recolore(im, k, st, T, PERLES.get(n)).save(f"{out}/{n}.webp", quality=82, method=2 if t else 6)
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "public/chroma"; os.makedirs(out, exist_ok=True); q = sys.argv[2:] or list(R); T = tetes()
     F = [(f, out, T.get(os.path.basename(f)[:-5])) for f in sorted(glob.glob(SRC + "*.webp")) if os.path.basename(f).split("-")[0] in q and (not os.environ.get("REPOS") or os.path.basename(f).count("-") == 1)]
