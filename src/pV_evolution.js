@@ -8,31 +8,33 @@
      s.A / s.B  l'ancienne et la nouvelle forme     s.place  la place du grand dessin     s.va  le petit devient grand     s.fin  la pose finale
      s.cadre  la caméra     s.matiere / s.mue  une silhouette faite d'une matière animée     s.devoile  un dessin découpé par une forme
    Placé après les scènes de rencontre. */
-const EVOS = {};
-const evolT = e => { const D = (EVOS[e.species] || {})[e.to] || {}, n = D.nom || 12, p = D.pas || []; return [p[0] || 3, D.fixe || 5, p[1] || 6, D.choc || 8, n, n + .8]; };
+const EVOS = {}, CHROS = {}, RETOUR = {}; // évolutions ; couleurs chromatiques (pV_chroma1.js) ; retrouvailles (pV_retro.js)
+const evolScn = e => e.kind === "shiny" ? CHROS[e.species] : e.kind === "retour" ? RETOUR : (EVOS[e.species] || {})[e.to];
+const evolT = e => { const D = evolScn(e) || {}, n = D.nom || 12, p = D.pas || []; return [p[0] || 3, D.fixe || 5, p[1] || 6, D.choc || 8, n, n + .8]; };
 function evolNext(e) { // un toucher avance d'une étape
-  const D = EVOS[e.species][e.to], fin = D.nom + .8, n = [...(D.pas || []), D.choc, D.nom].find(x => x > e.t + .05); e.t = n || Math.max(e.t, fin);
+  const D = evolScn(e), fin = D.nom + .8, n = [...(D.pas || []), D.choc, D.nom].find(x => x > e.t + .05); e.t = n || Math.max(e.t, fin);
 }
 let evK1, evK2;
 
 function evolDraw(e) {
-  const box = document.querySelector(".cinebox"); if (!box) return; dCh = chOn(e) ? e.species : null;
-  const q = n => box.querySelector(`[data-c="${n}"]`), w = box.clientWidth, h = box.clientHeight, t = e.t || 0, D = EVOS[e.species][e.to], calm = reduceMotion(), sp = e.species;
+  const box = document.querySelector(".cinebox"); if (!box) return; const chA = e.kind !== "shiny" && chOn(e), chB = e.kind === "shiny" || e.kind !== "retour" && chOn(e), avec = (c, f) => { const o = dCh; dCh = c ? e.species : null; f(); dCh = o; }; dCh = chA ? e.species : null;
+  const q = n => box.querySelector(`[data-c="${n}"]`), w = box.clientWidth, h = box.clientHeight, t = e.t || 0, D = evolScn(e), calm = reduceMotion(), sp = e.species;
   const bas = h < 420 ? .42 : h < 600 ? .5 : .6, S = Math.min(w * .96, h * .5, h * bas, 460), fin = cInOut(cK(t, D.nom - .5, D.nom + .1)), bT = Math.min(46, h * .045), Eq = q("E"); if (e.lw !== w + "x" + h) { const c = Eq.hidden; e.lw = w + "x" + h; Eq.hidden = false; e.eh = Eq.offsetHeight; Eq.hidden = c; } // la place du texte final est mesurée d'avance
   const foot = cLerp(h * Math.min(.7, bas + .1), Math.min(h * bas, h - e.eh - bT - 16), fin), left = (w - S) / 2, top = foot - S * 113 / 120;
   const cv = q("C"), dpr = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   const C = cv.getContext("2d"); C.setTransform(dpr, 0, 0, dpr, 0, 0); C.globalAlpha = 1; C.globalCompositeOperation = "source-over"; C.clearRect(0, 0, w, h);
   const G = q("G"); G.style.top = foot + "px"; G.style.height = h - foot + 2 + "px"; G.style.color = dMix("#130D29", D.ground, cK(t, D.choc - 1, D.choc + 1)); q("T").style.top = foot + bT + "px"; box.style.setProperty("--f", h - foot + "px");
+  const L = D.im.split(" ").map(n => n.replace(/^0/, e.from)).map(n => /^\d/.test(n) ? sp + "-" + n : n); if (chB !== chA) avec(chB, () => L.forEach(dImg));
   const x = { e, t: t + 3, RT: { ind: 0, vide: 0, car: 1e9 }, w, h, S, g: C, calm, foot, q, P: (a, b) => [left + a / 120 * S, top + b / 120 * S], glow() {} };
-  const s = decor(x, { la: 1e9, mots: [[0, ""]], im: D.im.split(" ").map(n => /^\d/.test(n) ? sp + "-" + n : n) }), g = s.g, U = s.U; x.t = t;
+  const s = decor(x, { la: 1e9, mots: [[0, ""]], im: L }), g = s.g, U = s.U; x.t = t;
   Object.assign(s, { t, e, D, sp, de: e.from, a: e.to, mots: e.mots, k: (a, b) => cInOut(cK(t, a, b)), l: (a, b) => cK(t, a, b), o: (a, b) => cOut(cK(t, a, b)), b: (c, l) => dBosse(t, c, l), pop: (a, d) => rPop(t, a, d), i: (a, b) => Math.pow(cK(t, a, b), 2.4),
-    A: (p, X, Y, H, o) => dPose((o && o.k) || g, sp + "-" + e.from + (p ? "-" + p : ""), X, Y, H, o), B: (p, X, Y, H, o) => dPose((o && o.k) || g, sp + "-" + e.to + (p ? "-" + p : ""), X, Y, H, o), ami: (n, X, Y, H, o) => dPose((o && o.k) || g, n, X, Y, H, o),
+    avec, A: (p, X, Y, H, o) => avec(chA, () => dPose((o && o.k) || g, sp + "-" + e.from + (p ? "-" + p : ""), X, Y, H, o)), B: (p, X, Y, H, o) => avec(chB, () => dPose((o && o.k) || g, sp + "-" + e.to + (p ? "-" + p : ""), X, Y, H, o)), ami: (n, X, Y, H, o) => dPose((o && o.k) || g, n, X, Y, H, o),
     place(st, p) { const n = sp + "-" + st, b = ILLUS[n + (p ? "-" + p : "")] || ILLUS[n], [X, Y] = x.P(b[0] + b[2] / 2, b[1] + b[3]); return [X, Y, b[3] / 120 * S]; },
     visage(st, p) { const n = sp + "-" + st, b = ILLUS[n + (p ? "-" + p : "")] || ILLUS[n], [X, Y] = x.P(b[4], b[5]); return [X, Y, b[6] / 120 * S]; },
-    va(st, p, X0, Y0, H0, a, b, o = {}) { if (t < a || t >= b) return false; const u = cK(t, a, b), f = cInOut(u), [X, Y, H] = s.place(st, p); (st === e.from ? s.A : s.B)(p, cLerp(X0, X, f), cLerp(Y0, Y, f) - Math.sin(u * Math.PI) * (o.arc || 0) * S - (o.pas ? Math.abs(Math.sin(u * Math.PI * o.pas)) * S * .05 : 0), cLerp(H0, H, f), { ...o, rot: (o.rot || 0) * Math.sin(u * Math.PI) }); return true; },
+    va(st, p, X0, Y0, H0, a, b, o = {}) { if (t < a || t >= b) return false; const u = cK(t, a, b), f = cInOut(u), [X, Y, H] = s.place(st, p); (st === e.from && !o.b ? s.A : s.B)(p, cLerp(X0, X, f), cLerp(Y0, Y, f) - Math.sin(u * Math.PI) * (o.arc || 0) * S - (o.pas ? Math.abs(Math.sin(u * Math.PI * o.pas)) * S * .05 : 0), cLerp(H0, H, f), { ...o, rot: (o.rot || 0) * Math.sin(u * Math.PI) }); return true; },
     // le grand dessin, qui respire ; t0 : il se pose à cet instant
-    grand(st, p, t0 = -9, o = {}) { let [X, Y, H] = s.place(st, p); if (o.saut) { const u = calm ? 0 : cK(t, o.saut, o.saut + .6); if (u > 0 && u < 1) o = { ...o, dy: (o.dy || 0) - Math.sin(u * Math.PI) * S * .13 }; if (t > o.saut + .6) t0 = o.saut + .6; } const v = calm ? 0 : Math.sin(t * 2.4) * .008 + (t > t0 && t < t0 + 1 ? -.1 * Math.exp(-(t - t0) * 6) * Math.cos((t - t0) * 20) : 0); if (!o.vol) { g.globalAlpha = .22 * (o.a === undefined ? 1 : o.a); g.fillStyle = "#120A24"; g.beginPath(); g.ellipse(X, Y - H * .01, H * .36, H * .035, 0, 0, 7); g.fill(); g.globalAlpha = 1; } (st === e.from ? s.A : s.B)(p, X + (o.dx || 0), Y + (o.dy || 0) + (o.vol && !calm ? Math.sin(t * 2) * S * .012 : 0), H * (o.z || 1), { ...o, sy: 1 + v, sx: 1 - v * .7 }); return [X, Y, H]; },
-    fin(p, t0, o) { return s.grand(e.to, p, t0, o); },
+    grand(st, p, t0 = -9, o = {}) { let [X, Y, H] = s.place(st, p); if (o.saut) { const u = calm ? 0 : cK(t, o.saut, o.saut + .6); if (u > 0 && u < 1) o = { ...o, dy: (o.dy || 0) - Math.sin(u * Math.PI) * S * .13 }; if (t > o.saut + .6) t0 = o.saut + .6; } const v = calm ? 0 : Math.sin(t * 2.4) * .008 + (t > t0 && t < t0 + 1 ? -.1 * Math.exp(-(t - t0) * 6) * Math.cos((t - t0) * 20) : 0); if (!o.vol) { g.globalAlpha = .22 * (o.a === undefined ? 1 : o.a); g.fillStyle = "#120A24"; g.beginPath(); g.ellipse(X, Y - H * .01, H * .36, H * .035, 0, 0, 7); g.fill(); g.globalAlpha = 1; } (st === e.from && !o.b ? s.A : s.B)(p, X + (o.dx || 0), Y + (o.dy || 0) + (o.vol && !calm ? Math.sin(t * 2) * S * .012 : 0), H * (o.z || 1), { ...o, sy: 1 + v, sx: 1 - v * .7 }); return [X, Y, H]; },
+    fin(p, t0, o) { return s.grand(e.to, p, t0, { ...o, b: 1 }); },
     // la caméra : z, le point visé, une secousse ; elle ne sort jamais du monde peint
     cadre(z, X = w / 2, Y = foot * .6, tr = 0) { const a = calm ? 0 : tr * S * .02; z = Math.max(1, z) + (a ? .03 : 0) + (calm ? 0 : .07 * s.k(D.choc + .6, D.nom - .8) * (1 - s.k(D.nom - .7, D.nom))); // après la transformation, elle s'approche encore un peu
       const tx = Math.max(w - w * z, Math.min(0, w / 2 - X * z + Math.sin(t * 47) * a)), ty = Math.max(foot - foot * z, Math.min(0, foot * .55 - Y * z + Math.cos(t * 41) * a)); for (const c of [g, C]) c.setTransform(dpr * z, 0, 0, dpr * z, dpr * tx, dpr * ty); s.z = z; s.tx = tx; s.ty = ty; s.vers = (a, b) => [a * z + tx, b * z + ty]; },
@@ -63,11 +65,11 @@ function evolDraw(e) {
     mue(u, pa, pb, peint, a = 1, o = {}) { const [X, Y, H] = s.place(e.from, pa), [X2, Y2, H2] = s.place(e.to, pb), f = cInOut(u), L = []; if (u < 1) L.push([sp + "-" + e.from + (pa ? "-" + pa : ""), cLerp(X, X2, f), cLerp(Y, Y2, f) + (o.dy || 0), cLerp(H, H2, f), Math.min(1, 2 - 2 * u), o]); if (u > 0) L.push([sp + "-" + e.to + (pb ? "-" + pb : ""), cLerp(X, X2, f), cLerp(Y, Y2, f) + (o.dy || 0), cLerp(H, H2, f), Math.min(1, u * 2), o]); s.matiere(L, peint, a); return [cLerp(X, X2, f), cLerp(Y, Y2, f), cLerp(H, H2, f)]; },
     decoupe(chemin, f) { g.save(); g.beginPath(); chemin(g); g.clip(); f(); g.restore(); }
   });
-  if (e.ready) { const N = D.im.split(" ").filter(n => /^\d/.test(n)), n = N[e.chaud = e.chaud === undefined ? 0 : e.chaud + 1]; if (n) dPose(g, sp + "-" + n, -999, -999, 4, { nuit: 1, c: "#ffffff" }); } /* les silhouettes se préparent une par une au début, pas au moment fort */ s.boites = []; s.libre(); D.draw(s); s.libre(); g.globalAlpha = C.globalAlpha = 1; g.globalCompositeOperation = C.globalCompositeOperation = "source-over";
+  if (e.ready) { const N = L.filter(n => n.startsWith(sp + "-")), n = N[e.chaud = e.chaud === undefined ? 0 : e.chaud + 1]; if (n) dPose(g, n, -999, -999, 4, { nuit: 1, c: "#ffffff" }); } /* les silhouettes se préparent une par une au début, pas au moment fort */ s.boites = []; s.libre(); D.draw(s); s.libre(); g.globalAlpha = C.globalAlpha = 1; g.globalCompositeOperation = C.globalCompositeOperation = "source-over";
   if (t < .7 && !calm) s.voile("#0E0922", 1 - t / .7, C);
   // le récit, puis son nom
-  let m = ""; for (const [a, b] of D.dit) if (t >= a) m = b; if (t >= D.nom - .35) m = ""; const se = q("S"); m = chDit(e, m); if (se.textContent !== m) { se.textContent = m; se.classList.remove("in"); void se.offsetWidth; se.classList.add("in"); }
-  const E = q("E"); if (t >= D.nom - .15 && E.hidden) { E.hidden = false; q("K").hidden = true; const b = E.querySelector(".btn:last-child"); if (b) b.focus({ preventScroll: true }); if (!e.dit) { e.dit = true; const n = SPECIES[sp].names; announce(`${n[e.from - 1]} devient ${n[e.to - 1]}.`); } }
+  let m = ""; for (const [a, b] of D.dit) if (t >= a) m = typeof b === "function" ? b(e) : b; if (t >= D.nom - .35) m = ""; const se = q("S"); m = chDit(e, m); if (se.textContent !== m) { se.textContent = m; se.classList.remove("in"); void se.offsetWidth; se.classList.add("in"); }
+  const E = q("E"); if (t >= D.nom - .15 && E.hidden) { E.hidden = false; q("K").hidden = true; const b = E.querySelector(".btn:last-child"); if (b) b.focus({ preventScroll: true }); if (!e.dit) { e.dit = true; const n = SPECIES[sp].names; announce(e.kind === "shiny" ? `${n[e.to - 1]} : ${CHROMA[sp][0]}.` : e.kind === "retour" ? "Un nouveau chapitre commence." : `${n[e.from - 1]} devient ${n[e.to - 1]}.`); } }
   if (t >= D.choc && !e.buzz) { e.buzz = true; if (!calm) buzz(e.to === 3 ? [20, 60, 20, 60, 120] : [20, 60, 90]); }
 }
 

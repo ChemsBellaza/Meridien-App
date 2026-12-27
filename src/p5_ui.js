@@ -37,6 +37,7 @@ function render() {
   else if (ui.view === "emailcode" && store.profile) html = vEmailCode();
   else if (!store.profile) html = vOnboard();
   else if (!store.profile.pet) html = vPickPet();
+  else if (ui.retro && ui.retro.etape !== "scene") html = vRetro(); // pilote des retrouvailles (pV_retro.js)
   else if (ui.view === "online") html = vOnline();
   else if (ui.view === "welcome" || (ui.view === "group" && !tutoState().done)) html = vWelcome();
   else if (ui.view === "hub") html = vHub();
@@ -462,6 +463,7 @@ document.addEventListener("click", e => {
     case "onbback": captureDrafts(); ui.onbStep = "pet"; render(); break;
     case "pickpet-ok": if (rencDepart(ui.draftPet, "pickpet-ok")) { render(); break; } choisirPet(); break;
     case "photo-rm": captureDrafts(); if (store.profile) { delete store.profile.photo; save(); srvPushPhoto(); } else ui.draftPhoto = null; render(); break;
+    case "retro": retroVa(v); break;
     case "cinenext": if (cineOn(ui.evo)) cineNext(ui.evo); break;
     case "cineskip": if (cineOn(ui.evo)) cineSkip(ui.evo); break;
     case "cinechap": { const i = +v || 0; evoNext(); if (game) exitGame(); ui.prevView = "group"; ui.view = "pet"; openChap(i); window.scrollTo(0, 0); render(); break; }
@@ -469,9 +471,9 @@ document.addEventListener("click", e => {
     case "cineplay": { const [sp, n] = v.split(":"); ui.evo = { ...evoState({ ...defaultPet(sp), stage: n, shiny: ui.essaiCh ? "shiny" : "normal" }, +n - 1, +n), demo: true }; render(); break; }
     case "rencplay": ui.rencVus = { ...ui.rencVus, [v]: 1 }; ui.evo = { ...evoState(defaultPet(v), 1, 1, "species"), demo: true }; render(); break;
     case "rencjouer": equipSpecies(v); save(); if (srvOn()) srvPushPet(); evoNext(); announce(`${petName(store.profile.pet)} joue avec toi.`); game ? renderGame() : render(); break; // le choix reste au joueur : l'expérience va au familier équipé
-    case "rencpart": { if (!ui.evo) break; const n = ui.evo.suite; ui.draftPet = ui.evo.species; ui.evo = null; if (n === "pickpet-ok") choisirPet(); else { ui.onbStep = "form"; window.scrollTo(0, 0); render(); } break; }
+    case "rencpart": { if (!ui.evo) break; const n = ui.evo.suite; ui.draftPet = ui.evo.species; ui.evo = null; if (n === "pickpet-ok") choisirPet(); else if (n === "retro") { window.scrollTo(0, 0); render(); } else { ui.onbStep = "form"; window.scrollTo(0, 0); render(); } break; }
     case "rencrevoir": openRenc(store.profile.pet.species, { revoir: true }); render(); break;
-    case "cinereplay": if (rencOn(ui.evo)) { if (ui.evo.revoir) { const sp = ui.evo.species; ui.evo = null; openRenc(sp, { revoir: true }); render(); break; } ui.evo = { ...evoState(defaultPet(ui.evo.species), 1, 1, "species"), demo: true }; render(); break; } ui.evo = { ...evoState({ ...defaultPet(ui.evo.species), stage: String(ui.evo.to) }, ui.evo.from, ui.evo.to), demo: true }; render(); break;
+    case "cinereplay": if (rencOn(ui.evo)) { if (ui.evo.revoir) { const sp = ui.evo.species; ui.evo = null; openRenc(sp, { revoir: true }); render(); break; } ui.evo = { ...evoState(defaultPet(ui.evo.species), 1, 1, "species"), demo: true }; render(); break; } if (ui.evo.kind === "shiny" || ui.evo.kind === "retour") { const { species, stage, shiny, bg, from, to, kind, parties } = ui.evo; ui.evo = { ...evoState({ species, stage, shiny, bg }, from, to, kind), parties, demo: true }; render(); break; } ui.evo = { ...evoState({ ...defaultPet(ui.evo.species), stage: String(ui.evo.to) }, ui.evo.from, ui.evo.to), demo: true }; render(); break;
     case "evoclose": evoNext(); game ? renderGame() : render(); break;
     case "evoskipall": sceneToutPasser(); evoNext(); game ? renderGame() : render(); break; // v125 : ferme toute la file d'animations d'un coup
     case "evoreplay": { const pet = store.profile.pet, st = stageOf(pet); if (st > 1) { openEvo(pet, st - 1, st); render(); } break; }

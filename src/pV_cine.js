@@ -6,7 +6,7 @@
    Un familier chromatique joue la même scène, dans ses couleurs (dCh, pV_decor.js). Placé après pH7_lien.js, avant le premier rendu. Essai : ?essai=evolution */
 const CINE_T = {}; // étapes des rencontres, en secondes (CINE_T[1], posé par pV_rencontre.js) ; celles des évolutions : evolT(e)
 const cineOn = e => !!e && (e.kind === "species" ? rencOn(e) : cineStade(e));
-const cineStade = e => (e.kind || "stage") === "stage" && e.to === e.from + 1 && !!(EVOS[e.species] || {})[e.to];
+const cineStade = e => e.kind === "shiny" ? !!CHROS[e.species] : e.kind === "retour" || (e.kind || "stage") === "stage" && e.to === e.from + 1 && !!(EVOS[e.species] || {})[e.to];
 
 /* trois souvenirs courts, d'abord ceux des jours joués avec ce familier ; moins de deux : on montre le nombre de parties */
 function cineMots(sp) {
@@ -18,16 +18,16 @@ function cineMots(sp) {
 
 function vCine() {
   if (rencOn(ui.evo)) return vRenc(); // un nouveau familier : pV_rencontre.js
-  const e = ui.evo, S = SPECIES[e.species], D = EVOS[e.species][e.to], q = (ui.evoQueue || []).length;
+  const e = ui.evo, S = SPECIES[e.species], D = (e.kind === "shiny" && (e.from = e.to = +e.stage || 1), evolScn(e)), q = (ui.evoQueue || []).length;
   if (!e.mots) e.mots = e.demo ? ["Canberra", "1969", "Le Danube"] : cineMots(e.species);
   const from = S.names[e.from - 1], to = S.names[e.to - 1];
   setTimeout(() => cineStart(e), 0);
-  return `<div class="confirm cine" data-act="cinenext"><div class="cinebox evol" role="dialog" aria-label="${esc(`Évolution : ${from} devient ${to}`)}" style="--g:${D.ground}">
+  return `<div class="confirm cine" data-act="cinenext"><div class="cinebox evol" role="dialog" aria-label="${esc(e.kind === "shiny" ? `Couleurs chromatiques de ${to}` : e.kind === "retour" ? "Les retrouvailles" : `Évolution : ${from} devient ${to}`)}" style="--g:${D.ground}">
     <div class="clay" data-c="N"><canvas data-c="B" aria-hidden="true"></canvas></div><canvas data-c="C" aria-hidden="true"></canvas>
     <svg class="cground" data-c="G" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9Q200 -7 400 9V100H0Z"/></svg>
     <div class="ctxt" data-c="T"><p class="csay" data-c="S" aria-hidden="true"></p>
-      <div class="cend" data-c="E" hidden><small>${esc(from)} devient</small><h2>${esc(to)}</h2><p>${fr(chDit(e, S.dex[e.to - 1]))}</p>
-        <div class="cbtn">${e.demo ? `<button class="btn ghost" data-act="cinereplay">Revoir</button>` : !q && STORY[e.species] && store.profile.pet.species === e.species ? `<button class="btn ghost" data-act="cinechap" data-v="${e.to - 1}">Lire son chapitre ${e.to}</button>` : ""}<button class="btn" data-act="evoclose">Continuer</button></div></div></div>
+      <div class="cend" data-c="E" hidden>${e.kind === "shiny" ? vChroFin(e) : e.kind === "retour" ? vRetourFin(e) : `<small>${esc(from)} devient</small><h2>${esc(to)}</h2><p>${fr(chDit(e, S.dex[e.to - 1]))}</p>
+        <div class="cbtn">${e.demo ? `<button class="btn ghost" data-act="cinereplay">Revoir</button>` : !q && STORY[e.species] && store.profile.pet.species === e.species ? `<button class="btn ghost" data-act="cinechap" data-v="${e.to - 1}">Lire son chapitre ${e.to}</button>` : ""}<button class="btn" data-act="evoclose">Continuer</button></div>`}</div></div>
     <div class="evoskips" data-c="K"><button class="linkbtn evoskip" data-act="cineskip">Passer</button>${q ? `<button class="linkbtn evoskip" data-act="evoskipall">Tout passer (${q + 1})</button>` : ""}</div>
   </div></div>`;
 }
