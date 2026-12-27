@@ -301,7 +301,7 @@ function vPet() {
       const shown = cat === "species" ? petStateOf(it.id) : { ...pet, [cat]: it.id }; // chaque familier s'affiche avec SON évolution et SES couleurs
       const lbl = cat === "species" ? SPECIES[it.id].names[stageOf(shown) - 1] : it.label;
       return `<${open ? "button" : "div"} class="item ${open ? "" : "locked"}" ${open ? `data-act="equip" data-v="${cat}|${it.id}" aria-pressed="${on}"` : ""}>
-      ${petAv(shown, "", lbl, { sil })}<span class="lbl">${esc(att ? "Quelqu’un t’attend" : sil ? "???" : lbl)}</span>${it.rar ? `<span class="rar ${it.rar}">${RAR_LABEL[it.rar]}</span>` : ""}${cat === "species" && !sil ? `<span class="req">${esc(TYPES[SPECIES[it.id].type].label)}</span>` : ""}${open ? (on ? `<span class="req on">Choisi</span>` : "") : `<span class="req">${reqText(it.need)}</span><span class="lock">${I.lock}</span>`}</${open ? "button" : "div"}>`;
+      ${petAv(shown, "", lbl, { sil })}<span class="lbl">${esc(att ? "Nouveau" : sil ? "???" : lbl)}</span>${it.rar ? `<span class="rar ${it.rar}">${RAR_LABEL[it.rar]}</span>` : ""}${cat === "species" && !sil ? `<span class="req">${esc(TYPES[SPECIES[it.id].type].label)}</span>` : ""}${open ? (on ? `<span class="req on">Choisi</span>` : "") : `<span class="req">${reqText(it.need)}</span><span class="lock">${I.lock}</span>`}</${open ? "button" : "div"}>`;
     };
     const pr = cat === "species" || cat === "acc" ? prog : pp, opened = all.filter(it => isOpen(cat, it, pr)), locked = all.filter(it => !isOpen(cat, it, pr));
     // les familiers et options à débloquer sont repliés : la fiche reste courte
@@ -473,7 +473,7 @@ document.addEventListener("click", e => {
     case "rencrevoir": openRenc(store.profile.pet.species, { revoir: true }); render(); break;
     case "cinereplay": if (rencOn(ui.evo)) { if (ui.evo.revoir) { const sp = ui.evo.species; ui.evo = null; openRenc(sp, { revoir: true }); render(); break; } ui.evo = { ...evoState(defaultPet(ui.evo.species), 1, 1, "species"), demo: true }; render(); break; } ui.evo = { ...evoState({ ...defaultPet(ui.evo.species), stage: String(ui.evo.to) }, ui.evo.from, ui.evo.to), demo: true }; render(); break;
     case "evoclose": evoNext(); game ? renderGame() : render(); break;
-    case "evoskipall": ui.evoQueue = []; evoNext(); game ? renderGame() : render(); break; // v125 : ferme toute la file d'animations d'un coup
+    case "evoskipall": rencToutPasser(); evoNext(); game ? renderGame() : render(); break; // v125 : ferme toute la file d'animations d'un coup
     case "evoreplay": { const pet = store.profile.pet, st = stageOf(pet); if (st > 1) { openEvo(pet, st - 1, st); render(); } break; }
     case "menu": ui.sheet = true; ui.toast = ""; render(); srvRefreshGroup(); pushStatus().then(() => { if (ui.sheet === true && !game) render(); }); break;
     case "pushon": pushEnable(); break;

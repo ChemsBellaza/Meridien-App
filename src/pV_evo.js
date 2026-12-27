@@ -50,7 +50,7 @@ function openEvo(pet, from, to) {
 function openUnlockFx(g) {
   const sp = g.evoSp || store.profile.pet.species, pet = { ...petStateOf(sp), species: sp }, list = [], ev = g.newUnlocks.find(u => u.cat === "stage");
   if (ev) list.push(evoState(pet, +ev.it.id - 1, +ev.it.id));
-  // un nouveau familier a son propre bouton « Quelqu’un t’attend » (pV_rdv.js)
+  // un nouveau familier a sa propre scène, qui part toute seule (pV_rdv.js)
   if (g.newUnlocks.some(u => u.cat === "shiny")) list.push(evoState(pet, 1, 1, "shiny"));
   if (!list.length || ui.evo) return;
   ui.evoQueue = list.slice(1); evoShow(list[0]);

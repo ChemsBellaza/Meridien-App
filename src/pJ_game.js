@@ -197,4 +197,5 @@ function finishTry() {
   g.newAch = checkAchievements();
   save();
   if (srvOn()) srvPushPet(); // familier et expérience suivent le compte (v78)
+  rencAuto(g); // nouveau familier : sa rencontre part toute seule (pV_rdv.js)
 }

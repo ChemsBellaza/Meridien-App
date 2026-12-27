@@ -1,10 +1,9 @@
 /* =================== QUAND UN FAMILIER VIENT ===================
-   Branche les scènes de rencontre (pV_rencontre.js) sur le vrai jeu. Rien ne s'ouvre tout seul.
+   Branche les scènes de rencontre (pV_rencontre.js) sur le vrai jeu.
    - Familier du départ : sa scène suit « Partir avec… », une seule fois par familier essayé.
-   - Familier débloqué : après un score, le bouton « Quelqu'un t'attend », une rencontre proposée par jour au plus.
-     Les autres attendent en silhouette dans la collection ; les toucher ouvre leur scène, sans limite : c'est le joueur qui vient.
-   - Passer, fermer ou quitter ne fait jamais perdre le familier ; une scène interrompue est reproposée.
-   Données : petBook[espèce].vu = 1 (rencontré, suit le compte), profile.rencV = 1 (reprise faite), profile.rencJour = jour de la dernière rencontre proposée. */
+   - Familier débloqué : sa scène part toute seule après le score. Plusieurs d'un coup : l'une après l'autre, avec « Tout passer ».
+   - Passer, fermer ou quitter ne fait jamais perdre le familier ; une scène interrompue (appli fermée) revient après le score suivant, ou en touchant sa silhouette dans la collection.
+   Données : petBook[espèce].vu = 1 (rencontré, suit le compte), profile.rencV = 1 (reprise faite). */
 function rencSeed() { // une seule fois : les familiers déjà annoncés avant cette version sont déjà connus, pas dix rencontres d'un coup
   const P = store.profile; if (!P || !P.pet || P.rencV) return;
   if (srvOn() && (!SRV.sum || !SRV.petPulled)) return; // carnet du compte pas encore lu : on attend
@@ -19,16 +18,26 @@ function rencVu(sp) {
 // débloqué, jamais rencontré
 const rencAttend = (sp, prog) => !!store.profile.rencV && !rencVu(sp) && speciesOpen(sp, prog || progress());
 function rencFile() { const pr = progress(); return Object.keys(SPECIES).filter(k => rencAttend(k, pr)); }
-// celui que l'on propose après ce score : d'abord celui que la partie vient de débloquer
-function rencProchain(g) {
-  if (g.tuto || g.essai || !store.profile.rencV || store.profile.rencJour === today()) return null;
-  const F = rencFile(), neuf = g.newUnlocks.filter(u => u.cat === "species").map(u => u.it.id).find(k => F.includes(k)); return neuf || F[0] || null;
+// 27 déc. 2026 (décision de Chems) : la scène part toute seule dès le déblocage, sans bouton ni limite par jour. Le score s'affiche d'abord quelques instants.
+// Si le joueur a déjà quitté l'écran de fin, elle part quand même ; jamais pendant une partie, ni par-dessus une fenêtre ouverte : on attend qu'elle se ferme.
+const RENC_DELAI = 2400; let rencMin = 0;
+function rencAuto(g) {
+  clearTimeout(rencMin); const neufs = g.newUnlocks.filter(u => u.cat === "species").map(u => u.it.id);
+  if (!store.profile.rencV || !rencFile().length) return;
+  rencMin = setTimeout(() => rencLance(neufs), RENC_DELAI);
 }
+function rencLance(neufs) {
+  if (!store.profile || !store.profile.pet || (game && game.phase !== "end")) return; // partie relancée : ce sera à la fin de celle-ci
+  if (ui.evo || ui.sheet || ui.confirm || document.hidden) { rencMin = setTimeout(() => rencLance(neufs), 700); return; }
+  const F = rencFile().sort((a, b) => neufs.includes(b) - neufs.includes(a)); if (!F.length) return; // d'abord ceux de cette partie, puis une scène interrompue plus tôt
+  openRenc(F[0]); ui.evoQueue = F.slice(1).map(k => evoState(defaultPet(k), 1, 1, "species")); game ? renderGame() : render();
+}
+function rencToutPasser() { (ui.evoQueue || []).forEach(rencFin); ui.evoQueue = []; }
 function openRenc(sp, o) { if (ui.evo) return; ui.evoQueue = []; ui.evo = { ...evoState(defaultPet(sp), 1, 1, "species"), ...o }; }
 // la scène se ferme, quelle que soit la façon : il est connu
 function rencFin(e) {
   if (!e || e.demo || e.revoir || e.suite || !rencOn(e) || !store.profile || !store.profile.pet) return;
-  petXPOf(e.species).vu = 1; if (e.jour) store.profile.rencJour = today(); save(); if (srvOn()) srvPushPet();
+  petXPOf(e.species).vu = 1; save(); if (srvOn()) srvPushPet();
 }
 // « Partir avec… » : sa scène d'abord, puis la suite de l'inscription (true : la scène s'ouvre)
 function rencDepart(sp, suite) {
