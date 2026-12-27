@@ -100,7 +100,7 @@ function rcChart(series) {
 function rcRealSlides(c) {
   const d = c.d, A = c.a, P = A.P, me = A.me, R = d.rows || [], uid = myUid(), S = [];
   const sd = Math.max(1, CONFIG.seasonDays), cnt = (n, one, many) => n + " " + (n > 1 ? many : one);
-  const petOf = p => (p.id === uid && store.profile && store.profile.pet) || p.pet || defaultPet("renard");
+  const petOf = p => nvAvant(d, p) || (p.id === uid && store.profile && store.profile.pet) || p.pet || defaultPet("renard");
   const av = (p, sz = "xl") => petAv(petOf(p), sz, p.name, { mood: "joy" });
   const nm = p => (p.id === uid ? "Toi" : esc(p.name));
   const longName = p => (p.id !== uid && String(p.name).length > 9 ? ` class="long"` : ""); // un pseudo long tient dans sa colonne

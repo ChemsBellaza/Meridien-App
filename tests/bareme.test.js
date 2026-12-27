@@ -6,7 +6,7 @@ const { chromium, URL: APP } = require("./lib");
   const p = await (await b.newContext({ viewport: { width: 375, height: 667 }, reducedMotion: "reduce" })).newPage();
   p.on("pageerror", e => errs.push(e.message)); await p.route(/^https?:\/\/(?!localhost)/, r => r.abort());
   const ev = (f, a) => p.evaluate(f, a), tap = s => p.click(s, { timeout: 4000 });
-  await p.clock.install({ time: new Date("2027-01-11T12:00:00") }); // un lundi : le dimanche n'a qu'un essai
+  await p.clock.install({ time: new Date("2027-02-01T12:00:00") }); // un lundi : le dimanche n'a qu'un essai
   await p.goto(process.argv[2] || APP); await p.waitForTimeout(500);
   await ev(() => { store.profile = { name: "Alex", group: "G", code: "A", created: addDays(today(), -3), pet: { species: "renard", stage: "1", shiny: "normal", bg: "type" }, petBook: { renard: { games: 7, days: [], lu: [0] } }, petBookV: 1, tuto: { done: true, seen: {} }, seen: [], newsSeen: "v999", revealSeen: { local: today() } }; store.profile.seen = unlockedIds(progress()); store.plays = {}; store.best = {}; save(); go("group"); });
   const start = (f, d, k) => ev(([f, d, k]) => { if (game) exitGame(); startGame(true, f); if (k) game.k = k; chooseDiff(d); }, [f, d, k]);
@@ -21,13 +21,13 @@ const { chromium, URL: APP } = require("./lib");
   const paire = async (l, r) => { await tap(`[data-g="pl"][data-v="${l}"]`); await tap(`[data-g="pr"][data-v="${r}"]`); };
   await start("relier", 0, "2027-01-10"); for (const x of [1, 2, 3, 4]) await paire(0, x); ok("relier : ancien barème sans arrêt", (await ev(() => game.phase)) === "q");
   for (let i = 0; i < 5; i++) await paire(i, i); ok("relier : ancien total", (await pts()) === 240, await pts());
-  await start("relier", 2, "2027-01-11"); await paire(0, 0); await paire(1, 1); for (const x of [3, 4, 3]) await paire(2, x);
+  await start("relier", 2, "2027-02-01"); await paire(0, 0); await paire(1, 1); for (const x of [3, 4, 3]) await paire(2, x);
   ok("relier : arrêt à la 3e erreur", (await ev(() => game.phase)) === "reveal" && (await pts()) === 150, await pts());
-  await start("relier", 2, "2027-01-11"); for (let i = 0; i < 5; i++) await paire(i, i); ok("relier : sans faute", (await pts()) === 600);
+  await start("relier", 2, "2027-02-01"); for (let i = 0; i < 5; i++) await paire(i, i); ok("relier : sans faute", (await pts()) === 600);
 
   // Classement : 20 % par inversion
   const ordre = async (perm, k) => { await start("classement", 0, k); const s = await ev(() => { const q = game.qs[0]; return q.items.map((x, i) => i).sort((a, b) => q.stat === "chrono" ? q.items[a].v - q.items[b].v : q.items[b].v - q.items[a].v); }); for (const i of perm) await tap(`[data-g="ord"][data-v="${s[i]}"]`); await tap('[data-g="ordok"]'); return pts(); };
-  for (const [perm, k, v] of [[[0, 1, 2, 3, 4], "2027-01-11", 150], [[1, 0, 2, 3, 4], "2027-01-11", 120], [[4, 0, 1, 2, 3], "2027-01-11", 30], [[4, 3, 2, 1, 0], "2027-01-11", 0], [[4, 0, 1, 2, 3], "2027-01-10", 0], [[1, 0, 2, 3, 4], "2027-01-10", 90]]) { const r = await ordre(perm, k); ok("classement " + perm + " " + k, r === v, r); }
+  for (const [perm, k, v] of [[[0, 1, 2, 3, 4], "2027-02-01", 150], [[1, 0, 2, 3, 4], "2027-02-01", 120], [[4, 0, 1, 2, 3], "2027-02-01", 30], [[4, 3, 2, 1, 0], "2027-02-01", 0], [[4, 0, 1, 2, 3], "2027-01-10", 0], [[1, 0, 2, 3, 4], "2027-01-10", 90]]) { const r = await ordre(perm, k); ok("classement " + perm + " " + k, r === v, r); }
 
   // dimanche : les points annoncés sont ceux qu'on gagne
   await ev(() => { exitGame(); window.EXP_FORCE = ["lamise", "carte", "classement"]; startGame(true, "megaquiz"); chooseDiff(1); });

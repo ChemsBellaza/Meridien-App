@@ -164,6 +164,7 @@ function vHub() {
   return `<header class="top hubhead"><span class="hubbrand">${logoMark(34)}<b>Méridien</b></span><span class="hubicons"><button class="plain hist" data-act="history" aria-label="Historique de mes jeux">${I.history}<small>Historique</small></button></span></header>
   ${onlineNotice()}
   <h1 class="sr">Mes groupes</h1>${firstRun() && groups.length ? coach("Touche ton groupe pour voir le jeu du jour 👇") : ""}
+  ${nvCarte("hub")}
   ${loading ? `<p class="note center">Chargement de tes groupes…</p>` : cards || `<p class="note center">Tu n'es dans aucun groupe pour l'instant. Crée-en un ou rejoins celui d'un ami avec son code.</p>`}
   ${groups.length < 5 ? `<button class="btn gold" data-act="hubnew">+ Nouveau groupe</button><button class="linkbtn plainlink" data-act="hubjoin">Rejoindre un groupe</button>` : `<p class="note center">Tu es dans 5 groupes, le maximum.</p>`}
   ${recapCard()}${mustState().some(x => !x.ok) ? vMust() : ""}${vNewsCard()}`;
@@ -408,7 +409,7 @@ async function srvSync(force) {
       await Promise.all([srvLoadGroups(), srvLoadRots(day)]); // tous mes groupes + groupe actif (SRV.gid) ; ordre des jeux
       const gid = SRV.gid;
       if (ui.view === "hub" || (ui.view === "group" && SRV.groups.length > 1 && (!SRV.hub || performance.now() - (SRV.hubAt || 0) > 60000))) { SRV.hubAt = performance.now(); srvLoadHub(); } // points « à jouer » des autres groupes
-      if (!gid) { SRV.members = []; SRV.ov = []; SRV.attempts = {}; SRV.msgs = []; SRV.reacts = []; SRV.syncedAt = performance.now(); const s0 = await srvRpc("my_summary"); if (s0 && s0.gems_total !== undefined) SRV.sum = s0; return true; }
+      if (!gid) { SRV.members = []; SRV.ov = []; SRV.attempts = {}; SRV.msgs = []; SRV.reacts = []; SRV.syncedAt = performance.now(); const s0 = await srvRpc("my_summary"); if (s0 && s0.gems_total !== undefined) SRV.sum = s0; await famCharge(); setTimeout(nvAuto, 900); return true; }
       const [mem, ov, att, sum, cu, rec, bo] = await Promise.all([
         srvGet("/rest/v1/group_members?select=user_id,role,joined_at,profiles(pseudo,pet,photo_v)&group_id=eq." + gid + "&order=joined_at"),
         srvRpc("season_overview", { p_group: gid }),
@@ -419,6 +420,7 @@ async function srvSync(force) {
         srvRpc("my_boost", { p_group: gid }),
         srvLoadChat()
       ]);
+      await famCharge(); // familiers : départ, compteurs (pV_depart.js) ; avant tout envoi du carnet
       SRV.boost = bo && bo.season_start ? bo : null;
       if (Array.isArray(rec)) SRV.recent = rec;
       SRV.catchup = Array.isArray(cu) ? cu : [];
@@ -432,7 +434,7 @@ async function srvSync(force) {
       if (!SRV.trLoaded) { SRV.trLoaded = true; srvLoadTrophies().then(() => { if (!game && ["pet", "profile"].includes(ui.view) && !ui.sheet) render(); }); }
       if (!PUSH.checked) pushStatus().then(() => { if (!game && !ui.sheet && ["group", "hub", "me"].includes(ui.view)) render(); });
       if (ui.pendingChat) { const pc = ui.pendingChat; ui.pendingChat = null; setTimeout(() => pushOpenChat(pc.gid, pc.msg), 200); } else
-      setTimeout(srvCheckCeremony, 600);
+      setTimeout(srvCheckCeremony, 600); setTimeout(nvAuto, 1500);
       return true;
     } catch (e) { return false; }
     finally { SRV.syncing = null; }
@@ -475,7 +477,7 @@ function petBookFull() {
   const X = B[c.species] = B[c.species] || { games: 0, days: [] };
   Object.assign(X, { stage: c.stage, shiny: c.shiny, bg: c.bg });
   B._kept = P.kept || [];
-  B._fmts = Object.keys(store.stats.fmts || {}).join(","); B._carnet = Object.keys(store.carnet || {}).join(","); if (P.debloc) B._debloc = 1; if (P.rencV) B._renc = 1; // v153 : jeux et pays suivent le compte
+  B._fmts = Object.keys(store.stats.fmts || {}).join(","); B._carnet = Object.keys(store.carnet || {}).join(","); if (P.nv) B._pays = (P.nv.pays || []).join(","); if (P.rencV) B._renc = 1; // v153 : jeux et pays suivent le compte
   for (let n = 40; JSON.stringify(B).length > 15000 && n >= 0; n -= 10) for (const sp in B) if (sp !== c.species && Array.isArray((B[sp] || {}).days)) B[sp].days = n ? B[sp].days.slice(-n) : []; // la base refuse un carnet de plus de 20 000 octets
   return B;
 }
@@ -485,14 +487,14 @@ function srvPushPet() {
   petPushT = setTimeout(async () => {
     if (!srvOn() || srvLost() || !store.profile || !store.profile.pet) return;
     const tok = await srvToken(); if (!tok) return;
-    await srvFetch("/rest/v1/profiles?id=eq." + myUid(), { method: "PATCH", token: tok, prefer: "return=minimal", body: { pet: store.profile.pet, pet_book: petBookFull() } });
+    await srvFetch("/rest/v1/profiles?id=eq." + myUid(), { method: "PATCH", token: tok, prefer: "return=minimal", body: nvOn() ? { pet_v2: store.profile.pet, pet_book_v2: petBookFull() } : { pet: store.profile.pet, pet_book: petBookFull() } });
   }, 1500);
 }
 function petBookMerge(rem) {
   const P = store.profile; if (!P || !P.pet || !rem || typeof rem !== "object") return false;
   const B = P.petBook = P.petBook || {}; let changed = false;
   if (Array.isArray(rem._kept)) { const s = new Set([...(P.kept || []), ...rem._kept.filter(x => typeof x === "string")]); if (s.size !== (P.kept || []).length) { P.kept = [...s]; changed = true; } }
-  if (rem._debloc && !P.debloc) { P.debloc = 1; changed = true; } // passage aux nouveaux seuils déjà fait sur un autre appareil (v153)
+  if (P.nv && rem._pays) { const s = new Set([...(P.nv.pays || []), ...String(rem._pays).split(",").filter(c => CBY[c])]); if (s.size !== (P.nv.pays || []).length) { P.nv.pays = [...s]; changed = true; } } // pays du nouveau chapitre
   if (rem._renc && !P.rencV) { P.rencV = 1; changed = true; } // rencontres déjà suivies sur un autre appareil (pV_rdv.js)
   store.stats.fmts = store.stats.fmts || {}; store.carnet = store.carnet || {};
   String(rem._fmts || "").split(",").forEach(f => { if (f in FORMATS && !(f in store.stats.fmts)) { store.stats.fmts[f] = 0; changed = true; } });
@@ -519,10 +521,9 @@ function petBookMerge(rem) {
   return changed;
 }
 async function srvPullPet() {
-  const r = await srvGet("/rest/v1/profiles?select=pet_book&id=eq." + myUid());
+  const nv = nvOn(), col = nv ? "pet_book_v2" : "pet_book", r = await srvGet("/rest/v1/profiles?select=" + col + "&id=eq." + myUid()); if (nv !== nvOn()) return;
   if (!r.ok || !Array.isArray(r.data) || !r.data[0]) return; // colonne absente (migration pas encore appliquée) : tout reste local
-  SRV.petOk = true; // carnet du compte vraiment lu : le passage aux nouveaux seuils peut se faire (v153)
-  const changed = r.data[0].pet_book ? petBookMerge(r.data[0].pet_book) : false;
+  const changed = r.data[0][col] ? petBookMerge(r.data[0][col]) : false;
   if (changed) { save(); if (!game && ["pet", "profile", "group", "hub", "me"].includes(ui.view) && !ui.sheet) render(); }
   srvPushPet();
 }

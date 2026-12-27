@@ -1,0 +1,10 @@
+-- six profils d'anciens + un ami ; toutes les parties sont avant aujourd'hui
+create function pg_temp.id(c text) returns uuid language sql as $$ select ('00000000-0000-0000-0000-0000000000' || c)::uuid $$;
+create temp table z(c text, n text, sp text, st text, sh text, g int); insert into z values
+ ('a1','Jamais','lapin','1','normal',0),('a2','Debutant','loutre','1','normal',3),('a3','Stadedeux','ours','2','normal',14),('a4','Stadetrois','renard','3','normal',60),('a5','Chromatique','tortue','2','shiny',20),('a6','Horsdescinq','tigre','2','normal',22),('a7','Jamaishors','koala','1','normal',0);
+insert into auth.users(id,aud,role) select pg_temp.id(c),'authenticated','authenticated' from z;
+insert into public.profiles(id,pseudo,pet,pet_book,created_at) select pg_temp.id(c), n, jsonb_build_object('species',sp,'stage',st,'shiny',sh,'bg','type') || case when c='a4' then '{"acc":"echarpe"}' else '{}' end::jsonb,
+  case when g=0 then null else jsonb_build_object(sp, jsonb_build_object('games',g,'days','[]'::jsonb,'stage',st,'shiny',sh,'sc','["2","3","c"]'::jsonb,'lu','[0,1]'::jsonb),'panda',jsonb_build_object('games',case when c='a4' then 9 else 0 end,'days','[]'::jsonb),'_kept',case when c='a4' then '["species:panda","species:singe","acc:echarpe","bg:night@renard","bg:violet@renard","stage:3@renard","shiny:shiny@renard"]' else '["species:panda"]' end::jsonb,'_fmts','quiz,drapeaux','_carnet','FR,ES','_renc',1) end, now()-interval '60 days' from z;
+insert into public.groups(id,code,name,owner_id,season_anchor) values (pg_temp.id('99'),'ABCDEF','Les Essais',pg_temp.id('a4'), public.game_day() - 25);
+insert into public.group_members(group_id,user_id,role) select pg_temp.id('99'),pg_temp.id(c),case when c='a4' then 'owner' else 'member' end from z;
+insert into public.attempts(user_id,group_id,day,try_idx,fmt,started_at,submitted_at,score) select pg_temp.id(z.c),pg_temp.id('99'),public.game_day()-i,0,case when i%2=0 then 'quiz' else 'drapeaux' end,now()-i*interval '1 day',now()-i*interval '1 day'+interval '3 min',100+z.g+i from z, generate_series(1,20) i where g>0;

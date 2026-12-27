@@ -13,13 +13,14 @@ const cineT = e => { if (!rencOn(e)) return evolT(e); if (!RENC[e.species].rt) r
 const rencOn = e => !!e && e.kind === "species" && e.species in RENC;
 document.addEventListener("pointerdown", ev => { if (rencOn(ui.evo)) ui.evo.pt = [ev.clientX, ev.clientY]; }, true); // là où le joueur tend la main
 
-/* l'exploit qui l'a fait venir : [nombre, texte]. Gagné avec les anciens seuils et annoncé après le 11 janvier : pas de chiffre qui serait faux */
+/* l'exploit qui l'a fait venir : [nombre, texte]. Condition plus remplie au moment de la scène : pas de chiffre qui serait faux */
 function rencExploit(e) {
-  if (RENC[e.species].seul) return [0, "Ton voyage commence."]; // le tout premier familier
+  if (nvOn() && !e.suite && (store.profile.nv.dons || []).includes(e.species)) return [0, "Tu l’as choisi."]; // un cadeau du nouveau départ
+  if (RENC[e.species].seul && !(nvOn() && !e.suite && SPECIES[e.species].need)) return [0, "Ton voyage commence."]; // le tout premier familier
   const n = e.demo && NEED_V2[e.species] ? { k: NEED_V2[e.species][0], v: NEED_V2[e.species][1] } : SPECIES[e.species].need || { k: "", v: 0 };
   if (!n.k || (!e.demo && (progress()[n.k] || 0) < n.v)) return [0, "Tu as fait tout ce chemin."];
   const v = fmtNum(n.v), s = n.v > 1 ? "s" : "";
-  return [n.v, { plays: `${v} jours joués.`, streak: `${v} jours de suite.`, games: `${v} parties terminées.`, gems: `${v} boussoles.`, wins: `${v} victoire${s}.`, fmts: `${v} jeux différents.`, carnet: `${v} pays tamponnés.`, podium: "Un podium de saison.", champ: "Une saison gagnée." }[n.k] || ""];
+  return [n.v, { plays: `${v} jours joués.`, streak: `${v} jours de suite.`, games: `${v} parties terminées.`, gems: `${v} boussoles.`, wins: `${v} victoire${s}.`, fmts: `${v} jeux différents.`, carnet: `${v} pays tamponnés.`, podium: "Un podium de saison.", champ: "Une saison gagnée." }[needK(n)] || ""];
 }
 function vRenc() {
   const e = ui.evo, S = SPECIES[e.species], D = RENC[e.species], nm = S.names[0], q = (ui.evoQueue || []).length;

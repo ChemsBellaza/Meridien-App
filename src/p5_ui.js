@@ -36,8 +36,8 @@ function render() {
   if (ui.view === "recover") html = vRecover();
   else if (ui.view === "emailcode" && store.profile) html = vEmailCode();
   else if (!store.profile) html = vOnboard();
-  else if (!store.profile.pet) html = vPickPet();
-  else if (ui.retro && ui.retro.etape !== "scene") html = vRetro(); // pilote des retrouvailles (pV_retro.js)
+  else if (!store.profile.pet || ui.nvPick) html = vPickPet();
+  else if (ui.retro && ui.retro.etape !== "scene") html = vRetro(); // les retrouvailles (pV_retro.js, pV_depart.js)
   else if (ui.view === "online") html = vOnline();
   else if (ui.view === "welcome" || (ui.view === "group" && !tutoState().done)) html = vWelcome();
   else if (ui.view === "hub") html = vHub();
@@ -118,13 +118,18 @@ function vOnboard() {
   </div>`;
 }
 
-function choisirPet() { store.profile.pet = defaultPet(ui.draftPet); store.profile.seen = unlockedIds(progress()); store.profile.rencV = 1; save(); if (srvOn()) { srvPushPet(); go("hub"); srvLoadHub(); } else go("group"); }
+function choisirPet() {
+  if (ui.nvPick) { // départ normal du nouveau chapitre (pV_depart.js) : le serveur enregistre d'abord
+    const fin = () => { ui.nvPick = 0; ui.famErr = ""; go("hub"); }, sp = ui.draftPet; if (nvOn() && store.profile.nv.comp === sp) return fin();
+    famDepart(sp, null).then(r => { if (r && r.ok) return fin(); ui.famErr = "Ton choix n’est pas parti. Vérifie ta connexion, puis réessaie."; render(); }); return;
+  }
+  store.profile.pet = defaultPet(ui.draftPet); store.profile.seen = unlockedIds(progress()); store.profile.rencV = 1; save(); if (srvOn()) { srvPushPet(); go("hub"); srvLoadHub(); } else go("group"); }
 function vPickPet() {
   if (!ui.draftPet || !(ui.draftPet in SPECIES)) ui.draftPet = "renard";
   return `<div class="onb">
-    <div class="ohead"><span class="kicker">Nouveau</span><h1 class="display">Choisis ton familier</h1><p class="qsub">Les familiers ont été redessinés. Chacun a son caractère et réagit à tes parties.</p></div>
+    <div class="ohead"><span class="kicker">Nouveau</span><h1 class="display">Choisis ton familier</h1><p class="qsub">${ui.nvPick ? "Un des cinq part avec toi. Les autres te rejoindront en jouant." : "Les familiers ont été redessinés. Chacun a son caractère et réagit à tes parties."}</p></div>
     ${petPicker()}
-    <div class="onbfoot"><button class="btn" data-act="pickpet-ok">Partir avec ${esc(SPECIES[ui.draftPet].names[0])}</button></div>
+    ${ui.nvPick && ui.famErr ? `<p class="err" role="alert">${esc(ui.famErr)}</p>` : ""}<div class="onbfoot"><button class="btn" data-act="pickpet-ok">Partir avec ${esc(SPECIES[ui.draftPet].names[0])}</button></div>
   </div>`;
 }
 
@@ -284,7 +289,7 @@ function vPet() {
   <div class="dexcard" style="--c:${T.color}">
     <button class="stage" data-act="caresse" aria-label="${esc(petDesc(pet))}. Toucher pour le faire réagir">${petSVG(pet)}</button>
     <p class="petsay" id="petsay" aria-live="polite"><span>« ${fr(S.quote)} »${(tutoState().seen || {}).caresse ? "" : `<small>Touche-le, il réagit.</small>`}</span></p>
-    <div class="dexhead"><h1 class="display">${esc(petName(pet))}</h1><div class="dexmeta">${typeBadge(S.type)}<span class="tchip">Stade ${st}</span>${pet.shiny === "shiny" ? `<span class="tchip shiny">✦ Chromatique</span>` : ""}</div></div>
+    <div class="dexhead"><h1 class="display">${esc(petName(pet))}</h1><div class="dexmeta">${typeBadge(S.type)}<span class="tchip">Stade ${st}</span>${pet.shiny === "shiny" ? `<span class="tchip shiny">✦ Chromatique</span>` : ""}${nvOffert(pet.species)}</div></div>
     <p class="dextext">${fr(chDit(pet, S.dex[st - 1]))}</p>
     ${chFiche(pet)}
     <div class="traits">${S.traits.map(t => `<span>${t}</span>`).join("")}</div>
@@ -294,6 +299,8 @@ function vPet() {
   ${vCarteCard(pet)}
   <section class="lien" aria-label="Ses évolutions"><div class="lhead"><h2>Ses évolutions</h2><small>stade ${st} sur 3</small></div><div class="evos">${evo}</div></section>
   ${vSceneFiche(pet.species)}
+  ${nvRencontrer()}
+  ${nvChange() ? `<button class="smallbtn ghost" data-act="nv" data-v="change">Changer de compagnon</button>` : ""}
   <div class="fold plus"><button type="button" class="foldhead" data-act="perso" aria-expanded="${!!ui.perso}" aria-controls="persobody"><span>Changer de familier ou de style</span><span class="fchev" aria-hidden="true">›</span></button><div id="persobody" class="foldbody" ${ui.perso ? "" : "hidden"}>
   <div class="chips" role="group" aria-label="Catégorie">${["species", "shiny", "bg", "acc"].map(c => `<button data-act="pettab" data-v="${c}" aria-pressed="${cat === c}">${ITEMS[c].label}</button>`).join("")}</div>
   ${(() => {
@@ -312,7 +319,7 @@ function vPet() {
   </div></div>
   ${(() => { // sécurité : expérience rattachée à un autre familier que celui qu'on joue
     const mine = petXPOf(pet.species).games || 0, d = Object.entries(store.profile.petBook || {}).filter(([sp, x]) => sp !== pet.species && sp in SPECIES && (x.games || 0) > mine);
-    return d.length ? `<details class="fold"><summary>Expérience au mauvais endroit ?</summary><div class="foldbody"><p class="note">Si l'expérience gagnée avec ${esc(petName(pet))} s'est retrouvée sur un autre familier, déplace-la ici. L'autre repart de zéro.</p>${d.map(([sp, x]) => `<button class="smallbtn" data-act="petmove" data-v="${sp}">Reprendre l'expérience de ${esc(SPECIES[sp].names[0])} (${x.games} parties)</button>`).join("")}</div></details>` : "";
+    return d.length && !nvOn() ? `<details class="fold"><summary>Expérience au mauvais endroit ?</summary><div class="foldbody"><p class="note">Si l'expérience gagnée avec ${esc(petName(pet))} s'est retrouvée sur un autre familier, déplace-la ici. L'autre repart de zéro.</p>${d.map(([sp, x]) => `<button class="smallbtn" data-act="petmove" data-v="${sp}">Reprendre l'expérience de ${esc(SPECIES[sp].names[0])} (${x.games} parties)</button>`).join("")}</div></details>` : "";
   })()}
 `;
 }
@@ -465,6 +472,7 @@ document.addEventListener("click", e => {
     case "onbback": captureDrafts(); ui.onbStep = "pet"; render(); break;
     case "pickpet-ok": if (rencDepart(ui.draftPet, "pickpet-ok")) { render(); break; } choisirPet(); break;
     case "photo-rm": captureDrafts(); if (store.profile) { delete store.profile.photo; save(); srvPushPhoto(); } else ui.draftPhoto = null; render(); break;
+    case "nv": nvVa(v); break;
     case "retro": retroVa(v); break;
     case "cinenext": if (cineOn(ui.evo)) cineNext(ui.evo); break;
     case "cineskip": if (cineOn(ui.evo)) cineSkip(ui.evo); break;
@@ -569,7 +577,7 @@ document.addEventListener("click", e => {
       if (c === "species") equipSpecies(id); else P.pet[c] = id;
       save(); if (srvOn()) srvPushPet(); render(); break;
     }
-    case "petmove": { // l'expérience a été rattachée au mauvais familier : on la déplace sur celui qui est équipé
+    case "petmove": if (nvOn()) break; { // l'expérience a été rattachée au mauvais familier : on la déplace sur celui qui est équipé
       const P = store.profile, from = (P.petBook || {})[v], to = petXPOf(P.pet.species); if (!from) break;
       to.games = from.games || 0; to.days = (from.days || []).slice();
       Object.assign(P.pet, { stage: from.stage || "1", shiny: from.shiny || "normal", bg: from.bg || "type" });

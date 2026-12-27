@@ -287,8 +287,8 @@ function standings(upTo) {
 }
 
 /* ---------- progression du familier ---------- */
-function progress() {
-  if (srvOn()) return onlineProgress();
+function progress() { const p = srvOn() ? onlineProgress() : progressLocal(); return nvOn() ? nvProg(p) : p; }
+function progressLocal() {
   const k = today();
   let gems = 0, wins = 0;
   for (let d = CONFIG.seasonAnchor; d <= k; d = addDays(d, 1)) {
@@ -302,7 +302,7 @@ function progress() {
   return { champ: 0, podium: 0, gems, wins, streak, plays, games, carnet: Object.keys(store.carnet || {}).length, fmts: Object.keys(store.stats.fmts || {}).length };
 }
 // parties terminées : le compteur de l'appareil, ou celui du carnet des familiers s'il est plus haut (il suit le compte, v153)
-const gamesTotal = () => Math.max(Object.values(store.stats.fmts || {}).reduce((n, v) => n + v, 0), Object.values((store.profile && store.profile.petBook) || {}).reduce((n, x) => n + ((x && x.games) || 0), 0));
+const gamesTotal = () => Math.max(Object.values(store.stats.fmts || {}).reduce((n, v) => n + v, 0), Object.values((store.profile && store.profile.petBook) || {}).reduce((n, x) => n + ((x && x.games) || 0), 0) + (nvOn() ? store.profile.nv.base || 0 : 0));
 const wallet = prog => srvOn() ? onlineWallet() : Math.max(0, (prog || progress()).gems - (store.spent || 0));
 const isUnlocked = (it, prog) => !it.need || prog[it.need.k] >= it.need.v;
 /* ---------- progression PAR familier (v77) ----------
@@ -353,21 +353,14 @@ function unlockedIds(prog) {
 function isKept(cat, id) {
   const P = store.profile; if (!P || !P.pet) return false;
   const key = cat === "species" || cat === "acc" ? `${cat}:${id}` : `${cat}:${id}@${P.pet.species}`;
-  return (P.kept || []).includes(key) || (P.seen || []).includes(key);
+  return (P.kept || []).includes(key) || (P.seen || []).includes(key) || (cat === "bg" && (P.kept || []).includes("bg:" + id)); // « bg:… » sans espèce : fond gagné par le joueur avant le nouveau départ
 }
 const isOpen = (cat, it, prog) => isUnlocked(it, prog) || isKept(cat, it.id);
 function keepUnlocks() {
   const P = store.profile; if (!P || !P.pet) return false;
-  const bascule = today() >= DEBLOC_FROM && !deblocV2(); // dernier passage avec les anciens seuils (v153)
-  if (bascule && srvOn() && !(SRV.sum && SRV.petOk)) return false; // compte pas encore chargé : on attend, les anciens seuils restent
   const now = unlockedIds(progress());
-  if (bascule) {
-    for (const sp in P.petBook || {}) ITEMS.stage.list.forEach(it => { if (it.need && ((P.petBook[sp] || {}).games || 0) >= it.need.v) now.push(`stage:${it.id}@${sp}`); });
-    P.attente = now.filter(id => id.startsWith("species:") && !(P.seen || []).includes(id)); // gagnés mais pas encore annoncés : à la prochaine fin de partie
-    P.debloc = 1;
-  }
   const all = new Set([...(P.kept || []), ...(P.seen || []), ...now]);
-  if (all.size === (P.kept || []).length) { if (bascule) save(); return bascule; }
+  if (all.size === (P.kept || []).length) return false;
   P.kept = [...all]; save(); return true;
 }
 // plus haut stade atteint par une espèce : parties jouées ensemble, ou stade déjà gardé
@@ -378,7 +371,7 @@ function stageMax(sp) {
 // le prochain familier est proche (deux tiers du chemin faits) : on dit ce qu'il reste, jamais qui arrive
 function approche(prog) {
   let best = null;
-  ITEMS.species.list.forEach(it => { if (!it.need || isOpen("species", it, prog)) return; const left = it.need.v - (prog[it.need.k] || 0), frac = left / it.need.v; if (frac <= 1 / 3 && (!best || frac < best.frac)) best = { left, frac, k: it.need.k }; });
+  ITEMS.species.list.forEach(it => { if (!it.need || isOpen("species", it, prog)) return; const left = it.need.v - (prog[it.need.k] || 0), frac = left / it.need.v; if (frac <= 1 / 3 && (!best || frac < best.frac)) best = { left, frac, k: needK(it.need) }; });
   if (!best) return "";
   const n = best.left, s = n > 1 ? "s" : "", u = { plays: `jour${s} joué${s}`, streak: `jour${s} de suite`, games: `partie${s}`, gems: `boussole${s}`, wins: `victoire${s}`, fmts: n > 1 ? "nouveaux jeux" : "nouveau jeu", carnet: "pays" }[best.k] || "";
   return `Quelqu’un approche : encore ${fmtNum(n)} ${u}.`;

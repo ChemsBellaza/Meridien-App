@@ -173,6 +173,7 @@ function finishTry() {
       const X = petXPOf(store.profile.pet.species); X.games++;
       if (!X.days.includes(g.k)) { X.days.push(g.k); X.days.sort(); if (X.days.length > 60) X.days.splice(0, X.days.length - 60); }
     }
+    nvPartie(g);
     const prog = progress(), seen = store.profile.seen || [];
     const now = [...new Set([...unlockedIds(prog), ...(store.profile.attente || [])])]; delete store.profile.attente;
     g.newUnlocks = now.filter(id => !seen.includes(id) && !(/^(stage|shiny):/.test(id) && (store.profile.kept || []).includes(id))).map(id => { const [cat, iid] = id.split("@")[0].split(":"); return { cat, it: ITEMS[cat].list.find(i => i.id === iid) }; });

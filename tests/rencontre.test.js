@@ -7,7 +7,7 @@ const { chromium, URL: APP } = require("./lib");
   const page = async o => { const p = await (await b.newContext({ viewport: { width: 360, height: 740 }, serviceWorkers: "block", ...o })).newPage(); p.on("pageerror", e => errs.push(e.message)); await p.route(/^https?:\/\/(?!localhost)/, r => r.abort()); await p.goto(url); await p.waitForTimeout(300); return p; };
   const fin = (p, sp) => p.evaluate(sp => { // vraie fin de partie, un familier à annoncer
     try { stopTimer(); } catch (e) {} ui.evo = null; ui.evoQueue = []; if (game) game = null;
-    store.profile = { name: "Alex", group: "Les Amis", code: "ABCD12", created: addDays(today(), -40), debloc: 1, pet: { species: "loutre", stage: "2", shiny: "normal", bg: "type" }, petBook: { loutre: { games: 14, days: [], lu: [0, 1] } }, petBookV: 1, tuto: { done: true }, kept: ["stage:2@loutre"] };
+    store.profile = { name: "Alex", group: "Les Amis", code: "ABCD12", created: addDays(today(), -40), pet: { species: "loutre", stage: "2", shiny: "normal", bg: "type" }, petBook: { loutre: { games: 14, days: [], lu: [0, 1] } }, petBookV: 1, tuto: { done: true }, kept: ["stage:2@loutre"] };
     store.stats.fmts = { quiz: 14 }; store.profile.seen = [...new Set(["stage:2@loutre", ...Object.keys(SPECIES).map(k => "species:" + k), ...unlockedIds(progress())])].filter(x => x !== "species:" + sp); store.profile.attente = ["species:" + sp];
     startGame(true, "lamise"); chooseDiff(0); game.phase = "end"; game.roundPts = [50, 50, 50]; finishTry(); renderGame(); }, sp);
   const auto = p => p.waitForFunction(() => ui.evo && ui.evo.kind === "species", null, { timeout: 8000 }); // la scène part toute seule après le score

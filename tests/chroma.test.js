@@ -6,7 +6,7 @@ const { chromium, URL: APP } = require("./lib"), fs = require("fs"), path = requ
   const ok = (n, v, i) => { out[n] = !!v; if (!v) bad.push(n + (i !== undefined ? " : " + JSON.stringify(i) : "")); };
   const page = async o => { const p = await (await b.newContext({ viewport: { width: 360, height: 740 }, serviceWorkers: "block", ...o })).newPage(); p.on("pageerror", e => errs.push(e.message)); await p.route(/^https?:\/\/(?!localhost)/, r => r.abort()); await p.goto(url); return p; };
   const prof = (p, sp, st, shiny = "shiny") => p.evaluate(([sp, st, shiny]) => { game = null; ui.evo = null; ui.sheet = null; ui.evoQueue = [];
-    store.profile = { name: "Alex", group: "G", code: "A", created: addDays(today(), -40), debloc: 1, pet: { species: sp, stage: st, shiny, bg: "type" }, petBook: { [sp]: { games: 60, days: [], lu: [0] } }, petBookV: 1, tuto: { done: true, seen: { carnet: 1, caresse: 1 } }, kept: [`shiny:shiny@${sp}`], newsSeen: NEWS[0].id, revealSeen: { local: today() } };
+    store.profile = { name: "Alex", group: "G", code: "A", created: addDays(today(), -40), pet: { species: sp, stage: st, shiny, bg: "type" }, petBook: { [sp]: { games: 60, days: [], lu: [0] } }, petBookV: 1, tuto: { done: true, seen: { carnet: 1, caresse: 1 } }, kept: [`shiny:shiny@${sp}`], newsSeen: NEWS[0].id, revealSeen: { local: today() } };
     store.plays = {}; store.profile.seen = unlockedIds(progress()); save(); go("pet"); render(); }, [sp, st, shiny]);
   const im = (p, q = ".dexcard .stage image") => p.$eval(q, e => e.getAttribute("href"));
   await Promise.all([
