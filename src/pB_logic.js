@@ -4,23 +4,26 @@ document.addEventListener("click", e => {
   const el = e.target.closest("[data-g]"); if (!el || el.disabled) return;
   const a = el.dataset.g, v = el.dataset.v, g = game;
   if (a === "quit") {
+    if (g.regles && !e.isTrusted) { g.regles = false; renderGame(); return; } // bouton retour du téléphone : ferme d'abord les règles
     if (g.phase === "intro" || g.phase === "end") { exitGame(); return; }
     ui.confirm = { title: g.tuto ? "Quitter le tutoriel ?" : "Quitter la partie ?", text: g.tuto ? "Tu pourras le revoir plus tard dans les réglages." : g.practice ? "Ta partie d'entraînement sera perdue." : `Cet essai reste compté avec les ${fmtNum(g.score)} points déjà gagnés.`, yes: "Quitter", no: "Continuer", run: () => { stopTimer(); if (g.online) srvSubmit(g); exitGame(); } }; // en ligne : les points déjà gagnés sont enregistrés
     renderGame(); return;
   }
+  if (a === "regles") { g.regles = !g.regles; renderGame(); return; }
   if (a === "start") {
+    if (ui.busyPlay) return; // vérification du jour encore en cours
     if (g.online) { // l'essai est compté par le serveur au moment où il démarre
-      if (g.starting) return; g.starting = true; el.disabled = true;
-      srvBeginTry(g).then(r => { g.starting = false; if (game !== g) return; if (!r || !r.ok) { const m = srvStartFailed(r); exitGame(); srvHomeMsg(m); return; } g.phase = "diff"; renderGame(); });
+      if (g.starting) return; g.starting = true; el.disabled = true; setTimeout(() => { if (game === g && g.starting) renderGame(); }, 400);
+      srvBeginTry(g).then(r => { g.starting = false; if (game !== g) return; if (!r || !r.ok) { const m = srvStartFailed(r); exitGame(); srvHomeMsg(m); return; } const P = g.tuto ? null : entPhoto(); g.phase = "diff"; renderGame(); entDepart(P); });
       return;
     }
-    beginTry(); g.phase = "diff"; renderGame(); return;
+    const P = g.tuto ? null : entPhoto(); beginTry(); g.phase = "diff"; renderGame(); entDepart(P); return;
   }
   if (a === "diff") { chooseDiff(+v); return; }
   if (a === "next") { nextStep(); return; }
   if (a.startsWith("rp")) { rpAct(g, a, v); return; }
   if (a === "exit") { exitGame(); return; }
-  if (a === "replay") { const on = g.online; exitGame(); if (on) playToday(); else startGame(false); return; }
+  if (a === "replay") { exitGame(); playToday(); return; }
   if (a === "topet") { exitGame(); go("pet", { prevView: "group" }); return; }
   if (a === "share" || a === "challenge") { shareResult(a === "challenge"); return; }
   if (a === "joker") { useJoker(); return; }
@@ -69,7 +72,7 @@ function useJoker() {
   apply();
 }
 function exitGame() {
-  const wasPractice = game.practice;
+  const wasPractice = game.practice; entFin(); entDepFin();
   if (game.tuto) tutoDone();
   stopTimer();
   game = null; ui.confirm = null;

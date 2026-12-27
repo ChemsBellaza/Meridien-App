@@ -1,0 +1,178 @@
+/* ============ ENTRÉE EN JEU : la ligne du méridien ============
+   Trois moments, une seule ligne dorée :
+   - l'Appel (première ouverture après 14 h 30) : le globe tourne, s'arrête, la ligne s'ouvre sur le jeu du jour ;
+   - l'Entrée (« Jouer ») : la ligne naît sous le doigt et s'ouvre ; version courte pour un 2e essai, un rattrapage ou un entraînement ;
+   - le Départ (« C'est parti ») : la couleur du jeu se replie dans le bandeau de la manche, la ligne des étapes devient la barre de progression.
+   L'écran de lancement (vEntree) est complet et utilisable SANS animation : ce fichier ne fait que le dévoiler. En cas d'erreur, il reste en place.
+   Un seul temps t (secondes réelles) commande tout : entDraw(t) dessine l'image exacte de cet instant, même après un réaffichage de la page.
+   Animations réduites : rien ne bouge. Aucune règle de jeu ici, aucun essai consommé. Placé après pY_reveal.js. */
+const ENT_OPEN = { appel: 1.35, entree: .16, vite: .02 }, ENT_FIN = { appel: 2.85, entree: 1.6, vite: .6 }, ENT_PRET = { appel: 2.25, entree: 1.05, vite: .35 };
+const enCl = x => Math.max(0, Math.min(1, x)), enSeg = (t, a, d) => enCl((t - a) / d), enMix = (a, b, p) => a + (b - a) * p;
+const enOut = p => 1 - (1 - p) ** 5, enOut3 = p => 1 - (1 - p) ** 3, enIO = p => p < .5 ? 16 * p ** 5 : 1 - (2 - 2 * p) ** 5 / 2, enOuvre = p => p < .5 ? (2 * p) ** 2.3 / 2 : 1 - (2 - 2 * p) ** 2.3 / 2;
+const enBack = p => 1 + 2.2 * (p - 1) ** 3 + 1.2 * (p - 1) ** 2, enCloche = p => Math.sin(Math.PI * p);
+let ENT = null, entDoigt = null, entAv = null; // animation en cours ; dernier point touché ; calque du départ
+document.addEventListener("pointerdown", e => { entDoigt = { x: e.clientX, y: e.clientY, at: performance.now() }; }, true);
+
+/* ---------- couleur, titre et illustration ---------- */
+const entLum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+const entSombre = (h, k) => "#" + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");
+function entCouleur(hex) { // les jeux dorés gardent leur couleur, texte sombre ; les autres sont foncés jusqu'à un contraste d'au moins 5:1 avec le blanc
+  if ((entLum(hex) + .05) / (entLum("#1C1C1E") + .05) >= 7) return { bg: hex, ink: "#1C1C1E" };
+  let k = .8; while (1.05 / (entLum(entSombre(hex, k)) + .05) < 5) k -= .04;
+  return { bg: entSombre(hex, k), ink: "#FFFFFF" };
+}
+const entMots = nom => nom.replace(/ ([?!:»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").split(" ");
+let entCvs = null;
+function entTitre(nom, larg, haut, maxi) { // coupe le nom en lignes pour l'écrire le plus grand possible
+  const W = entMots(nom), c = entCvs = entCvs || document.createElement("canvas").getContext("2d"); c.font = '800 100px Unbounded, "Arial Black", sans-serif';
+  const l = s => c.measureText(s).width * .97; let best = null;
+  for (let m = 0; m < 1 << (W.length - 1); m++) {
+    const L = [W[0]]; W.slice(1).forEach((w, i) => { if (m >> i & 1) L.push(w); else L[L.length - 1] += " " + w; }); if (L.length > 4) continue;
+    const px = Math.min(maxi, larg / Math.max(...L.map(l)) * 100, haut / L.length / 1.08); const note = px / (1 + .35 * (L.length - 1)); if (!best || note > best.note) best = { note, px: Math.floor(px), L }; // une ligne de plus seulement si le nom y gagne vraiment
+  }
+  return best;
+}
+const ENT_ART = {};
+function entArt(fmt, k) { // l'illustration du jeu, sans son fond, ses rayons ni ses étincelles ; chaque pièce peut bouger seule
+  if (ENT_ART[fmt + k]) return ENT_ART[fmt + k];
+  const d = document.createElement("div"); d.innerHTML = art(fmt, k);
+  const etincelle = { test: s => { const q = s.split("Q").slice(1).map(x => x.split(" ").slice(0, 2).join(" ")); return q.length === 4 && new Set(q).size === 1; } }, P = [...d.firstElementChild.children].slice(2).filter(n => !(n.tagName === "path" && etincelle.test(n.getAttribute("d") || "")));
+  return ENT_ART[fmt + k] = P.map((n, i) => { const t = n.tagName === "g" && n.getAttribute("transform"); return `<g data-p="${i}"${t ? ` data-t="${t}"` : ""}>${n.outerHTML}</g>`; }).join("");
+}
+/* le geste de chaque jeu : i = pièce de l'illustration, u = secondes depuis l'ouverture. t : déplacement, c : centre, o : opacité. Les autres jeux : la pièce se pose. */
+const ENT_GESTE = {
+  carte: (i, u) => { if (i === 9) { const p = enSeg(u, .62, .26); return { t: `translateY(${enMix(-190, 0, p * p)}px) scaleY(${1 - .2 * enCloche(enSeg(u, .88, .2))})`, c: "299px 115px", o: p > 0 ? 1 : 0 }; } if (i > 6) return { o: enSeg(u, i === 8 ? .75 : .5, .2) }; return { t: `scaleX(${Math.max(.02, enBack(enSeg(u, .18, .45)))})`, c: "286px 136px", o: u > .18 ? 1 : 0 }; },
+  voisins: (i, u) => { const p = enOut(enSeg(u, .15, .6)), k = enCloche(enSeg(u, .62, .2)) * 5, s = i < 2 || i === 4 ? -1 : 1; return { t: `translateX(${s * enMix(170, 0, p) + s * k}px) rotate(${s * enMix(14, 0, p)}deg)`, c: s < 0 ? "260px 128px" : "340px 128px" }; },
+  classement: (i, u) => { if (!i) return { o: enSeg(u, .75, .2) }; const n = (i - 1) % 4; return i < 5 ? { t: `scaleY(${Math.max(.01, enBack(enSeg(u, .16 + n * .12, .38)))})`, c: "300px 210px" } : { o: enSeg(u, .42 + n * .12, .12) }; },
+  chaine: (i, u) => { if (i === 4) return { o: enSeg(u, .86, .12) }; const p = enBack(enSeg(u, .14 + i * .15, .36)); return { t: `translateY(${enMix(-210, 0, p)}px) rotate(${enMix(i % 2 ? 40 : -40, 0, p)}deg)`, c: `${233 + i * 46}px ${i % 2 ? 149 : 103}px`, o: p > 0 ? 1 : 0 }; },
+  megaquiz: (i, u) => { const p = enBack(enSeg(u, .42, .55)); return { t: `rotate(${enMix(-140, 0, p)}deg) scale(${Math.max(.01, p)})`, c: "296px 118px" }; }
+};
+const entPose1 = (i, u) => ({ t: `translateY(${enMix(-46, 0, enBack(enSeg(u, .16 + Math.min(i, 8) * .05, .4)))}px)`, o: enSeg(u, .16 + Math.min(i, 8) * .05, .14) });
+
+/* ---------- l'écran de lancement ---------- */
+function entNote(g) {
+  if (g.practice) return "Entraînement, sans effet sur ton classement";
+  if (g.catchup) return "Un seul essai, compté dès que tu pars";
+  const b = srvOn() && SRV.boost, t = triesOf(g.k) === 1 ? "Un seul essai" : `Essai ${g.tryIdx + 1} sur ${triesOf(g.k)}`;
+  return `${t}, compté dès que tu pars${b && b.active_today ? ". Boost ×1,5 actif" : b && b.can_use && !g.tryIdx ? ". Ton boost ×1,5 s'active sur l'accueil" : ""}`;
+}
+function vEntree(g) {
+  const F = FORMATS[g.fmt], sun = g.fmt === "megaquiz", C = entCouleur(F.color), neuf = F.how && !((store.stats.fmts || {})[g.fmt] > 0), att = ui.busyPlay || g.starting;
+  const kick = g.practice ? "Entraînement" : g.catchup ? `Rattrapage du ${shortDate(g.k)}` : sun ? "Grand jeu du dimanche, boussoles doublées" : `Jeu du jour n°${issueNo(g.k)}`;
+  return `<div class="game ent${C.ink === "#1C1C1E" ? " clair" : ""}${g.starting ? " part" : ""}" style="--w:${C.bg};--i:${C.ink}">
+    <svg class="entgr" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="${C.ink}" stroke-width="2" class="entgl">${[.3, .82, 1.34, 1.87, 2.39, 2.91].map(a => `<ellipse cx="195" cy="300" rx="${Math.round(330 * Math.abs(Math.sin(a + 1.4)))}" ry="520"/>`).join("")}<path d="M-20 90Q195 40 410 90M-20 300H410M-20 510Q195 560 410 510"/></g></svg>
+    <div class="entin">
+      <div class="entop"><button class="roundbtn" data-g="quit" aria-label="Quitter">${I.close}</button><button class="entr" data-g="regles">Règles</button></div>
+      <div class="entob" aria-hidden="true"><svg preserveAspectRatio="xMidYMid meet" viewBox="180 30 216 200"><g>${entArt(g.fmt, g.k)}</g></svg></div>
+      <div class="enttx"><span class="entk">${kick}</span><h2 class="entn" aria-label="${esc(F.name)}">${esc(F.name)}</h2>
+        ${neuf ? howList(F) : `<p class="entp">${fr(F.sub)}</p>`}
+        <ol class="entst" aria-label="Trois manches">${g.manches.map((m, i) => `<li><i class="entl" aria-hidden="true"></i><b class="num" aria-hidden="true">${i + 1}</b><span>${esc(m.label)}</span></li>`).join("")}</ol>
+        <button class="btn entgo" data-g="start"${att ? " disabled" : ""}>${ui.busyPlay ? "Connexion…" : "C'est parti"}</button><p class="ents">${g.starting ? "Ton essai démarre…" : fr(entNote(g))}</p></div>
+    </div></div>${g.regles ? entRegles(g) : ""}`;
+}
+function entRegles(g) { // tout ce que l'ancien écran affichait d'un bloc, rangé derrière « Règles »
+  const F = FORMATS[g.fmt], f = (t, x) => `<div class="f"><span class="kicker">${t}</span><span>${x}</span></div>`, B = typeof bestOf === "function" && bestOf(g.fmt); // record personnel : arrive avec la branche des familiers (v152)
+  return `<div class="confirm"><div class="form entreg" role="dialog" aria-label="Règles de ${esc(F.name)}"><h3 class="display">Règles</h3><p class="muted">${fr(F.sub)}</p>${F.how ? howList(F) : ""}
+    <div class="facts">${f("Difficulté", `<b>À choisir avant chaque manche.</b> Facile ${fmtMult(CONFIG.mult[0])}, Moyen ${fmtMult(CONFIG.mult[1])}, Difficile ${fmtMult(CONFIG.mult[2])}.`)}
+    ${f("Essais", g.practice ? "Contenu au hasard, sans effet sur ton classement." : g.catchup ? "<b>Rattrapage : un seul essai.</b> Ton score est classé face aux joueurs de ce jour-là, sans changer leur place." : triesOf(g.k) === 1 ? "<b>Un seul essai.</b> Jeu spécial du dimanche : boussoles doublées." : `<b>${triesOf(g.k)} essais.</b> Seul ton meilleur score compte, et le 2e essai change le contenu.`)}
+    ${CHRONO[g.fmt] ? f("Chrono", `<b>${chronoLabel(g.fmt)}</b> ${["connexions", "relier", "paysmystere", "plusmoins"].includes(g.fmt) ? "pour la manche" : "par question"}. Quand le temps est écoulé, ce qui est en cours est validé.`) : ""}
+    ${B && !g.practice ? f("Ton record", `<b class="num">${fmtNum(B.s)} pts</b>`) : ""}</div><button class="btn" data-g="regles">J'ai compris</button></div></div>`;
+}
+/* après chaque affichage : titre à la bonne taille, illustration cadrée ; reprend l'animation là où elle en est */
+function entApres() {
+  const r = document.querySelector("#app .ent"); if (!r) return;
+  const dit = [game.k, game.fmt, game.tryIdx, game.gid && game.practice ? game.gid : 0].join("|"); if (entApres.dit !== dit) { entApres.dit = dit; announce(`${FORMATS[game.fmt].name}. ${FORMATS[game.fmt].sub}`); }
+  try {
+    const h = r.querySelector(".entn"), petit = innerHeight < 620, T = entTitre(FORMATS[game.fmt].name, h.clientWidth, innerWidth > 899 ? 260 : petit ? 74 : Math.min(150, innerHeight * .18), innerWidth > 899 ? 104 : 62);
+    h.style.fontSize = T.px + "px"; h.innerHTML = T.L.map(x => `<span aria-hidden="true"><i>${esc(x)}</i></span>`).join("");
+    const s = r.querySelector(".entob svg"), b = s.firstElementChild.getBBox(); if (b.width) s.setAttribute("viewBox", [b.x - 4, b.y - 4, b.width + 8, b.height + 8].map(v => v.toFixed(1)).join(" "));
+    if (ENT) entDraw((performance.now() - ENT.t0) / 1000);
+  } catch (e) { entFin(); logError("entrée", e.message); }
+}
+
+/* ---------- ouverture ---------- */
+function entOuvre(mode) { // à appeler AVANT startGame : l'écran quitté reste visible derrière la ligne
+  entFin(); if (reduceMotion() || document.hidden) return;
+  try {
+    const W = innerWidth, H = innerHeight, d = entDoigt && performance.now() - entDoigt.at < 1500 && mode !== "appel" ? entDoigt : { x: W / 2, y: H / 2 }, fond = document.createElement("div"), fx = document.createElement("div");
+    fond.className = "entfond"; fx.className = "entfx"; fond.setAttribute("aria-hidden", "true"); fx.setAttribute("aria-hidden", "true"); fond.inert = true;
+    const ell = n => "<ellipse/>".repeat(n);
+    if (mode === "appel") { const s = Math.min(W * .73, H * .36, 330), cy = H * .36; fond.classList.add("nuit"); fond.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><g fill="none" stroke="#FFC24A" stroke-width="2">${ell(7)}<path d="M${W / 2 - s} ${cy}h${2 * s}M${W / 2 - s * .89} ${cy - s * .46}q${s * .89} ${-s * .14} ${s * 1.78} 0M${W / 2 - s * .89} ${cy + s * .46}q${s * .89} ${s * .14} ${s * 1.78} 0"/><circle cx="${W / 2}" cy="${cy}" r="${s}"/></g></svg>`; fond.s = s; fond.cy = cy; }
+    else { const a = $app.getBoundingClientRect(), c = $app.cloneNode(true); c.removeAttribute("id"); c.classList.remove("enter"); c.querySelectorAll("[id]").forEach(n => n.removeAttribute("id")); c.querySelectorAll("canvas").forEach(n => n.remove()); Object.assign(c.style, { position: "absolute", left: a.left + "px", top: a.top + "px", width: a.width + "px", margin: 0 }); fond.append(c); }
+    fx.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><g fill="none" stroke="#FFC24A">${ell(3)}</g><rect fill="#FFC24A" width="5"/></svg>${mode === "appel" ? `<div class="entnt"><b></b><span></span></div>` : ""}`;
+    document.body.append(fond, fx); window.scrollTo(0, 0);
+    ENT = { mode, W, H, x: enCl(d.x / W) * W, y: d.y, t0: performance.now(), fond, fx, raf: 0, garde: performance.now() + 350, clavier: mode !== "appel" && !(entDoigt && performance.now() - entDoigt.at < 1500), lens: null };
+    const pas = () => { if (!ENT) return; const t = (performance.now() - ENT.t0) / 1000; try { entDraw(t); } catch (e) { entFin(); return; } if (ENT && t >= entDuree()) entFin(); else if (ENT) ENT.raf = requestAnimationFrame(pas); };
+    ENT.raf = requestAnimationFrame(pas); ENT.sur = setTimeout(entFin, 4200); // secours : l'écran final est toujours atteint
+    ENT.vib = setTimeout(() => { if (ENT) buzz(18); }, ENT_OPEN[mode] * 1000);
+  } catch (e) { entFin(); }
+}
+const entDim = () => !!game && game.fmt === "megaquiz" && ENT && ENT.mode !== "vite", entDuree = () => ENT_FIN[ENT.mode] + (entDim() ? .4 : 0);
+const entPret = () => !ENT || performance.now() - ENT.t0 > (ENT_PRET[ENT.mode] + (entDim() ? .35 : 0)) * 1000;
+function entDraw(t) {
+  const A = ENT, r = document.querySelector("#app .ent"); if (!A) return; if (!r || !game) { entFin(); return; } // écran quitté par un autre chemin : rien ne doit rester actif
+  const v = A.mode === "vite", ap = A.mode === "appel", dim = entDim(), u = t - ENT_OPEN[A.mode], { W, H, x, fx, fond } = A, nL = dim ? 3 : 0, D = v ? .34 : .74, R = Math.max(x, W - x) * 1.12 + 6, ry = H * 1.15;
+  const ouv = i => enMix(2.5, R, enOuvre(enSeg(u, i * .16, D))), cp = q => `ellipse(${q.toFixed(1)}px ${ry.toFixed(0)}px at ${x.toFixed(1)}px ${H / 2}px)`, rx = ouv(nL), S = (e, o) => { if (e) for (const k in o) e.style[k] = o[k]; };
+  const uu = u - nL * .112 - (v ? 0 : .1), q = v ? 0 : 1, vis = u > nL * .16;
+  if (dim && !A.lens) { A.lens = game.manches.map(m => { const e = document.createElement("div"); e.className = "entlens"; e.style.background = m.color; fond.append(e); return e; }); }
+  (A.lens || []).forEach((e, i) => S(e, { display: u > i * .16 ? "block" : "none", clipPath: cp(ouv(i)) }));
+  S(r, { visibility: vis ? "visible" : "hidden", clipPath: rx >= R - 1 ? "none" : cp(rx) });
+  if (ap) {
+    const th = 5.2 * enOut3(enSeg(t, 0, 1.25)), nt = fx.querySelector(".entnt"); fond.querySelectorAll("ellipse").forEach((e, i) => { e.setAttribute("cx", W / 2); e.setAttribute("cy", fond.cy); e.setAttribute("rx", Math.abs(fond.s * Math.sin(th + i * Math.PI / 7)).toFixed(1)); e.setAttribute("ry", fond.s); });
+    if (!nt.dataset.ok) { nt.dataset.ok = 1; const m = typeof CONFIG.dayStartMin === "number" ? CONFIG.dayStartMin : 870; nt.firstElementChild.textContent = game.fmt === "megaquiz" ? "Dimanche" : srvOn() ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}` : "Aujourd'hui"; nt.lastElementChild.textContent = game.fmt === "megaquiz" ? "Trois jeux, un seul essai" : "Le jeu du jour vient de changer"; }
+    S(nt, { opacity: enSeg(t, .1, .25) * (1 - enSeg(u, 0, .16)), transform: `translateY(${enMix(14, 0, enOut3(enSeg(t, .1, .4)))}px)` });
+  }
+  const ne = A.mode === "entree" ? enOut3(enSeg(t, 0, .16)) : 1, y0 = ap ? H / 2 : A.y, L = fx.querySelector("rect"); L.setAttribute("x", x - 2.5); L.setAttribute("y", y0 * (1 - ne)); L.setAttribute("height", Math.max(0, ne * H)); L.style.opacity = u < .3 ? 1 - enSeg(u, .15, .15) : 0;
+  fx.querySelectorAll("ellipse").forEach((e, i) => { e.setAttribute("cx", x); e.setAttribute("cy", H / 2); e.setAttribute("rx", (ouv(0) * [1, 1.28, 1.7][i]).toFixed(1)); e.setAttribute("ry", ry * [1, 1.04, 1.1][i]); e.setAttribute("stroke-width", [6, 3, 2][i]); e.style.opacity = u < 0 || u > .85 ? 0 : [1, .7, .4][i]; });
+  // l'écran de lancement se remplit
+  const g3 = 1.4 * enOut3(enSeg(uu, 0, 1.4)); if (!v) r.querySelectorAll(".entgr ellipse").forEach((e, i) => e.setAttribute("rx", Math.abs(330 * Math.sin(.3 + g3 + i * Math.PI / 6)).toFixed(1)));
+  const G = ENT_GESTE[game.fmt] || entPose1; r.querySelectorAll(".entob [data-p]").forEach((e, i) => { const o = v ? {} : G(i, uu); S(e, { transform: o.t || "", transformOrigin: o.c || "", opacity: o.o === undefined ? "" : o.o }); });
+  const monte = (e, s, d = .4, y = 26) => S(e, { opacity: enSeg(uu, s * q, d * .6), transform: v ? "" : `translateY(${enMix(y, 0, enOut(enSeg(uu, s, d))).toFixed(1)}px)` });
+  r.querySelectorAll(".entn i").forEach((e, i) => S(e, { transform: `translateY(${enMix(115, 0, enOut(enSeg(uu, (.3 + i * .09) * q, .5))).toFixed(1)}%)` }));
+  monte(r.querySelector(".entk"), .34); monte(r.querySelector(".entp,.ghow"), .5); r.querySelectorAll(".entst b,.entst span").forEach((e, i) => monte(e, .58 + (i >> 1) * .06, .35, 12)); r.querySelectorAll(".entl").forEach((e, i) => S(e, { transform: `scaleX(${enCl(enOut3(enSeg(uu, .55 * q, .45)) * 3 - i)})` }));
+  monte(r.querySelector(".entgo"), .62, .35, 18); monte(r.querySelector(".ents"), .74, .3, 0); monte(r.querySelector(".entop"), .6, .2, 0);
+}
+function entFin() { // fin, passage ou secours : tout reprend sa place, sans trace dans la page
+  const A = ENT; ENT = null; if (!A) return;
+  cancelAnimationFrame(A.raf); clearTimeout(A.sur); clearTimeout(A.vib); A.fond.remove(); A.fx.remove();
+  const r = document.querySelector("#app .ent"); if (!r) return;
+  r.removeAttribute("data-anim"); r.style.visibility = r.style.clipPath = ""; r.querySelectorAll("[data-p],.entn i,.entk,.entp,.ghow,.entst b,.entst span,.entl,.entgo,.ents,.entop").forEach(e => { e.style.transform = e.style.opacity = e.style.transformOrigin = ""; });
+  const b = r.querySelector(".entgo"), f = document.activeElement; if (A.clavier && b && !b.disabled && (!f || f === document.body)) b.focus({ preventScroll: true });
+}
+
+/* ---------- départ : photo de l'écran de lancement avant, pliage après. Le vrai écran est déjà dessous et répond tout de suite ---------- */
+function entPhoto() {
+  entFin(); entDepFin(); const r = document.querySelector("#app .ent"); if (!r || reduceMotion() || document.hidden) return null;
+  const R = e => e.getBoundingClientRect(), c = r.cloneNode(true); c.className = "entdep" + (r.classList.contains("clair") ? " clair" : ""); c.setAttribute("aria-hidden", "true"); c.inert = true;
+  return { c, ob: R(r.querySelector(".entob svg")), l: [...r.querySelectorAll(".entl")].map(R), w: getComputedStyle(r).getPropertyValue("--w").trim(), i: getComputedStyle(r).getPropertyValue("--i").trim() };
+}
+function entDepart(P) {
+  if (!P) return; const ban = document.querySelector("#app .theme-banner"), pr = [...document.querySelectorAll("#app .gtop .prog i")]; if (!ban || pr.length !== 3) return;
+  try {
+    const B = ban.getBoundingClientRect(), T = pr.map(e => e.getBoundingClientRect()), tc = pr.map(e => getComputedStyle(e).backgroundColor), bc = getComputedStyle(ban).backgroundColor, W = innerWidth, H = innerHeight, c = P.c, seg = P.l.map(() => { const e = document.createElement("i"); e.className = "entseg"; e.setAttribute("aria-hidden", "true"); return e; });
+    c.querySelectorAll("[id]").forEach(n => n.removeAttribute("id")); document.body.append(c, ...seg); c.scrollTop = 0;
+    const tx = c.querySelector(".enttx"), top = c.querySelector(".entop"), ob = c.querySelector(".entob svg"), gr = c.querySelector(".entgr"), t0 = performance.now(), k = Math.min(1, 52 / P.ob.height), dx = B.right - 50 - (P.ob.left + P.ob.width / 2), dy = B.top + B.height / 2 - (P.ob.top + P.ob.height / 2);
+    const A = entAv = { els: [c, ...seg], raf: 0, sur: setTimeout(() => entDepFin(), 1500) }; buzz(12);
+    const pas = () => {
+      if (entAv !== A) return; const t = (performance.now() - t0) / 1000, z = enIO(enSeg(t, .04, .56)), y = enIO(enSeg(t, 0, .6)), s = 1 - enSeg(t, .02, .2);
+      c.style.clipPath = `inset(${B.top * z}px ${(W - B.right) * z}px ${(H - B.bottom) * z}px ${B.left * z}px round ${26 * z}px)`; c.style.backgroundColor = `color-mix(in srgb, ${bc} ${z * 100}%, ${P.w})`; c.style.opacity = 1 - enSeg(t, .62, .16);
+      tx.style.opacity = top.style.opacity = s; gr.style.opacity = .15 * (1 - z); ob.style.transform = `translate(${dx * z}px,${dy * z}px) scale(${enMix(1, k, z)})`;
+      seg.forEach((e, i) => { const a = P.l[i], b = T[i]; Object.assign(e.style, { left: enMix(a.left, b.left, y) + "px", top: enMix(a.top, b.top, y) + "px", width: enMix(a.width, b.width, y) + "px", height: enMix(a.height, b.height, y) + "px", background: `color-mix(in srgb, ${tc[i]} ${y * 100}%, ${P.i === "#1C1C1E" ? P.i : "#FFC24A"})`, opacity: 1 - enSeg(t, .68, .12) }); });
+      if (t >= .8) entDepFin(); else A.raf = requestAnimationFrame(pas);
+    }; pas();
+  } catch (e) { entDepFin(); }
+}
+function entDepFin() { const A = entAv; entAv = null; if (!A) return; cancelAnimationFrame(A.raf); clearTimeout(A.sur); A.els.forEach(e => e.remove()); }
+
+/* ---------- toucher, clavier, rotation du téléphone ---------- */
+document.addEventListener("click", e => { // un toucher pendant l'ouverture montre l'écran final ; un double toucher sur « Jouer » ne peut pas lancer l'essai
+  if (!ENT) return; if (!game || !document.querySelector("#app .ent")) { entFin(); return; } const b = e.target.closest && e.target.closest("[data-g]");
+  if (b && (b.dataset.g === "quit" || entPret() && e.isTrusted || !e.isTrusted)) { entFin(); return; }
+  e.stopPropagation(); e.preventDefault(); if (performance.now() > ENT.garde) entFin();
+}, true);
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape" || !game || game.phase !== "intro" || game.tuto || ui.confirm) return; e.preventDefault();
+  if (game.regles) { game.regles = false; renderGame(); } else { entFin(); exitGame(); }
+});
+window.addEventListener("resize", () => { if (!game || game.phase !== "intro" || game.tuto) return; entFin(); entApres(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!ENT && game && game.phase === "intro") entApres(); });

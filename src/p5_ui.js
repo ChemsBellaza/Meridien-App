@@ -334,7 +334,6 @@ function vSheet() {
   if (ui.sheet === "acct") return vAcctSheet();
   if (ui.sheet === "pushhelp") return vPushHelp();
   if (ui.sheet === "rxwho") return vRxWho();
-  if (ui.sheet === "reveal") return vReveal();
   if (ui.sheet === "install") return vInstallSheet();
   if (ui.sheet === "cer") return vCeremony();
   if (ui.sheet === "hall") return vHall();
@@ -470,8 +469,6 @@ document.addEventListener("click", e => {
     case "rankall": ui.rankAll = !ui.rankAll; render(); break;
     case "seasonall": ui.seasonAll = !ui.seasonAll; render(); break;
     case "rxwho": ui.rxEv = v; ui.sheet = "rxwho"; render(); break;
-    case "revskip": if (ui.reveal && !ui.reveal.skip) { ui.reveal.skip = true; render(); } break;
-    case "revgo": ui.reveal = null; ui.sheet = false; render(); break;
     case "cernext": if (ui.cer && ui.cer.step < (ui.cer.n || CER_STEPS.length) - 1) { ui.cer.step++; render(); } break;
     case "cerskip": if (ui.cer && ui.cer.pod > ui.cer.step) { ui.cer.step = ui.cer.pod; render(); } break; // v147
     case "cerprev": if (ui.cer && ui.cer.step > 0) { ui.cer.step--; render(); } break;

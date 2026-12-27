@@ -30,9 +30,6 @@ function roundTag() {
 }
 
 /* v132 : le dimanche se reconnaît au premier coup d'œil (bandeau doré, halo, frise des trois étapes). Aucune règle de points touchée : ×2 et un seul essai existaient déjà. */
-function sunBanner() {
-  return `<div class="sunbanner" role="note"><span class="sunico" aria-hidden="true">☀</span><span class="suntx"><b>La Grande Expédition du dimanche</b><small>Un seul essai · boussoles ×2 · le jour qui compte le plus de la semaine</small></span></div>`;
-}
 function sunRoute(round) {
   const names = ["Départ", "Traversée", "Sommet"];
   return `<ol class="sunroute" aria-label="Étape ${round + 1} sur 3">${names.map((n, i) => `<li class="${i < round ? "done" : i === round ? "now" : ""}"${i === round ? ' aria-current="step"' : ""}><i aria-hidden="true">${i < round ? "✓" : i + 1}</i><span>${n}</span></li>`).join("")}</ol>`;
@@ -45,26 +42,12 @@ function renderGame() {
   // (le joueur vient de toucher une réponse : l'écran ne doit pas clignoter). Opacité seule : aucun effet sur les éléments collants ou fixes.
   const gk = (g.gid || (g.gid = ++GSEQ)) + "|" + g.phase + "|" + g.round + "|" + g.qi, enter = gk !== g.ek && g.phase !== "reveal";
   g.ek = gk; ui.enterKey = null; // au retour à l'accueil, l'écran apparaît lui aussi en fondu
-  let body = "";
+  let body = "", lance = "";
   const F = FORMATS[g.fmt], sun = g.fmt === "megaquiz" && !g.tuto; // v132 : habillage du dimanche
   if (g.phase === "intro" && g.tuto) {
     body = tutoIntro(g);
   } else if (g.phase === "intro") {
-    const pet = store.profile.pet, Sp = SPECIES[pet.species];
-    body = `
-      <div class="rowtop"><button class="roundbtn" data-g="quit" aria-label="Quitter">${I.close}</button>${g.practice ? `<span class="flag">Entraînement · non compté</span>` : g.catchup ? `<span class="kicker">Rattrapage · ${shortDate(g.k)} · 1 seul essai</span>` : `<span class="kicker">Jeu du jour n°${issueNo(g.k)} · essai ${g.tryIdx + 1}/${triesOf(g.k)}</span>`}<span></span></div>
-      ${sun ? sunBanner() : ""}
-      <div class="hcard static">${art(g.fmt, g.k)}${labels("3 manches", F.name)}</div>
-      <p class="qsub">${fr(F.sub)}</p>
-      ${F.how ? howList(F) : ""}
-      <div class="rounds center">${g.manches.map((m, i) => roundChip(m, i)).join("")}</div>
-      <div class="facts">
-        <div class="f"><span class="kicker">Difficulté</span><span><b>À choisir avant chaque manche.</b> Facile ${fmtMult(CONFIG.mult[0])}, Moyen ${fmtMult(CONFIG.mult[1])}, Difficile ${fmtMult(CONFIG.mult[2])}.</span></div>
-        <div class="f"><span class="kicker">${g.practice ? "Entraînement" : "Essais"}</span><span>${g.practice ? "Contenu au hasard, sans effet sur ton classement." : g.catchup ? `<b>Rattrapage : un seul essai.</b> Ton score est classé face aux joueurs de ce jour-là, sans changer leur place. L'essai est compté dès que tu commences.` : `${triesOf(g.k) === 1 ? "<b>Un seul essai.</b> Jeu spécial du dimanche : boussoles doublées. L'essai est compté dès que tu commences." : `<b>Essai ${g.tryIdx + 1} sur ${CONFIG.tries}.</b> Seul ton meilleur score compte${g.tryIdx === 0 ? ", et le 2e essai change le contenu" : ""}. L'essai est compté dès que tu commences.`}`}</span></div>
-        ${CHRONO[g.fmt] ? `<div class="f"><span class="kicker">Chrono</span><span><b>${chronoLabel(g.fmt)}</b> ${["connexions", "relier", "paysmystere", "plusmoins"].includes(g.fmt) ? "pour la manche" : "par question"}. Quand le temps est écoulé, ce qui est en cours est validé.</span></div>` : ""}
-      </div>
-      <div class="petsay static">${petAv(pet, "lg", petName(pet))}<span class="say2"><b>${esc(petName(pet))}</b><span>${fr(petLine(pet.species, "hello", g.k + "i" + g.tryIdx))}</span></span></div>
-      <button class="btn${F.how ? " stickybtn" : ""}" data-g="start" style="margin-top:auto">C'est parti</button>`;
+    lance = vEntree(g); // l'entrée en jeu : pY_entree.js
   } else if (g.phase === "diff") {
     const m = g.manches[g.round], X = g.exp ? FORMATS[g.exp.fmts[g.round]] : F, hint = (ENG[X.eng] || {}).diffHint; // le dimanche, g.fmt reste « megaquiz » jusqu'au choix : règles et aides viennent du mini-jeu
     body = `${gameTop()}${sun ? sunRoute(g.round) : ""}
@@ -80,7 +63,8 @@ function renderGame() {
   }
   $app.className = "";
   if (g.phase === "end" && !g.evoShown && g.newUnlocks && g.newUnlocks.some(u => ["stage", "species", "shiny"].includes(u.cat))) { g.evoShown = true; openUnlockFx(g); } // évolution, nouveau familier, nouvelles couleurs : animation(s), une seule fois
-  setAppHTML(`<div class="game"><div class="gwrap${enter ? " enter" : ""}${sun ? " sunday" : ""}">${body}</div></div>${ui.confirm ? vConfirm() : ""}${ui.evo ? vEvo() : ""}${ui.toast && ui.toast !== "copied" ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : ""}`);
+  setAppHTML(`${lance || `<div class="game"><div class="gwrap${enter ? " enter" : ""}${sun ? " sunday" : ""}">${body}</div></div>`}${ui.confirm ? vConfirm() : ""}${ui.evo ? vEvo() : ""}${ui.toast && ui.toast !== "copied" ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : ""}`);
+  if (lance) entApres(); else if (g.phase !== "diff") entDepFin();
   afterGameRender();
   syncBack();
   if (g.phase === "end") announce(`Partie terminée : ${fmtNum(g.score)} points.`);
