@@ -1,6 +1,7 @@
 /* ============ ÉCRANS DU JEU ============ */
 const mancheChip = m => `<span class="chip" style="--c:${m.color}">${mIcon(m, 14)}${esc(m.label)}</span>`;
 const pips = d => `<span class="pips" aria-hidden="true">${[0, 1, 2].map(i => `<i class="${i <= d ? "on" : ""}"></i>`).join("")}</span>`;
+const howList = F => `<ol class="ghow" aria-label="Comment jouer">${F.how.map((t, i) => `<li><i class="num" aria-hidden="true">${i + 1}</i><span>${fr(t)}</span></li>`).join("")}</ol>`; // mode d'emploi en trois étapes
 const diffChip = d => `<span class="chip d" style="--c:${DIFFS[d].color}">${DIFFS[d].label} ${fmtMult(CONFIG.mult[d])}</span>`;
 
 function gameTop() {
@@ -55,6 +56,7 @@ function renderGame() {
       ${sun ? sunBanner() : ""}
       <div class="hcard static">${art(g.fmt, g.k)}${labels("3 manches", F.name)}</div>
       <p class="qsub">${fr(F.sub)}</p>
+      ${F.how ? howList(F) : ""}
       <div class="rounds center">${g.manches.map((m, i) => roundChip(m, i)).join("")}</div>
       <div class="facts">
         ${recordLine(g)}
@@ -67,8 +69,9 @@ function renderGame() {
   } else if (g.phase === "diff") {
     const m = g.manches[g.round];
     body = `${gameTop()}${sun ? sunRoute(g.round) : ""}
-      <div class="theme-banner" style="--c:${bgOn(m.color)};--onc:${inkOn(m.color)}"><div><div class="kicker">Manche ${g.round + 1} sur 3</div><h2 class="display">${esc(m.label)}</h2></div><span class="bico">${mIcon(m, 58)}</span></div>
+      <div class="theme-banner" style="--c:${bgOn(m.color)};--onc:${inkOn(m.color)}"><div><div class="kicker">Manche ${g.round + 1} sur 3</div><h2 class="display"${m.label.split(" ").some(w => w.length > 14) ? ` style="font-size:23px"` : ""}>${esc(m.label)}</h2></div><span class="bico">${mIcon(m, 58)}</span></div>
       ${tutoCoach(g)}
+      ${g.exp && F.how ? howList(F) : ""}
       <p class="qsub">Choisis ta difficulté pour cette manche.</p>
       <div class="diffs">${DIFFS.map((d, i) => `<button class="diff ${g.tuto && i === 1 ? "pulse" : ""}" data-g="diff" data-v="${i}"><span class="mult num" style="--c:${bgOn(d.color)};--onc:${inkOn(d.color)}">${fmtMult(CONFIG.mult[i])}</span><span><span class="lbl">${d.label}</span><br><span class="s"><b>Jusqu'à ${fmtNum(Math.ceil(F.max * CONFIG.mult[i]))} pts</b><br>${esc((E().diffHint && E().diffHint[i]) || d.sub)}</span></span>${pips(i)}</button>`).join("")}</div>`;
   } else if (g.phase === "q" || g.phase === "reveal") {

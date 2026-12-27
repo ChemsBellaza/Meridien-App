@@ -6,6 +6,7 @@ const { chromium, URL: APP } = require("./lib");
   const p = await (await b.newContext({ viewport: { width: 375, height: 667 }, reducedMotion: "reduce" })).newPage();
   p.on("pageerror", e => errs.push(e.message)); await p.route(/^https?:\/\/(?!localhost)/, r => r.abort());
   const ev = (f, a) => p.evaluate(f, a), tap = s => p.click(s, { timeout: 4000 });
+  await p.clock.install({ time: new Date("2027-01-11T12:00:00") }); // un lundi : le dimanche n'a qu'un essai
   await p.goto(process.argv[2] || APP); await p.waitForTimeout(500);
   await ev(() => { store.profile = { name: "Alex", group: "G", code: "A", created: addDays(today(), -3), pet: { species: "renard", stage: "1", shiny: "normal", bg: "type" }, petBook: { renard: { games: 7, days: [], lu: [0] } }, petBookV: 1, tuto: { done: true, seen: {} }, seen: [], newsSeen: "v999", revealSeen: { local: today() } }; store.profile.seen = unlockedIds(progress()); store.plays = {}; store.best = {}; save(); go("group"); });
   const start = (f, d, k) => ev(([f, d, k]) => { if (game) exitGame(); startGame(true, f); if (k) game.k = k; chooseDiff(d); }, [f, d, k]);

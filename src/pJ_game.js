@@ -30,7 +30,7 @@ function fromPool(g, pool, per, poolKey, shared) {
   // (à partir du 22 novembre : les joueurs qui n'ont pas encore rechargé l'appli ne voient pas de jeu différent de leurs amis en cours de journée)
   const gk = g.k >= CONFIG.poolGroupFrom && typeof srvOn === "function" && srvOn() && SRV.gid ? String(SRV.gid) : "";
   const order = shuffle(pool.map((_, i) => i), rng(`${g.fmt}|${poolKey}${gk ? "|" + gk : ""}`));
-  const occ = Math.max(0, Math.floor(diffDays(CONFIG.formatAnchor, g.k) / (g.fmt === "megaquiz" ? 7 : fmtCountOn(g.k)))) + (gk ? hashSeed(gk) % 7 : 0), block = (shared ? 3 : 1) * per * (g.fmt === "megaquiz" && g.k >= MEGA_FROM ? 1 : CONFIG.tries); // v123 : le méga-quiz n'a qu'un essai, la tranche avance du nombre de questions posées
+  const occ = (g.fmt === "megaquiz" ? Math.max(0, Math.floor(diffDays(CONFIG.formatAnchor, g.k) / 7)) : rotPass(g.fmt, g.k, typeof srvGroupNow === "function" && srvOn() ? srvGroupNow() : null)) + (gk ? hashSeed(gk) % 7 : 0), block = (shared ? 3 : 1) * per * (g.fmt === "megaquiz" && g.k >= MEGA_FROM ? 1 : CONFIG.tries); // v123 : le méga-quiz n'a qu'un essai, la tranche avance du nombre de questions posées
   const off = occ * block + (shared ? (g.tryIdx * 3 + g.round) * per : g.tryIdx * per);
   return Array.from({ length: per }, (_, i) => pool[order[(off + i) % order.length]]);
 }
@@ -90,6 +90,7 @@ const CHRONO = { carte: 30, frise: 25, plusmoins: 60, classement: 45, connexions
 const chronoLabel = fmt => CHRONO[fmt] ? (CHRONO[fmt] >= 60 ? `${Math.floor(CHRONO[fmt] / 60)} min${CHRONO[fmt] % 60 ? " " + CHRONO[fmt] % 60 + " s" : ""}` : `${CHRONO[fmt]} s`) : "";
 function chronoTimeout(g) { // temps écoulé : on valide ce qui est en cours, ou 0 point
   const q = g.qs[g.qi], st = g.st || {}, eng = FORMATS[g.fmt].eng, out = { ans: "Temps écoulé." };
+  if (E().timeout) { E().timeout(g); return; } // jeux récents : chacun sait finir sa manche
   if (eng === "carte") { if (g.pin) answerCarte(); else award(0, { ...out, fact: q[5] }); }
   else if (eng === "piste") { if (g.pin) answerPiste(); else award(0, { ...out, fact: q[5], learn: [{ t: q[0], f: q[5] }] }); }
   else if (eng === "frise") E().act(g, "validate");

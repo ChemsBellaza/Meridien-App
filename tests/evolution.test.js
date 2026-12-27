@@ -1,4 +1,4 @@
-const { chromium, URL: APP, OUT } = require('./lib');
+const { chromium, URL: APP, OUT, inscrire, partie, reglages } = require('./lib');
 (async () => {
   const browser = await chromium.launch({});
   for (const dark of [false, true]) {
@@ -8,8 +8,8 @@ const { chromium, URL: APP, OUT } = require('./lib');
     await page.goto(APP); await page.waitForTimeout(300);
     const P = dark ? 'd_' : '';
     await page.screenshot({ path: P + 'e_onb.png' });
-    await page.click('[data-act=onbnext]'); await page.fill('#pseudo', 'Chems'); await page.click('button[type=submit]'); await page.waitForTimeout(200);
-    await page.evaluate(() => { store.stats.fmts = { quiz: 7 }; save(); render(); });
+    await inscrire(page); await page.waitForTimeout(200);
+    await page.evaluate(() => { petXPOf(store.profile.pet.species).games = EVO_NEED[1].v - 1; save(); render(); });
     await page.evaluate(() => { startGame(true, 'petitbac'); }); await page.click('[data-g=start]'); // partie interne (plus d'entraînement dans le menu) : indépendante du jeu du jour
     for (let r = 0; r < 3; r++) { await page.click(`[data-g=diff][data-v="${r}"]`); await page.fill('#pb0', 'Paris'); await page.click('[data-g=pbdone]'); await page.click('[data-g=next]'); }
     await page.waitForTimeout(150);
@@ -20,7 +20,7 @@ const { chromium, URL: APP, OUT } = require('./lib');
     await page.click('[data-act=back]'); await page.waitForTimeout(100);
     await page.screenshot({ path: P + 'e_home.png' });
     console.log(dark ? 'dark' : 'light', errs.length ? errs : 'no errors');
-    if (!(await page.evaluate(() => store.profile.pet.stage === '2'))) { console.log('EVOLUTION ATTENDUE : stade 2 après 8 parties'); process.exitCode = 1; }
+    if (!(await page.evaluate(() => store.profile.pet.stage === '2'))) { console.log('EVOLUTION ATTENDUE : stade 2 à la partie qui atteint le seuil'); process.exitCode = 1; }
     await ctx.close();
   }
   await browser.close();

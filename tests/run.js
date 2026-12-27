@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lance les tests et vérifie leurs résultats. Usage : node tests/run.js [smoke|a11y|maps|formats|evolution]...
+// Lance les tests et vérifie leurs résultats. Usage : node tests/run.js [smoke|a11y|maps|formats|evolution|lien|bareme|chroma|deblocage|rdv|rencontre|cine]...
 const { spawnSync } = require("child_process"), path = require("path");
 const run = (file, args = []) => { const r = spawnSync(process.execPath, [path.join(__dirname, file), ...args], { encoding: "utf8", timeout: 12 * 60 * 1000 }); return (r.stdout || "") + (r.stderr || ""); };
 const json = s => { const m = s.match(/\{[\s\S]*\}\s*$/); return m ? JSON.parse(m[0]) : null; };
@@ -12,9 +12,10 @@ const SUITES = {
   maps: () => { const o = run("maps.test.js"), j = json(o); return [!!j && j.ready[0] === true && !j.ready[1] && !j.errors.length && !j.hosts.some(h => /cdnjs/.test(h)), o.slice(-400)]; },
   evolution: () => { const o = run("evolution.test.js"); return [/light no errors/.test(o) && /dark no errors/.test(o) && !/EVOLUTION ATTENDUE|Error/.test(o), o.slice(-500)]; },
   lien: () => { const o = run("lien.test.js"), j = json(o); return [!!j && j.ok === true, o.slice(-900)]; },
+  ...Object.fromEntries(["chroma", "deblocage", "rdv", "rencontre", "cine"].map(t => [t, () => { const r = spawnSync(process.execPath, [path.join(__dirname, t + ".test.js")], { encoding: "utf8", timeout: 12 * 60 * 1000 }); return [r.status === 0, ((r.stdout || "") + (r.stderr || "")).slice(-900)]; }])),
   bareme: () => { const o = run("bareme.test.js"), j = json(o); return [!!j && j.ok === true, o.slice(-900)]; },
   formats: () => { const o = run("formats.test.js"), n = (o.match(/stamps/g) || []).length;
-    const bad = o.split("\n").filter(l => /^(PAGEERR|CONSOLE)/.test(l));          // les lignes STEP/TEST sont des avertissements du script, pas des bugs
+    const bad = o.split("\n").filter(l => /^(PAGEERR|CONSOLE)|OVERFLOW/.test(l));          // les lignes STEP/TEST sont des avertissements du script, pas des bugs
     return [n >= 28 && !bad.length, `${n} formats joués${bad.length ? "\n" + bad.join("\n") : ""}`]; },
 };
 const wanted = process.argv.slice(2).length ? process.argv.slice(2) : ["smoke", "a11y", "maps", "lien", "bareme"];
