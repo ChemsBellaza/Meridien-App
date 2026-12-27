@@ -5,6 +5,7 @@
    « megaquiz » entre deux manches et à la fin ; les points de chaque manche sont ramenés à 400 (g.exp.scale, voir award).
    Le 20 décembre 2026 est le premier dimanche ; les dimanches avant (dont le méga-quiz du 13 décembre) ne changent pas.
    Sécurité : si quoi que ce soit échoue à la préparation, la partie reste un méga-quiz classique. */
+// La Piste est retirée (décision de Chems, 27 déc. 2026) : elle ne reste que dans l'expédition du 27 décembre 2026, encore jouable en rattrapage.
 const EXPED_FROM = "2026-12-20";
 const EXPED_SLOTS = [
   { slot: "Départ", pool: ["carte", "piste", "sprint", "paysmystere", "derive"] },
@@ -15,7 +16,7 @@ const EXPED_SLOTS = [
 // À l'échelle le 31. L'ordre évite de redonner un mini-jeu de l'un des deux dimanches d'avant. Les dimanches précédents gardent l'ancienne réserve.
 const EXPED2_FROM = "2027-01-17";
 const EXPED2_SLOTS = [
-  { slot: "Départ", pool: ["derive", "carte", "echelle", "piste", "sprint", "paysmystere"] },
+  { slot: "Départ", pool: ["derive", "carte", "echelle", "sprint", "paysmystere"] },
   { slot: "Traversée", pool: ["capitales", "fleuve", "grandtour", "itineraire", "distance", "convoi", "boussole"] },
   { slot: "Sommet", pool: ["lecap", "frisev", "interro", "classement", "lamise"] }
 ];
@@ -24,7 +25,7 @@ const EXP_DAYS = { "2026-12-27": ["piste", "standard", "lamise"], "2027-01-03": 
 // À partir du 7 février 2027 (saison du 1er février), ils rejoignent la réserve : Le Douanier revient le 7, Le Standard le 14. Mêmes garanties.
 const EXPED3_FROM = "2027-02-07";
 const EXPED3_SLOTS = [
-  { slot: "Départ", pool: ["douanier", "piste", "sprint", "paysmystere", "derive", "carte", "echelle"] },
+  { slot: "Départ", pool: ["douanier", "sprint", "paysmystere", "derive", "carte", "echelle"] },
   { slot: "Traversée", pool: ["itineraire", "distance", "standard", "convoi", "boussole", "capitales", "fleuve", "grandtour"] },
   { slot: "Sommet", pool: ["classement", "lamise", "lecap", "frisev", "interro"] }
 ];

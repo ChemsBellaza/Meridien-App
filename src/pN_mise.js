@@ -1,11 +1,16 @@
-/* =================== LA MISE (v138, refaite le 27 déc. 2026) : mini-jeu du dimanche (acte « Sommet ») ===================
+/* =================== LA MISE (v138, refaite le 27 déc. 2026) : jeu de la semaine et du dimanche (acte « Sommet ») ===================
    Quitte ou double sur un nombre. « L'édit de Nantes : avant ou après 1850 ? » Bonne réponse : on encaisse, ou on continue avec un nombre plus proche de la
    vérité. Trois étapes : 50 %, 75 %, 100 % des points. Une erreur : zéro. Avant, on choisissait une « mise » et un « seuil » sans savoir sur quoi on pariait.
-   Les questions viennent du Cap (CAP_DATA, mêmes valeurs et mêmes explications) : aucune donnée à écrire. Jeu réservé au dimanche (hors rotation). */
-FORMATS.lamise = { name: "La Mise", color: "#5B4BB7", eng: "mise", per: 3, max: 300, man: "themes", themes: ["geo", "hist", "sciences"], special: true,
+   Les questions viennent du Cap (CAP_DATA, mêmes valeurs et mêmes explications) : aucune donnée à écrire. En semaine : une journée commune à TOUS les groupes, le 28 décembre 2026 puis tous les
+   47 jours environ (migration 20261228000000_la_mise_semaine.sql) ; l'ordre des 46 autres jeux ne change pas. */
+FORMATS.lamise = { name: "La Mise", color: "#5B4BB7", eng: "mise", per: 3, max: 300, man: "themes", themes: ["geo", "hist", "sciences"],
   sub: "Quitte ou double : avant ou après cette date, plus ou moins que ce nombre ? Encaisse tes points, ou remets-les en jeu.",
   how: ["Avant ou après cette date ? Plus ou moins que ce nombre ?", "Juste : encaisse tes points, ou continue pour en gagner plus.", "Une seule erreur, et la question ne rapporte rien."] };
 CHRONO.lamise = 30;
+ART2.lamise = (r, rot) => bgr("#5B4BB7", "#6858C4", rot) + `
+  ${[[214, 1], [276, 2], [338, 3]].map(([x, n], i) => Array.from({ length: n * 2 }, (_, j) => `<g transform="translate(${x} ${186 - j * 17})"><path d="M-27 0v12a27 10 0 0 0 54 0V0z" fill="${i === 2 ? "#E09A1E" : "#D9A63A"}" stroke="#2A2333" stroke-width="4"/><ellipse rx="27" ry="10" fill="${i === 2 ? "#FFD45C" : "#FBE08A"}" stroke="#2A2333" stroke-width="4"/></g>`).join("")).join("")}
+  <path d="M200 118l58-52 24 14 46-42" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M308 34l28-4-2 28" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  ${spark(384, 60, 9, "#FFD45C")}${spark(190, 60, 7, "#D9CFFF")}${spark(382, 132, 6, "#D9CFFF")}`;
 const MISE_LEVELS = [{ gap: .3, gain: .5 }, { gap: .12, gain: .75 }, { gap: .04, gain: 1 }];
 // points annoncés : le dimanche, chaque manche est ramenée à 400 points (g.exp.scale), le montant affiché en tient compte
 const miseScale = g => (g.exp ? g.exp.scale[g.round] : 1) * CONFIG.mult[g.diffs[g.round]];

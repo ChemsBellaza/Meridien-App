@@ -1,3 +1,4 @@
+/* RETIRÉE le 27 déc. 2026 (décision de Chems) : plus aucun dimanche. Le code reste pour l'expédition du 27 décembre (rattrapage, historique). */
 /* =================== LA PISTE (v136) : mini-jeu du dimanche (acte « Départ ») ===================
    Un lieu mystère : on ne donne PAS son nom. Il est dans le cercle orange. On pose son repère, ou on demande un indice : le cercle se resserre et la
    carte s'en rapproche, mais la question vaut moins (×1, ×0,8, ×0,6), puis la précision compte (comme La Carte).
