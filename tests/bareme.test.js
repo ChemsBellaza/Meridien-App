@@ -12,16 +12,10 @@ const { chromium, URL: APP } = require("./lib");
   const start = (f, d, k) => ev(([f, d, k]) => { if (game) exitGame(); startGame(true, f); if (k) game.k = k; chooseDiff(d); }, [f, d, k]);
   const pts = () => ev(() => game.roundPts[0]);
 
-  // La Mise : aucun seuil avant la mise, mise définitive, gains
-  for (const [i, gain] of [[0, 65], [1, 80], [2, 100]]) {
-    await start("lamise", 0);
-    const t = await ev(() => game.qs[0].t.map(x => capNum(x, game.qs[0].unit))), txt = await p.$$eval(".diffs .s", e => e.map(x => x.textContent).join(" "));
-    ok("seuil caché " + i, !(await p.$('[data-g="misego"]')) && !(await p.$(".yearbig")) && !t.some(x => x.length > 3 && txt.includes(x)));
-    await tap(`[data-g="mise"][data-v="${i}"]`); ok("seuil montré " + i, (await p.textContent(".yearbig")).includes(t[i]));
-    await ev(j => { E().act(game, "mise", j); }, (i + 1) % 3); ok("mise définitive " + i, (await ev(() => game.st.mise)) === i);
-    await tap(`[data-g="misego"][data-v="${await ev(() => game.qs[0].v > game.qs[0].t[game.st.mise] ? 1 : -1)}"]`); ok("gain " + i, (await pts()) === gain, await pts());
-  }
-  await start("lamise", 1); await ev(() => chronoTimeout(game)); ok("temps écoulé sans mise", (await pts()) === 0 && await p.$(".reveal"));
+  // La Mise, quitte ou double : 50, 75, 100 % des points, zéro à la première erreur (détail : clarte.test.js)
+  const juste = async (n = 1) => { for (let i = 0; i < n; i++) { if (i) { await p.clock.runFor(400); await tap('[data-g="misecont"]'); } await tap(`[data-g="misego"][data-v="${await ev(() => miseSide(game.qs[game.qi], game.st.n))}"]`); } };
+  for (const [k, gain] of [[1, 50], [2, 75], [3, 100]]) { await start("lamise", 0); await juste(k); if (k < 3) { await p.clock.runFor(400); await tap('[data-g="misebank"]'); } ok("mise : gain " + k, (await pts()) === gain, await pts()); }
+  await start("lamise", 1); await ev(() => chronoTimeout(game)); ok("mise : temps écoulé", (await pts()) === 0 && await p.$(".reveal"));
 
   // Relier : avant et après la date
   const paire = async (l, r) => { await tap(`[data-g="pl"][data-v="${l}"]`); await tap(`[data-g="pr"][data-v="${r}"]`); };
@@ -37,7 +31,7 @@ const { chromium, URL: APP } = require("./lib");
 
   // dimanche : les points annoncés sont ceux qu'on gagne
   await ev(() => { exitGame(); window.EXP_FORCE = ["lamise", "carte", "classement"]; startGame(true, "megaquiz"); chooseDiff(1); });
-  const promis = await ev(() => +document.querySelectorAll(".diffs .s")[2].textContent.match(/(\d+)\s*pts/)[1]); await tap('[data-g="mise"][data-v="2"]'); await tap(`[data-g="misego"][data-v="${await ev(() => game.qs[0].v > game.qs[0].t[2] ? 1 : -1)}"]`);
+  const promis = await ev(() => +document.querySelectorAll(".ptl b")[2].textContent.replace(/\D/g, "")); await juste(3);
   ok("dimanche : promis = gagné", promis === await pts(), [promis, await pts()]);
 
   // vraie partie du jour, deux essais : record, détail, score d'abord, persistance

@@ -182,12 +182,13 @@ const rotFmt = (k, g) => { // place dans la rotation, sans tenir compte du diman
 const fmtOfFor = (k, g) => (isSunday(k) ? "megaquiz" : rotFmt(k, g)); // le dimanche, tous les groupes jouent la même expédition
 // combien de fois ce jeu est déjà revenu avant le jour k (choisit la tranche de questions, voir fromPool). Après un changement d'ordre, on repart de la
 // dernière fois que le groupe a VRAIMENT eu ce jeu : aucune tranche répétée ni sautée. Le dimanche garde l'ancien calcul.
+// v154b : recherche sur 400 jours (avant 90) : un jeu sauté par un dimanche puis par une journée de La Mise peut manquer plus de trois mois.
 function rotPass(fmt, k, g) {
   const R = isSunday(k) ? null : rotAt(k);
   if (!R) return Math.max(0, Math.floor(diffDays(CONFIG.formatAnchor, k) / (k < CONFIG.rotFrom ? CONFIG.rotOld : CONFIG.formatOrder.length)));
   let d = addDays(R.from, -1), i = 0;
-  while (i < 90 && d >= CONFIG.formatAnchor && fmtOfFor(d, g) !== fmt) { d = addDays(d, -1); i++; }
-  const before = i < 90 && d >= CONFIG.formatAnchor ? rotPass(fmt, d, g) + 1 : 0;
+  while (i < 400 && d >= CONFIG.formatAnchor && fmtOfFor(d, g) !== fmt) { d = addDays(d, -1); i++; }
+  const before = i < 400 && d >= CONFIG.formatAnchor ? rotPass(fmt, d, g) + 1 : 0;
   return before + Math.floor(diffDays(R.from, k) / R.order.length);
 }
 const fmtOf = k => fmtOfFor(k, typeof srvGroupNow === "function" && srvOn() ? srvGroupNow() : null);

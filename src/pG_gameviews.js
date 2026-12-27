@@ -67,13 +67,13 @@ function renderGame() {
       <div class="petsay static">${petAv(pet, "lg", petName(pet))}<span class="say2"><b>${esc(petName(pet))}</b><span>${fr(petLine(pet.species, "hello", g.k + "i" + g.tryIdx))}</span></span></div>
       <button class="btn stickybtn" data-g="start" style="margin-top:auto">C'est parti</button>`;
   } else if (g.phase === "diff") {
-    const m = g.manches[g.round];
+    const m = g.manches[g.round], X = g.exp ? FORMATS[g.exp.fmts[g.round]] : F, hint = (ENG[X.eng] || {}).diffHint; // le dimanche, g.fmt reste « megaquiz » jusqu'au choix : règles et aides viennent du mini-jeu
     body = `${gameTop()}${sun ? sunRoute(g.round) : ""}
       <div class="theme-banner" style="--c:${bgOn(m.color)};--onc:${inkOn(m.color)}"><div><div class="kicker">Manche ${g.round + 1} sur 3</div><h2 class="display"${m.label.split(" ").some(w => w.length > 14) ? ` style="font-size:23px"` : ""}>${esc(m.label)}</h2></div><span class="bico">${mIcon(m, 58)}</span></div>
       ${tutoCoach(g)}
-      ${g.exp && F.how ? howList(F) : ""}
+      ${g.exp && X.how ? howList(X) : g.exp && X !== F ? `<p class="qsub">${fr(X.sub)}</p>` : ""}
       <p class="qsub">Choisis ta difficulté pour cette manche.</p>
-      <div class="diffs">${DIFFS.map((d, i) => `<button class="diff ${g.tuto && i === 1 ? "pulse" : ""}" data-g="diff" data-v="${i}"><span class="mult num" style="--c:${bgOn(d.color)};--onc:${inkOn(d.color)}">${fmtMult(CONFIG.mult[i])}</span><span><span class="lbl">${d.label}</span><br><span class="s"><b>Jusqu'à ${fmtNum(Math.ceil(F.max * CONFIG.mult[i]))} pts</b><br>${esc((E().diffHint && E().diffHint[i]) || d.sub)}</span></span>${pips(i)}</button>`).join("")}</div>`;
+      <div class="diffs">${DIFFS.map((d, i) => `<button class="diff ${g.tuto && i === 1 ? "pulse" : ""}" data-g="diff" data-v="${i}"><span class="mult num" style="--c:${bgOn(d.color)};--onc:${inkOn(d.color)}">${fmtMult(CONFIG.mult[i])}</span><span><span class="lbl">${d.label}</span><br><span class="s"><b>Jusqu'à ${fmtNum(Math.ceil(F.max * CONFIG.mult[i]))} pts</b>${g.exp && X.how ? "" : `<br>${esc((hint && hint[i]) || d.sub)}`}</span></span>${pips(i)}</button>`).join("")}</div>`;
   } else if (g.phase === "q" || g.phase === "reveal") {
     body = gameTop() + roundTag() + (g.phase === "q" ? tutoCoach(g) : "") + E().view(g) + (g.phase === "reveal" ? tutoCoach(g) + revealBox() : "");
   } else if (g.phase === "end") {
