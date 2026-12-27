@@ -21,11 +21,12 @@
 
 ## 2. À faire par Claude (prochaines semaines)
 - [ ] **Nouveaux seuils (v153, branche `claude/deblocage-familiers`)** : à mettre en ligne avec les familiers avant le 11 janvier 2027 (la date `DEBLOC_FROM` fait le changement toute seule). Rencontres branchées dans le jeu (v156, branche `claude/rencontres-en-jeu`).
-- [ ] **Les 48 évolutions (branche `claude/evolutions-48`)** : validées le 26 déc. 2026, pas encore en ligne ; mesurer la fluidité sur un vrai téléphone ; décider si les couleurs chromatiques ont aussi leur cinématique.
+- [ ] **Tests `smoke`, `maps`, `a11y`, `formats`, `evolution`** : ils s'arrêtent à l'inscription (bouton « onbnext » introuvable), déjà sur main ; à réparer.
+- [ ] **Les 48 évolutions (branche `claude/evolutions-48`)** : validées le 26 déc. 2026, pas encore en ligne ; mesurer la fluidité sur un vrai téléphone. Les chromatiques y jouent dans leurs couleurs (v157, branche `claude/chromatiques`).
 - [ ] **Audit produit v2** : `docs/audit-v2/MERIDIEN_EXECUTIVE_SUMMARY.md`, puis la feuille de route (17 projets). Rien n'est commencé sans l'accord de Chems.
 - [ ] **Audit du gameplay (v152)** : décisions de Chems dans `docs/AUDIT-GAMEPLAY.md`, partie F. Urgent : La Mise avant le dimanche 27 décembre 14 h 30, puis la suite de 11 QCM avant le 2 janvier.
 - [ ] **Le lien avec le familier (v151, même branche)** : attendre l'accord de Chems, puis entrée `NEWS`, HISTORIQUE et PR. Suite proposée dans `docs/AUDIT-LIEN.md`.
-- [ ] **Veilleurs illustrés (v150, branche `claude/veilleurs-illustres`)** : Chems décide de la date de sortie ; ensuite humeurs des stades 2 et 3, chromatique, 19 autres espèces ; entrée `NEWS` à la sortie. Voir `docs/VEILLEURS-ILLUSTRES.md`.
+- [ ] **Veilleurs illustrés (v150, branche `claude/veilleurs-illustres`)** : Chems décide de la date de sortie ; collection complète, chromatiques comprises (v157) ; entrée `NEWS` à la sortie. Voir `docs/VEILLEURS-ILLUSTRES.md`.
 - [x] **Audit UX du 19 nov.** : lots 1 et 2 faits (v47). Lot 3 (historique par semaine, barre d'onglets dans le groupe, squelettes de chargement) seulement si retours des joueurs.
 - [ ] **« Qui suis-je » : un peu plus de temps** (note du 18 nov.) : voir `CHRONO` dans `src/pJ_game.js` et la durée du format `quisuisje`.
 - [ ] Agrandir les petites réserves : Rébus, Qui suis-je, Connexions, Top 10, Sigles.

@@ -74,6 +74,7 @@ function bindAfterRender() {
     c.addEventListener("scroll", () => {
       clearTimeout(t);
       t = setTimeout(() => {
+        if (!c.isConnected) return; // l'écran a changé entre-temps : une liste retirée ne choisit plus rien (elle retombait sur le renard)
         const mid = c.scrollLeft + c.clientWidth / 2; let best = null, bd = 1e9;
         c.querySelectorAll(".gtile").forEach(n => { const d = Math.abs(n.offsetLeft - c.offsetLeft + n.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = n; } });
         const k = best && best.dataset.v;

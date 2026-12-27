@@ -16,7 +16,7 @@ function vEvo() {
   } else if (kind === "shiny") {
     const base = { species: e.species, stage: e.stage, bg: e.bg }, nm = S.names[(+e.stage || 1) - 1];
     before = petSVG({ ...base, shiny: "normal" }, { plain: true }); after = petSVG({ ...base, shiny: "shiny" }, { plain: true });
-    aria = `Couleurs chromatiques débloquées pour ${nm}`; t1 = `Quoi ? Les couleurs de ${esc(nm)} changent…`; t2 = `<b>${esc(nm)}</b> brille de nouvelles couleurs !`;
+    aria = `Couleurs chromatiques débloquées pour ${nm}`; t1 = `Quoi ? Les couleurs de ${esc(nm)} changent…`; t2 = e.species in CHROMA ? `${esc(nm)} : <b>${fr(CHROMA[e.species][0])}</b><small>${fr(CHROMA[e.species][1])}</small>` : `<b>${esc(nm)}</b> brille de nouvelles couleurs !`;
   } else {
     const old = { species: e.species, stage: String(e.from), shiny: e.shiny, bg: e.bg }, nw = { ...old, stage: String(e.to) }, from = S.names[e.from - 1], to = S.names[e.to - 1];
     before = petSVG(old, { plain: true }); after = petSVG(nw, { plain: true });

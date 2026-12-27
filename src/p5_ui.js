@@ -284,7 +284,8 @@ function vPet() {
     <button class="stage" data-act="caresse" aria-label="${esc(petDesc(pet))}. Toucher pour le faire réagir">${petSVG(pet)}</button>
     <p class="petsay" id="petsay" aria-live="polite"><span>« ${fr(S.quote)} »${(tutoState().seen || {}).caresse ? "" : `<small>Touche-le, il réagit.</small>`}</span></p>
     <div class="dexhead"><h1 class="display">${esc(petName(pet))}</h1><div class="dexmeta">${typeBadge(S.type)}<span class="tchip">Stade ${st}</span>${pet.shiny === "shiny" ? `<span class="tchip shiny">✦ Chromatique</span>` : ""}</div></div>
-    <p class="dextext">${fr(S.dex[st - 1])}</p>
+    <p class="dextext">${fr(chDit(pet, S.dex[st - 1]))}</p>
+    ${chFiche(pet)}
     <div class="traits">${S.traits.map(t => `<span>${t}</span>`).join("")}</div>
     ${lienNext(pet)}
   </div>
@@ -464,7 +465,8 @@ document.addEventListener("click", e => {
     case "cinenext": if (cineOn(ui.evo)) cineNext(ui.evo); break;
     case "cineskip": if (cineOn(ui.evo)) cineSkip(ui.evo); break;
     case "cinechap": { const i = +v || 0; evoNext(); if (game) exitGame(); ui.prevView = "group"; ui.view = "pet"; openChap(i); window.scrollTo(0, 0); render(); break; }
-    case "cineplay": { const [sp, n] = v.split(":"); ui.evo = { ...evoState({ ...defaultPet(sp), stage: n }, +n - 1, +n), demo: true }; render(); break; }
+    case "cinechro": ui.essaiCh = !ui.essaiCh; render(); break;
+    case "cineplay": { const [sp, n] = v.split(":"); ui.evo = { ...evoState({ ...defaultPet(sp), stage: n, shiny: ui.essaiCh ? "shiny" : "normal" }, +n - 1, +n), demo: true }; render(); break; }
     case "rencplay": ui.rencVus = { ...ui.rencVus, [v]: 1 }; ui.evo = { ...evoState(defaultPet(v), 1, 1, "species"), demo: true }; render(); break;
     case "rencjouer": equipSpecies(v); save(); if (srvOn()) srvPushPet(); evoNext(); announce(`${petName(store.profile.pet)} joue avec toi.`); game ? renderGame() : render(); break; // le choix reste au joueur : l'expérience va au familier équipé
     case "rencpart": { if (!ui.evo) break; const n = ui.evo.suite; ui.draftPet = ui.evo.species; ui.evo = null; if (n === "pickpet-ok") choisirPet(); else { ui.onbStep = "form"; window.scrollTo(0, 0); render(); } break; }

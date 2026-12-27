@@ -16,7 +16,7 @@ function evolNext(e) { // un toucher avance d'une étape
 let evK1, evK2;
 
 function evolDraw(e) {
-  const box = document.querySelector(".cinebox"); if (!box) return;
+  const box = document.querySelector(".cinebox"); if (!box) return; dCh = chOn(e) ? e.species : null;
   const q = n => box.querySelector(`[data-c="${n}"]`), w = box.clientWidth, h = box.clientHeight, t = e.t || 0, D = EVOS[e.species][e.to], calm = reduceMotion(), sp = e.species;
   const bas = h < 420 ? .42 : h < 600 ? .5 : .6, S = Math.min(w * .96, h * .5, h * bas, 460), fin = cInOut(cK(t, D.nom - .5, D.nom + .1)), bT = Math.min(46, h * .045), Eq = q("E"); if (e.lw !== w + "x" + h) { const c = Eq.hidden; e.lw = w + "x" + h; Eq.hidden = false; e.eh = Eq.offsetHeight; Eq.hidden = c; } // la place du texte final est mesurée d'avance
   const foot = cLerp(h * Math.min(.7, bas + .1), Math.min(h * bas, h - e.eh - bT - 16), fin), left = (w - S) / 2, top = foot - S * 113 / 120;
@@ -66,7 +66,7 @@ function evolDraw(e) {
   if (e.ready) { const N = D.im.split(" ").filter(n => /^\d/.test(n)), n = N[e.chaud = e.chaud === undefined ? 0 : e.chaud + 1]; if (n) dPose(g, sp + "-" + n, -999, -999, 4, { nuit: 1, c: "#ffffff" }); } /* les silhouettes se préparent une par une au début, pas au moment fort */ s.boites = []; s.libre(); D.draw(s); s.libre(); g.globalAlpha = C.globalAlpha = 1; g.globalCompositeOperation = C.globalCompositeOperation = "source-over";
   if (t < .7 && !calm) s.voile("#0E0922", 1 - t / .7, C);
   // le récit, puis son nom
-  let m = ""; for (const [a, b] of D.dit) if (t >= a) m = b; if (t >= D.nom - .35) m = ""; const se = q("S"); if (se.textContent !== m) { se.textContent = m; se.classList.remove("in"); void se.offsetWidth; se.classList.add("in"); }
+  let m = ""; for (const [a, b] of D.dit) if (t >= a) m = b; if (t >= D.nom - .35) m = ""; const se = q("S"); m = chDit(e, m); if (se.textContent !== m) { se.textContent = m; se.classList.remove("in"); void se.offsetWidth; se.classList.add("in"); }
   const E = q("E"); if (t >= D.nom - .15 && E.hidden) { E.hidden = false; q("K").hidden = true; const b = E.querySelector(".btn:last-child"); if (b) b.focus({ preventScroll: true }); if (!e.dit) { e.dit = true; const n = SPECIES[sp].names; announce(`${n[e.from - 1]} devient ${n[e.to - 1]}.`); } }
   if (t >= D.choc && !e.buzz) { e.buzz = true; if (!calm) buzz(e.to === 3 ? [20, 60, 20, 60, 120] : [20, 60, 90]); }
 }

@@ -18,7 +18,7 @@ const { chromium, URL: APP } = require("./lib");
       await p.waitForFunction(() => ui.evo.ready); await fin(p); ok("un seul bouton", (await p.$$(".cbtn .btn")).length === 1 && /Partir avec Ondelou/.test(await p.textContent(".cbtn")), await p.textContent(".cbtn"));
       await p.click('[data-act="rencpart"]'); ok("puis l’inscription", await p.$("#onbForm") && !(await p.$(".cine")));
       await p.click('[data-act="onbback"]'); await p.click('[data-act="onbnext"]'); ok("pas deux fois la même", await p.$("#onbForm") && !(await p.$(".cine")));
-      await p.click('[data-act="onbback"]'); await p.click('[data-v="lapin"]'); await p.click('[data-act="onbnext"]'); await p.waitForFunction(() => ui.evo && ui.evo.ready); await fin(p); await p.keyboard.press("Escape"); ok("un autre choix a sa scène, Échap continue", await p.$("#onbForm") && await p.evaluate(() => !ui.evo && ui.draftPet === "lapin"));
+      await p.click('[data-act="onbback"]'); await p.click('[data-v="lapin"]'); await p.click('[data-act="onbnext"]'); await p.waitForFunction(() => ui.evo && ui.evo.ready); await fin(p); await p.keyboard.press("Escape"); await p.waitForTimeout(400); ok("un autre choix a sa scène, Échap continue", await p.$("#onbForm") && await p.evaluate(() => !ui.evo && ui.draftPet === "lapin"));
       // profil existant sans familier
       await prof(p, {}); await p.evaluate(() => { store.profile.pet = null; ui.draftPet = "ours"; render(); }); await p.click('[data-act="pickpet-ok"]'); await p.waitForFunction(() => ui.evo && ui.evo.ready); await fin(p); await p.click('[data-act="rencpart"]'); ok("profil sans familier : choix gardé", await p.evaluate(() => store.profile.pet.species === "ours" && store.profile.rencV === 1 && !ui.evo));
     })(),

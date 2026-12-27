@@ -6,8 +6,11 @@
    Le méridien du globe devient toujours quelque chose : une tige, une corde, une vague… (s.fil). Placé après pV_rencontre2.js. */
 const dMix = (a, b, u) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), A = p(a), B = p(b), k = Math.max(0, Math.min(1, u)); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, "0")).join(""); };
 const dBosse = (t, c, l) => Math.exp(-Math.pow((t - c) / l, 2));
-const dImgs = {}, dOmbres = {}; let dPolice;
-function dImg(n) { if (!dImgs[n]) { dImgs[n] = new Image(); dImgs[n].src = illusURL(n); } return dImgs[n]; }
+const dImgs = {}, dOmbres = {}; let dPolice, dCh = null; // dCh : l'espèce qui évolue en couleurs chromatiques (posé à chaque image par evolDraw et rencDraw) ; ses amis gardent les leurs
+function dImg(n) {
+  const ch = !!dCh && n.startsWith(dCh + "-"), k = (ch ? "*" : "") + n; if (dImgs[k]) return dImgs[k];
+  const i = dImgs[k] = new Image(); if (ch) i.addEventListener("error", () => { if (!illusKO.has("*" + n)) { illusKO.add("*" + n); i.src = illusURL(n); } }); i.src = illusURL(n, ch); return i;
+}
 // un dessin officiel posé sur ses pieds ; o.nuit : part de silhouette, o.c : sa couleur, o.mid : tourne autour de son milieu
 function dPose(g, n, X, Y, H, o = {}) {
   const im = dImg(n), a = o.a === undefined ? 1 : o.a; if (!im.complete || !im.naturalWidth || a <= 0 || H <= 0) return;

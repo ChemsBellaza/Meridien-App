@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v157", date: "janv.", title: "Les couleurs chromatiques, redessinées", text: "Cinq jours de suite, et ton familier change d’identité. Le renard devient une aurore boréale, l’ours une pierre réparée à l’or, la loutre une rivière de Colombie. Chacun des 24 a ses couleurs, toutes ses expressions et ses évolutions. Sa fiche te dit de quel phénomène réel elles viennent." },
   { id: "v156", date: "janv.", title: "Quelqu’un t’attend", text: "Un familier débloqué ne s’ajoute plus à une liste : il vient te trouver. Après ton score, touche « Quelqu’un t’attend » pour vivre votre rencontre. Chaque évolution a aussi sa propre scène, avec ce que tu as appris en jouant. Tu peux tout passer, et revoir votre rencontre depuis la fiche du familier." },
   { id: "v153", date: "janv.", title: "Des familiers qui se méritent", text: "À partir du 11 janvier, les familiers à débloquer changent de condition : moins de séries sans un jour raté, des objectifs un peu plus longs. Les évolutions passent à 12 puis 40 parties ensemble. Tout ce que tu gagnes avant cette date reste à toi : familiers, stades et chapitres." },
   { id: "v149", date: "21 déc.", title: "Des souvenirs pour ton Veilleur", text: "Six souvenirs de voyage à gagner en jouant, jamais à acheter : écharpe, boussole de cou, plume, ruban, médaille, couronne de laurier. Ton Veilleur en porte un à la fois, sur la tête ou au cou, et ton groupe le voit. Fiche du familier, onglet « Souvenirs »." },

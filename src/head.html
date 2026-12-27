@@ -1147,6 +1147,7 @@ button.hday.on{opacity:1;box-shadow:0 0 0 3px #FFC24A}
 .dexhead{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .dexhead h1{font-size:30px}
 .dexmeta{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.chro{margin:2px 0 4px;padding:10px 14px;border-radius:16px;background:var(--yellow-soft);color:var(--gold-t);text-align:center}.chro b{font-weight:900;font-size:15px}.chro p{font-weight:700;font-size:14px;line-height:1.4;text-wrap:pretty}
 .dextext{font-weight:700;font-size:15px;line-height:1.45;text-align:center;color:var(--ink-2);text-wrap:pretty;padding:0 6px}
 .evorow{display:flex;flex-direction:column;gap:8px}
 .evos{display:flex;align-items:center;justify-content:space-between;gap:4px;background:var(--card);border-radius:22px;padding:12px 8px;box-shadow:0 4px 0 var(--lip)}
@@ -1195,7 +1196,7 @@ html.hasvv .composer{bottom:auto;top:var(--vvb,100%);transform:translateY(-100%)
 .evoring{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;border:5px solid #fff;border-radius:50%;opacity:0;animation:evoRing 1.5s 2.2s ease-out both}.evoring.r2{animation-delay:2.55s}
 .evospark{position:absolute;left:50%;top:50%;width:13px;height:13px;background:#fff;opacity:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:evoSpark 1.7s ease-out both}
 .evotxts{display:grid;min-height:4.6em;align-items:center}.evotxt{grid-area:1/1;font-family:var(--fd);font-weight:800;font-size:19px;line-height:1.25;text-wrap:balance}
-.evotxt b{color:#FFE27A;font:inherit}
+.evotxt b{color:#FFE27A;font:inherit}.evotxt small{display:block;margin-top:8px;font:700 15px/1.45 var(--ft)}
 .evotxt.t1{opacity:0;animation:evoT1 2.2s both}.evotxt.t2{animation:evoT2 .9s 3.2s both}
 .evoclose{animation:evoBtn .6s 3.7s both}
 @keyframes evoBefore{0%{opacity:1;filter:brightness(1)}8%{transform:translateX(-2px) rotate(-1deg)}16%{transform:translateX(2px) rotate(1deg)}24%{transform:translateX(-3px) rotate(-1.5deg)}32%{transform:translateX(3px) rotate(1.5deg)}42%{transform:translateX(-4px) rotate(-2deg) scale(1.02)}52%{transform:translateX(4px) rotate(2deg) scale(1.04);filter:brightness(1.4)}62%{transform:translateX(-5px) rotate(-2.5deg) scale(1.06);filter:brightness(2.6)}74%{transform:translateX(5px) rotate(2.5deg) scale(1.08);filter:brightness(5)}88%{transform:scale(1.1);filter:brightness(9) saturate(0);opacity:1}100%{transform:scale(1.12);filter:brightness(9) saturate(0);opacity:0}}

@@ -58,7 +58,7 @@ Aucun nouveau Veilleur : tous existent déjà et leurs stades correspondent un p
 - Chargement : dès qu'un Veilleur est montré en entier, ses autres images se chargent d'avance.
 - Silhouette verrouillée : tirée de l'illustration.
 - Effets d'évolution : l'aura reste, les éléments vectoriels par-dessus disparaissent (l'illustration a déjà les siens).
-- Chromatique : dessin vectoriel conservé, faute d'illustration approuvée.
+- Chromatique : illustrée pour les 24 depuis la v157 (`public/chroma/`, `src/pP7_chroma.js`).
 - Stades 2 et 3 : pas encore d'humeur illustrée, le Veilleur garde son illustration de repos après une bonne ou une mauvaise réponse.
 
 ## 5. Images manquantes

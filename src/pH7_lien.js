@@ -31,7 +31,7 @@ function chapMark(i) {
 }
 // charge d'avance des humeurs ou des stades, pour ne jamais montrer une vignette vide
 const illusPretes = new Map();
-function illusPret(pet, opts) { opts.forEach(o => { const n = illusName(pet, o); if (n && !illusPretes.has(n)) { const i = new Image(); i.src = illusURL(n); illusPretes.set(n, i); } }); }
+function illusPret(pet, opts) { opts.forEach(o => { const n = illusName(pet, o), u = n && illusURL(n, chOn(pet)); if (n && !illusPretes.has(u)) { const i = new Image(); i.src = u; illusPretes.set(u, i); } }); }
 function openChap(i) {
   const pet = store.profile.pet, sp = pet.species, p = PET_PAIRS.find(x => x.includes(sp)), at = n => ({ ...pet, stage: String(Math.min(3, n + 1)) });
   illusPret(at(i), [{}, ...({ 4: [{ fine: "malin" }], 5: [{ mood: "joy" }], 6: [{ mood: "sad" }], 7: [{ mood: "joy" }] }[i] || [])]); // l'image de ce chapitre passe avant les autres
@@ -57,7 +57,7 @@ function vHistoireSheet() {
     <div class="sheethead"><button class="sheetback" data-act="closesheet" aria-label="Retour"><span aria-hidden="true">‹</span> Retour</button></div>
     ${chapScene(pet, i, c.open)}
     <article class="chtext"><span class="kicker">Chapitre ${i + 1} sur ${L.length}</span><h3>${c.open ? esc(c.title) : "???"}</h3>
-      ${c.open ? `<p>${fr(c.txt)}</p>` : `<p class="muted">${fr(c.why)}</p>`}
+      ${c.open ? `<p>${fr(chDit(pet, c.txt))}</p>` : `<p class="muted">${fr(c.why)}</p>`}
       ${i === 2 && c.open ? `<p class="sens"><b>Le sens</b> : ${fr(STORY[pet.species].s)}</p>` : ""}</article>
     <div class="chdots" role="group" aria-label="Chapitres, ${read} sur ${L.length} débloqués">${dots}</div>
     <div class="btnrow"><button class="btn ghost" data-act="chap" data-v="${i - 1}" ${i === 0 ? "disabled" : ""}>Précédent</button><button class="btn" data-act="chap" data-v="${i + 1}" ${i >= L.length - 1 ? "disabled" : ""}>Suivant</button></div>
@@ -83,7 +83,7 @@ function caresse() {
   const name = illusName(pet, o); buzz(12);
   illusPret(pet, CARESSE.map(c => c[1]));
   if (!name) return show();
-  const img = new Image(); img.onload = img.onerror = show; img.src = illusURL(name); // l'image est prête avant d'être montrée : pas de vignette vide
+  const img = new Image(); img.onload = img.onerror = show; img.src = illusURL(name, chOn(pet)); // l'image est prête avant d'être montrée : pas de vignette vide
 }
 
 /* ---------- 3) la carte à deux ---------- */

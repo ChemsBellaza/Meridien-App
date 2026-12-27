@@ -52,7 +52,7 @@ function rencNext(e) { // un toucher avance d'une étape ; au moment du lien, c'
 
 /* ---------- une image de la scène, à l'instant e.t ---------- */
 function rencDraw(e) {
-  const box = document.querySelector(".cinebox"); if (!box) return;
+  const box = document.querySelector(".cinebox"); if (!box) return; dCh = null; // on se rencontre aux couleurs normales
   const q = n => box.querySelector(`[data-c="${n}"]`), w = box.clientWidth, h = box.clientHeight, t = e.t || 0, D = RENC[e.species], RT = rencT(e), calm = reduceMotion();
   const bas = h < 420 ? .42 : h < 600 ? .5 : .6, S = Math.min(w * .96, h * .5, h * bas, 460), fin = cInOut(cK(t, RT.nom - .5, RT.nom + .1)), foot = h * cLerp(Math.min(.7, bas + .1), bas, fin), left = (w - S) / 2, top = foot - S * 113 / 120;
   const cv = q("C"), dpr = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }

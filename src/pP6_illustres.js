@@ -1,7 +1,7 @@
 /* ============ VEILLEURS ILLUSTRÉS (collection approuvée par Chems, 22 déc. 2026) ============
    Remplace, espèce par espèce, le dessin vectoriel (pP4_mascottes.js) par l'illustration approuvée : public/veilleurs/<espèce>-<stade>[-joie|-triste].webp.
    Rien d'autre ne change : espèces, stades, déblocages, fonds, souvenirs et sauvegarde. Un Veilleur absent de ILLUS garde son dessin vectoriel.
-   Restent vectoriels : la variante chromatique (aucune illustration approuvée) et tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
+   La variante chromatique a ses propres images, mêmes noms, dans public/chroma/ (pP7_chroma.js). Reste vectoriel : tout dessin dont l'image ne se charge pas (hors ligne, fichier unique).
    Humeurs : joie et tristesse (opt.mood, réactions du jeu), et des humeurs fines réservées aux autocollants (opt.fine : malin, surprise, boude, dodo) ;
    une humeur fine sans image laisse la place à opt.mood.
    Humeurs des stades 2 et 3 : renard, tortue, tigre, loutre, lapin, ours, koala, paon, faon, chouette, aigle des vents, dragon, colibri, éléphant, singe, baleine, araignée, cigale, aigle, panda, lion, fennec, tortue ninja et luciole : la collection est complète ; sans image, le Veilleur garde son illustration de repos.
@@ -517,15 +517,17 @@ const ILLUS = {
 const illusKO = new Set(); // images qui n'ont pas pu être chargées pendant la session
 let illusId = 0;
 const illusVect = creatureSVG;
-const illusURL = n => "veilleurs/" + n + ".webp";
+// ch : couleurs chromatiques ; dans illusKO, « *image » note une image chromatique introuvable, remplacée par l'image normale
+const illusURL = (n, ch) => (ch && !illusKO.has("*" + n) ? "chroma/" : "veilleurs/") + n + ".webp";
 function illusName(pet, opt) {
-  if (pet.shiny === "shiny" || opt.vect) return null; // opt.vect : force le dessin vectoriel
+  if (opt.vect) return null; // opt.vect : force le dessin vectoriel
   const base = pet.species + "-" + stageOf(pet), mood = opt.sil ? null : { joy: "-joie", sad: "-triste" }[opt.mood];
   return [!opt.sil && opt.fine && base + "-" + opt.fine, mood && base + mood, base].find(n => n && n in ILLUS && !illusKO.has(n)) || null;
 }
 // image introuvable : le dessin vectoriel prend sa place, tête au même endroit (les avatars restent bien cadrés)
 function illusFail(img) {
   const g = img.closest("g.illus"), n = g && g.dataset.n; if (!n) return;
+  if (/^chroma/.test(img.getAttribute("href"))) { illusKO.add("*" + n); img.setAttribute("href", illusURL(n)); return; }
   illusKO.add(n);
   const [species, stage, m] = n.split("-"), [, , , , hx, hy, hr] = ILLUS[n];
   const v = illusVect({ species, stage, shiny: "normal" }, { sil: g.dataset.sil === "1", mood: m === "joie" ? "joy" : m === "triste" ? "sad" : g.dataset.mood || null, noFX: true });
@@ -536,27 +538,27 @@ function illusFail(img) {
 }
 // dès qu'un Veilleur est montré en entier, ses autres images (humeurs, stades) se chargent d'avance : pas de vignette vide au moment de la réaction
 const illusVus = new Map();
-function illusAvance(species) {
-  if (illusVus.has(species)) return;
-  illusVus.set(species, Object.keys(ILLUS).filter(n => n.startsWith(species + "-") && /-(\d|joie|triste)$/.test(n)).map(n => { const i = new Image(); i.src = illusURL(n); return i; }));
+function illusAvance(species, ch) {
+  const cle = (ch ? "*" : "") + species; if (illusVus.has(cle)) return;
+  illusVus.set(cle, Object.keys(ILLUS).filter(n => n.startsWith(species + "-") && /-(\d|joie|triste)$/.test(n)).map(n => { const i = new Image(); i.src = illusURL(n, ch); return i; }));
 }
 creatureSVG = function (pet, opt = {}) {
   const n = illusName(pet, opt); if (!n) return illusVect(pet, opt);
-  if (!opt.head && !opt.sil) illusAvance(pet.species);
+  const ch = !opt.sil && chOn(pet); if (!opt.head && !opt.sil) illusAvance(pet.species, ch);
   const [x, y, w, h, hx, hy, hr] = ILLUS[n], st = stageOf(pet) - 1, bust = y + h > 110, id = "il" + (++illusId);
   const aura = st > 0 && !opt.sil && !opt.noFX ? evoFX(pet.species, st, PAL[pet.species], RIG[st]).aura : "";
   const filter = opt.sil ? `<filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .17 0 0 0 1 0"/></filter>` : "";
   const svg = aura + (bust ? "" : `<ellipse cx="60" cy="107.5" rx="${Math.min(46, w * .42).toFixed(1)}" ry="4.2" fill="#000" opacity=".16"/>`)
-    + `<g class="illus" data-n="${n}" data-sil="${opt.sil ? 1 : 0}" data-head="${opt.head ? 1 : 0}" data-mood="${opt.mood || ""}">${filter}<image href="${illusURL(n)}" x="${x}" y="${y}" width="${w}" height="${h}"${opt.sil ? ` filter="url(#${id})"` : ""} onerror="illusFail(this)"/></g>`;
+    + `<g class="illus" data-n="${n}" data-sil="${opt.sil ? 1 : 0}" data-head="${opt.head ? 1 : 0}" data-mood="${opt.mood || ""}">${filter}<image href="${illusURL(n, ch)}" x="${x}" y="${y}" width="${w}" height="${h}"${opt.sil ? ` filter="url(#${id})"` : ""} onerror="illusFail(this)"/></g>`;
   return { svg, hr, hy, hx, st };
 };
 // image à dessiner dans un canvas (carte à partager) : un SVG converti en image n'a pas le droit de charger des fichiers, l'illustration y est donc recopiée ;
 // si elle est introuvable, le dessin vectoriel la remplace
 async function petSVGCopie(pet, opt = {}) {
   let svg = petSVG(pet, opt);
-  const m = /href="(veilleurs\/[^"]+)"/.exec(svg); if (!m) return svg;
+  const m = /href="((?:veilleurs|chroma)\/[^"]+)"/.exec(svg); if (!m) return svg;
   try {
-    const res = await fetch(m[1]); if (!res.ok) throw new Error("absente");
+    let res = await fetch(m[1]).catch(() => null); if ((!res || !res.ok) && /^chroma/.test(m[1])) res = await fetch(m[1].replace("chroma", "veilleurs")); if (!res || !res.ok) throw new Error("absente");
     const blob = await res.blob(), data = await new Promise((ok, ko) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = ko; fr.readAsDataURL(blob); });
     return svg.replace(m[1], data).replace(/ onerror="[^"]*"/, "");
   } catch (e) { return petSVG(pet, { ...opt, vect: true }); }
