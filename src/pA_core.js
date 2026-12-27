@@ -172,9 +172,11 @@ const triesOf = k => (isSunday(k) ? 1 : CONFIG.tries); // le dimanche : jeu spé
 // changent donc ensemble, et sans la migration rien ne bouge. Les jours d'avant une rotation gardent l'ordre qu'ils avaient.
 const rotAt = k => (store.rots || []).filter(r => r.from <= k).sort((a, b) => (a.from < b.from ? 1 : -1))[0] || null; // { from, order } ou null
 const fmtCountOn = k => (k < CONFIG.rotFrom ? CONFIG.rotOld : (rotAt(k) || { order: CONFIG.formatOrder }).order.length); // nombre de jeux en rotation ce jour-là
+const pgcd = (a, b) => (b ? pgcd(b, a % b) : a);
 const rotFmt = (k, g) => { // place dans la rotation, sans tenir compte du dimanche
   const R = rotAt(k), n = fmtCountOn(k);
-  return (R ? R.order : CONFIG.formatOrder)[mod((g ? +g.fmt_offset || 0 : 0) + (g ? +g.fmt_stride || 1 : 1) * diffDays(CONFIG.formatAnchor, k), n)];
+  let s = g ? +g.fmt_stride || 1 : 1; if (R && pgcd(s, n) > 1) s += 2; // v154 : 46 jeux, le pas 23 ne ferait voir que 2 jeux (même calcul dans format_of, sur le serveur)
+  return (R ? R.order : CONFIG.formatOrder)[mod((g ? +g.fmt_offset || 0 : 0) + s * diffDays(CONFIG.formatAnchor, k), n)];
 };
 const fmtOfFor = (k, g) => (isSunday(k) ? "megaquiz" : rotFmt(k, g)); // le dimanche, tous les groupes jouent la même expédition
 // combien de fois ce jeu est déjà revenu avant le jour k (choisit la tranche de questions, voir fromPool). Après un changement d'ordre, on repart de la
