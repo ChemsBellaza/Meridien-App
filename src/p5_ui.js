@@ -473,7 +473,7 @@ document.addEventListener("click", e => {
     case "rencrevoir": openRenc(store.profile.pet.species, { revoir: true }); render(); break;
     case "cinereplay": if (rencOn(ui.evo)) { if (ui.evo.revoir) { const sp = ui.evo.species; ui.evo = null; openRenc(sp, { revoir: true }); render(); break; } ui.evo = { ...evoState(defaultPet(ui.evo.species), 1, 1, "species"), demo: true }; render(); break; } ui.evo = { ...evoState({ ...defaultPet(ui.evo.species), stage: String(ui.evo.to) }, ui.evo.from, ui.evo.to), demo: true }; render(); break;
     case "evoclose": evoNext(); game ? renderGame() : render(); break;
-    case "evoskipall": rencToutPasser(); evoNext(); game ? renderGame() : render(); break; // v125 : ferme toute la file d'animations d'un coup
+    case "evoskipall": sceneToutPasser(); evoNext(); game ? renderGame() : render(); break; // v125 : ferme toute la file d'animations d'un coup
     case "evoreplay": { const pet = store.profile.pet, st = stageOf(pet); if (st > 1) { openEvo(pet, st - 1, st); render(); } break; }
     case "menu": ui.sheet = true; ui.toast = ""; render(); srvRefreshGroup(); pushStatus().then(() => { if (ui.sheet === true && !game) render(); }); break;
     case "pushon": pushEnable(); break;
@@ -568,6 +568,7 @@ document.addEventListener("click", e => {
       const P = store.profile, from = (P.petBook || {})[v], to = petXPOf(P.pet.species); if (!from) break;
       to.games = from.games || 0; to.days = (from.days || []).slice();
       Object.assign(P.pet, { stage: from.stage || "1", shiny: from.shiny || "normal", bg: from.bg || "type" });
+      to.sc = [...new Set([...(to.sc || []), ...(from.sc || [])])]; from.sc = (from.sc || []).filter(x => x === "c"); // scènes déjà vues ; ses couleurs lui restent
       Object.assign(from, { games: 0, days: [], stage: "1", shiny: "normal", bg: "type" });
       for (const l of [P.kept, P.seen]) (l || []).filter(x => x.endsWith("@" + v)).forEach(x => { const y = x.replace("@" + v, "@" + P.pet.species); if (!l.includes(y)) l.push(y); }); // les stades gardés suivent
       P.kept = (P.kept || []).filter(x => !x.startsWith("stage:") || !x.endsWith("@" + v)); P.seen = (P.seen || []).filter(x => !x.startsWith("stage:") || !x.endsWith("@" + v));

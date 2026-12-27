@@ -13,7 +13,7 @@ const { chromium, URL: APP } = require("./lib");
       const p = await page(); await p.goto(url); await prof(p, "renard", "1", 7);
       await p.evaluate(() => { startGame(true, "nature"); store.learned = [{ t: "Capitale du Canada", f: "Ottawa", d: today() }, { q: "?", a: "Vrai", t: "Une phrase bien trop longue pour l'écran", o: ["Vrai", "Faux"], d: today() }, { t: "Le Danube", f: "Un fleuve", d: today() }]; finishTry(); game.phase = "end"; renderGame(); });
       ok("le score d'abord : rien ne s'ouvre seul", !(await p.$(".cine")));
-      await p.click('[data-g="unlockfx"]'); ok("cinématique ouverte", await p.$(".cine"));
+      await p.waitForFunction(() => ui.evo && ui.evo.kind === "stage", null, { timeout: 8000 }); await p.waitForTimeout(50); ok("cinématique ouverte toute seule", await p.$(".cine"));
       ok("souvenirs : les courts seulement", (await p.evaluate(() => ui.evo.mots.join("|"))) === "Ottawa|Le Danube", await p.evaluate(() => ui.evo.mots));
       await p.waitForFunction(() => ui.evo.ready); const t0 = Date.now(); await p.waitForSelector(".cend:not([hidden])", { timeout: 25000 }); const ms = Date.now() - t0; ok("durée du stade 2 : 11 à 16 s", ms > 11000 && ms < 16000, ms);
       ok("nom et chapitre", /Braisille devient\s*Flamérou/.test(await p.textContent(".cend")) && /chapitre 2/.test(await p.textContent(".cbtn")));

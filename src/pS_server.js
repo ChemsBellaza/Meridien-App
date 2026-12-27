@@ -502,6 +502,7 @@ function petBookMerge(rem) {
     const r = rem[sp] || {}, l = B[sp] = B[sp] || { games: 0, days: [] };
     const g = Math.max(l.games || 0, r.games || 0); if (g !== l.games) { l.games = g; changed = true; }
     const days = [...new Set([...(l.days || []), ...(Array.isArray(r.days) ? r.days : [])])].sort().slice(-60); if (days.length !== (l.days || []).length) { l.days = days; changed = true; }
+    if (Array.isArray(r.sc)) { const sc = [...new Set([...(l.sc || []), ...r.sc.filter(x => ["2", "3", "c"].includes(x))])]; if (sc.length !== (l.sc || []).length) { l.sc = sc; changed = true; } } // scènes déjà vues sur un autre appareil
     if (r.vu && !l.vu) { l.vu = 1; changed = true; }
     if ((r.fil || 0) > (l.fil || 0)) { l.fil = r.fil; changed = true; } // souvenirs retrouvés et chapitres lus (pH7_lien.js)
     if (Array.isArray(r.lu)) { const lu = [...new Set([...(l.lu || []), ...r.lu.filter(Number.isInteger)])].sort((a, b) => a - b); if (lu.length !== (l.lu || []).length) { l.lu = lu; changed = true; } }

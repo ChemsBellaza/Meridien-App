@@ -175,13 +175,15 @@ function finishTry() {
     }
     const prog = progress(), seen = store.profile.seen || [];
     const now = [...new Set([...unlockedIds(prog), ...(store.profile.attente || [])])]; delete store.profile.attente;
-    g.newUnlocks = now.filter(id => !seen.includes(id) && !(id.startsWith("stage:") && (store.profile.kept || []).includes(id))).map(id => { const [cat, iid] = id.split("@")[0].split(":"); return { cat, it: ITEMS[cat].list.find(i => i.id === iid) }; });
+    g.newUnlocks = now.filter(id => !seen.includes(id) && !(/^(stage|shiny):/.test(id) && (store.profile.kept || []).includes(id))).map(id => { const [cat, iid] = id.split("@")[0].split(":"); return { cat, it: ITEMS[cat].list.find(i => i.id === iid) }; });
     store.profile.seen = [...new Set([...seen, ...now])]; // rien ne se retire (v88)
     keepUnlocks();
     g.newChap = petChapters(store.profile.pet).findIndex((c, i) => c.open && !chapsAvant[i]); // un chapitre qui s'ouvre s'annonce à la fin de la partie
     // évolution automatique quand un nouveau stade se débloque
     const evo = g.newUnlocks.filter(u => u.cat === "stage").map(u => +u.it.id);
     if (evo.length && store.profile.pet) store.profile.pet.stage = String(Math.max(...evo));
+    if (g.newUnlocks.some(u => u.cat === "shiny")) store.profile.pet.shiny = "shiny"; // couleurs portées dès qu'elles sont gagnées ; on peut revenir aux normales dans sa fiche
+    if (!store.profile.rencV) store.profile.scNeuf = [...new Set([...(store.profile.scNeuf || []), ...now.filter(id => !seen.includes(id))])]; // compte pas encore lu : la scène reste due (rencSeed)
   }
   if (g.online) srvSubmit(g); // score envoyé au serveur (recalculé et plafonné là-bas)
   if (!g.practice && !g.online) {
@@ -197,5 +199,5 @@ function finishTry() {
   g.newAch = checkAchievements();
   save();
   if (srvOn()) srvPushPet(); // familier et expérience suivent le compte (v78)
-  rencAuto(g); // nouveau familier : sa rencontre part toute seule (pV_rdv.js)
+  sceneAuto(g); // rencontre, évolution, couleurs : la scène part toute seule (pV_rdv.js)
 }

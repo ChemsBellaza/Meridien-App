@@ -137,7 +137,7 @@ function vEnd() {
   const res = g.practice ? null : dayResults(g.k);
   const me = res && res.played.find(r => r.me);
   const left = g.practice || g.catchup ? 0 : triesOf(g.k) - mine.length;
-  const pet = store.profile.pet, evP = petStateOf(g.evoSp || pet.species), Sp = SPECIES[g.evoSp || pet.species]; // celui qui a joué cette partie, même si on en change à la fin
+  const pet = petAvant(store.profile.pet), evDue = evoDues(g.evoSp || pet.species), evP = petStateOf(g.evoSp || pet.species), Sp = SPECIES[g.evoSp || pet.species]; // celui qui a joué cette partie, même si on en change à la fin
   const maxP = g.manches.reduce((s, m, i) => s + F.max * CONFIG.mult[g.diffs[i] ?? 0], 0), ratio = g.score / maxP, kind = ratio >= .6 ? "good" : ratio >= .3 ? "mid" : "bad";
   const stamps = g.newStamps || [];
   const record = !g.practice && g.tryIdx > 0 && mine.slice(0, -1).every(p => p.score < g.score);
@@ -147,10 +147,11 @@ function vEnd() {
       <div class="stile"><span class="sm">Essai</span><b class="big num">${g.catchup ? "1/1" : `${g.tryIdx + 1}/${triesOf(g.k)}`}</b><span class="sm">${g.catchup ? "rattrapage" : `meilleur : ${fmtNum(best)}`}</span></div>
     </div>` : "";
   const fold = (title, inner, open) => inner ? `<details class="fold"${open ? " open" : ""}><summary>${title}</summary><div class="foldbody">${inner}</div></details>` : "";
+  const evoSurprise = (p, u) => `<div class="unlock">${petAv(p, "lg", petName(p))}<div><span class="mono">Ton familier</span><b>${u.cat === "stage" ? `${esc(petName(p))} change…` : `Les couleurs de ${esc(petName(p))} changent…`}</b><span class="usub">${reqText(u.it.need)}</span></div></div>`; // la scène arrive : on ne la dévoile pas
   const unlockList = [
     ...(g.newAch || []).map(a => `<div class="unlock ach"><span class="medal">${achIcon(a, 46)}</span><div><span class="mono">Succès débloqué</span><b>${esc(a.label)}</b><span class="usub">${esc(a.desc)}</span></div></div>`),
-    ...g.newUnlocks.filter(u => u.cat === "stage").map(u => `<div class="unlock evolve" style="--c:${TYPES[Sp.type].color}"><span class="evopair">${petAv({ ...evP, stage: String(+u.it.id - 1) }, "lg", "Avant")}<i aria-hidden="true">›</i>${petAv({ ...evP, stage: u.it.id }, "lg", "Après")}</span><div><span class="mono">Évolution !</span><b>${esc(Sp.names[+u.it.id - 2])} évolue en ${esc(Sp.names[+u.it.id - 1])}</b><span class="usub">Stade ${u.it.id} · ${reqText(u.it.need)}</span></div></div>`),
-    ...g.newUnlocks.filter(u => u.cat !== "stage").map(u => u.cat === "species" && rencAttend(u.it.id) ? `<div class="unlock">${petAv(defaultPet(u.it.id), "lg", "Un familier en silhouette", { sil: true })}<div><span class="mono">Nouveau familier</span><b>Il arrive…</b><span class="usub">${reqText(u.it.need)}</span></div></div>` : `<div class="unlock">${petAv(u.cat === "species" ? { ...store.profile.pet, species: u.it.id } : { ...store.profile.pet, [u.cat]: u.it.id }, "lg", u.it.label)}<div><span class="mono">${u.cat === "species" ? "Nouveau familier" : u.cat === "shiny" ? "Couleurs chromatiques" : "Nouveau fond"}</span><b>${esc(u.it.label)}</b><span class="usub">${esc(ITEMS[u.cat].label)} · ${reqText(u.it.need)}</span></div></div>`)
+    ...g.newUnlocks.filter(u => u.cat === "stage").map(u => evDue.includes(u.it.id) ? evoSurprise(petAvant(evP), u) : `<div class="unlock evolve" style="--c:${TYPES[Sp.type].color}"><span class="evopair">${petAv({ ...evP, stage: String(+u.it.id - 1) }, "lg", "Avant")}<i aria-hidden="true">›</i>${petAv({ ...evP, stage: u.it.id }, "lg", "Après")}</span><div><span class="mono">Évolution !</span><b>${esc(Sp.names[+u.it.id - 2])} évolue en ${esc(Sp.names[+u.it.id - 1])}</b><span class="usub">Stade ${u.it.id} · ${reqText(u.it.need)}</span></div></div>`),
+    ...g.newUnlocks.filter(u => u.cat !== "stage").map(u => u.cat === "shiny" && evDue.includes("c") ? evoSurprise(petAvant(evP), u) : u.cat === "species" && rencAttend(u.it.id) ? `<div class="unlock">${petAv(defaultPet(u.it.id), "lg", "Un familier en silhouette", { sil: true })}<div><span class="mono">Nouveau familier</span><b>Il arrive…</b><span class="usub">${reqText(u.it.need)}</span></div></div>` : `<div class="unlock">${petAv(u.cat === "species" ? { ...store.profile.pet, species: u.it.id } : { ...store.profile.pet, [u.cat]: u.it.id }, "lg", u.it.label)}<div><span class="mono">${u.cat === "species" ? "Nouveau familier" : u.cat === "shiny" ? "Couleurs chromatiques" : "Nouveau fond"}</span><b>${esc(u.it.label)}</b><span class="usub">${esc(ITEMS[u.cat].label)} · ${reqText(u.it.need)}</span></div></div>`)
   ];
   // v125 : au-delà de 2 nouveautés, le reste se replie : le bouton d'action reste visible sans défiler
   const nMore = unlockList.length - 2;
@@ -158,7 +159,6 @@ function vEnd() {
   // v152 : le détail des points est visible d'emblée (c'est ce qui dit où progresser au 2e essai), et rien ne passe devant le score
   const bd = `<section class="breakdown" aria-label="Détail par manche">${g.manches.map((m, i) => { const mx = Math.ceil(F.max * CONFIG.mult[g.diffs[i] ?? 0]), pc = Math.round(100 * g.roundPts[i] / mx);
     return `<div class="bd">${mancheChip({ ...m, label: g.mlabel[i] || m.label })}<span class="muted bdd">${g.diffs[i] != null ? `<i style="background:${DIFFS[g.diffs[i]].color}"></i>${DIFFS[g.diffs[i]].label}` : ""}</span><span class="num">${fmtNum(g.roundPts[i])}<small> / ${fmtNum(mx)}</small></span><i class="bar" aria-hidden="true"><i style="width:${pc}%"></i></i></div>`; }).join("")}</section>`;
-  const fx = g.newUnlocks.some(u => ["stage", "shiny"].includes(u.cat)) && !g.evoShown ? `<button class="btn ghost fxbtn" data-g="unlockfx">Découvrir ${g.newUnlocks.some(u => u.cat === "stage") ? "son évolution" : "ses nouvelles couleurs"}</button>` : ""; // l'évolution se lance quand le joueur le veut ; une rencontre part toute seule (pV_rdv.js)
   const stampsHtml = stamps.length ? `<div class="stamps">${stamps.slice(0, 18).map(id => `<span class="stamp" title="${esc(CBY[id] ? CBY[id].name : id)}">${CBY[id] ? flagOf(CBY[id]) : ""}</span>`).join("")}${stamps.length > 18 ? `<span class="stamp more num">+${stamps.length - 18}</span>` : ""}</div><span class="note">${Object.keys(store.carnet).length} pays tamponnés sur ${COUNTRIES.length}.</span>` : "";
   const learnedHtml = g.learned.length ? `<ul class="learnedlist">${g.learned.slice(0, 14).map(l => `<li><b>${fr(l.t)}</b>${l.f ? ` : ${fr(l.f)}` : ""}</li>`).join("")}</ul>` : "";
   const actions = left > 0
@@ -178,11 +178,11 @@ function vEnd() {
     ${g.online && srvSubmitNote(g) ? `<p class="note center" role="status">${esc(srvSubmitNote(g))}</p>` : ""}
     ${tiles}
     ${bd}
-    ${fx}
+    
     ${unlocks}
-    ${g.newChap >= 0 ? chapUnlockCard(g.newChap) : ""}
+    ${g.newChap >= 0 && !evDue.length ? chapUnlockCard(g.newChap) : ""}
     <div class="endactions">${actions}</div>
     ${g.practice ? "" : `<section class="endrank" aria-label="Classement du jour"><div class="kicker">Classement · ${esc(F.name)}</div>${vRanking(g.k)}</section>`}
-    <div class="folds">${fold("Ta prochaine étape", endProgress())}${fold("Temps forts et rival", endRecap(g, res, me, record))}${fold(`Ce que tu as appris (${g.learned.length})`, learnedHtml)}${fold(`Carnet de voyage · +${stamps.length} pays`, stampsHtml)}</div>
+    <div class="folds">${fold("Ta prochaine étape", evDue.length ? "" : endProgress())}${fold("Temps forts et rival", endRecap(g, res, me, record))}${fold(`Ce que tu as appris (${g.learned.length})`, learnedHtml)}${fold(`Carnet de voyage · +${stamps.length} pays`, stampsHtml)}</div>
     ${g.newUnlocks.length ? `<button class="btn ghost" data-g="topet">Voir mon familier</button>` : ""}`;
 }
