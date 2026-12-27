@@ -37,7 +37,7 @@ const { chromium, URL: APP } = require("./lib");
       await fiche(); await p.click(`[data-act="equip"][data-v="species|${c}"]`); ok("la toucher ouvre sa scène", (await etat(p)).e === c); await fin(p); await p.click('[data-act="rencjouer"]'); r = await etat(p); ok("jouer avec lui", r.pet === c && !r.f.length && !r.e, r);
       await partie(p); ok("déjà rencontré : plus jamais tout seul", await rien(p)); await fiche();
       await p.click(`[data-act="equip"][data-v="species|${a}"]`); r = await etat(p); ok("déjà connu : changement direct", r.pet === a && !r.e, r);
-      await p.click('[data-act="rencrevoir"]'); await p.waitForFunction(() => ui.evo && ui.evo.ready); await fin(p); await p.click('[data-act="cinereplay"]'); await p.waitForFunction(() => ui.evo && ui.evo.revoir && ui.evo.ready); await fin(p); await p.screenshot({ path: "rdv-revoir.png" }); await p.click('.cbtn [data-act="evoclose"]'); r = await etat(p); ok("revoir depuis la fiche, rien ne change", r.pet === a && !r.e, r);
+      await p.click('[data-act="scene"][data-v$="|r"]'); await p.waitForFunction(() => ui.evo && ui.evo.ready); await fin(p); await p.click('[data-act="cinereplay"]'); await p.waitForFunction(() => ui.evo && ui.evo.revoir && ui.evo.ready); await fin(p); await p.screenshot({ path: "rdv-revoir.png" }); await p.click('.cbtn [data-act="evoclose"]'); r = await etat(p); ok("revoir depuis la fiche, rien ne change", r.pet === a && !r.e, r);
       await p.screenshot({ path: "rdv-fiche.png", fullPage: true });
     })(),
     (async () => { // anciens joueurs, synchronisation, évolution et changement dans la même partie

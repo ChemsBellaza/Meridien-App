@@ -292,7 +292,8 @@ function vPet() {
   </div>
   ${petStory(pet)}
   ${vCarteCard(pet)}
-  <section class="lien" aria-label="Ses évolutions"><div class="lhead"><h2>Ses évolutions</h2><small>stade ${st} sur 3</small></div><div class="evos">${evo}</div><div class="btnline">${st > 1 ? `<button class="smallbtn" data-act="evoreplay">Revoir l'évolution</button>` : ""}${pet.species in RENC ? `<button class="smallbtn" data-act="rencrevoir">Revoir votre rencontre</button>` : ""}</div></section>
+  <section class="lien" aria-label="Ses évolutions"><div class="lhead"><h2>Ses évolutions</h2><small>stade ${st} sur 3</small></div><div class="evos">${evo}</div></section>
+  ${vSceneFiche(pet.species)}
   <div class="fold plus"><button type="button" class="foldhead" data-act="perso" aria-expanded="${!!ui.perso}" aria-controls="persobody"><span>Changer de familier ou de style</span><span class="fchev" aria-hidden="true">›</span></button><div id="persobody" class="foldbody" ${ui.perso ? "" : "hidden"}>
   <div class="chips" role="group" aria-label="Catégorie">${["species", "shiny", "bg", "acc"].map(c => `<button data-act="pettab" data-v="${c}" aria-pressed="${cat === c}">${ITEMS[c].label}</button>`).join("")}</div>
   ${(() => {
@@ -348,6 +349,7 @@ function vSheet() {
   if (ui.sheet === "news") return vNewsSheet();
   if (ui.sheet === "histoire") return vHistoireSheet();
   if (ui.sheet === "planches") return vPlanchesSheet();
+  if (ui.sheet === "scenes") return vScenesSheet();
   if (ui.sheet === "must") return vMustSheet();
   if (ui.sheet === "acct") return vAcctSheet();
   if (ui.sheet === "pushhelp") return vPushHelp();
@@ -472,11 +474,12 @@ document.addEventListener("click", e => {
     case "rencplay": ui.rencVus = { ...ui.rencVus, [v]: 1 }; ui.evo = { ...evoState(defaultPet(v), 1, 1, "species"), demo: true }; render(); break;
     case "rencjouer": equipSpecies(v); save(); if (srvOn()) srvPushPet(); evoNext(); announce(`${petName(store.profile.pet)} joue avec toi.`); game ? renderGame() : render(); break; // le choix reste au joueur : l'expérience va au familier équipé
     case "rencpart": { if (!ui.evo) break; const n = ui.evo.suite; ui.draftPet = ui.evo.species; ui.evo = null; if (n === "pickpet-ok") choisirPet(); else if (n === "retro") { window.scrollTo(0, 0); render(); } else { ui.onbStep = "form"; window.scrollTo(0, 0); render(); } break; }
-    case "rencrevoir": openRenc(store.profile.pet.species, { revoir: true }); render(); break;
     case "cinereplay": if (rencOn(ui.evo)) { if (ui.evo.revoir) { const sp = ui.evo.species; ui.evo = null; openRenc(sp, { revoir: true }); render(); break; } ui.evo = { ...evoState(defaultPet(ui.evo.species), 1, 1, "species"), demo: true }; render(); break; } if (ui.evo.kind === "shiny" || ui.evo.kind === "retour") { const { species, stage, shiny, bg, from, to, kind, parties } = ui.evo; ui.evo = { ...evoState({ species, stage, shiny, bg }, from, to, kind), parties, demo: true }; render(); break; } ui.evo = { ...evoState({ ...defaultPet(ui.evo.species), stage: String(ui.evo.to) }, ui.evo.from, ui.evo.to), demo: true }; render(); break;
     case "evoclose": evoNext(); game ? renderGame() : render(); break;
     case "evoskipall": sceneToutPasser(); evoNext(); game ? renderGame() : render(); break; // v125 : ferme toute la file d'animations d'un coup
-    case "evoreplay": { const pet = store.profile.pet, st = stageOf(pet); if (st > 1) { openEvo(pet, st - 1, st); render(); } break; }
+    case "scene": sceneJoue(v); render(); break;
+    case "scenes": ui.sheet = "scenes"; ui.scSp = store.profile.pet.species; render(); break;
+    case "scfam": ui.scSp = ui.scSp === v ? null : v; render(); break;
     case "menu": ui.sheet = true; ui.toast = ""; render(); srvRefreshGroup(); pushStatus().then(() => { if (ui.sheet === true && !game) render(); }); break;
     case "pushon": pushEnable(); break;
     case "pushoff": pushDisable(); break;
