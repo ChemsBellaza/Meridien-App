@@ -443,7 +443,8 @@ async function srvSync(force) {
   if (ok) srvRepaint();
   return ok;
 }
-function srvRepaint() { // redessine l'écran courant sans casser une saisie en cours
+function srvRepaint() {
+  if (game && game.phase === "end" && game.lgRun) return; // la montée du score est en cours : elle se termine par un affichage complet, à jour (pY_ligne.js) // redessine l'écran courant sans casser une saisie en cours
   try {
     if (ui.evo) return; // ne jamais relancer l'animation d'évolution en cours
     if (typeof game !== "undefined" && game) { if (game.phase === "end" && !ui.confirm) renderGame(); return; } // l'écran de fin suit le classement en direct

@@ -103,7 +103,7 @@ function lgEnd(g, o) {
   const fin = g.lgFin, av = lgAvant(g), res = fin ? lgFinal(g) : lgRes(g, av.best), me = res.played.find(r => r.me), w = fin ? (g.lgNeuf ? " neuf" : "") : " att";
   const mieux = g.tryIdx > 0 && lgPts(g, g.score) > av.best, dit = fin && me ? (av.pos && mieux && av.pos !== me.pos ? `Record du jour, ${lgPlace(av.pos)} → ${lgPlace(me.pos)} place` : `${mieux ? "Record du jour, " : ""}${lgPlace(me.pos)} place sur ${res.N}${mieux ? "" : g.catchup ? " ce jour-là" : " aujourd’hui"}`) : "";
   return `${o.haut}
-    <section class="lghero" aria-label="Ton score"><div class="v num" id="lgn">${fmtNum(fin ? g.score : 0)}</div><p class="u">points<span class="lgdit${w}">${dit ? ` · ${dit}` : ""}</span></p>
+    <section class="lghero" aria-label="Ton score"><div class="v num" id="lgn">${fmtNum(fin ? g.score : 0)}</div><p class="u">points<span class="lgdit${w}">${dit ? ` · ${dit}` : ""}</span></p>${fin && g.newBest ? `<span class="recordtag">${I.trophy(14)}Nouveau record à ce jeu</span>` : ""}
       <ol class="lgman" aria-label="Points par manche">${g.manches.map((m, i) => `<li class="${fin ? "on" : ""}"><small>Manche ${i + 1}</small><b class="num">+${fmtNum(g.roundPts[i])}</b></li>`).join("")}</ol></section>
     <section class="lgrank${fin ? "" : " monte"}" aria-label="Classement du jour"><div id="lgr">${vRanking(g.k, res, { prov: !fin || lgAttente(g) })}</div></section>
     <div class="lgsuite${w}">${lgSaison(g)}</div>
@@ -138,7 +138,7 @@ function lgMonte(g) {
   };
   run.raf = requestAnimationFrame(pas); setTimeout(() => { if (vif()) lgFini(g); }, fin + 1500); // secours : jamais bloqué
 }
-function lgStop(g) { if (g.lgRun) cancelAnimationFrame(g.lgRun.raf); g.lgRun = null; g.lgFin = true; }
+function lgStop(g) { if (g.lgRun) cancelAnimationFrame(g.lgRun.raf); g.lgRun = null; g.lgFin = true; g.lgFinT = g.lgFinT || performance.now(); }
 function lgGarde(f) { const a = document.querySelector("#app .game"), y = a ? a.scrollTop : 0; f(); const b = document.querySelector("#app .game"); if (b && y) b.scrollTop = y; }
 function lgFini(g) { if (g.lgFin || game !== g) return; lgStop(g); g.lgNeuf = !reduceMotion(); lgGarde(renderGame); g.lgNeuf = false; }
 // le serveur a répondu : on attend la fin de la montée plutôt que de la couper

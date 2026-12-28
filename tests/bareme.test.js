@@ -37,10 +37,10 @@ const { chromium, URL: APP } = require("./lib");
   // vraie partie du jour, deux essais : record, détail, score d'abord, persistance
   const jouer = async v => { await ev(() => { if (game) exitGame(); startGame(false); }); await tap('[data-g="start"]'); for (let r = 0; r < 3; r++) { await tap('[data-g="diff"][data-v="0"]'); await ev(x => { while (game.phase === "q") { award(x, { ans: "Test." }); if (game.qi < game.qs.length - 1) nextStep(); } }, v); await tap('[data-g="next"]'); } };
   await jouer(20); await p.waitForTimeout(200); const s1 = await ev(() => game.score);
-  ok("pas de record la première fois", !/record à ce jeu/i.test(await p.textContent(".endhero")) && (await ev(() => store.best[fmtOf(today())].s)) === s1);
+  ok("pas de record la première fois", !/record à ce jeu/i.test(await p.textContent(".endhero, .lghero")) && (await ev(() => store.best[fmtOf(today())].s)) === s1);
   ok("rien devant le score", !(await p.$(".confirm.evo"))); ok("détail par manche", (await p.$$(".breakdown .bd")).length === 3);
-  await p.reload(); await p.waitForTimeout(500); await ev(() => startGame(false)); ok("record gardé et affiché", /Ton record/.test(await p.textContent(".facts"))); await ev(() => { stopTimer(); game = null; });
-  await jouer(30); ok("nouveau record", /Nouveau record à ce jeu/.test(await p.textContent(".endhero")), await ev(() => [game.score, game.prevBest]));
+  await p.reload(); await p.waitForTimeout(500); await ev(() => startGame(false)); ok("record gardé et affiché", /Ton record/.test(await p.evaluate(() => { document.querySelector(`[data-g="regles"]`).click(); return document.querySelector(".entreg").textContent; }).then(x => x))); await ev(() => { stopTimer(); game = null; });
+  await jouer(30); await p.waitForFunction(() => game.lgFin); ok("nouveau record", /Nouveau record à ce jeu/.test(await p.textContent(".endhero, .lghero")), await ev(() => [game.score, game.prevBest]));
   ok("deux essais, pas plus", await ev(() => { exitGame(); startGame(false); return game === null && store.plays[today()].length === 2; }));
   ok("l'entraînement ne fait pas de record", await ev(() => { const a = JSON.stringify(store.best); startGame(true, "quiz"); game.phase = "end"; game.score = 9999; game.diffs = [0, 0, 0]; finishTry(); const r = JSON.stringify(store.best) === a; stopTimer(); game = null; return r; }));
   ok("aucune erreur", !errs.length, errs);

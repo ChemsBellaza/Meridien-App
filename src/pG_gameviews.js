@@ -141,8 +141,8 @@ function vEnd() {
       <div class="endscore"><div class="v num">${fmtNum(g.score)}</div><div class="u">points</div>
       </div>
     </section>
-    ${unlocks}
+    ${unlocks}${g.newChap >= 0 && !evDue.length ? chapUnlockCard(g.newChap) : ""}
     <div class="endactions"><button class="btn" data-g="exit">Retour</button></div>
-    <div class="folds">${fold("Ta prochaine étape", endProgress(), true)}${fold("Détail par manche", bd)}${fold(`Ce que tu as appris (${g.learned.length})`, learnedHtml)}${fold(`Carnet de voyage · +${stamps.length} pays`, stampsHtml)}</div>
+    <div class="folds">${fold("Ta prochaine étape", evDue.length ? "" : endProgress(), true)}${fold("Détail par manche", bd)}${fold(`Ce que tu as appris (${g.learned.length})`, learnedHtml)}${fold(`Carnet de voyage · +${stamps.length} pays`, stampsHtml)}</div>
     ${g.newUnlocks.length ? `<button class="btn ghost" data-g="topet">Voir mon familier</button>` : ""}`;
 }

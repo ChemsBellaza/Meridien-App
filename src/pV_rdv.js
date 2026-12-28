@@ -59,7 +59,7 @@ function sceneAuto(g) {
 function sceneLance(sp, neufs) {
   if (!store.profile || !store.profile.pet || (game && game.phase !== "end")) return; // partie relancée : ce sera à la fin de celle-ci
   const a = document.activeElement, ecrit = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
-  if (ui.evo || ui.sheet || ui.confirm || document.hidden || ecrit || (game && lgOn(game) && !game.lgFin)) { sceneMin = setTimeout(() => sceneLance(sp, neufs), 700); return; } // fenêtre ouverte, message en cours : on attend
+  if (ui.evo || ui.sheet || ui.confirm || document.hidden || ecrit || (game && lgOn(game) && !(game.lgFin && performance.now() - (game.lgFinT || 0) > 1500))) { sceneMin = setTimeout(() => sceneLance(sp, neufs), 700); return; } // fenêtre ouverte, message en cours : on attend
   const L = scenesDues(sp, neufs); if (!L.length) return;
   ui.evoQueue = L.slice(1); evoShow(L[0]); game ? renderGame() : render();
 }
