@@ -12,9 +12,8 @@ ART2.lamise = (r, rot) => bgr("#5B4BB7", "#6858C4", rot) + `
   <path d="M200 118l58-52 24 14 46-42" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M308 34l28-4-2 28" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
   ${spark(384, 60, 9, "#FFD45C")}${spark(190, 60, 7, "#D9CFFF")}${spark(382, 132, 6, "#D9CFFF")}`;
 const MISE_LEVELS = [{ gap: .3, gain: .5 }, { gap: .12, gain: .75 }, { gap: .04, gain: 1 }];
-// points annoncés : le dimanche, chaque manche est ramenée à 400 points (g.exp.scale), le montant affiché en tient compte
-const miseScale = g => (g.exp ? g.exp.scale[g.round] : 1) * CONFIG.mult[g.diffs[g.round]];
-const misePts = (g, i) => Math.round(Math.round(unitOf(g) * MISE_LEVELS[i].gain) * miseScale(g));
+// points annoncés : ptScale (pJ_game.js) tient compte du dimanche, où chaque manche est ramenée à 400 points
+const misePts = (g, i) => Math.round(Math.round(unitOf(g) * MISE_LEVELS[i].gain) * ptScale(g));
 // les trois nombres d'une question : de plus en plus près de la vraie valeur, d'un côté tiré au sort (même tirage pour tous), à une distance un peu variable
 // pour qu'on ne puisse pas la calculer ; jamais une année future ni un nombre négatif impossible
 function miseQ(a, rand) {

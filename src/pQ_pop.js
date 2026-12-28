@@ -328,12 +328,12 @@ Object.assign(ART2, {
     <ellipse cx="268" cy="168" rx="26" ry="20" fill="#FFF6EC" stroke="#2A2333" stroke-width="5"/><ellipse cx="344" cy="150" rx="26" ry="20" fill="#FFF6EC" stroke="#2A2333" stroke-width="5"/>
     <path d="M286 168V70l76-18v98" fill="none" stroke="#2A2333" stroke-width="8" stroke-linejoin="round"/><path d="M286 96l76-18" stroke="#2A2333" stroke-width="8"/>
     ${spark(390, 40, 9, "#FFD45C")}${spark(196, 200, 7, "#E6D5FA")}`,
-  mythes: (r, rot) => bgr("#B8577A", "#C2688A", rot) + `
-    <g transform="translate(7 8)" fill="#7A2F4B"><path d="M296 40c-30 20-50 54-50 92 18-6 34-6 50 4 16-10 32-10 50-4 0-38-20-72-50-92z"/><rect x="226" y="176" width="140" height="16" rx="5"/></g>
-    <path d="M296 40c-30 20-50 54-50 92 18-6 34-6 50 4 16-10 32-10 50-4 0-38-20-72-50-92z" fill="#FFD45C" stroke="#2A2333" stroke-width="5" stroke-linejoin="round"/>
-    <rect x="226" y="176" width="140" height="16" rx="5" fill="#FFF6EC" stroke="#2A2333" stroke-width="5"/>
-    <path d="M296 70v62" stroke="#2A2333" stroke-width="5" stroke-linecap="round"/>
-    ${spark(390, 40, 9, "#FFD45C")}${spark(196, 200, 7, "#F6D3E3")}`,
+  mythes: (r, rot) => bgr("#B8577A", "#C2688A", rot) + `<path d="M204 132V198C240 190 272 194 296 208 320 194 352 190 388 198V132Z" fill="#7D3350" transform="translate(6 8)"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M296 150V46M266 50V72a30 24 0 0 0 60 0V50" stroke="#2A2333" stroke-width="19"/><path d="M296 150V46M266 50V72a30 24 0 0 0 60 0V50" stroke="#FFD45C" stroke-width="9"/></g>
+    <path d="M204 132V198C240 190 272 194 296 208 320 194 352 190 388 198V132Z" fill="#E8483B" stroke="#2A2333" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M296 136C272 118 240 115 214 122V187C240 180 272 182 296 199Z" fill="#FFF6EC" stroke="#2A2333" stroke-width="5" stroke-linejoin="round"/><path d="M296 136C320 118 352 115 378 122V187C352 180 320 182 296 199Z" fill="#FFF6EC" stroke="#2A2333" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M230 139q24 -3 48 9M230 157q24 -3 48 9M314 148q24 -12 48 -9M314 166q24 -12 48 -9" fill="none" stroke="#C99BAF" stroke-width="5" stroke-linecap="round"/>
+    ${spark(222, 72, 9, "#FFD45C")}`,
   megaquiz: (r, rot) => bgr("#E8A317", "#EEB23A", rot) + `
     <g transform="translate(7 8)" fill="#8A5B08"><path d="M296 38l17 46 49 2-39 30 14 48-41-28-41 28 14-48-39-30 49-2z"/></g>
     <path d="M296 38l17 46 49 2-39 30 14 48-41-28-41 28 14-48-39-30 49-2z" fill="#FFF6EC" stroke="#2A2333" stroke-width="5" stroke-linejoin="round"/>

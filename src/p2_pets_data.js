@@ -61,13 +61,13 @@ const TYPES = {
 };
 const EVO = {
   renard: { num: 1, type: "feu", names: ["Braisille", "Flamérou", "Pyrénard"],
-    dex: ["Le bout de sa queue rougeoie quand il réfléchit. Plus la question est dure, plus il chauffe.", "Une flammèche danse sur son front. On dit qu'elle s'allume quand il flaire la bonne réponse.", "Sa crinière de flammes illumine la nuit. Il ne se trompe jamais deux fois de chemin."],
+    dex: ["Le bout de sa queue rougeoie quand il réfléchit. Plus la question est dure, plus il chauffe.", "Une flammèche danse sur son front. On dit qu'elle s'allume quand il flaire la bonne réponse.", "Ses queues de flammes illuminent la nuit. Il ne se trompe jamais deux fois de chemin."],
     ex: { eye: "round", iris: "#F2B035", mouth: "smirk" } },
   loutre: { num: 2, type: "eau", names: ["Ondelou", "Vaguelou", "Marélou"],
-    dex: ["Elle garde toujours une goutte d'eau sur la tête, comme porte-bonheur.", "Sa nageoire lui permet de remonter les rivières à contre-courant, en riant.", "Elle chevauche les vagues et connaît le nom de chaque fleuve du monde."],
+    dex: ["Elle garde toujours une goutte d'eau sur la tête, comme porte-bonheur.", "Lunettes de plongée sur le front, elle remonte les rivières à contre-courant, en riant.", "Elle chevauche les vagues et connaît le nom de chaque fleuve du monde."],
     ex: { eye: "round", iris: "#2F7FD0", mouth: "open", spark: true } },
   koala: { num: 3, type: "plante", names: ["Feuillon", "Eucalou", "Sylvoala"],
-    dex: ["Une pousse grandit sur sa tête pendant qu'il dort. C'est-à-dire tout le temps.", "Les feuilles de ses oreilles frémissent quand il rêve de capitales.", "Une couronne de fleurs éclot chaque fois qu'il apprend quelque chose."],
+    dex: ["Une pousse grandit sur sa tête pendant qu'il dort. C'est-à-dire tout le temps.", "Il marche en dormant, une feuille sur la tête. Dans ses rêves, les capitales se rangent toutes seules.", "Une couronne de fleurs éclot chaque fois qu'il apprend quelque chose."],
     ex: { eye: "round", lid: .5, mouth: "o", zzz: true } },
   lapin: { num: 4, type: "electrik", names: ["Zapin", "Voltalapin", "Fulgurine"],
     dex: ["Ses oreilles crépitent quand il est pressé. Il est toujours pressé.", "Il court si vite qu'il laisse des étincelles derrière lui.", "Un éclair zèbre le ciel à chacun de ses bonds. Personne ne l'a jamais rattrapé."],
@@ -118,7 +118,12 @@ const SHINY = {
   lion:   { main: "#A3D5F2", shade: "#73B2DE", mane: "#3E5FCB", maneS: "#2B4399", wing: "#E06AA0", wingS: "#B5477C" }
 };
 const BGS = { type: null, pine: "#2FA36B", cobalt: "#4F78E8", vermil: "#EF7262", sky: "#45B2E2", saffron: "#F2B33E", violet: "#8C79EE", night: "#33334A", podium: "#C0527A", gold: "#E3A72F" };
-const EVO_NEED = [null, { k: "games", v: 8 }, { k: "games", v: 30 }];
+/* Seuils de déblocage et d'évolution : les anciens avant le nouveau départ du compte, les nouveaux après (pV_depart.js, décidé côté serveur).
+   Un besoin qui change est un objet { k, v } dont la valeur dépend de nvOn(). « n_ » devant la clé : compté depuis le nouveau départ, pas sur toute la vie du compte. */
+const nvOn = () => !!(store.profile && store.profile.nv);
+const debloc = (o, n, pre = "") => ({ get k() { return nvOn() ? pre + n.k : o.k; }, get v() { return nvOn() ? n.v : o.v; } });
+const needK = n => n.k.replace("n_", "");
+const EVO_NEED = [null, debloc({ k: "games", v: 8 }, { k: "games", v: 12 }), debloc({ k: "games", v: 30 }, { k: "games", v: 40 })];
 const defaultPet = sp => ({ species: sp, stage: "1", shiny: "normal", bg: "type" });
 const stageOf = pet => Math.max(1, Math.min(3, +pet.stage || 1));
 const petName = pet => SPECIES[pet.species in SPECIES ? pet.species : "renard"].names[stageOf(pet) - 1];
@@ -138,7 +143,7 @@ const ITEMS = {
 const PET_CATS = ["species", "stage", "shiny", "bg"];
 // description textuelle pour les lecteurs d'écran : espèce, type, stade, couleurs, caractère
 const petDesc = pet => { const S = SPECIES[pet.species in SPECIES ? pet.species : "renard"]; return `${petName(pet)}, familier de type ${TYPES[S.type].label}, stade ${stageOf(pet)} sur 3${pet.shiny === "shiny" ? ", aux couleurs chromatiques" : ""}.${S.traits && S.traits.length ? " Caractère : " + S.traits.join(", ") + "." : ""}`; };
-const reqText = n => n.k === "games" ? `${n.v} parties terminées` : n.k === "gems" ? `${n.v} boussoles` : n.k === "streak" ? `Série de ${n.v} jours` : n.k === "wins" ? `${n.v} victoire${n.v > 1 ? "s" : ""} du jour` : n.k === "champ" ? "Gagne une saison" : n.k === "podium" ? "Monte sur un podium de saison" : n.k === "carnet" ? `${n.v} pays au carnet` : n.k === "fmts" ? `${n.v} jeux différents` : `${n.v} parties jouées`;
+const reqText = n0 => { const n = { k: needK(n0), v: n0.v }; return n.k === "games" ? `${n.v} parties terminées` : n.k === "gems" ? `${n.v} boussoles` : n.k === "streak" ? `Série de ${n.v} jours` : n.k === "wins" ? `${n.v} victoire${n.v > 1 ? "s" : ""} du jour` : n.k === "champ" ? "Gagne une saison" : n.k === "podium" ? "Monte sur un podium de saison" : n.k === "carnet" ? `${n.v} pays au carnet` : n.k === "fmts" ? `${n.v} jeux différents` : `${n.v} jours joués`; };
 
 const BOTS = [
   { id: "b1", name: "Yasmine", skill: .80, color: "#EF6F68", pet: { species: "tigre",  stage: "3", shiny: "normal", bg: "type" } },

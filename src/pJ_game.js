@@ -13,6 +13,7 @@ function startGame(practice, fmtForced, catchDay) {
   const seed = practice ? "p" + Date.now() : k;
   game = { k, fmt, seed, practice, online, tryIdx, catchup: !!catchDay, manches: manchesOf(seed, fmt), round: 0, phase: "intro", diffs: [], qs: [], qi: 0, score: 0, roundPts: [0, 0, 0],
     learned: [], answer: null, playIdx: null, newUnlocks: [], newAch: [], jokers: [false, false, false], stamps: [], mlabel: [], grid: [], usedLetters: [] };
+  game.prevBest = practice ? 0 : (bestOf(fmt) || { s: 0 }).s; // v152 : record personnel à ce jeu, avant cette partie
   expSetup(game); // v133 : dimanche, trois mini-jeux
   renderGame();
 }
@@ -56,6 +57,8 @@ function startQuestion() {
   if (E().start) E().start(g);
   renderGame();
 }
+// le dimanche, chaque manche est ramenée à 400 points : les points ANNONCÉS avant de répondre doivent en tenir compte (v152)
+const ptScale = g => (g.exp ? g.exp.scale[g.round] : 1) * CONFIG.mult[g.diffs[g.round]];
 /* attribue les points d'une question ou d'une manche et passe à la correction */
 function award(base, o = {}) {
   const g = game; if (g.phase !== "q") return;
@@ -69,6 +72,7 @@ function award(base, o = {}) {
   g.score += pts; g.roundPts[g.round] += pts;
   (o.learn || []).forEach(l => g.learned.push(l));
   (o.stamps || []).forEach(id => { if (!g.stamps.includes(id)) g.stamps.push(id); });
+  lgNote(g, base);
   g.answer = { base, pts, ans: o.ans || "", fact: o.fact || "", extra: o.extra || "" };
   g.phase = "reveal";
   buzz(base > 0 ? 12 : [30, 40, 30]); // retour tactile : court si juste, double si raté
@@ -149,30 +153,39 @@ function finishTry() {
   const g = game;
   stopTimer();
   if (g.tuto || g.essai) { g.newStamps = []; g.newUnlocks = []; g.newAch = []; return; } // manche d'essai : rien ne compte (ni carnet, ni stats, ni évolution)
+  if (!g.practice && g.score > 0) { // record personnel par jeu (pG_gameviews.js)
+    g.newBest = g.prevBest > 0 && g.score > g.prevBest;
+    if (g.score > g.prevBest) (store.best = store.best || {})[g.fmt] = { s: g.score, d: g.k };
+  }
   // carnet de voyage (aussi en entraînement)
   g.newStamps = g.stamps.filter(id => !store.carnet[id]);
   g.newStamps.forEach(id => store.carnet[id] = g.k);
-  { // « Ce que tu as appris » du profil : on garde les anecdotes (sans doublon, les plus récentes d'abord, 60 au plus)
-    const L = store.learned = store.learned || [];
-    g.learned.forEach(l => { const key = (l.t || "") + "|" + (l.f || ""), at = L.findIndex(x => (x.t || "") + "|" + (x.f || "") === key); if (at >= 0) L.splice(at, 1); L.unshift({ t: l.t, f: l.f || "", d: g.k }); });
-    if (L.length > 60) L.length = 60;
+  { // « Ce que tu as appris » du profil : on garde les anecdotes (sans doublon, les plus récentes d'abord, 120 au plus)
+    const L = store.learned = store.learned || []; let at0 = null;
+    g.learned.forEach(l => { const key = (l.t || "") + "|" + (l.f || ""), at = L.findIndex(x => (x.t || "") + "|" + (x.f || "") === key); at0 = at >= 0 ? L.splice(at, 1)[0] : null; L.unshift({ t: l.t, f: l.f || "", d: g.k, m: g.fmt, ...(l.q ? { q: l.q, a: l.a, o: l.o, ...(l.b ? { b: l.b } : {}) } : {}), ...(at0 && at0.r ? { r: at0.r } : {}) }); });
+    if (L.length > 120) L.length = 120;
   }
   const st = store.stats; st.fmts[g.fmt] = (st.fmts[g.fmt] || 0) + 1;
   g.manches.forEach((m, i) => { if (g.roundPts[i] >= FORMATS[g.fmt].max * CONFIG.mult[g.diffs[i] ?? 0] * .999) st.perfect++; });
   { // déblocages et évolution : aussi après une partie d'entraînement
-    petBookSeed();
+    petBookSeed(); rencSeed(); g.evoSp = store.profile.pet.species;
+    chapsRead(store.profile.pet); const chapsAvant = petChapters(store.profile.pet).map(c => c.open);
     { // l'expérience va au familier équipé, et à lui seul
       const X = petXPOf(store.profile.pet.species); X.games++;
       if (!X.days.includes(g.k)) { X.days.push(g.k); X.days.sort(); if (X.days.length > 60) X.days.splice(0, X.days.length - 60); }
     }
+    nvPartie(g);
     const prog = progress(), seen = store.profile.seen || [];
-    const now = unlockedIds(prog);
-    g.newUnlocks = now.filter(id => !seen.includes(id)).map(id => { const [cat, iid] = id.split("@")[0].split(":"); return { cat, it: ITEMS[cat].list.find(i => i.id === iid) }; });
+    const now = [...new Set([...unlockedIds(prog), ...(store.profile.attente || [])])]; delete store.profile.attente;
+    g.newUnlocks = now.filter(id => !seen.includes(id) && !(/^(stage|shiny):/.test(id) && (store.profile.kept || []).includes(id))).map(id => { const [cat, iid] = id.split("@")[0].split(":"); return { cat, it: ITEMS[cat].list.find(i => i.id === iid) }; });
     store.profile.seen = [...new Set([...seen, ...now])]; // rien ne se retire (v88)
     keepUnlocks();
+    g.newChap = petChapters(store.profile.pet).findIndex((c, i) => c.open && !chapsAvant[i]); // un chapitre qui s'ouvre s'annonce à la fin de la partie
     // évolution automatique quand un nouveau stade se débloque
     const evo = g.newUnlocks.filter(u => u.cat === "stage").map(u => +u.it.id);
     if (evo.length && store.profile.pet) store.profile.pet.stage = String(Math.max(...evo));
+    if (g.newUnlocks.some(u => u.cat === "shiny")) store.profile.pet.shiny = "shiny"; // couleurs portées dès qu'elles sont gagnées ; on peut revenir aux normales dans sa fiche
+    if (!store.profile.rencV) store.profile.scNeuf = [...new Set([...(store.profile.scNeuf || []), ...now.filter(id => !seen.includes(id))])]; // compte pas encore lu : la scène reste due (rencSeed)
   }
   if (g.online) srvSubmit(g); // score envoyé au serveur (recalculé et plafonné là-bas)
   if (!g.practice && !g.online) {
@@ -188,4 +201,5 @@ function finishTry() {
   g.newAch = checkAchievements();
   save();
   if (srvOn()) srvPushPet(); // familier et expérience suivent le compte (v78)
+  sceneAuto(g); // rencontre, évolution, couleurs : la scène part toute seule (pV_rdv.js)
 }

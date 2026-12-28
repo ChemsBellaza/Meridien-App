@@ -5,6 +5,11 @@
 FORMATS.frisev = { name: "La Frise vivante", color: "#2F5AA8", eng: "frisev", per: 1, max: 300, man: "themes", themes: ["hist", "geopo", "geo", "sport", "sciences", "cine"], special: true,
   sub: "Place les événements dans l'ordre chronologique, un à un. Chaque bon placement agrandit la frise, une erreur la fait s'effondrer." };
 CHRONO.frisev = 60;
+// trois époques sur des marches de plus en plus hautes
+ART2.frisev = (r, rot) => bgr("#2F5AA8", "#3D68B6", rot) + `
+  ${[[204, 128, "#FFF6EC", `<path d="M12 48L29 18l17 30z" fill="#E09A1E" fill-rule="evenodd" stroke="#2A2333" stroke-width="3.5" stroke-linejoin="round"/><path d="M29 18l5 30" fill-rule="evenodd" stroke="#2A2333" stroke-width="3.5" stroke-linejoin="round"/>`], [264, 92, "#FFD45C", `<path d="M13 48V20h8v7h5v-7h8v7h5v-7h8v28z" fill="#CBD3E4" fill-rule="evenodd" stroke="#2A2333" stroke-width="3.5" stroke-linejoin="round"/><path d="M26 48V38h7v10z" fill="#2A2333"/>`], [324, 56, "#FFF6EC", `<path d="M22 44c-4-14 0-24 8-31 8 7 12 17 8 31z" fill="#fff" fill-rule="evenodd" stroke="#2A2333" stroke-width="3.5" stroke-linejoin="round"/><path d="M22 34l-8 12h8M38 34l8 12h-8" fill="#E8483B" fill-rule="evenodd" stroke="#2A2333" stroke-width="3.5" stroke-linejoin="round"/><circle cx="30" cy="28" r="4" fill="#2A7FA8"/><path d="M26 46l4 8 4-8z" fill="#E8483B"/>`]].map(([x, y, c, d]) => `<g transform="translate(${x} ${y})"><path d="M6 7h58v${193 - y}H6z" fill="#173C7C"/><rect width="58" height="${194 - y}" rx="7" fill="${c}" stroke="#2A2333" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>${d}</g>`).join("")}
+  <path d="M192 196H396" stroke="#FFF6EC" stroke-width="7" stroke-linecap="round"/>
+  ${spark(226, 74, 9, "#FFD45C")}`;
 const FV_N = 5, FV_W = [.1, .2, .3, .4];
 const fvRows = (g, key, d) => fromPool(g, frisePool(key, d, g.k), 12, `frisev|${key}|${d}`);
 function fvPick(rows) { // cinq événements dont les années diffèrent d'au moins 3 ans (l'ordre ne doit jamais prêter à discussion)

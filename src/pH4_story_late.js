@@ -1,7 +1,7 @@
 /* ============ L'HISTOIRE DES FAMILIERS, FIN (v116, lot D du lore « Le Fil ») ============
    Chapitre 7 « Le non-dit » (120 parties avec ce familier) et chapitre 8 « Ce qui vient ensuite » (200 parties) : le familier avoue ce qu'il taisait,
    puis ce qu'il espère à deux. Textes écrits à partir du caractère visible de chaque familier uniquement : le dépôt est public, aucun secret du monde
-   (la vraie histoire du fil, des lampes, du Tracé) n'est ici. Les chapitres sont lus dans l'ordre 1 à 8 par petStory() (pH_story.js).
+   (la vraie histoire du fil, des lampes, du Tracé) n'est ici. Les chapitres sont lus dans l'ordre 1 à 8 par petChapters() (pH7_lien.js).
    « Fragments » : une phrase de Veilleur, une fois de temps en temps à l'accueil, à partir de 20 parties avec ce familier (petFragment, appelé par petToday).
    Placé après pP3_newpets2.js (il lit SPECIES). */
 const LATE_NEED = [{ k: "games", v: 120 }, { k: "games", v: 200 }];
@@ -46,13 +46,6 @@ const LATE_FRAGMENTS = [
   "Un Veilleur raconte : « Ce soir, j'ai compté mes chapitres. Il m'en reste. Ça me rassure. »",
   "Un Veilleur raconte : « Je n'ai jamais su qui a tendu le premier fil. Je le tiens quand même. »"
 ];
-// chapitres 7 et 8 : lus dans petStory (pH_story.js) après le chapitre 6
-function lateChaps(pet, got, prog) {
-  const T = STORY_LATE[pet.species]; if (!T) return [];
-  return T.map((txt, i) => got >= 3 && prog.games >= LATE_NEED[i].v
-    ? { open: true, html: `<li class="chap"><b>Chapitre ${i + 7} · ${LATE_TITLES[i]}</b><p>${esc(txt)}</p></li>` }
-    : { open: false, html: `<li class="chap lock"><b>Chapitre ${i + 7} · ???</b><p>${I.lock}<span> Se débloque après ${LATE_NEED[i].v} parties avec ce familier${got >= 3 ? ` : encore ${Math.max(0, LATE_NEED[i].v - prog.games)}` : ""}.</span></p></li>` });
-}
 // une phrase de Veilleur, environ un jour sur cinq, à partir de 20 parties avec ce familier
 function petFragment(pet, k) {
   let X; try { X = petProg(pet.species); } catch (e) { return null; }

@@ -6,6 +6,13 @@
 FORMATS.fleuve = { name: "Le Fleuve", color: "#2A7FA8", eng: "fleuve", per: 3, max: 300, man: "conts", conts: ["eu", "af", "as"], map: true, special: true,
   sub: "Suis le cours d'un fleuve : touche, dans l'ordre, les pays qu'il traverse, de sa source à son embouchure." };
 CHRONO.fleuve = 90;
+// de la montagne à la mer, un bateau de papier sur le courant
+ART2.fleuve = (r, rot) => bgr("#2A7FA8", "#3A8DB6", rot) + `
+  <g><path d="M198 108L240 38l20 30 14 -18 36 58z" fill="#FFF6EC" stroke="#2A2333" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M226 62l14 -24 14 22 -9 7 -8 -7z" fill="#A9D9F0"/></g>
+  <path d="M252 108C262 138 344 116 346 146S250 158 246 200" fill="none" stroke="#174F6B" stroke-width="30" stroke-linecap="round" transform="translate(5 7)"/><path d="M252 108C262 138 344 116 346 146S250 158 246 200" fill="none" stroke="#8FD6F5" stroke-width="28" stroke-linecap="round"/>
+  <path d="M254 114C268 138 344 120 345 146S252 162 247 194" fill="none" stroke="#FFF6EC" stroke-width="4" stroke-dasharray="12 14" stroke-linecap="round"/>
+  <g><path d="M318 128l22 -34 20 34z" fill="#FFF6EC" stroke="#2A2333" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M300 126h78l-15 25h-48z" fill="#E8483B" stroke="#2A2333" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g>
+  ${spark(352, 60, 9, "#FFD45C")}`;
 // [fleuve, pays de la source, pays traversés dans l'ordre, pays seulement longés, explication]
 const FLEUVES = {
   eu: [

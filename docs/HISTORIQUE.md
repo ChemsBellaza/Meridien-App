@@ -115,3 +115,14 @@ Audit UX comparé à Playus (analyse seule), puis pilotes montrés un par un et 
 
 ## Souvenirs de voyage (v149, 21 déc.)
 Six souvenirs gagnés en jouant, jamais achetés, portés un à la fois sur la tête ou au cou du Veilleur, gardés pour le compte. Choix : pas de boutique ni de dépense de boussoles, deux emplacements seulement pour ne pas abîmer le dessin, masqués sur les petits avatars. Pas de migration (champ `acc` dans `pet`). Non fait : déblocage vérifié par le serveur, couronne décalée sur les crêtes, souvenirs par saison ou par groupe.
+
+## Nouveau départ des familiers (v161, 27 déc., prêt, pas ouvert)
+Le bilan des vrais comptes montrait un seul familier joué par joueur et cinq départs ouverts à vie. Décision de Chems : tout le monde repart du stade 1, un compagnon sur cinq, deux cadeaux pour les anciens (Dragon et Paon compris, avec la mention « Offert »). Choix technique : un nouveau carnet à côté de l'ancien plutôt qu'un effacement, car la synchronisation garde toujours le plus avancé et une ancienne version de l'appli aurait tout ramené. Testé sur une base Postgres locale avec la version en ligne sur un second appareil.
+
+## Familiers redessinés et mis en scène (v150 à v158, 22-27 déc.)
+24 Veilleurs illustrés (3 stades, 7 expressions), lien avec le familier, déblocage et évolution rééquilibrés, 24 rencontres, 48 évolutions et 24 palettes chromatiques tirées de phénomènes réels. Chaque étape montrée en pilote puis validée par Chems. Appris : des couleurs plus riches plutôt que plus claires, et une histoire par scène plutôt que des effets.
+
+## Veilleurs illustrés (v150, 22 déc., à valider)
+Chems fournit une collection approuvée de cinq Veilleurs. Les cinq sont intégrés à partir des planches, sans être redessinés (la tortue après confirmation de son dessin par Chems). Le dessin vectoriel reste en secours et pour les espèces sans illustration.
+## Entrée en jeu (v155, 28 déc.)
+Direction « Passer le méridien » choisie par Chems après audit et maquette : une ligne dorée remplace les rideaux de 14 h 30, un seul écran de lancement, « C'est parti » lance la partie, les règles derrière un bouton, le familier quitte cet écran. Cinq jeux ont leur geste propre, les autres suivront par lots.

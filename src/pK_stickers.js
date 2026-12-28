@@ -26,12 +26,12 @@ const STICKERS = [
   { id: "haha", cat: "rire", label: "Haha", ico: "😆", mood: "joy", anim: "bounce" },
   { id: "larmes", cat: "rire", label: "Aux larmes", ico: "🤣", mood: "joy", anim: "shake" },
   { id: "clown", cat: "rire", label: "Je fais le clown", ico: "🤡", mood: "joy", anim: "wiggle" },
-  { id: "malin", cat: "rire", label: "Petit malin", ico: "😏", mood: null, anim: "tilt" },
+  { id: "malin", cat: "rire", label: "Petit malin", ico: "😏", mood: null, fine: "malin", anim: "tilt" },
   { id: "oupsrire", cat: "rire", label: "Oups", ico: "🙈", mood: "joy", anim: "pop" },
   { id: "blague", cat: "rire", label: "C'était une blague", ico: "😜", mood: "joy", anim: "wiggle" },
   // idées et surprises
   { id: "wow", cat: "surprise", label: "Wow !", ico: "😮", mood: null, anim: "pop" },
-  { id: "choc", cat: "surprise", label: "Choc", ico: "😱", mood: "sad", anim: "shake" },
+  { id: "choc", cat: "surprise", label: "Choc", ico: "😱", mood: "sad", fine: "surprise", anim: "shake" },
   { id: "tete", cat: "surprise", label: "Incroyable", ico: "🤯", mood: null, anim: "pop" },
   { id: "hmm", cat: "surprise", label: "Hmm…", ico: "🤔", mood: null, anim: "tilt" },
   { id: "idee", cat: "surprise", label: "Idée !", ico: "💡", mood: "joy", anim: "pulse" },
@@ -45,10 +45,10 @@ const STICKERS = [
   { id: "pleure", cat: "humeur", label: "Je pleure", ico: "😭", mood: "sad", anim: "shake" },
   { id: "rate", cat: "humeur", label: "Raté", ico: "💔", mood: "sad", anim: "droop" },
   { id: "pluie", cat: "humeur", label: "Journée grise", ico: "🌧️", mood: "sad", anim: "droop" },
-  { id: "argh", cat: "humeur", label: "Argh !", ico: "😤", mood: "sad", anim: "shake" },
-  { id: "grr", cat: "humeur", label: "Grr", ico: "😠", mood: "sad", anim: "shake" },
-  { id: "diable", cat: "humeur", label: "Vengeance", ico: "😈", mood: null, anim: "wiggle" },
-  { id: "fatigue", cat: "humeur", label: "Fatigué", ico: "🥱", mood: "sad", anim: "droop" },
+  { id: "argh", cat: "humeur", label: "Argh !", ico: "😤", mood: "sad", fine: "boude", anim: "shake" },
+  { id: "grr", cat: "humeur", label: "Grr", ico: "😠", mood: "sad", fine: "boude", anim: "shake" },
+  { id: "diable", cat: "humeur", label: "Vengeance", ico: "😈", mood: null, fine: "malin", anim: "wiggle" },
+  { id: "fatigue", cat: "humeur", label: "Fatigué", ico: "🥱", mood: "sad", fine: "dodo", anim: "droop" },
   // amour et merci
   { id: "amour", cat: "amour", label: "Merci", ico: "❤️", mood: "joy", anim: "pulse" },
   { id: "bisou", cat: "amour", label: "Bisou", ico: "😘", mood: "joy", anim: "pop" },
@@ -62,19 +62,19 @@ const STICKERS = [
   { id: "coucou", cat: "salut", label: "Coucou", ico: "🙋", mood: "joy", anim: "bounce" },
   { id: "bonjour", cat: "salut", label: "Bonjour", ico: "☀️", mood: "joy", anim: "pulse" },
   { id: "bye", cat: "salut", label: "À demain", ico: "🫡", mood: "joy", anim: "tilt" },
-  { id: "nuit", cat: "salut", label: "Bonne nuit", ico: "🌙", mood: null, anim: "droop" },
-  { id: "dodo", cat: "salut", label: "Dodo", ico: "😴", mood: null, anim: "droop" },
+  { id: "nuit", cat: "salut", label: "Bonne nuit", ico: "🌙", mood: null, fine: "dodo", anim: "droop" },
+  { id: "dodo", cat: "salut", label: "Dodo", ico: "😴", mood: null, fine: "dodo", anim: "droop" },
   { id: "bienvenue", cat: "salut", label: "Bienvenue !", ico: "🎈", mood: "joy", anim: "bounce" },
   // jeu
   { id: "pret", cat: "jeu", label: "Prêt ?", ico: "🚀", mood: null, anim: "pop" },
   { id: "facile", cat: "jeu", label: "Trop facile", ico: "😌", mood: "joy", anim: "tilt" },
   { id: "dur", cat: "jeu", label: "Trop dur", ico: "🥵", mood: "sad", anim: "shake" },
-  { id: "savais", cat: "jeu", label: "Je le savais", ico: "😉", mood: "joy", anim: "wiggle" },
+  { id: "savais", cat: "jeu", label: "Je le savais", ico: "😉", mood: "joy", fine: "malin", anim: "wiggle" },
   { id: "piege", cat: "jeu", label: "Question piège", ico: "🪤", mood: null, anim: "pop" },
   { id: "boussole", cat: "jeu", label: "Boussoles !", ico: "🧭", mood: "joy", anim: "pulse" },
   { id: "podium", cat: "jeu", label: "Sur le podium", ico: "🏅", mood: "joy", anim: "bounce" },
-  { id: "temps", cat: "jeu", label: "Plus de temps", ico: "⏱️", mood: "sad", anim: "shake" },
-  { id: "triche", cat: "jeu", label: "Tu as triché ?", ico: "🕵️", mood: null, anim: "tilt" },
+  { id: "temps", cat: "jeu", label: "Plus de temps", ico: "⏱️", mood: "sad", fine: "surprise", anim: "shake" },
+  { id: "triche", cat: "jeu", label: "Tu as triché ?", ico: "🕵️", mood: null, fine: "malin", anim: "tilt" },
   { id: "revanche", cat: "jeu", label: "Revanche !", ico: "⚔️", mood: null, anim: "wiggle" },
   { id: "monde", cat: "jeu", label: "Le monde entier", ico: "🌍", mood: "joy", anim: "pulse" },
   { id: "serie", cat: "jeu", label: "Ma série continue", ico: "📅", mood: "joy", anim: "pop" },
@@ -94,7 +94,7 @@ const gifUrl = id => `https://media.giphy.com/media/${id}/200w.gif`;
 const msgKind = text => (stickerOf(text) ? "sticker" : gifOf(text) ? "gifmsg" : "");
 function stickerHTML(id, pet) {
   const s = STICKERS.find(x => x.id === id); if (!s) return "";
-  return `<span class="stk ${s.anim}" role="img" aria-label="${esc(s.label)}"><span class="stkpet">${petSVG(pet, { plain: true, mood: s.mood })}</span><i class="stkico" aria-hidden="true">${s.ico}</i><b class="stklab">${esc(s.label)}</b></span>`;
+  return `<span class="stk ${s.anim}" role="img" aria-label="${esc(s.label)}"><span class="stkpet">${petSVG(pet, { plain: true, mood: s.mood, fine: s.fine })}</span><i class="stkico" aria-hidden="true">${s.ico}</i><b class="stklab">${esc(s.label)}</b></span>`;
 }
 // contenu d'une bulle de message : autocollant, GIF ou texte
 const msgBody = e => { const id = stickerOf(e.text), g = gifOf(e.text); return id ? stickerHTML(id, (e.p && e.p.pet) || store.profile.pet) : g ? `<img class="gifimg" src="${gifUrl(g)}" alt="GIF" loading="lazy" referrerpolicy="no-referrer">` : esc(e.text); };

@@ -16,3 +16,4 @@ supabase/.temp/
 supabase/.branches/
 supabase/config.toml.bak
 *service_role*
+__pycache__/

@@ -337,7 +337,7 @@ function petSVG(pet, opt = {}) {
   const key = pet.species in SPECIES ? pet.species : "renard";
   const bg = BGS[pet.bg] || TYPES[SPECIES[key].type].color;
   const c = creatureSVG(pet, opt);
-  const vb = opt.head ? `${f1(60 - c.hr * 1.6)} ${f1(c.hy - c.hr * 1.5)} ${f1(c.hr * 3.2)} ${f1(c.hr * 3.2)}` : "0 0 120 120";
+  const vb = opt.head ? `${f1((c.hx || 60) - c.hr * 1.6)} ${f1(c.hy - c.hr * 1.5)} ${f1(c.hr * 3.2)} ${f1(c.hr * 3.2)}` : "0 0 120 120";
   return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-10" y="-10" width="140" height="140" fill="${bg}"/>${opt.plain ? "" : PATTERN}${opt.head ? "" : `<rect x="-10" y="101" width="140" height="30" fill="#000" opacity=".09"/>`}${!opt.head && c.st > 0 ? `<g transform="translate(60 108) scale(${[1, 1.03, 1.05][c.st]}) translate(-60 -108)">${c.svg}</g>` : c.svg}</svg>`;
 }
 const petLine = (key, kind, seed) => { const L = SPECIES[key].lines[kind].concat((typeof LINES_MORE !== "undefined" && LINES_MORE[key] && LINES_MORE[key][kind]) || []); return L[hashSeed(seed + key + kind) % L.length]; };
@@ -370,7 +370,7 @@ function avatar(p, cls = "") {
   return `<span class="av ${cls}" role="img" aria-label="${esc(p.name)}"><span class="in">${inner}</span>${badge}</span>`;
 }
 const petAv = (pet, cls = "", label = "Familier", opt = {}) => `<span class="av ${cls}" role="img" aria-label="${esc(label)}"><span class="in">${petSVG(pet, { head: true, plain: true, ...opt })}</span></span>`;
-const speciesOpen = (k, prog) => !SPECIES[k].need || (prog && isUnlocked(SPECIES[k], prog));
+const speciesOpen = (k, prog) => !SPECIES[k].need || (ui.nvPick && NV_ORDRE.includes(k)) || (prog && isUnlocked(SPECIES[k], prog)) || isKept("species", k); // un familier gagné le reste
 // ordre du choix : d'abord les familiers débloqués (numéro de fiche), puis les verrouillés du plus proche au plus lointain à débloquer
 const SPECIES_ORDER = () => {
   const prog = store.profile ? progress() : null, open = k => (speciesOpen(k, prog) ? 1 : 0);
@@ -378,7 +378,7 @@ const SPECIES_ORDER = () => {
   return Object.keys(SPECIES).sort((a, b) => open(b) - open(a) || (open(a) ? 0 : left(a) - left(b)) || SPECIES[a].num - SPECIES[b].num);
 };
 function petPicker() {
-  const prog = store.profile ? progress() : null, keys = SPECIES_ORDER(), sel = ui.draftPet, S = SPECIES[sel];
+  const prog = store.profile ? progress() : null, keys = SPECIES_ORDER().filter(k => !ui.nvPick || NV_ORDRE.includes(k)), sel = ui.draftPet, S = SPECIES[sel];
   return `<div class="carousel" id="carousel" role="group" aria-label="Choisis ton familier">${keys.map(k => {
     const Sk = SPECIES[k], open = speciesOpen(k, prog);
     return `<button type="button" class="gtile ${open ? "" : "locked"}" data-act="pickpet" data-v="${k}" aria-pressed="${sel === k}" aria-label="${esc(open ? Sk.names[0] + ", type " + TYPES[Sk.type].label : "Familier verrouillé")}">

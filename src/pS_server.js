@@ -164,6 +164,7 @@ function vHub() {
   return `<header class="top hubhead"><span class="hubbrand">${logoMark(34)}<b>Méridien</b></span><span class="hubicons"><button class="plain hist" data-act="history" aria-label="Historique de mes jeux">${I.history}<small>Historique</small></button></span></header>
   ${onlineNotice()}
   <h1 class="sr">Mes groupes</h1>${firstRun() && groups.length ? coach("Touche ton groupe pour voir le jeu du jour 👇") : ""}
+  ${nvCarte("hub")}
   ${loading ? `<p class="note center">Chargement de tes groupes…</p>` : cards || `<p class="note center">Tu n'es dans aucun groupe pour l'instant. Crée-en un ou rejoins celui d'un ami avec son code.</p>`}
   ${groups.length < 5 ? `<button class="btn gold" data-act="hubnew">+ Nouveau groupe</button><button class="linkbtn plainlink" data-act="hubjoin">Rejoindre un groupe</button>` : `<p class="note center">Tu es dans 5 groupes, le maximum.</p>`}
   ${recapCard()}${mustState().some(x => !x.ok) ? vMust() : ""}${vNewsCard()}`;
@@ -267,7 +268,7 @@ async function srvRestoreProfile() {
   store.profile = { name: p.pseudo, group: grp ? grp.name : "Sans groupe", code: grp ? grp.code : "", created: (p.created_at || "").slice(0, 10) || today(), pet: p.pet, tuto: { done: true, seen: { joker: true, carnet: true, trophees: true } }, srv: { uid }, seen: [] };
   if (p.photo) store.profile.photo = p.photo; // ma photo suit mon compte
   if (p.pet_book) petBookMerge(p.pet_book); // expérience de chaque familier, retrouvée sur le nouvel appareil
-  store.profile.seen = unlockedIds(progress());
+  store.profile.seen = [...new Set([...(store.profile.kept || []), ...unlockedIds(progress())])];
   save(); SRV.group = grp; SRV.members = null;
   return { ok: true };
 }
@@ -408,7 +409,7 @@ async function srvSync(force) {
       await Promise.all([srvLoadGroups(), srvLoadRots(day)]); // tous mes groupes + groupe actif (SRV.gid) ; ordre des jeux
       const gid = SRV.gid;
       if (ui.view === "hub" || (ui.view === "group" && SRV.groups.length > 1 && (!SRV.hub || performance.now() - (SRV.hubAt || 0) > 60000))) { SRV.hubAt = performance.now(); srvLoadHub(); } // points « à jouer » des autres groupes
-      if (!gid) { SRV.members = []; SRV.ov = []; SRV.attempts = {}; SRV.msgs = []; SRV.reacts = []; SRV.syncedAt = performance.now(); const s0 = await srvRpc("my_summary"); if (s0 && s0.gems_total !== undefined) SRV.sum = s0; return true; }
+      if (!gid) { SRV.members = []; SRV.ov = []; SRV.attempts = {}; SRV.msgs = []; SRV.reacts = []; SRV.syncedAt = performance.now(); const s0 = await srvRpc("my_summary"); if (s0 && s0.gems_total !== undefined) SRV.sum = s0; await famCharge(); setTimeout(nvAuto, 900); return true; }
       const [mem, ov, att, sum, cu, rec, bo] = await Promise.all([
         srvGet("/rest/v1/group_members?select=user_id,role,joined_at,profiles(pseudo,pet,photo_v)&group_id=eq." + gid + "&order=joined_at"),
         srvRpc("season_overview", { p_group: gid }),
@@ -419,6 +420,7 @@ async function srvSync(force) {
         srvRpc("my_boost", { p_group: gid }),
         srvLoadChat()
       ]);
+      await famCharge(); // familiers : départ, compteurs (pV_depart.js) ; avant tout envoi du carnet
       SRV.boost = bo && bo.season_start ? bo : null;
       if (Array.isArray(rec)) SRV.recent = rec;
       SRV.catchup = Array.isArray(cu) ? cu : [];
@@ -432,7 +434,7 @@ async function srvSync(force) {
       if (!SRV.trLoaded) { SRV.trLoaded = true; srvLoadTrophies().then(() => { if (!game && ["pet", "profile"].includes(ui.view) && !ui.sheet) render(); }); }
       if (!PUSH.checked) pushStatus().then(() => { if (!game && !ui.sheet && ["group", "hub", "me"].includes(ui.view)) render(); });
       if (ui.pendingChat) { const pc = ui.pendingChat; ui.pendingChat = null; setTimeout(() => pushOpenChat(pc.gid, pc.msg), 200); } else
-      setTimeout(srvCheckCeremony, 600);
+      setTimeout(srvCheckCeremony, 600); setTimeout(nvAuto, 1500);
       return true;
     } catch (e) { return false; }
     finally { SRV.syncing = null; }
@@ -441,7 +443,8 @@ async function srvSync(force) {
   if (ok) srvRepaint();
   return ok;
 }
-function srvRepaint() { // redessine l'écran courant sans casser une saisie en cours
+function srvRepaint() {
+  if (game && game.phase === "end" && game.lgRun) return; // la montée du score est en cours : elle se termine par un affichage complet, à jour (pY_ligne.js) // redessine l'écran courant sans casser une saisie en cours
   try {
     if (ui.evo) return; // ne jamais relancer l'animation d'évolution en cours
     if (typeof game !== "undefined" && game) { if (game.phase === "end" && !ui.confirm) renderGame(); return; } // l'écran de fin suit le classement en direct
@@ -475,6 +478,8 @@ function petBookFull() {
   const X = B[c.species] = B[c.species] || { games: 0, days: [] };
   Object.assign(X, { stage: c.stage, shiny: c.shiny, bg: c.bg });
   B._kept = P.kept || [];
+  B._fmts = Object.keys(store.stats.fmts || {}).join(","); B._carnet = Object.keys(store.carnet || {}).join(","); if (P.nv) B._pays = (P.nv.pays || []).join(","); if (P.rencV) B._renc = 1; // v153 : jeux et pays suivent le compte
+  for (let n = 40; JSON.stringify(B).length > 15000 && n >= 0; n -= 10) for (const sp in B) if (sp !== c.species && Array.isArray((B[sp] || {}).days)) B[sp].days = n ? B[sp].days.slice(-n) : []; // la base refuse un carnet de plus de 20 000 octets
   return B;
 }
 let petPushT = 0;
@@ -483,18 +488,27 @@ function srvPushPet() {
   petPushT = setTimeout(async () => {
     if (!srvOn() || srvLost() || !store.profile || !store.profile.pet) return;
     const tok = await srvToken(); if (!tok) return;
-    await srvFetch("/rest/v1/profiles?id=eq." + myUid(), { method: "PATCH", token: tok, prefer: "return=minimal", body: { pet: store.profile.pet, pet_book: petBookFull() } });
+    await srvFetch("/rest/v1/profiles?id=eq." + myUid(), { method: "PATCH", token: tok, prefer: "return=minimal", body: nvOn() ? { pet_v2: store.profile.pet, pet_book_v2: petBookFull() } : { pet: store.profile.pet, pet_book: petBookFull() } });
   }, 1500);
 }
 function petBookMerge(rem) {
   const P = store.profile; if (!P || !P.pet || !rem || typeof rem !== "object") return false;
   const B = P.petBook = P.petBook || {}; let changed = false;
   if (Array.isArray(rem._kept)) { const s = new Set([...(P.kept || []), ...rem._kept.filter(x => typeof x === "string")]); if (s.size !== (P.kept || []).length) { P.kept = [...s]; changed = true; } }
+  if (P.nv && rem._pays) { const s = new Set([...(P.nv.pays || []), ...String(rem._pays).split(",").filter(c => CBY[c])]); if (s.size !== (P.nv.pays || []).length) { P.nv.pays = [...s]; changed = true; } } // pays du nouveau chapitre
+  if (rem._renc && !P.rencV) { P.rencV = 1; changed = true; } // rencontres déjà suivies sur un autre appareil (pV_rdv.js)
+  store.stats.fmts = store.stats.fmts || {}; store.carnet = store.carnet || {};
+  String(rem._fmts || "").split(",").forEach(f => { if (f in FORMATS && !(f in store.stats.fmts)) { store.stats.fmts[f] = 0; changed = true; } });
+  String(rem._carnet || "").split(",").forEach(c => { if (CBY[c] && !store.carnet[c]) { store.carnet[c] = today(); changed = true; } });
   for (const sp in rem) {
     if (!(sp in SPECIES)) continue;
     const r = rem[sp] || {}, l = B[sp] = B[sp] || { games: 0, days: [] };
     const g = Math.max(l.games || 0, r.games || 0); if (g !== l.games) { l.games = g; changed = true; }
     const days = [...new Set([...(l.days || []), ...(Array.isArray(r.days) ? r.days : [])])].sort().slice(-60); if (days.length !== (l.days || []).length) { l.days = days; changed = true; }
+    if (Array.isArray(r.sc)) { const sc = [...new Set([...(l.sc || []), ...r.sc.filter(x => ["2", "3", "c"].includes(x))])]; if (sc.length !== (l.sc || []).length) { l.sc = sc; changed = true; } } // scènes déjà vues sur un autre appareil
+    if (r.vu && !l.vu) { l.vu = 1; changed = true; }
+    if ((r.fil || 0) > (l.fil || 0)) { l.fil = r.fil; changed = true; } // souvenirs retrouvés et chapitres lus (pH7_lien.js)
+    if (Array.isArray(r.lu)) { const lu = [...new Set([...(l.lu || []), ...r.lu.filter(Number.isInteger)])].sort((a, b) => a - b); if (lu.length !== (l.lu || []).length) { l.lu = lu; changed = true; } }
     if (sp === P.pet.species) {
       const st = String(Math.max(+P.pet.stage || 1, +r.stage || 1)); if (st !== P.pet.stage) { P.pet.stage = st; changed = true; }
       if (P.pet.shiny !== "shiny" && r.shiny === "shiny") { P.pet.shiny = "shiny"; changed = true; }
@@ -508,9 +522,9 @@ function petBookMerge(rem) {
   return changed;
 }
 async function srvPullPet() {
-  const r = await srvGet("/rest/v1/profiles?select=pet_book&id=eq." + myUid());
+  const nv = nvOn(), col = nv ? "pet_book_v2" : "pet_book", r = await srvGet("/rest/v1/profiles?select=" + col + "&id=eq." + myUid()); if (nv !== nvOn()) return;
   if (!r.ok || !Array.isArray(r.data) || !r.data[0]) return; // colonne absente (migration pas encore appliquée) : tout reste local
-  const changed = r.data[0].pet_book ? petBookMerge(r.data[0].pet_book) : false;
+  const changed = r.data[0][col] ? petBookMerge(r.data[0][col]) : false;
   if (changed) { save(); if (!game && ["pet", "profile", "group", "hub", "me"].includes(ui.view) && !ui.sheet) render(); }
   srvPushPet();
 }
@@ -557,7 +571,7 @@ function onlineFeed(k) {
 function dayOfIso(iso) { try { return gameDayOfParts(srvParts(Date.parse(String(iso).replace(/(\.\d{3})\d+/, "$1")))); } catch (e) { return ""; } }
 function onlineProgress() {
   const s = SRV.sum || { gems_total: 0, wins: 0, days: 0, wallet: 0, streak: 0 };
-  return { champ: (SRV.trophies || []).filter(t => t.rank === 1).length, podium: (SRV.trophies || []).length, gems: s.gems_total, wins: s.wins, streak: s.streak, plays: s.days, games: Object.values(store.stats.fmts || {}).reduce((n, v) => n + v, 0), carnet: Object.keys(store.carnet || {}).length, fmts: Object.keys(store.stats.fmts || {}).length };
+  return { champ: (SRV.trophies || []).filter(t => t.rank === 1).length, podium: (SRV.trophies || []).length, gems: s.gems_total, wins: s.wins, streak: s.streak, plays: s.days, games: gamesTotal(), carnet: Object.keys(store.carnet || {}).length, fmts: Object.keys(store.stats.fmts || {}).length };
 }
 const onlineWallet = () => (SRV.sum ? SRV.sum.wallet : 0);
 // essais du jour (liste de { score }) : serveur en ligne, sauvegarde locale sinon ; l'essai en cours compte avec son score actuel
@@ -667,15 +681,19 @@ function msgActions(ev) {
 /* jouer le jeu du jour : synchronisation avec le serveur d'abord (jour, essais restants) */
 function srvHomeMsg(m) { ui.homeMsg = m; if (!game) render(); clearTimeout(srvHomeMsg._t); srvHomeMsg._t = setTimeout(() => { ui.homeMsg = ""; if (!game && ui.view === "group") render(); }, 7000); }
 const SRV_PLAYMSG = { catchup_unavailable: "Ce jeu n'est plus disponible au rattrapage.", no_tries_left: "Tu as déjà joué tes 2 essais aujourd'hui. Reviens demain !", no_profile: "Ton profil n'existe pas encore en ligne." };
-async function playToday() {
+async function playToday(mode) {
+  // l'écran de lancement s'ouvre tout de suite ; la vérification (jour, essais restants) se fait pendant, et « C'est parti » l'attend
+  if (ui.busyPlay || game) return;
+  const n = playsOf(today()).length; if (n >= triesOf(today())) { if (!srvOn()) return; } else entOuvre(mode || (n ? "vite" : "entree"));
   if (!srvOn()) return startGame(false);
-  if (ui.busyPlay) return;
-  ui.busyPlay = true; render();
-  const ok = await srvSync(true);
+  ui.busyPlay = true; if (n < triesOf(today())) startGame(false); else render();
+  const g = game, ok = await srvSync(true);
   ui.busyPlay = false;
+  if (g && game !== g) { if (!game) render(); return; } // le joueur est reparti pendant la vérification
+  if (g && (!ok || playsOf(today()).length >= triesOf(today()))) exitGame();
   if (!ok) { render(); return srvHomeMsg(srvLost() ? srvMsg("session") : "Connexion nécessaire pour jouer le jeu du jour."); }
   if (playsOf(today()).length >= triesOf(today())) { render(); return srvHomeMsg(SRV_PLAYMSG.no_tries_left); }
-  startGame(false);
+  const reg = g && g.regles; startGame(false); if (reg && game) { game.regles = true; renderGame(); } // partie refaite avec le jour et l'essai confirmés par le serveur
 }
 // « C'est parti » : l'essai est compté par le serveur (jour et jeu décidés par lui)
 async function srvBeginTry(g) {
@@ -695,7 +713,7 @@ async function playCatchup(day) {
   ui.busyPlay = false;
   if (!ok) { render(); return srvHomeMsg(srvLost() ? srvMsg("session") : "Connexion nécessaire pour rattraper un jeu."); }
   if (!(SRV.catchup || []).some(x => x.day === day)) { render(); return srvHomeMsg("Ce jeu n'est plus disponible au rattrapage."); }
-  startGame(false, null, day);
+  entOuvre("vite"); startGame(false, null, day);
 }
 function vCatchup() { // cartes « Jeux à rattraper » de l'accueil
   const list = SRV.catchup || []; if (!list.length || !srvOn()) return "";
@@ -735,7 +753,7 @@ function srvSubmit(g) {
     if (r.state === "retry") { store.pending = store.pending || []; if (!store.pending.some(p => p.attempt === job.attempt)) { store.pending.push(job); save(); } g.submit = "queued"; }
     else g.submit = r.state === "ok" ? "ok" : "fail:" + r.error;
     await srvSync(true);
-    if (game === g && g.phase === "end") renderGame();
+    if (game === g && g.phase === "end") lgReponse(g);
   });
 }
 async function srvFlushPending() {

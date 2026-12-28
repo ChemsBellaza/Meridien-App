@@ -15,14 +15,16 @@ const meP = () => players()[0];
 /* ============ RENDUS ============ */
 function render() {
   if (game) { renderGame(); return; }
+  if (cineEssai()) { setAppHTML(vCineEssai() + (ui.evo ? vEvo() : "")); return; } // pilote de la cinématique d'évolution
   if (typeof vGalerie === "function" && /[?&]galerie/.test(location.search)) { setAppHTML(vGalerie()); return; } // page de présentation des familiers (propositions)
   if (typeof vBestiaire === "function" && /[?&]bestiaire/.test(location.search)) { setAppHTML(vBestiaire()); return; } // bestiaire : familiers, évolutions, histoires
   if (typeof vRecap === "function" && /[?&]recap/.test(location.search)) { setAppHTML(vRecap()); return; } // récap de saison (aperçu)
   clearLater();
   if (store.profile && store.profile.pet && !srvOn()) keepUnlocks();
   petBookSeed(); // v77 : expérience par familier (sans effet une fois initialisée)
+  rencSeed();
   if (store.profile && store.profile.pet && !store.profile.pet.stage) { // anciens familiers : on garde l'espèce, on calcule l'évolution
-    const pp = progress(); Object.assign(store.profile.pet, { stage: String(ITEMS.stage.list.filter(it => isUnlocked(it, pp)).length), shiny: "normal", bg: "type" }); save();
+    const pp = progress(); Object.assign(store.profile.pet, { stage: String(Math.max(stageMax(store.profile.pet.species), ITEMS.stage.list.filter(it => isUnlocked(it, pp)).length)), shiny: "normal", bg: "type" }); save();
   }
   // v99 : « hub » est l'accueil (mes groupes) ; « season » est devenu l'onglet Classement
   if (ui.view === "season") Object.assign(ui, { view: "group", tab: "scores", rsub: "season" });
@@ -34,7 +36,8 @@ function render() {
   if (ui.view === "recover") html = vRecover();
   else if (ui.view === "emailcode" && store.profile) html = vEmailCode();
   else if (!store.profile) html = vOnboard();
-  else if (!store.profile.pet) html = vPickPet();
+  else if (!store.profile.pet || ui.nvPick) html = vPickPet();
+  else if (ui.retro && ui.retro.etape !== "scene") html = vRetro(); // les retrouvailles (pV_retro.js, pV_depart.js)
   else if (ui.view === "online") html = vOnline();
   else if (ui.view === "welcome" || (ui.view === "group" && !tutoState().done)) html = vWelcome();
   else if (ui.view === "hub") html = vHub();
@@ -43,6 +46,7 @@ function render() {
   else if (ui.view === "day") html = vDay(ui.dayKey);
   else if (ui.view === "profile") html = vProfile();
   else if (ui.view === "pet") html = vPet();
+  else if (ui.view === "memo") html = vMemo();
   else if (ui.view === "carnet") html = vCarnet();
   else if (ui.view === "trophees") html = vTrophees();
   else html = vGroup();
@@ -62,7 +66,7 @@ function render() {
 
 const backBtn = (act = "back", label = "Retour") => `<button class="roundbtn" data-act="${act}" aria-label="${label}">${I.back}</button>`;
 const photoBtn = (label) => `<label class="smallbtn">${I.camera}<span>${label}</span><input type="file" id="photoInput" accept="image/*" hidden></label>`;
-const pill = (icon, val, act, aria, lab = "") => `<button class="spill ${lab ? "go" : ""}" data-act="${act}" aria-label="${esc(aria)}"><span class="v num">${val}</span>${icon}${lab ? `<span class="pl">${lab}</span><span class="nchev" aria-hidden="true">›</span>` : ""}</button>`;
+const pill = (icon, val, act, aria, lab = "") => !act ? `<span class="spill" role="img" aria-label="${esc(aria)}"><span class="v num">${val}</span>${icon}</span>` : `<button class="spill ${lab ? "go" : ""}" data-act="${act}" aria-label="${esc(aria)}"><span class="v num">${val}</span>${icon}${lab ? `<span class="pl">${lab}</span><span class="nchev" aria-hidden="true">›</span>` : ""}</button>`;
 const labels = (small, big) => `<span class="labels">${small ? `<span class="lab sm">${small}</span>` : ""}<span class="lab">${big}</span></span>`;
 const toi = `<span class="toi">TOI</span>`;
 
@@ -114,12 +118,18 @@ function vOnboard() {
   </div>`;
 }
 
+function choisirPet() {
+  if (ui.nvPick) { // départ normal du nouveau chapitre (pV_depart.js) : le serveur enregistre d'abord
+    const fin = () => { ui.nvPick = 0; ui.famErr = ""; go("hub"); }, sp = ui.draftPet; if (nvOn() && store.profile.nv.comp === sp) return fin();
+    famDepart(sp, null).then(r => { if (r && r.ok) return fin(); ui.famErr = "Ton choix n’est pas parti. Vérifie ta connexion, puis réessaie."; render(); }); return;
+  }
+  store.profile.pet = defaultPet(ui.draftPet); store.profile.seen = unlockedIds(progress()); store.profile.rencV = 1; save(); if (srvOn()) { srvPushPet(); go("hub"); srvLoadHub(); } else go("group"); }
 function vPickPet() {
   if (!ui.draftPet || !(ui.draftPet in SPECIES)) ui.draftPet = "renard";
   return `<div class="onb">
-    <div class="ohead"><span class="kicker">Nouveau</span><h1 class="display">Choisis ton familier</h1><p class="qsub">Les familiers ont été redessinés. Chacun a son caractère et réagit à tes parties.</p></div>
+    <div class="ohead"><span class="kicker">Nouveau</span><h1 class="display">Choisis ton familier</h1><p class="qsub">${ui.nvPick ? "Un des cinq part avec toi. Les autres te rejoindront en jouant." : "Les familiers ont été redessinés. Chacun a son caractère et réagit à tes parties."}</p></div>
     ${petPicker()}
-    <div class="onbfoot"><button class="btn" data-act="pickpet-ok">Partir avec ${esc(SPECIES[ui.draftPet].names[0])}</button></div>
+    ${ui.nvPick && ui.famErr ? `<p class="err" role="alert">${esc(ui.famErr)}</p>` : ""}<div class="onbfoot"><button class="btn" data-act="pickpet-ok">Partir avec ${esc(SPECIES[ui.draftPet].names[0])}</button></div>
   </div>`;
 }
 
@@ -138,24 +148,25 @@ function vFeed(k) {
   }).join("")}</div>`;
 }
 
-function vRanking(k) {
-  const res = dayResults(k);
+function vRanking(k, res0, o = {}) { // res0 : classement fourni (montée du score, pY_ligne.js) ; o.prov : boussoles pas encore connues
+  const res = res0 || dayResults(k), gm = r => o.prov || r.gems == null ? `<span class="gmv">${I.compass(12)}</span>` : `${r.boost ? "⚡ " : ""}+${r.gems} ${I.compass(12)}`;
   if (!res.played.length) return `<p class="note center">Aucun score pour l'instant.</p>`;
   // podium : 3 premiers (2, 1, 3 comme sur un vrai podium), puis des lignes simples
   const P = res.played, top = P.slice(0, 3), rest = P.slice(3);
   const crown = `<svg class="crown" viewBox="0 0 32 22" width="30" height="21" aria-hidden="true"><path d="M2 20 0 4l9 8 7-11 7 11 9-8-2 16z" fill="#FFC24A" stroke="#B8860B" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
-  const pcol = r => `<button class="pdc ${r.pos === 1 ? "first" : ""} ${r.me ? "me" : ""}" data-act="detail" data-v="${esc(r.id)}|${k}" aria-label="Détail des points de ${esc(r.name)}, ${fmtNum(r.best)} points, rang ${r.pos}" style="--c:${r.color}">${r.pos === 1 ? crown : ""}${avatar(r, r.pos === 1 ? "xl" : "lg")}<b class="num">${fmtNum(r.best)}<small> pts</small></b><span class="nm">${esc(r.name)}${r.me ? toi : ""}</span><small class="num gm">${r.boost ? "⚡ " : ""}+${r.gems} ${I.compass(12)}</small></button>`;
+  const pcol = r => `<button data-rid="${esc(r.id)}" class="pdc ${r.pos === 1 ? "first" : ""} ${r.me ? "me" : ""}" data-act="detail" data-v="${esc(r.id)}|${k}" aria-label="Détail des points de ${esc(r.name)}, ${fmtNum(r.best)} points, rang ${r.pos}" style="--c:${r.color}">${r.pos === 1 ? crown : ""}${avatar(r, r.pos === 1 ? "xl" : "lg")}<b class="num">${fmtNum(r.best)}<small> pts</small></b><span class="nm">${esc(r.name)}${r.me ? toi : ""}</span><small class="num gm">${gm(r)}</small></button>`;
   const order = top.length === 3 ? [top[1], top[0], top[2]] : top;
   const many = rest.length > 3, cut = many && !ui.rankAll, shown = cut ? rest.filter((r, i) => i < 2 || r.me) : rest; // classement long : top 5 + ta ligne
   let out = "", prev = -1;
   shown.forEach(r => {
     const idx = rest.indexOf(r); if (cut && prev >= 0 && idx - prev > 1) out += `<div class="rkgap" aria-hidden="true">⋯</div>`; prev = idx;
-    out += `<button class="rk2 ${r.me ? "me" : ""}" data-act="detail" data-v="${esc(r.id)}|${k}" aria-label="Détail des points de ${esc(r.name)}, ${fmtNum(r.best)} points, rang ${r.pos}" style="--c:${r.color}">
+    out += `<button data-rid="${esc(r.id)}" class="rk2 ${r.me ? "me" : ""}" data-act="detail" data-v="${esc(r.id)}|${k}" aria-label="Détail des points de ${esc(r.name)}, ${fmtNum(r.best)} points, rang ${r.pos}" style="--c:${r.color}">
       <span class="pos num">${r.pos}</span>${avatar(r, "md")}<span class="nm">${esc(r.name)}${r.me ? toi : ""}</span>
-      <span class="pts"><b class="num">${fmtNum(r.best)} pts</b><small class="num">${r.boost ? "⚡ " : ""}+${r.gems} ${I.compass(12)}</small></span>
+      <span class="pts"><b class="num">${fmtNum(r.best)} pts</b><small class="num">${gm(r)}</small></span>
     </button>`;
   });
   return `<div class="rank"><div class="pdm">${order.map(pcol).join("")}</div>${out ? `<div class="rk2list">${out}</div>` : ""}
+  ${lgEcart(res)}
   ${many ? `<button class="smallbtn ghost rkall" data-act="rankall">${ui.rankAll ? "Voir le top 5" : `Voir les ${rest.length - shown.length} autres`}</button>` : ""}
   ${res.waiting.length ? `<div class="waiting">${res.waiting.map(w => `<span class="w">${avatar(w, "sm")}${esc(w.name)} · pas encore joué</span>`).join("")}</div>` : ""}</div>`;
 }
@@ -249,20 +260,27 @@ function vSeasonBody() {
   <div class="chartbox">${chart}</div>
   <div class="spanel">${(ui.seasonAll || st.list.length <= 6 ? st.list : st.list.filter((r, i) => i < 5 || r.me)).map(r => {
     const pr = prev && prev.list.find(x => x.id === r.id);
-    const mv = pr ? (pr.rank > r.rank ? `<span class="up" aria-label="monte">↑</span>` : pr.rank < r.rank ? `<span class="down" aria-label="descend">↓</span>` : "") : "";
+    const mv = pr ? (pr.rank > r.rank ? `<span class="up" title="depuis hier"><span aria-hidden="true">↑</span><small> depuis hier</small></span>` : pr.rank < r.rank ? `<span class="down" title="depuis hier"><span aria-hidden="true">↓</span><small> depuis hier</small></span>` : "") : "";
     const on = CHART_STYLE === "modes" ? chartOn(r, st.list) : true;
-    return `<${CHART_STYLE === "modes" ? `button type="button" data-act="chartpick" data-v="${esc(r.id)}" aria-pressed="${on}" aria-label="${esc(r.name)} : ${on ? "masquer du" : "afficher sur le"} graphique"` : "div"} class="srow ${on ? "" : "off"}" style="--c:${r.color}">${avatar(r, "lg")}<div class="info"><div class="rk num">#${r.rank} ${mv}${r.me ? toi : ""}</div><b>${esc(r.name)}</b><span>${r.wins} jeu${r.wins > 1 ? "x" : ""} gagné${r.wins > 1 ? "s" : ""} (sur ${r.played})</span></div><div class="tot">${I.compass(34)}<b class="num">${fmtNum(r.total)}</b></div></${CHART_STYLE === "modes" ? "button" : "div"}>`;
+    return `<${CHART_STYLE === "modes" ? `button type="button" data-act="chartpick" data-v="${esc(r.id)}" aria-pressed="${on}" aria-label="${esc(r.name)} : ${on ? "masquer du" : "afficher sur le"} graphique"` : "div"} class="srow ${on ? "" : "off"}" style="--c:${r.color}">${avatar(r, "lg")}<div class="info"><div class="rk num">#${r.rank} ${mv}${r.me ? toi : ""}</div><b>${esc(r.name)}</b><span>${r.wins} jeu${r.wins > 1 ? "x" : ""} gagné${r.wins > 1 ? "s" : ""} (sur ${r.played})</span>${lgVoisin(st, r)}</div><div class="tot">${I.compass(34)}<b class="num">${fmtNum(r.total)}</b></div></${CHART_STYLE === "modes" ? "button" : "div"}>`;
   }).join("")}
   ${st.list.length > 6 ? `<button class="smallbtn ghost rkall" data-act="seasonall">${ui.seasonAll ? "Voir le top 5" : `Voir les ${st.list.length - st.list.filter((r, i) => i < 5 || r.me).length} autres`}</button>` : ""}
   <p class="note center light">Le total additionne tes boussoles de chaque jour : la moitié vient de ta place, l'autre de ton score, avec +5 % par jour de saison${srvOn() ? ". Les boussoles du jour sont provisoires jusqu'à la fin de la journée." : ". Les jours précédant ton arrivée sont simulés pour la démo."}</p>
   ${pointsLink()}</div>`;
 }
 
+// change de familier : chaque familier garde son évolution, ses couleurs et son fond
+function equipSpecies(id) {
+  const P = store.profile;
+  const cur = P.pet, X = petXPOf(cur.species); Object.assign(X, { stage: cur.stage, shiny: cur.shiny, bg: cur.bg });
+  P.pet = { ...petStateOf(id), species: id }; if (cur.acc) P.pet.acc = cur.acc; // le souvenir porté suit le joueur
+  P.seen = [...new Set([...(P.seen || []), `species:${id}`, ...unlockedIds(progress()).filter(x => x.includes("@"))])]; // pas de faux « nouveau déblocage » au changement ; un nouveau familier, lui, reste à annoncer (v153)
+}
 function vPet() {
   const pet = store.profile.pet, S = SPECIES[pet.species], prog = progress(), pp = petProg(pet.species), cat = ["species", "shiny", "bg", "acc"].includes(ui.petTab) ? ui.petTab : "species";
   const me = meP(), st = stageOf(pet), T = TYPES[S.type];
   const evo = [1, 2, 3].map(n => {
-    const it = ITEMS.stage.list[n - 1], open = isUnlocked(it, pp), on = st === n, p2 = { ...pet, stage: String(n) };
+    const it = ITEMS.stage.list[n - 1], open = n <= stageMax(pet.species), on = st === n, p2 = { ...pet, stage: String(n) };
     return `${n > 1 ? `<span class="evoarr" aria-hidden="true">›</span>` : ""}<${open ? "button" : "div"} class="evo ${on ? "on" : ""} ${open ? "" : "locked"}" ${open ? `data-act="equip" data-v="stage|${n}" aria-pressed="${on}"` : ""}>
       ${petAv(p2, "lg", S.names[n - 1], { sil: !open })}<b>${open ? esc(S.names[n - 1]) : "???"}</b><span>${open ? `Stade ${n}` : reqText(it.need)}</span></${open ? "button" : "div"}>`;
   }).join("");
@@ -270,36 +288,44 @@ function vPet() {
   <div class="rowtop">${backBtn()}<span class="kicker">Fiche n°${String(S.num).padStart(3, "0")}</span><span></span></div>
   ${petSwitch("pet")}
   <div class="dexcard" style="--c:${T.color}">
-    <div class="stage" role="img" aria-label="${esc(petDesc(pet))}">${petSVG(pet)}</div>
-    <div class="dexhead"><h1 class="display">${esc(petName(pet))}</h1><div class="dexmeta">${typeBadge(S.type)}<span class="tchip">Stade ${st}</span>${pet.shiny === "shiny" ? `<span class="tchip shiny">✦ Chromatique</span>` : ""}</div></div>
-    <p class="dextext">${fr(S.dex[st - 1])}</p>
+    <button class="stage" data-act="caresse" aria-label="${esc(petDesc(pet))}. Toucher pour le faire réagir">${petSVG(pet)}</button>
+    <p class="petsay" id="petsay" aria-live="polite"><span>« ${fr(S.quote)} »${(tutoState().seen || {}).caresse ? "" : `<small>Touche-le, il réagit.</small>`}</span></p>
+    <div class="dexhead"><h1 class="display">${esc(petName(pet))}</h1><div class="dexmeta">${typeBadge(S.type)}<span class="tchip">Stade ${st}</span>${pet.shiny === "shiny" ? `<span class="tchip shiny">✦ Chromatique</span>` : ""}${nvOffert(pet.species)}</div></div>
+    <p class="dextext">${fr(chDit(pet, S.dex[st - 1]))}</p>
+    ${chFiche(pet)}
     <div class="traits">${S.traits.map(t => `<span>${t}</span>`).join("")}</div>
+    ${lienNext(pet)}
   </div>
-  <div class="kicker pers">Personnaliser ton familier</div>
+  ${petStory(pet)}
+  ${vCarteCard(pet)}
+  <section class="lien" aria-label="Ses évolutions"><div class="lhead"><h2>Ses évolutions</h2><small>stade ${st} sur 3</small></div><div class="evos">${evo}</div></section>
+  ${vSceneFiche(pet.species)}
+  ${nvRencontrer()}
+  ${nvChange() ? `<button class="smallbtn ghost" data-act="nv" data-v="change">Changer de compagnon</button>` : ""}
+  <div class="fold plus"><button type="button" class="foldhead" data-act="perso" aria-expanded="${!!ui.perso}" aria-controls="persobody"><span>Changer de familier ou de style</span><span class="fchev" aria-hidden="true">›</span></button><div id="persobody" class="foldbody" ${ui.perso ? "" : "hidden"}>
   <div class="chips" role="group" aria-label="Catégorie">${["species", "shiny", "bg", "acc"].map(c => `<button data-act="pettab" data-v="${c}" aria-pressed="${cat === c}">${ITEMS[c].label}</button>`).join("")}</div>
   ${(() => {
     const all = cat === "species" ? SPECIES_ORDER().map(id => ITEMS.species.list.find(i => i.id === id)) : ITEMS[cat].list;
     const card = it => {
-      const acct = cat === "species" || cat === "acc", open = isOpen(cat, it, acct ? prog : pp), on = cat === "species" ? pet.species === it.id : cat === "acc" ? (pet.acc || "none") === it.id : pet[cat] === it.id, sil = cat === "species" && !open;
+      const acct = cat === "species" || cat === "acc", open = isOpen(cat, it, acct ? prog : pp), on = cat === "species" ? pet.species === it.id : cat === "acc" ? (pet.acc || "none") === it.id : pet[cat] === it.id, att = cat === "species" && open && rencAttend(it.id, prog), sil = cat === "species" && (!open || att);
       const shown = cat === "species" ? petStateOf(it.id) : { ...pet, [cat]: it.id }; // chaque familier s'affiche avec SON évolution et SES couleurs
       const lbl = cat === "species" ? SPECIES[it.id].names[stageOf(shown) - 1] : it.label;
       return `<${open ? "button" : "div"} class="item ${open ? "" : "locked"}" ${open ? `data-act="equip" data-v="${cat}|${it.id}" aria-pressed="${on}"` : ""}>
-      ${petAv(shown, "", lbl, { sil })}<span class="lbl">${esc(sil ? "???" : lbl)}</span>${it.rar ? `<span class="rar ${it.rar}">${RAR_LABEL[it.rar]}</span>` : ""}${cat === "species" && !sil ? `<span class="req">${esc(TYPES[SPECIES[it.id].type].label)}</span>` : ""}${open ? (on ? `<span class="req on">Choisi</span>` : "") : `<span class="req">${reqText(it.need)}</span><span class="lock">${I.lock}</span>`}</${open ? "button" : "div"}>`;
+      ${petAv(shown, "", lbl, { sil })}<span class="lbl">${esc(att ? "Nouveau" : sil ? "???" : lbl)}</span>${it.rar ? `<span class="rar ${it.rar}">${RAR_LABEL[it.rar]}</span>` : ""}${cat === "species" && !sil ? `<span class="req">${esc(TYPES[SPECIES[it.id].type].label)}</span>` : ""}${open ? (on ? `<span class="req on">Choisi</span>` : "") : `<span class="req">${reqText(it.need)}</span><span class="lock">${I.lock}</span>`}</${open ? "button" : "div"}>`;
     };
     const pr = cat === "species" || cat === "acc" ? prog : pp, opened = all.filter(it => isOpen(cat, it, pr)), locked = all.filter(it => !isOpen(cat, it, pr));
     // les familiers et options à débloquer sont repliés : la fiche reste courte
     return `<div class="items">${opened.map(card).join("")}</div>${locked.length ? `<details class="fold"><summary>À débloquer (${locked.length})</summary><div class="foldbody"><div class="items">${locked.map(card).join("")}</div></div></details>` : ""}`;
   })()}
-  <details class="fold"><summary>Évolutions · stade ${st} sur 3</summary><div class="foldbody"><div class="evos">${evo}</div>${st > 1 ? `<button class="smallbtn" data-act="evoreplay">Revoir l'évolution</button>` : ""}</div></details>
-  ${petStory(pet)}
+  </div></div>
   ${(() => { // sécurité : expérience rattachée à un autre familier que celui qu'on joue
     const mine = petXPOf(pet.species).games || 0, d = Object.entries(store.profile.petBook || {}).filter(([sp, x]) => sp !== pet.species && sp in SPECIES && (x.games || 0) > mine);
-    return d.length ? `<details class="fold"><summary>Expérience au mauvais endroit ?</summary><div class="foldbody"><p class="note">Si l'expérience gagnée avec ${esc(petName(pet))} s'est retrouvée sur un autre familier, déplace-la ici. L'autre repart de zéro.</p>${d.map(([sp, x]) => `<button class="smallbtn" data-act="petmove" data-v="${sp}">Reprendre l'expérience de ${esc(SPECIES[sp].names[0])} (${x.games} parties)</button>`).join("")}</div></details>` : "";
+    return d.length && !nvOn() ? `<details class="fold"><summary>Expérience au mauvais endroit ?</summary><div class="foldbody"><p class="note">Si l'expérience gagnée avec ${esc(petName(pet))} s'est retrouvée sur un autre familier, déplace-la ici. L'autre repart de zéro.</p>${d.map(([sp, x]) => `<button class="smallbtn" data-act="petmove" data-v="${sp}">Reprendre l'expérience de ${esc(SPECIES[sp].names[0])} (${x.games} parties)</button>`).join("")}</div></details>` : "";
   })()}
 `;
 }
 
-// « Ce que tu as appris » : les « Le saviez-vous ? » des jeux terminés, les plus récents d'abord (gardés sur l'appareil, 60 au plus)
+// « Ce que tu as appris » : les « Le saviez-vous ? » des jeux terminés, les plus récents d'abord (gardés sur l'appareil, 120 au plus)
 function vLearned() {
   const all = store.learned || [], shown = ui.learnAll ? all : all.slice(0, 8);
   const body = all.length ? `<ul class="learnlist">${shown.map(l => `<li><b>${fr(l.t)}</b>${l.f ? `<span>${fr(l.f)}</span>` : ""}<small>${l.d ? esc(shortDate(l.d)) : ""}</small></li>`).join("")}</ul>${all.length > 8 ? `<button class="smallbtn ghost rkall" data-act="learnall">${ui.learnAll ? "Voir moins" : `Voir tout (${all.length})`}</button>` : ""}`
@@ -314,27 +340,28 @@ function vProfile() {
   ${petSwitch("profile")}
   <div class="avprev">${avatar(me, "xl")}<div class="grow"><b>${esc(store.profile.name)}</b><p class="note">${me.photo ? `Ta photo, avec ${esc(petName(pet))} en médaillon.` : `Ajoute ta photo : ${esc(petName(pet))} se posera en médaillon.`}</p><div class="btnline"><button class="smallbtn" data-act="rename">Changer de pseudo</button>${photoBtn(me.photo ? "Changer" : "Ajouter ma photo")}${me.photo ? `<button class="smallbtn ghost" data-act="photo-rm">Retirer</button>` : ""}</div></div></div>
   <div class="pills four">
-    ${pill(I.compass(22), fmtNum(prog.gems), "noop", `${fmtNum(prog.gems)} boussoles gagnées`)}
-    ${pill(I.fire(22), prog.streak, "noop", `Série de ${prog.streak} jours`)}
-    ${pill(I.trophy(22), prog.wins, "noop", `${prog.wins} victoires`)}
-    ${pill(`<span class="pl">partie${prog.games > 1 ? "s" : ""}</span>`, prog.games, "noop", `${prog.games} parties terminées`)}
+    ${pill(I.compass(22), fmtNum(prog.gems), "", `${fmtNum(prog.gems)} boussoles gagnées`)}
+    ${pill(I.fire(22), prog.streak, "", `Série de ${prog.streak} jours`)}
+    ${pill(I.trophy(22), prog.wins, "", `${prog.wins} victoires`)}
+    ${pill(`<span class="pl">partie${prog.games > 1 ? "s" : ""}</span>`, prog.games, "", `${prog.games} parties terminées`)}
   </div>
   ${trophyBlock()}
   <div class="homerow"><button class="hrow" data-act="trophees">${I.medal(24)}<span class="grow"><b>Succès</b></span><b class="num">${Object.keys(store.ach).length}<small>/${ACH.length}</small></b></button><button class="hrow" data-act="carnet">${I.book(24)}<span class="grow"><b>Carnet</b></span><b class="num">${prog.carnet}</b></button></div>
   <div class="homerow one"><button class="hrow" data-act="planches">${I.book(24)}<span class="grow"><b>Planches</b><small>Les Veilleurs du Méridien</small></span><span class="nchev" aria-hidden="true">›</span></button></div>
   ${vLearned()}
-  ${nx ? `<div class="nextup"><span class="kicker">Prochain déblocage</span><b>${esc(nx.cat === "species" ? `${SPECIES[nx.it.id].names[0]} · nouveau familier` : nx.cat === "stage" ? `Évolution en ${S.names[+nx.it.id - 1]}` : `${nx.it.label} · ${ITEMS[nx.cat].label.toLowerCase()}`)}</b><span class="note">${reqText(nx.it.need)} : encore ${fmtNum(nx.left)}.</span><div class="bar" aria-hidden="true"><i style="width:${Math.min(100, Math.round(100 * nx.have / nx.it.need.v))}%"></i></div></div>` : `<div class="nextup"><b>Tout est débloqué. Bravo !</b></div>`}
+  ${nx ? `<div class="nextup"><span class="kicker">Prochain déblocage</span><b>${esc(nx.cat === "species" ? "Quelqu’un approche" : nx.cat === "stage" ? `Évolution en ${S.names[+nx.it.id - 1]}` : `${nx.it.label} · ${ITEMS[nx.cat].label.toLowerCase()}`)}</b><span class="note">${reqText(nx.it.need)} : encore ${fmtNum(nx.left)}.</span><div class="bar" aria-hidden="true"><i style="width:${Math.min(100, Math.round(100 * nx.have / nx.it.need.v))}%"></i></div></div>` : `<div class="nextup"><b>Tout est débloqué. Bravo !</b></div>`}
 `;
 }
 
 function vSheet() {
   if (ui.sheet === "news") return vNewsSheet();
+  if (ui.sheet === "histoire") return vHistoireSheet();
   if (ui.sheet === "planches") return vPlanchesSheet();
+  if (ui.sheet === "scenes") return vScenesSheet();
   if (ui.sheet === "must") return vMustSheet();
   if (ui.sheet === "acct") return vAcctSheet();
   if (ui.sheet === "pushhelp") return vPushHelp();
   if (ui.sheet === "rxwho") return vRxWho();
-  if (ui.sheet === "reveal") return vReveal();
   if (ui.sheet === "install") return vInstallSheet();
   if (ui.sheet === "cer") return vCeremony();
   if (ui.sheet === "hall") return vHall();
@@ -436,18 +463,33 @@ document.addEventListener("click", e => {
   switch (a) {
     case "onbtab": captureDrafts(); ui.onbTab = v; render(); break;
     case "pickpet": captureDrafts(); if (speciesOpen(v, store.profile ? progress() : null)) { ui.draftPet = v; render(); } break;
-    case "onbstart": ui.onbStep = installWanted() && !ui.installSeen ? "install" : "pet"; window.scrollTo(0, 0); render(); break;
-    case "instnext": ui.installSeen = true; ui.onbStep = "pet"; window.scrollTo(0, 0); render(); break;
+    case "onbstart": ui.onbStep = installWanted() && !ui.installSeen ? "install" : "pet"; if (ui.onbStep === "pet") eveilNeuf(); window.scrollTo(0, 0); render(); break;
+    case "instnext": ui.installSeen = true; ui.onbStep = "pet"; eveilNeuf(); window.scrollTo(0, 0); render(); break;
     case "installpage": ui.sheet = "install"; render(); break;
     case "installlater": if (store.profile) { store.profile.installLater = addDays(today(), 7); save(); } render(); break;
     case "onbwelcome": ui.onbStep = "welcome"; render(); break;
-    case "onbnext": ui.onbStep = "form"; render(); break;
+    case "onbnext": if (rencDepart(ui.draftPet, "onbnext")) { render(); break; } ui.onbStep = "form"; render(); break;
     case "onbback": captureDrafts(); ui.onbStep = "pet"; render(); break;
-    case "pickpet-ok": store.profile.pet = defaultPet(ui.draftPet); store.profile.seen = unlockedIds(progress()); save(); if (srvOn()) { srvPushPet(); go("hub"); srvLoadHub(); } else go("group"); break;
+    case "pickpet-ok": if (rencDepart(ui.draftPet, "pickpet-ok")) { render(); break; } choisirPet(); break;
     case "photo-rm": captureDrafts(); if (store.profile) { delete store.profile.photo; save(); srvPushPhoto(); } else ui.draftPhoto = null; render(); break;
+    case "nv": nvVa(v); break;
+    case "retro": retroVa(v); break;
+    case "eveilcomp": eveilComp(v); break;
+    case "eveilgo": eveilGo(); break;
+    case "cinenext": if (cineOn(ui.evo)) cineNext(ui.evo); break;
+    case "cineskip": if (cineOn(ui.evo)) cineSkip(ui.evo); break;
+    case "cinechap": { const i = +v || 0; evoNext(); if (game) exitGame(); ui.prevView = "group"; ui.view = "pet"; openChap(i); window.scrollTo(0, 0); render(); break; }
+    case "cinechro": ui.essaiCh = !ui.essaiCh; render(); break;
+    case "cineplay": { const [sp, n] = v.split(":"); ui.evo = { ...evoState({ ...defaultPet(sp), stage: n, shiny: ui.essaiCh ? "shiny" : "normal" }, +n - 1, +n), demo: true }; render(); break; }
+    case "rencplay": ui.rencVus = { ...ui.rencVus, [v]: 1 }; ui.evo = { ...evoState(defaultPet(v), 1, 1, "species"), demo: true }; render(); break;
+    case "rencjouer": equipSpecies(v); save(); if (srvOn()) srvPushPet(); evoNext(); announce(`${petName(store.profile.pet)} joue avec toi.`); game ? renderGame() : render(); break; // le choix reste au joueur : l'expérience va au familier équipé
+    case "rencpart": { if (!ui.evo) break; const n = ui.evo.suite; ui.draftPet = ui.evo.species; ui.evo = null; if (n === "pickpet-ok") choisirPet(); else if (n === "retro") { window.scrollTo(0, 0); render(); } else { ui.onbStep = "form"; window.scrollTo(0, 0); render(); } break; }
+    case "cinereplay": if (evOn(ui.evo)) { const e = ui.evo; openEveil(e.neuf ? null : { species: e.species, stage: e.stage, shiny: e.shiny }); render(); break; } if (rencOn(ui.evo)) { if (ui.evo.revoir) { const sp = ui.evo.species; ui.evo = null; openRenc(sp, { revoir: true }); render(); break; } ui.evo = { ...evoState(defaultPet(ui.evo.species), 1, 1, "species"), demo: true }; render(); break; } if (ui.evo.kind === "shiny" || ui.evo.kind === "retour") { const { species, stage, shiny, bg, from, to, kind, parties } = ui.evo; ui.evo = { ...evoState({ species, stage, shiny, bg }, from, to, kind), parties, demo: true }; render(); break; } ui.evo = { ...evoState({ ...defaultPet(ui.evo.species), stage: String(ui.evo.to) }, ui.evo.from, ui.evo.to), demo: true }; render(); break;
     case "evoclose": evoNext(); game ? renderGame() : render(); break;
-    case "evoskipall": ui.evoQueue = []; evoNext(); game ? renderGame() : render(); break; // v125 : ferme toute la file d'animations d'un coup
-    case "evoreplay": { const pet = store.profile.pet, st = stageOf(pet); if (st > 1) { openEvo(pet, st - 1, st); render(); } break; }
+    case "evoskipall": sceneToutPasser(); evoNext(); game ? renderGame() : render(); break; // v125 : ferme toute la file d'animations d'un coup
+    case "scene": sceneJoue(v); render(); break;
+    case "scenes": ui.sheet = "scenes"; ui.scSp = store.profile.pet.species; render(); break;
+    case "scfam": ui.scSp = ui.scSp === v ? null : v; render(); break;
     case "menu": ui.sheet = true; ui.toast = ""; render(); srvRefreshGroup(); pushStatus().then(() => { if (ui.sheet === true && !game) render(); }); break;
     case "pushon": pushEnable(); break;
     case "pushoff": pushDisable(); break;
@@ -470,8 +512,6 @@ document.addEventListener("click", e => {
     case "rankall": ui.rankAll = !ui.rankAll; render(); break;
     case "seasonall": ui.seasonAll = !ui.seasonAll; render(); break;
     case "rxwho": ui.rxEv = v; ui.sheet = "rxwho"; render(); break;
-    case "revskip": if (ui.reveal && !ui.reveal.skip) { ui.reveal.skip = true; render(); } break;
-    case "revgo": ui.reveal = null; ui.sheet = false; render(); break;
     case "cernext": if (ui.cer && ui.cer.step < (ui.cer.n || CER_STEPS.length) - 1) { ui.cer.step++; render(); } break;
     case "cerskip": if (ui.cer && ui.cer.pod > ui.cer.step) { ui.cer.step = ui.cer.pod; render(); } break; // v147
     case "cerprev": if (ui.cer && ui.cer.step > 0) { ui.cer.step--; render(); } break;
@@ -533,23 +573,30 @@ document.addEventListener("click", e => {
     case "react": { if (srvOn()) { const [rid, remo] = v.split("|"); srvReact(rid, remo); break; } const [id, emo] = v.split("|"), k = today(), m = store.react[k] = store.react[k] || {}; m[id] = m[id] === emo ? undefined : emo; if (!m[id]) delete m[id]; ui.reactOpen = null; save(); render(); break; }
     case "equip": {
       const [c, id] = v.split("|"), P = store.profile;
-      if (c === "species") { // chaque familier garde son évolution, ses couleurs et son fond
-        const cur = P.pet, X = petXPOf(cur.species); Object.assign(X, { stage: cur.stage, shiny: cur.shiny, bg: cur.bg });
-        P.pet = { ...petStateOf(id), species: id }; if (cur.acc) P.pet.acc = cur.acc; // le souvenir porté suit le joueur
-        P.seen = [...new Set([...(P.seen || []), ...unlockedIds(progress())])]; // pas de faux « nouveau déblocage » au changement
-      } else P.pet[c] = id;
+      if (c === "species" && rencAttend(id)) { openRenc(id); render(); break; } // il l’attend : la rencontre d’abord
+      if (c === "species") equipSpecies(id); else P.pet[c] = id;
       save(); if (srvOn()) srvPushPet(); render(); break;
     }
-    case "petmove": { // l'expérience a été rattachée au mauvais familier : on la déplace sur celui qui est équipé
+    case "petmove": if (nvOn()) break; { // l'expérience a été rattachée au mauvais familier : on la déplace sur celui qui est équipé
       const P = store.profile, from = (P.petBook || {})[v], to = petXPOf(P.pet.species); if (!from) break;
       to.games = from.games || 0; to.days = (from.days || []).slice();
       Object.assign(P.pet, { stage: from.stage || "1", shiny: from.shiny || "normal", bg: from.bg || "type" });
+      to.sc = [...new Set([...(to.sc || []), ...(from.sc || [])])]; from.sc = (from.sc || []).filter(x => x === "c"); // scènes déjà vues ; ses couleurs lui restent
       Object.assign(from, { games: 0, days: [], stage: "1", shiny: "normal", bg: "type" });
-      P.seen = [...new Set([...(P.seen || []), ...unlockedIds(progress())])];
+      for (const l of [P.kept, P.seen]) (l || []).filter(x => x.endsWith("@" + v)).forEach(x => { const y = x.replace("@" + v, "@" + P.pet.species); if (!l.includes(y)) l.push(y); }); // les stades gardés suivent
+      P.kept = (P.kept || []).filter(x => !x.startsWith("stage:") || !x.endsWith("@" + v)); P.seen = (P.seen || []).filter(x => !x.startsWith("stage:") || !x.endsWith("@" + v));
+      P.seen = [...new Set([...(P.seen || []), ...unlockedIds(progress()).filter(x => x.includes("@"))])];
       save(); if (srvOn()) srvPushPet(); announce("Expérience déplacée."); render(); break;
     }
+    case "caresse": caresse(); break;
+    case "chap": openChap(Math.max(0, +v || 0)); render(); break;
+    case "memo": memoStart(); break;
+    case "memorep": memoAnswer(+v); break;
+    case "memonext": ui.memoShow = false; window.scrollTo(0, 0); render(); break;
+    case "perso": ui.perso = !ui.perso; render(); break;
     case "back": { const sub = ["pet", "profile", "carnet", "trophees"];
-      if (sub.includes(ui.view)) go(ui.prevView && ui.prevView !== ui.view && !sub.includes(ui.prevView) ? ui.prevView : "me");
+      if (ui.view === "memo") { ui.memoShow = false; if (ui.memoFrom === "group") go("group"); else go("pet"); }
+      else if (sub.includes(ui.view)) go(ui.prevView && ui.prevView !== ui.view && !sub.includes(ui.prevView) ? ui.prevView : "me");
       else go(ui.view === "history" && ["me", "hub"].includes(ui.histFrom) ? ui.histFrom : "group");
       break; }
     case "day": go("day", { dayKey: v }); break;

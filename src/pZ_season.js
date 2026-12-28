@@ -263,9 +263,9 @@ async function cerShareCard(c) { // v147 : même esprit que le visa d'arrivée (
   x.fillStyle = "rgba(42,35,51,.55)"; x.font = "800 20px Unbounded, Nunito, sans-serif"; x.fillText("SAISON<" + d.season + "<<RANG<" + String(rk).padStart(2, "0") + "<<<", -90, 480);
   x.restore();
   try { // ton Veilleur, qui dépasse du coin
-    const pet = (store.profile && store.profile.pet) || (me && me.pet), svg = pet && petSVG(pet, { mood: "joy" });
+    const pet = (store.profile && store.profile.pet) || (me && me.pet), svg = pet && await petSVGCopie(pet, { mood: "joy" });
     if (svg) { const str = /xmlns=/.test(svg) ? svg : svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"'); const img = new Image(); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(str);
-      await new Promise((ok, ko) => { img.onload = ok; img.onerror = ko; }); x.save(); x.beginPath(); x.arc(905, 1205, 105, 0, 7); x.clip(); x.drawImage(img, 800, 1100, 210, 210); x.restore(); x.strokeStyle = "#FFF6EC"; x.lineWidth = 10; x.beginPath(); x.arc(905, 1205, 105, 0, 7); x.stroke(); }
+      await new Promise((ok, ko) => { img.onload = ok; img.onerror = ko; }); if (svg.includes("data:image/")) await new Promise(ok => setTimeout(ok, 150)); /* Safari : laisse l'image intérieure se décoder */ x.save(); x.beginPath(); x.arc(905, 1205, 105, 0, 7); x.clip(); x.drawImage(img, 800, 1100, 210, 210); x.restore(); x.strokeStyle = "#FFF6EC"; x.lineWidth = 10; x.beginPath(); x.arc(905, 1205, 105, 0, 7); x.stroke(); }
   } catch (e) {}
   x.textAlign = "center"; x.fillStyle = "rgba(255,255,255,.6)"; x.font = "600 32px Nunito, sans-serif"; x.fillText("Un jeu par jour, entre amis", W / 2 - 90, H - 40);
   return new Promise(res => cv.toBlob(b => res(b), "image/png"));

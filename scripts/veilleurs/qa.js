@@ -1,0 +1,26 @@
+// servir dist/ sur le port 8123 (python3 -m http.server 8123 depuis dist/) ; captures dans ./qa
+// node qa.js <espèce> : tous les contextes où un Veilleur apparaît, avec les vraies fonctions de l'appli
+const { chromium } = require('playwright'), fs=require('fs'); const sp=process.argv[2], O=(fs.mkdirSync('qa',{recursive:true}),process.cwd()+'/qa/'+sp+'_'), U='http://localhost:8123/meridien.html';
+(async()=>{const b=await chromium.launch(), errs=[], ko=[];
+const page=async(o={})=>{const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,serviceWorkers:'block',...o});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('response',r=>r.status()>=400&&ko.push(r.url()));
+ await p.route('**/*',r=>r.request().url().startsWith('http://localhost:8123')?r.continue():r.abort());await p.goto(U);await p.waitForTimeout(400);
+ await p.evaluate(sp=>{window.setP=(st,x={})=>{store.profile={name:"Chems",group:"BCN",code:"X",created:addDays(today(),-60),pet:{species:sp,stage:String(st),shiny:"normal",bg:"type",...x},tuto:{done:true,seen:{}},seen:[],newsSeen:"v999",petBookV:1,petBook:{[sp]:{games:40,days:[today()],stage:String(st)}},revealSeen:{local:today()},srv:{uid:"me"}}};setP(1)},sp);return p};
+const jobs=[
+ async()=>{const p=await page({viewport:{width:1180,height:900}}); // autocollants × 3 stades
+  const r=await p.evaluate(sp=>{const ids=['bravo','rire','amour','aie','pleure','rate','dur','malin','diable','triche','wow','choc','tete','temps','argh','grr','fatigue','nuit','dodo','cafe'];const h=[1,2,3].map(s=>`<div style="display:grid;grid-template-columns:repeat(10,112px);gap:10px;margin-bottom:14px">${ids.map(i=>stickerHTML(i,{species:sp,stage:String(s),shiny:'normal',bg:'type'})).join('')}</div>`).join('');document.body.innerHTML='<div style="background:#F4F2EC;padding:12px">'+h+'</div>';
+   return [1,2,3].map(s=>{let sad=0,joy=0;STICKERS.forEach(k=>{const m=/data-n="([^"]*)"/.exec(stickerHTML(k.id,{species:sp,stage:String(s),shiny:'normal'}));if(k.mood==='sad'&&m[1]===sp+'-'+s)sad++;if(k.mood==='joy'&&m[1]===sp+'-'+s)joy++});return `stade ${s} : ${sad} tristes et ${joy} joyeux sans leur expression`})},sp);console.log(r.join(' | '));
+  await p.addStyleTag({content:'*{animation-play-state:paused!important;animation-delay:-.2s!important}'});await p.waitForTimeout(900);await p.screenshot({path:O+'autocollants.png'})},
+ async()=>{const p=await page(); // carte de saison + cérémonie
+  for(const st of [1,2,3]){const u=await p.evaluate(async([st,sp])=>{setP(st);const c={d:{season:3,group:'BCN'},a:{me:{id:'me',name:'Chems',rank:2,total:2930,days:19,wins:4,pet:store.profile.pet},titles:{me:{ico:'🔥',name:'Le Revenant'}}}};const f=await cerShareCard(c);return new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)})},[st,sp]);fs.writeFileSync(O+'carte'+st+'.png',Buffer.from(u.split(',')[1],'base64'))}
+  const n=await p.evaluate(sp=>{setP(1);const P=["Yas","Chems","Théo","Kar"].map((n,i)=>({id:i===1?"me":"u"+i,name:n,pet:{species:sp,stage:String(1+i%3),shiny:"normal",bg:"type"},total:3260-i*330,rank:i+1,days:0,wins:5-i,top:900,avg:700,secs:20+i,beaten:30,early:.5,late:.4,award:20}));const R=[],d1="2026-11-30";for(let d=0;d<21;d++)P.forEach((p,i)=>{p.days++;R.push({u:p.id,d:addDays(d1,d),f:"quiz",b:520+((i*37+d*29)%380),p:1+((i+d)%4),n:4,g:100})});const D={ok:true,group_id:"g1",group:"BCN",season:3,d1,d2:addDays(d1,20),players:P,rows:R};const c={step:0,d:D,a:cerAnalyse(D,"me")};ui.cer=c;ui.sheet="cer";c.slides=rcRealSlides(c);c.n=c.slides.length;window.__go=i=>{c.step=i;setAppHTML(vRecapReal())};return c.slides.map((s,i)=>/data-n=/.test(s.html)?i:-1).filter(i=>i>=0)},sp);
+  for(const [k,i] of n.slice(0,5).entries()){await p.evaluate(v=>__go(v),i);await p.waitForTimeout(3500);await p.screenshot({path:O+'cer'+k+'.png'})} console.log('écrans de cérémonie avec le Veilleur',n)},
+ async()=>{const p=await page(); // évolution image par image
+  for(const [a,z] of [[1,2],[2,3]]){await p.evaluate(([a,z])=>{setP(z);ui.view="group";ui.tab="today";ui.evo=evoState(store.profile.pet,a,z);render()},[a,z]);await p.waitForTimeout(300);
+   for(const [k,t] of [900,2300,3900].entries()){await p.evaluate(t=>document.getAnimations().forEach(x=>{x.pause();x.currentTime=t}),t);await p.waitForTimeout(150);await p.locator('.evobox').screenshot({path:O+'evo'+a+k+'.png'})} await p.evaluate(()=>{ui.evo=null;render()})}},
+ async()=>{const p=await page({colorScheme:'light'}); // fiche, évolutions, planches, histoire
+  await p.evaluate(()=>{setP(2,{acc:"laurier"});ui.view="pet";render()});await p.waitForTimeout(600);await p.screenshot({path:O+'fiche.png'});
+  await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>{if(/volutions/.test(d.innerText)){d.open=true;d.scrollIntoView()}}));await p.waitForTimeout(300);await p.screenshot({path:O+'evos.png'});
+  await p.evaluate(()=>{ui.sheet="planches";render()});await p.waitForTimeout(700);await p.screenshot({path:O+'planches.png'});
+  await p.evaluate(()=>{ui.sheet=false;ui.view="me";ui.tab="me";render()});await p.waitForTimeout(500);await p.screenshot({path:O+'moi.png'})}];
+await Promise.all(jobs.map(j=>j().catch(e=>errs.push(String(e).slice(0,300)))));
+console.log('erreurs',errs,'fichiers absents',ko);await b.close()})();

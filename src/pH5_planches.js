@@ -4,11 +4,10 @@
    Dérivé de ce qui existe (SPECIES, ITEMS, petBook, STORY) : le texte lu reste celui des chapitres, aucun secret du lore ici (dépôt public).
    Placé après pH4_story_late.js. */
 function plancheInfo(k) {
-  const prog = progress(), S = SPECIES[k], open = speciesOpen(k, prog);
+  const prog = progress(), S = SPECIES[k], open = speciesOpen(k, prog) && !rencAttend(k, prog); // un familier qui attend garde sa surprise (pV_rdv.js)
   const B = (store.profile && store.profile.petBook && store.profile.petBook[k]) || { games: 0 }; // lecture seule : ne crée pas d'entrée
   const games = B.games || 0, mine = store.profile && store.profile.pet && store.profile.pet.species === k;
-  const px = { ...prog, games, streak: prog.streak };
-  const got = open ? ITEMS.stage.list.filter(it => isUnlocked(it, px)).length : 0;
+  const got = open ? stageMax(k) : 0;
   let read = got;
   if (got >= 3) read += [50, 80].filter(v => games >= v).length + (typeof seasonLived === "function" && seasonLived() ? 1 : 0) + (typeof LATE_NEED !== "undefined" ? LATE_NEED.filter(n => games >= n.v).length : 0);
   const stage = mine ? +store.profile.pet.stage || 1 : Math.max(1, got);

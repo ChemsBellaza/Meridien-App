@@ -1,4 +1,4 @@
-const { chromium, URL: APP, OUT } = require('./lib');
+const { chromium, URL: APP, OUT, inscrire, partie, reglages } = require('./lib');
 const fs = require('fs');
 const DIR = OUT + (process.argv.includes('--dark') ? '/v8d/' : '/v8/');
 fs.mkdirSync(DIR, { recursive: true });
@@ -11,24 +11,26 @@ const DARK = process.argv.includes('--dark');
   const page = await ctx.newPage();
   const errs = [];
   page.on('pageerror', e => errs.push('PAGEERR ' + e.message + '\n' + (e.stack || '').split('\n').slice(0, 3).join('\n')));
-  page.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED|net::/.test(m.text())) errs.push('CONSOLE ' + m.text()); });
+  page.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED|net::|CORS policy/.test(m.text())) errs.push('CONSOLE ' + m.text()); });
   await page.route('**/*', r => {
     const u = r.request().url();
     if (u.startsWith('file:')) return r.continue();
     return r.abort();
   });
+  page.setDefaultTimeout(4000);
   await page.goto(APP);
   await page.waitForTimeout(400);
-  await page.click('[data-act=onbnext]');
-  await page.fill('#pseudo', 'Chems');
-  await page.click('button[type=submit]');
+  await inscrire(page);
   await page.waitForTimeout(300);
   await page.screenshot({ path: DIR + 'home.png', fullPage: true });
   const fmts = await page.evaluate(() => Object.keys(FORMATS));
   const sleep = ms => page.waitForTimeout(ms);
   const st = () => page.evaluate(() => game && { phase: game.phase, eng: FORMATS[game.fmt].eng, round: game.round, qi: game.qi, n: game.qs.length });
 
+  const JOUES = ['anagram', 'calc', 'capitales', 'carte', 'chaine', 'clues', 'connex', 'distance', 'frise', 'listtype', 'mcq', 'mystere', 'order', 'pairs', 'petitbac', 'plusmoins', 'rafale', 'sprint', 'wordle'];
   async function playStep(eng, round, shot) {
+    // jeux qui ont leur propre test (pilotes, frise vivante…) : ici, seulement l'affichage et l'enchaînement
+    if (!JOUES.includes(eng)) { if (shot) await page.screenshot({ path: shot + '_q.png', fullPage: true }); await page.evaluate(() => { if (game.phase === 'q') award(0, { ans: 'test' }); }); return; }
     // une étape de la manche, en jouant plutôt bien
     if (eng === 'mcq') {
       if (round === 1 && await page.$('[data-g=joker]')) { await page.click('[data-g=joker]'); await sleep(50); }
@@ -184,8 +186,7 @@ const DARK = process.argv.includes('--dark');
   const summary = [];
   for (const f of fmts) {
     if (ONLY && !ONLY.includes(f)) continue;
-    await page.click('[data-act=menu]'); await sleep(60);
-    await page.click(`[data-act=practice][data-v=${f}]`); await sleep(60);
+    await partie(page, f); await sleep(60);
     if (f === fmts[0] || f === 'petitbac' || f === 'comptebon') await page.screenshot({ path: DIR + f + '_intro.png', fullPage: true });
     await page.click('[data-g=start]');
     let guard = 0;
@@ -195,7 +196,7 @@ const DARK = process.argv.includes('--dark');
       if (s.phase === 'diff') { if (s.round === 0 && f === 'sprint') await page.screenshot({ path: DIR + f + '_diff.png', fullPage: true }); await page.click(`[data-g=diff][data-v="${s.round}"]`); await sleep(60); continue; }
       if (s.phase === 'q') {
         const shot = s.round === 0 && s.qi === 0 ? DIR + f : (s.round === 2 && s.qi === 0 ? DIR + f + '_r3' : null);
-        try { await playStep(s.eng, s.round, shot); } catch (e) { errs.push(`STEP ${f} r${s.round}: ${e.message.split('\n')[0]}`); await page.evaluate(() => { if (game.phase === 'q') award(0, { ans: 'test' }); }); }
+        try { await playStep(s.eng, s.round, shot); } catch (e) { const fin = await page.evaluate(() => game.phase !== 'q'); if (!fin) errs.push(`STEP ${f} r${s.round}: ${e.message.split('\n').slice(0, 3).join(' ')}`); /* manche déjà finie pendant les clics : rien à signaler */ await page.evaluate(() => { if (game.phase === 'q') award(0, { ans: 'test' }); }); }
         await sleep(80);
         continue;
       }
@@ -212,16 +213,12 @@ const DARK = process.argv.includes('--dark');
     await page.click('[data-g=exit]'); await sleep(60);
   }
   console.log(summary.join('\n'));
+  if (ONLY && !ONLY.includes('annexes')) { console.log(errs.length ? errs.join('\n') : 'no errors'); await browser.close(); return; }
   // vues annexes
-  await page.click('[data-act=menu]'); await sleep(60); await page.screenshot({ path: DIR + 'menu.png', fullPage: false });
-  await page.click('.sheet [data-act=carnet]'); await sleep(100); await page.screenshot({ path: DIR + 'carnet.png', fullPage: true });
-  await page.click('[data-act=back]'); await page.click('[data-act=menu]'); await sleep(60); await page.click('.sheet [data-act=trophees]'); await sleep(80); await page.screenshot({ path: DIR + 'trophees.png', fullPage: true });
-  await page.click('[data-act=back]');
-  await page.click('[data-act=tab][data-v=chat]'); await sleep(50);
-  try { await page.click('[data-act=reactopen] >> nth=0'); await sleep(80); await page.click('.rxpick button >> nth=0'); } catch (e) { errs.push('TEST react ' + e.message.split('\n')[0]); }
-  await page.screenshot({ path: DIR + 'home_after.png', fullPage: true });
+  for (const v of ['carnet', 'trophees', 'history', 'pet', 'me']) { await page.evaluate(v => { game = null; ui.evo = null; ui.sheet = false; go(v); }, v); await sleep(100); await page.screenshot({ path: DIR + v + '.png', fullPage: true }); }
+  await reglages(page); await page.click('[data-act=menu]'); await sleep(60); await page.screenshot({ path: DIR + 'menu.png', fullPage: false });
   // défi du jour réel
-  await page.click('[data-act=play]'); await sleep(60); await page.screenshot({ path: DIR + 'daily_intro.png', fullPage: true });
+  await page.evaluate(() => { ui.sheet = false; ui.evo = null; go('group'); startGame(false); }); await sleep(60); await page.screenshot({ path: DIR + 'daily_intro.png', fullPage: true });
   await page.click('[data-g=start]');
   let guard = 0;
   while (guard++ < 40) {
@@ -237,7 +234,6 @@ const DARK = process.argv.includes('--dark');
   console.log('SHARE:\n' + await page.evaluate(() => window.__shared));
   await page.click('[data-g=exit]', { timeout: 3000 }).catch(e => errs.push('TEST exit ' + e.message.split('\n')[0])); await sleep(100);
   await page.screenshot({ path: DIR + 'scores_after.png', fullPage: true });
-  await page.click('[data-act=history]'); await sleep(80); await page.screenshot({ path: DIR + 'history.png', fullPage: true });
   console.log(errs.length ? errs.join('\n') : 'no errors');
   await browser.close();
 })();

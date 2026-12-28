@@ -146,7 +146,7 @@ document.addEventListener("keydown", e => {
   const d = currentDialog(); if (!d) return;
   if (e.key === "Escape") {
     e.preventDefault();
-    const b = d.querySelector('[data-act="confirm-no"],[data-act="closesheet"],[data-act="evoclose"],[data-act="cerclose"]'); if (b) b.click();
+    const b = d.querySelector('[data-act="confirm-no"],[data-act="closesheet"],[data-act="evoclose"],[data-act="rencpart"],[data-act="cerclose"]'); if (b) b.click();
   } else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && ui.sheet === "cer" && ui.cer) {
     e.preventDefault(); const b = d.querySelector(e.key === "ArrowRight" ? ".rczone.r" : ".rczone.l"); if (b) b.click(); // v147 : flèches dans la cérémonie
   } else if (e.key === "Tab") {
@@ -158,10 +158,11 @@ document.addEventListener("keydown", e => {
   }
 });
 function setAppHTML(html) {
-  const key = focusKey(document.activeElement), had = document.activeElement;
+  const key = focusKey(document.activeElement), had = document.activeElement, fen = dlgOpen;
   $app.innerHTML = html;
   manageDialog(key);
-  if (!dlgOpen && key && had && !(had.tagName === "INPUT" || had.tagName === "TEXTAREA")) { try { const n = $app.querySelector(key); if (n) n.focus({ preventScroll: true }); } catch (e) {} }
+  if (dlgOpen && key && !(had.tagName === "INPUT" || had.tagName === "TEXTAREA")) { const d = currentDialog(); if (d && !d.contains(document.activeElement)) try { (d.querySelector(key) || d).focus({ preventScroll: true }); } catch (e) {} } // la fenêtre s'est rafraîchie : le focus y reste
+  if (!dlgOpen && !fen && key && had && !(had.tagName === "INPUT" || had.tagName === "TEXTAREA")) { try { const n = $app.querySelector(key); if (n) n.focus({ preventScroll: true }); } catch (e) {} }
 }
 
 /* ---------- calendrier : jeu, saison et manches du jour ---------- */
@@ -286,8 +287,8 @@ function standings(upTo) {
 }
 
 /* ---------- progression du familier ---------- */
-function progress() {
-  if (srvOn()) return onlineProgress();
+function progress() { const p = srvOn() ? onlineProgress() : progressLocal(); return nvOn() ? nvProg(p) : p; }
+function progressLocal() {
   const k = today();
   let gems = 0, wins = 0;
   for (let d = CONFIG.seasonAnchor; d <= k; d = addDays(d, 1)) {
@@ -296,10 +297,12 @@ function progress() {
   }
   let d = k; if (!myPlays(d).length) d = addDays(d, -1);
   let streak = 0; while (d >= CONFIG.seasonAnchor && myPlays(d).length) { streak++; d = addDays(d, -1); }
-  const plays = Object.values(store.plays).reduce((n, a) => n + a.length, 0);
-  const games = Object.values(store.stats.fmts || {}).reduce((n, v) => n + v, 0);
+  const plays = Object.values(store.plays).filter(a => a.length).length; // jours joués, comme sur le serveur
+  const games = gamesTotal();
   return { champ: 0, podium: 0, gems, wins, streak, plays, games, carnet: Object.keys(store.carnet || {}).length, fmts: Object.keys(store.stats.fmts || {}).length };
 }
+// parties terminées : le compteur de l'appareil, ou celui du carnet des familiers s'il est plus haut (il suit le compte, v153)
+const gamesTotal = () => Math.max(Object.values(store.stats.fmts || {}).reduce((n, v) => n + v, 0), Object.values((store.profile && store.profile.petBook) || {}).reduce((n, x) => n + ((x && x.games) || 0), 0) + (nvOn() ? store.profile.nv.base || 0 : 0));
 const wallet = prog => srvOn() ? onlineWallet() : Math.max(0, (prog || progress()).gems - (store.spent || 0));
 const isUnlocked = (it, prog) => !it.need || prog[it.need.k] >= it.need.v;
 /* ---------- progression PAR familier (v77) ----------
@@ -346,18 +349,32 @@ function unlockedIds(prog) {
   return out;
 }
 /* v88 : ce qui a été débloqué le reste, même quand les boussoles ou les victoires sont recalculées. `profile.kept` (et l'ancien `seen`)
-   retiennent les déblocages ; ils suivent le compte avec le carnet des familiers. L'évolution (parties jouées) n'est pas concernée. */
+   retiennent les déblocages ; ils suivent le compte avec le carnet des familiers. Depuis la v153, les stades déjà atteints sont gardés aussi (stageMax). */
 function isKept(cat, id) {
   const P = store.profile; if (!P || !P.pet) return false;
   const key = cat === "species" || cat === "acc" ? `${cat}:${id}` : `${cat}:${id}@${P.pet.species}`;
-  return (P.kept || []).includes(key) || (P.seen || []).includes(key);
+  return (P.kept || []).includes(key) || (P.seen || []).includes(key) || (cat === "bg" && (P.kept || []).includes("bg:" + id)); // « bg:… » sans espèce : fond gagné par le joueur avant le nouveau départ
 }
 const isOpen = (cat, it, prog) => isUnlocked(it, prog) || isKept(cat, it.id);
 function keepUnlocks() {
   const P = store.profile; if (!P || !P.pet) return false;
-  const all = new Set([...(P.kept || []), ...(P.seen || []), ...unlockedIds(progress())]);
+  const now = unlockedIds(progress());
+  const all = new Set([...(P.kept || []), ...(P.seen || []), ...now]);
   if (all.size === (P.kept || []).length) return false;
   P.kept = [...all]; save(); return true;
+}
+// plus haut stade atteint par une espèce : parties jouées ensemble, ou stade déjà gardé
+function stageMax(sp) {
+  const P = store.profile, g = (((P.petBook || {})[sp]) || {}).games || 0, K = [...(P.kept || []), ...(P.seen || [])];
+  return ITEMS.stage.list.reduce((m, it) => (!it.need || g >= it.need.v || K.includes(`stage:${it.id}@${sp}`) ? +it.id : m), 1);
+}
+// le prochain familier est proche (deux tiers du chemin faits) : on dit ce qu'il reste, jamais qui arrive
+function approche(prog) {
+  let best = null;
+  ITEMS.species.list.forEach(it => { if (!it.need || isOpen("species", it, prog)) return; const left = it.need.v - (prog[it.need.k] || 0), frac = left / it.need.v; if (frac <= 1 / 3 && (!best || frac < best.frac)) best = { left, frac, k: needK(it.need) }; });
+  if (!best) return "";
+  const n = best.left, s = n > 1 ? "s" : "", u = { plays: `jour${s} joué${s}`, streak: `jour${s} de suite`, games: `partie${s}`, gems: `boussole${s}`, wins: `victoire${s}`, fmts: n > 1 ? "nouveaux jeux" : "nouveau jeu", carnet: "pays" }[best.k] || "";
+  return `Quelqu’un approche : encore ${fmtNum(n)} ${u}.`;
 }
 function nextUnlock(prog) {
   let best = null; const pp = store.profile && store.profile.pet ? petProg() : prog;

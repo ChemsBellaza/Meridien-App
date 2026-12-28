@@ -1,11 +1,12 @@
 /* =================== ANIMATION D'ÉVOLUTION ===================
    Plein écran, ~4 s : le familier s'agite et s'illumine, flash blanc, rayons et ondes de lumière, puis la nouvelle forme se révèle
-   avec une pluie d'étincelles. Déclenchée à la fin d'une partie qui fait évoluer le familier, et rejouable depuis la fiche du familier.
+   avec une pluie d'étincelles. Déclenchée toute seule après le score (pV_rdv.js), et rejouable depuis la fiche du familier.
    Les styles sont écrits pour que l'état de base soit l'état FINAL : avec « réduire les animations » (règle globale), on voit directement le résultat. */
 function evoState(pet, from, to, kind) { return { kind: kind || "stage", species: pet.species, stage: String(pet.stage || "1"), shiny: pet.shiny || "normal", bg: pet.bg || "type", from, to }; }
 
 // trois sortes d'animations, même mise en scène : « stage » (évolution), « species » (nouveau familier : la silhouette se révèle), « shiny » (nouvelles couleurs)
 function vEvo() {
+  if (cineOn(ui.evo)) return vCine(); // cinématique (pV_cine.js)
   const e = ui.evo, S = SPECIES[e.species], col = TYPES[S.type].color, kind = e.kind || "stage";
   let before, after, aria, t1, t2;
   if (kind === "species") {
@@ -15,7 +16,7 @@ function vEvo() {
   } else if (kind === "shiny") {
     const base = { species: e.species, stage: e.stage, bg: e.bg }, nm = S.names[(+e.stage || 1) - 1];
     before = petSVG({ ...base, shiny: "normal" }, { plain: true }); after = petSVG({ ...base, shiny: "shiny" }, { plain: true });
-    aria = `Couleurs chromatiques débloquées pour ${nm}`; t1 = `Quoi ? Les couleurs de ${esc(nm)} changent…`; t2 = `<b>${esc(nm)}</b> brille de nouvelles couleurs !`;
+    aria = `Couleurs chromatiques débloquées pour ${nm}`; t1 = `Quoi ? Les couleurs de ${esc(nm)} changent…`; t2 = e.species in CHROMA ? `${esc(nm)} : <b>${fr(CHROMA[e.species][0])}</b><small>${fr(CHROMA[e.species][1])}</small>` : `<b>${esc(nm)}</b> brille de nouvelles couleurs !`;
   } else {
     const old = { species: e.species, stage: String(e.from), shiny: e.shiny, bg: e.bg }, nw = { ...old, stage: String(e.to) }, from = S.names[e.from - 1], to = S.names[e.to - 1];
     before = petSVG(old, { plain: true }); after = petSVG(nw, { plain: true });
@@ -31,7 +32,7 @@ function vEvo() {
       <div class="evoflash"></div>${sparks}
     </div>
     <div class="evotxts"><p class="evotxt t1">${t1}</p><p class="evotxt t2" role="status">${t2}</p></div>
-    ${kind === "stage" && typeof STORY !== "undefined" && STORY[e.species] ? `<p class="evochap">📖 Chapitre ${e.to} de son histoire débloqué (Mon familier, Histoire)</p>` : ""}
+    ${kind === "stage" && typeof STORY !== "undefined" && STORY[e.species] ? `<p class="evochap">📖 Le chapitre ${e.to} de son histoire vient de s'ouvrir</p>` : ""}
     <button class="btn evoclose" data-act="evoclose">Super !</button>
   </div></div>`;
 }
@@ -39,23 +40,15 @@ function vEvo() {
 // ouvre l'animation (une seule fois par partie ; voir renderGame et la fiche du familier)
 function openEvo(pet, from, to) {
   if (ui.evo) return;
-  ui.evo = evoState(pet, from, to);
+  ui.evo = { ...evoState(pet, from, to), revoir: true };
   const S = SPECIES[pet.species];
+  if (cineOn(ui.evo)) return; // annonce et vibration : pV_cine.js
   setTimeout(() => announce(`Évolution ! ${S.names[from - 1]} évolue en ${S.names[to - 1]}.`), 300);
   setTimeout(() => { if (ui.evo) buzz([30, 50, 30, 50, 160]); }, 2200); // vibration au moment du flash (Android)
 }
-// à la fin d'une partie : évolution, nouveau familier, nouvelles couleurs, l'un après l'autre (le fond n'a qu'une petite animation sur sa carte)
-function openUnlockFx(g) {
-  const pet = store.profile.pet, list = [], ev = g.newUnlocks.find(u => u.cat === "stage");
-  if (ev) list.push(evoState(pet, +ev.it.id - 1, +ev.it.id));
-  g.newUnlocks.filter(u => u.cat === "species").forEach(u => list.push(evoState({ ...pet, species: u.it.id, stage: "1" }, 1, 1, "species")));
-  if (g.newUnlocks.some(u => u.cat === "shiny")) list.push(evoState(pet, 1, 1, "shiny"));
-  if (!list.length || ui.evo) return;
-  ui.evoQueue = list.slice(1); evoShow(list[0]);
-}
 function evoShow(st) {
-  ui.evo = st;
+  ui.evo = st; if (cineOn(st)) return;
   setTimeout(() => announce(st.kind === "species" ? "Nouveau familier débloqué !" : st.kind === "shiny" ? "Nouvelles couleurs débloquées !" : "Ton familier évolue !"), 300);
   setTimeout(() => { if (ui.evo === st) buzz([30, 50, 30, 50, 160]); }, 2200);
 }
-function evoNext() { ui.evo = null; const n = (ui.evoQueue || []).shift(); if (n) evoShow(n); }
+function evoNext() { sceneFin(ui.evo); ui.evo = null; const n = (ui.evoQueue || []).shift(); if (n) evoShow(n); }

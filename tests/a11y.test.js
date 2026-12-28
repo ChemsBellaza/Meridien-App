@@ -1,4 +1,4 @@
-const { chromium, URL: APP, OUT } = require('./lib');
+const { chromium, URL: APP, OUT, inscrire, partie, reglages } = require('./lib');
 const fs = require('fs');
 (async () => {
   const browser = await chromium.launch({});
@@ -14,7 +14,7 @@ const fs = require('fs');
   out.viewport = await page.evaluate(() => !!document.querySelector('meta[name=viewport]'));
   out.migrated = await page.evaluate(() => [store.v, store.profile && store.profile.name]);
   // menu : focus dans le dialogue, Tab piégé, Échap ferme, focus rendu
-  await page.focus('[data-act=menu]'); await page.keyboard.press('Enter'); await page.waitForTimeout(200);
+  await reglages(page); await page.focus('[data-act=menu]'); await page.keyboard.press('Enter'); await page.waitForTimeout(200);
   out.dlgFocus = await page.evaluate(() => [!!document.querySelector('.sheet[aria-modal=true]'), document.activeElement.closest('.sheet') ? 'inside' : 'outside']);
   for (let i = 0; i < 60; i++) await page.keyboard.press('Tab');
   out.tabTrapped = await page.evaluate(() => document.activeElement.closest('.sheet') ? 'inside' : 'outside');
@@ -27,7 +27,7 @@ const fs = require('fs');
   await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('quota'); }; save(); });
   out.warn = await page.evaluate(() => { const w = document.getElementById('savewarn'); return w ? [w.getAttribute('role'), w.textContent.slice(0, 30)] : null; });
   await page.evaluate(() => { delete Storage.prototype.setItem; });
-  await page.click('[data-act=menu]'); await page.click('[data-act=practice][data-v=petitbac]'); await page.waitForTimeout(300);
+  await partie(page, 'petitbac'); await page.waitForTimeout(300);
   await page.click('[data-g=start]'); await page.waitForTimeout(300);
   await page.click('[data-g=diff][data-v="0"]'); await page.waitForTimeout(400);
   out.timerRole = await page.evaluate(() => { const t = document.getElementById('timer'); return t ? t.getAttribute('role') : 'no-timer'; });
