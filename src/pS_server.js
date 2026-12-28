@@ -739,7 +739,7 @@ function srvSubmit(g) {
     if (r.state === "retry") { store.pending = store.pending || []; if (!store.pending.some(p => p.attempt === job.attempt)) { store.pending.push(job); save(); } g.submit = "queued"; }
     else g.submit = r.state === "ok" ? "ok" : "fail:" + r.error;
     await srvSync(true);
-    if (game === g && g.phase === "end") renderGame();
+    if (game === g && g.phase === "end") lgReponse(g);
   });
 }
 async function srvFlushPending() {

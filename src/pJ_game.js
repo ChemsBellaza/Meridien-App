@@ -69,6 +69,7 @@ function award(base, o = {}) {
   g.score += pts; g.roundPts[g.round] += pts;
   (o.learn || []).forEach(l => g.learned.push(l));
   (o.stamps || []).forEach(id => { if (!g.stamps.includes(id)) g.stamps.push(id); });
+  if (lgOn(g)) lgNote(g, base);
   g.answer = { base, pts, ans: o.ans || "", fact: o.fact || "", extra: o.extra || "" };
   g.phase = "reveal";
   buzz(base > 0 ? 12 : [30, 40, 30]); // retour tactile : court si juste, double si raté

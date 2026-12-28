@@ -7,7 +7,8 @@ const diffChip = d => `<span class="chip d" style="--c:${DIFFS[d].color}">${DIFF
 function gameTop() {
   const g = game;
   const bars = g.manches.map((t, i) => `<i class="${i < g.round ? "done" : i === g.round ? "on" : ""}"></i>`).join("");
-  return `<div class="gtop"><button class="roundbtn" data-g="quit" aria-label="Quitter">${I.close}</button><div class="prog" aria-label="Manche ${g.round + 1} sur 3">${bars}</div><span class="scorepill num">${fmtNum(g.score)}<small>PTS</small></span></div>${leaderBar()}`;
+  const lg = lgOn(g);
+  return `<div class="gtop"><button class="roundbtn" data-g="quit" aria-label="Quitter">${I.close}</button><div class="prog" aria-label="Manche ${g.round + 1} sur 3">${lg ? lgSegs(g) : bars}</div><span class="scorepill num">${fmtNum(g.score)}<small>PTS</small></span></div>${lg ? lgBar(g) : leaderBar()}`;
 }
 // meilleur score des autres joueurs sur ce même jeu, pendant la partie (de quoi se mesurer à eux)
 function leaderBar() {
@@ -37,7 +38,7 @@ function sunRoute(round) {
 
 let GSEQ = 0; // v127 : identifiant de partie, pour le fondu d'entrée
 function renderGame() {
-  const g = game;
+  const g = game; if (g.lgRun) lgStop(g);
   // v127 : fondu d'entrée quand l'écran CHANGE (nouvelle phase, manche ou question), jamais pour un simple réaffichage ni pour le résultat
   // (le joueur vient de toucher une réponse : l'écran ne doit pas clignoter). Opacité seule : aucun effet sur les éléments collants ou fixes.
   const gk = (g.gid || (g.gid = ++GSEQ)) + "|" + g.phase + "|" + g.round + "|" + g.qi, enter = gk !== g.ek && g.phase !== "reveal";
@@ -50,7 +51,7 @@ function renderGame() {
     lance = vEntree(g); // l'entrée en jeu : pY_entree.js
   } else if (g.phase === "diff") {
     const m = g.manches[g.round], X = g.exp ? FORMATS[g.exp.fmts[g.round]] : F, hint = (ENG[X.eng] || {}).diffHint; // le dimanche, g.fmt reste « megaquiz » jusqu'au choix : règles et aides viennent du mini-jeu
-    body = `${gameTop()}${sun ? sunRoute(g.round) : ""}
+    body = `${gameTop()}${sun ? sunRoute(g.round) : ""}${lgBilan(g)}
       <div class="theme-banner" style="--c:${bgOn(m.color)};--onc:${inkOn(m.color)}"><div><div class="kicker">Manche ${g.round + 1} sur 3</div><h2 class="display"${m.label.split(" ").some(w => w.length > 14) ? ` style="font-size:23px"` : ""}>${esc(m.label)}</h2></div>${g.exp ? entMini(g) : `<span class="bico">${mIcon(m, 58)}</span>`}</div>
       ${tutoCoach(g)}
       ${g.exp && X.how ? howList(X) : g.exp && X !== F ? `<p class="qsub">${fr(X.sub)}</p>` : ""}
@@ -62,27 +63,26 @@ function renderGame() {
     body = vEnd();
   }
   $app.className = "";
-  if (g.phase === "end" && !g.evoShown && g.newUnlocks && g.newUnlocks.some(u => ["stage", "species", "shiny"].includes(u.cat))) { g.evoShown = true; openUnlockFx(g); } // évolution, nouveau familier, nouvelles couleurs : animation(s), une seule fois
   setAppHTML(`${lance || `<div class="game"><div class="gwrap${enter ? " enter" : ""}${sun ? " sunday" : ""}">${body}</div></div>`}${ui.confirm ? vConfirm() : ""}${ui.evo ? vEvo() : ""}${ui.toast && ui.toast !== "copied" ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : ""}`);
   if (lance) entApres(); else if (g.phase !== "diff") entDepFin(); else if (g.exp) entBandeau(g);
   afterGameRender();
   syncBack();
-  if (g.phase === "end") announce(`Partie terminée : ${fmtNum(g.score)} points.`);
-  if (g.phase === "reveal") { const r = document.querySelector(".reveal"); if (r) { const t = r.querySelector(".gain b"), a = r.querySelector(".ans"); announce(`${t ? t.textContent + " points. " : ""}${a ? a.textContent : ""}`); } }
+  if (g.phase === "end" && (!lgOn(g) || (g.lgFin && !g.lgDit && (g.lgDit = true)))) announce(`Partie terminée : ${fmtNum(g.score)} points.${lgOn(g) ? lgAnnonce(g) : ""}`);
+  if (g.phase === "reveal") { const r = document.querySelector(".reveal"); if (r) { const t = document.querySelector(".gain b"), a = r.querySelector(".ans"); announce(`${t ? t.textContent + " points. " : ""}${a ? a.textContent : ""}`); } }
 }
 const roundChip = (m, i) => `<span class="rnd" style="--c:${m.color}"><i class="num">${i + 1}</i>${mIcon(m, 16)}${esc(m.label)}</span>`;
 
 function revealBox() {
   const g = game, a = g.answer, d = g.diffs[g.round];
   const last = g.qi === g.qs.length - 1;
+  const gain = `<div class="gain"><b class="num" style="color:${a.base > 0 ? "var(--ok)" : "var(--bad)"}">+${fmtNum(a.pts)}</b><span class="mono muted num">${fmtNum(Math.round(a.base * (g.exp ? g.exp.scale[g.round] : 1)))} × ${String(CONFIG.mult[d]).replace(".", ",")}</span></div>`, lg = lgOn(g);
   return `<div class="reveal" role="status">
-    <div class="gain"><b class="num" style="color:${a.base > 0 ? "var(--ok)" : "var(--bad)"}">+${fmtNum(a.pts)}</b><span class="mono muted num">${fmtNum(Math.round(a.base * (g.exp ? g.exp.scale[g.round] : 1)))} × ${String(CONFIG.mult[d]).replace(".", ",")}</span></div>
+    ${lg ? "" : gain}
     ${a.ans ? `<div class="ans">${a.ans}</div>` : ""}
     ${a.extra || ""}
     ${a.fact ? `<div class="fact"><div class="mono">Le saviez-vous ?</div><p>${fr(a.fact)}</p></div>` : ""}
-    <button class="btn" data-g="next">${last ? (g.round === (g.tuto ? 0 : 2) ? "Voir mon score" : "Manche suivante") : (E().nextWord || "Question suivante")}</button>
     ${vReport()}
-  </div>`;
+  </div>${lgPied(g, gain, `<button class="btn" data-g="next">${last ? (g.round === (g.tuto ? 0 : 2) ? "Voir mon score" : "Manche suivante") : (E().nextWord || "Question suivante")}</button>`)}`;
 }
 
 /* carte « prochaine étape » : progression vers l'évolution du familier, puis vers le prochain déblocage une fois au stade 3 */
@@ -115,9 +115,9 @@ function vEnd() {
   const record = !g.practice && g.tryIdx > 0 && mine.slice(0, -1).every(p => p.score < g.score);
   const tiles = me ? `<div class="stats3">
       <div class="stile"><span class="sm">Rang du jour</span><b class="big num">N°${me.pos}</b><span class="sm">sur ${res.N} joueur${res.N > 1 ? "s" : ""}</span></div>
-      <div class="stile"><span class="sm">Boussoles</span><b class="big num">+${me.gems}</b><span class="sm">${I.compass(14)}gagnées</span></div>
+      <div class="stile"><span class="sm">Boussoles</span><b class="big num">+${me.gems}</b><span class="sm">${I.compass(14)}${g.catchup ? "gagnées" : "provisoires"}</span></div>
       <div class="stile"><span class="sm">Essai</span><b class="big num">${g.catchup ? "1/1" : `${g.tryIdx + 1}/${triesOf(g.k)}`}</b><span class="sm">${g.catchup ? "rattrapage" : `meilleur : ${fmtNum(best)}`}</span></div>
-    </div>` : "";
+    </div>` : g.online && g.submit === "pending" ? `<div class="stats3 att">${["Rang du jour", "Boussoles", "Essai"].map(t => `<div class="stile"><span class="sm">${t}</span><b class="big num">…</b><span class="sm">calcul</span></div>`).join("")}</div>` : "";
   const fold = (title, inner, open) => inner ? `<details class="fold"${open ? " open" : ""}><summary>${title}</summary><div class="foldbody">${inner}</div></details>` : "";
   const unlockList = [
     ...(g.newAch || []).map(a => `<div class="unlock ach"><span class="medal">${achIcon(a, 46)}</span><div><span class="mono">Succès débloqué</span><b>${esc(a.label)}</b><span class="usub">${esc(a.desc)}</span></div></div>`),
@@ -133,8 +133,11 @@ function vEnd() {
   const actions = left > 0
     ? `<button class="btn" data-g="replay"><span class="stack">Rejouer<small>Essai ${mine.length + 1} sur ${triesOf(g.k)} · nouvelles questions</small></span></button><button class="btn ghost" data-g="exit">Voir le classement</button>`
     : `<button class="btn" data-g="exit">${g.practice ? "Retour" : "Voir le classement"}</button>`;
+  const top = `<div class="endtop"><button class="backchip" data-g="exit" aria-label="${g.practice ? "Retour" : "Retour au classement"}"><span aria-hidden="true">‹</span> ${g.practice ? "Retour" : "Classement"}</button><span class="mono muted endlab">${esc(F.name)} · ${g.practice ? "entraînement" : g.catchup ? "rattrapage" : "essai " + (g.tryIdx + 1)}</span>${g.practice ? `<span class="flag mono">Non compté</span>` : `<button class="roundbtn" data-g="share" aria-label="Partager mon score">${I.share(20)}</button>`}</div>`;
+  if (lgOn(g)) { const F2 = [fold("Ta prochaine étape", endProgress()), fold("Temps forts et rival", endRecap(g, res, me, record)), fold("Détail par manche", bd), fold(`Ce que tu as appris (${g.learned.length})`, learnedHtml), fold(`Carnet de voyage · +${stamps.length} pays`, stampsHtml)].join("");
+    return lgEnd(g, { haut: top, actions: left > 0 ? `<button class="btn" data-g="replay"><span class="stack">Rejouer<small>Essai ${mine.length + 1} sur ${triesOf(g.k)}</small></span></button><button class="btn ghost" data-g="exit">Classement</button>` : `<button class="btn" data-g="exit">Voir le classement</button>`, notes: g.online && srvSubmitNote(g) ? `<p class="note center" role="status">${esc(srvSubmitNote(g))}</p>` : "", debloque: g.lgFin ? unlocks : "", pet: `<div class="lgpet">${petAv(pet, "md", petName(pet))}<span><b>${esc(petName(pet))}</b> ${fr(petLine(pet.species, kind, g.k + g.tryIdx))}</span></div>`, volets: `<div class="folds">${F2}</div>` }); }
   return `
-    <div class="endtop"><button class="backchip" data-g="exit" aria-label="${g.practice ? "Retour" : "Retour au classement"}"><span aria-hidden="true">‹</span> ${g.practice ? "Retour" : "Classement"}</button><span class="mono muted endlab">${esc(F.name)} · ${g.practice ? "entraînement" : g.catchup ? "rattrapage" : "essai " + (g.tryIdx + 1)}</span>${g.practice ? `<span class="flag mono">Non compté</span>` : `<button class="roundbtn" data-g="share" aria-label="Partager mon score">${I.share(20)}</button>`}</div>
+    ${top}
     <section class="endhero" aria-label="Ton score">
       <div class="react"><span class="rtile" role="img" aria-label="${esc(petName(pet))}, ${kind === "good" ? "tout content" : kind === "bad" ? "un peu triste" : "attentif"}">${petSVG(pet, { mood: kind === "good" ? "joy" : kind === "bad" ? "sad" : null })}</span><div class="say3"><b>${esc(petName(pet))}</b><span>${fr(petLine(pet.species, kind, g.k + g.tryIdx))}</span></div></div>
       <div class="endscore"><div class="v num">${fmtNum(g.score)}</div><div class="u">points</div>

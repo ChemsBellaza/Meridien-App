@@ -12,6 +12,7 @@ document.addEventListener("click", e => {
   if (a === "regles") { g.regles = !g.regles; renderGame(); return; }
   if (a === "start") {
     if (ui.busyPlay) return; // vérification du jour encore en cours
+    lgDepart(g); // place d'avant la partie
     if (g.online) { // l'essai est compté par le serveur au moment où il démarre
       if (g.starting) return; g.starting = true; el.disabled = true; setTimeout(() => { if (game === g && g.starting) renderGame(); }, 400);
       srvBeginTry(g).then(r => { g.starting = false; if (game !== g) return; if (!r || !r.ok) { const m = srvStartFailed(r); exitGame(); srvHomeMsg(m); return; } const P = g.tuto ? null : entPhoto(); g.phase = "diff"; renderGame(); entDepart(P); });
@@ -22,8 +23,8 @@ document.addEventListener("click", e => {
   if (a === "diff") { chooseDiff(+v); return; }
   if (a === "next") { nextStep(); return; }
   if (a.startsWith("rp")) { rpAct(g, a, v); return; }
-  if (a === "exit") { exitGame(); return; }
-  if (a === "replay") { exitGame(); playToday(); return; }
+  if (a === "exit") { const jour = !g.practice && !g.tuto && g.phase === "end" ? g.k : ""; if (jour && evoDue(g)) { clearTimeout(g.evoT); g.evoShown = true; openUnlockFx(g); } exitGame(jour); return; }
+  if (a === "replay") { if (evoDue(g)) { lgStop(g); evoJoue(g); return; } exitGame(); playToday(); return; }
   if (a === "topet") { exitGame(); go("pet", { prevView: "group" }); return; }
   if (a === "share" || a === "challenge") { shareResult(a === "challenge"); return; }
   if (a === "joker") { useJoker(); return; }
@@ -71,12 +72,13 @@ function useJoker() {
   store.spent = (store.spent || 0) + CONFIG.jokerCost; save();
   apply();
 }
-function exitGame() {
+function exitGame(jour) { // jour : « Voir le classement » ouvre le classement de ce jour
   const wasPractice = game.practice; entFin(); entDepFin();
   if (game.tuto) tutoDone();
   stopTimer();
   game = null; ui.confirm = null;
   ui.view = "group"; if (!wasPractice) { ui.tab = "today"; ui.seg = "scores"; }
+  if (jour) { ui.tab = "scores"; ui.rsub = "day"; ui.rday = jour; }
   window.scrollTo(0, 0); render();
 }
 
@@ -218,6 +220,7 @@ function afterGameRender() {
   if (!g._keepScroll) window.scrollTo(0, 0);
   if ((g.phase === "q" || g.phase === "reveal") && E().after) E().after(g);
   chronoEnsure();
+  lgApres(g); evoApres(g);
   if (g.phase === "q" && E().focus) { const ae = document.activeElement; if (!ae || ae === document.body || !ae.isConnected) { const f = document.getElementById(E().focus); if (f) f.focus({ preventScroll: true }); } }
   if (ui.toast && ui.toast !== "copied") { clearTimeout(afterGameRender._t); afterGameRender._t = setTimeout(() => { ui.toast = ""; const t = document.querySelector(".toast"); if (t) t.remove(); }, 1800); }
 }
