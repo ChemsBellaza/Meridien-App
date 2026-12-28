@@ -354,6 +354,7 @@ function vProfile() {
 }
 
 function vSheet() {
+  if (ui.sheet === "reveal") return vReveal();
   if (ui.sheet === "news") return vNewsSheet();
   if (ui.sheet === "histoire") return vHistoireSheet();
   if (ui.sheet === "planches") return vPlanchesSheet();
@@ -472,6 +473,8 @@ document.addEventListener("click", e => {
     case "onbback": captureDrafts(); ui.onbStep = "pet"; render(); break;
     case "pickpet-ok": if (rencDepart(ui.draftPet, "pickpet-ok")) { render(); break; } choisirPet(); break;
     case "photo-rm": captureDrafts(); if (store.profile) { delete store.profile.photo; save(); srvPushPhoto(); } else ui.draftPhoto = null; render(); break;
+    case "revskip": if (ui.reveal && !ui.reveal.skip) { ui.reveal.skip = true; render(); } break;
+    case "revgo": ui.reveal = null; ui.sheet = false; render(); break;
     case "nv": nvVa(v); break;
     case "retro": retroVa(v); break;
     case "eveilcomp": eveilComp(v); break;
