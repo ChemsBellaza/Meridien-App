@@ -34,6 +34,7 @@ Le nom du fichier SQL garde l'ancienne date (1er février) : c'est normal, la da
 - **Moyen** : le premier chargement garde environ 18 Mo de dessins sur le téléphone, en arrière-plan. Mieux vaut le Wi-Fi.
 - **Moyen** : un téléphone resté sur l'ancienne version montre l'ancien familier jusqu'à ce qu'on rouvre l'appli. Le serveur protège le nouveau.
 - **Faible** : entre la fusion et 14 h 30, les nouveaux dessins sont visibles avant l'ouverture.
+- **Faible, une fois sur deux passages** : si le même compte valide deux compagnons différents sur deux téléphones au même instant, le serveur n'en garde qu'un, mais une ligne vide (0 partie) de l'autre peut rester dans le carnet. Il n'est pas débloqué pour autant.
 - **Faible** : les anciens tests de Connexions et du Mot du jour cherchent un bouton joker retiré ; ces jeux vont bien jusqu'au bout.
 
 ## Non vérifié
