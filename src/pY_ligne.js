@@ -1,10 +1,12 @@
-/* ============ LA LIGNE (pilote, à valider par Chems) ============
+/* ============ LA LIGNE (validée par Chems le 28 déc. 2026) ============
    Un seul fil de la réponse au classement : pendant la partie, tes points avancent vers le prochain joueur ;
    à la fin, ton score monte dans le VRAI classement du jour (vRanking, podium compris) jusqu'à ta vraie place.
    Présentation seule : aucun calcul de points, de rang ou de boussoles n'est fait ici, sauf ta ligne provisoire
    tant que le serveur n'a pas répondu (ton score du jour comparé à ceux déjà chargés). */
-const LG_JEUX = { histoiremonde: "qcm", distance: "proche", petitbac: "" }; // jeux du pilote
-const lgOn = g => !!g && !g.practice && !g.tuto && !g.exp && g.fmt in LG_JEUX;
+// nature des réponses, par moteur : « qcm » se compte en bonnes réponses, « proche » peut être presque juste, « part » rapporte une partie des points ; les autres sont justes dès qu'ils rapportent
+const LG_GENRE = { mcq: "qcm", douane: "qcm", clues: "qcm", carte: "proche", frise: "proche", distance: "proche", derive: "proche", boussole: "proche", echelle: "proche", order: "proche", coal: "proche", itin: "part", convoi: "part", tour: "part", fleuve: "part", standard: "part" };
+const lgGenre = (g, i) => LG_GENRE[FORMATS[g.exp ? g.exp.fmts[i] : g.fmt].eng] || ""; // le dimanche, chaque manche a son jeu
+const lgOn = g => !!g && !g.practice && !g.tuto && !g.essai; // toute partie qui compte
 const lgFois = g => g.online && !g.catchup && typeof SRV !== "undefined" && SRV.boost && SRV.boost.active_today ? 1.5 : 1; // le Boost est appliqué par le serveur : l'écart en tient compte
 const lgPts = (g, s) => Math.round(s * lgFois(g));
 const lgPlace = n => n === 1 ? "1re" : n + "e";
@@ -20,8 +22,8 @@ const lgAvant = g => g.lgAv || { pos: 0, best: 0, saison: 0 };
 
 /* ---------- pendant la partie ---------- */
 function lgNote(g, base) { // une marque par question : juste, presque, raté
-  const R = g.lgR = g.lgR || [[], [], []], t = LG_JEUX[g.fmt], u = unitOf(g);
-  R[g.round].push(base <= 0 ? "x" : t === "proche" && base < u ? (base >= u / 2 ? "p" : "m") : "v");
+  const R = g.lgR = g.lgR || [[], [], []], t = lgGenre(g, g.round), u = unitOf(g);
+  R[g.round].push(base <= 0 ? "x" : (t === "proche" || t === "part") && base < u - 1 ? (base >= u / 2 ? "p" : "m") : "v");
 }
 function lgSegs(g) {
   const R = g.lgR || [[], [], []], n = g.qs.length || 1;
@@ -42,12 +44,12 @@ function lgBar(g) {
 function lgBilan(g) { // au-dessus du choix de difficulté : ce que la manche vient de rapporter
   if (!lgOn(g) || !g.round) return "";
   const i = g.round - 1, R = (g.lgR || [])[i] || [], ok = R.filter(x => x === "v").length;
-  return `<div class="lgbilan" role="status"><span><small>Manche ${g.round} terminée</small><b>${esc(g.mlabel[i] || g.manches[i].label)}</b>${LG_JEUX[g.fmt] === "qcm" ? `<small>${ok} ${ok > 1 ? "bonnes réponses" : "bonne réponse"} sur ${R.length}</small>` : ""}</span><strong class="num">+${fmtNum(g.roundPts[i])}</strong></div>`;
+  return `<div class="lgbilan" role="status"><span><small>Manche ${g.round} terminée</small><b>${esc(g.mlabel[i] || g.manches[i].label)}</b>${lgGenre(g, i) === "qcm" ? `<small>${ok} ${ok > 1 ? "bonnes réponses" : "bonne réponse"} sur ${R.length}</small>` : ""}</span><strong class="num">+${fmtNum(g.roundPts[i])}</strong></div>`;
 }
-// pied de la correction, toujours visible : les points et « Suite » (pilote) ou « Suite » seul (autres jeux)
+// pied de la correction, toujours visible : les points et « Suite » (« Suite » seul à l'entraînement)
 function lgPied(g, gain, btn) {
   if (!lgOn(g)) return `<div class="rvfoot">${btn}</div>`;
-  const R = (g.lgR || [[], [], []])[g.round], m = R[R.length - 1];
+  const R = (g.lgR || [[], [], []])[g.round], m = lgGenre(g, g.round) === "proche" && R[R.length - 1];
   return `<div class="rvfoot lg">${gain}${m === "p" ? `<b class="lgpres">Presque</b>` : ""}${btn}</div>`;
 }
 function lgApres(g) { // après chaque affichage
@@ -99,13 +101,13 @@ function lgSaison(g) {
 function lgEnd(g, o) {
   if (!g.lgFin && reduceMotion()) g.lgFin = true; // animations réduites : l'état final, tout de suite
   const fin = g.lgFin, av = lgAvant(g), res = fin ? lgFinal(g) : lgRes(g, av.best), me = res.played.find(r => r.me), w = fin ? (g.lgNeuf ? " neuf" : "") : " att";
-  const mieux = g.tryIdx > 0 && lgPts(g, g.score) > av.best, dit = fin && me ? (av.pos && mieux && av.pos !== me.pos ? `Record du jour, ${lgPlace(av.pos)} → ${lgPlace(me.pos)} place` : `${mieux ? "Record du jour, " : ""}${lgPlace(me.pos)} place sur ${res.N}${mieux ? "" : " aujourd’hui"}`) : "";
+  const mieux = g.tryIdx > 0 && lgPts(g, g.score) > av.best, dit = fin && me ? (av.pos && mieux && av.pos !== me.pos ? `Record du jour, ${lgPlace(av.pos)} → ${lgPlace(me.pos)} place` : `${mieux ? "Record du jour, " : ""}${lgPlace(me.pos)} place sur ${res.N}${mieux ? "" : g.catchup ? " ce jour-là" : " aujourd’hui"}`) : "";
   return `${o.haut}
     <section class="lghero" aria-label="Ton score"><div class="v num" id="lgn">${fmtNum(fin ? g.score : 0)}</div><p class="u">points<span class="lgdit${w}">${dit ? ` · ${dit}` : ""}</span></p>
       <ol class="lgman" aria-label="Points par manche">${g.manches.map((m, i) => `<li class="${fin ? "on" : ""}"><small>Manche ${i + 1}</small><b class="num">+${fmtNum(g.roundPts[i])}</b></li>`).join("")}</ol></section>
     <section class="lgrank${fin ? "" : " monte"}" aria-label="Classement du jour"><div id="lgr">${vRanking(g.k, res, { prov: !fin || lgAttente(g) })}</div></section>
     <div class="lgsuite${w}">${lgSaison(g)}</div>
-    ${o.notes}${g.tryIdx > 0 && !mieux && fin ? `<p class="note center">Ton meilleur score du jour reste ${fmtNum(av.best)} pts.</p>` : ""}${o.debloque}${o.pet}${o.volets}
+    ${fin && lgFois(g) > 1 && me ? `<p class="boostnote on"><span aria-hidden="true">⚡</span> Boost ×1,5 : ton score compte ${fmtNum(lgPts(g, g.score))} pts dans le classement.</p>` : ""}${o.notes}${g.tryIdx > 0 && !mieux && fin ? `<p class="note center">Ton meilleur score du jour reste ${fmtNum(av.best)} pts.</p>` : ""}${o.debloque}${o.pet}${o.volets}
     <div class="endactions lgact">${o.actions}</div>`;
 }
 /* passage d'un rang : le vrai classement est redessiné, puis chacun glisse de son ancienne place à la nouvelle */

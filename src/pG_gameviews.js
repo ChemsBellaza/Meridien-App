@@ -6,16 +6,7 @@ const diffChip = d => `<span class="chip d" style="--c:${DIFFS[d].color}">${DIFF
 
 function gameTop() {
   const g = game;
-  const bars = g.manches.map((t, i) => `<i class="${i < g.round ? "done" : i === g.round ? "on" : ""}"></i>`).join("");
-  const lg = lgOn(g);
-  return `<div class="gtop"><button class="roundbtn" data-g="quit" aria-label="Quitter">${I.close}</button><div class="prog" aria-label="Manche ${g.round + 1} sur 3">${lg ? lgSegs(g) : bars}</div><span class="scorepill num">${fmtNum(g.score)}<small>PTS</small></span></div>${lg ? lgBar(g) : leaderBar()}`;
-}
-// meilleur score des autres joueurs sur ce même jeu, pendant la partie (de quoi se mesurer à eux)
-function leaderBar() {
-  const g = game; if (g.practice || g.tuto) return "";
-  const lead = dayResults(g.k).played.find(r => !r.me); if (!lead) return "";
-  const gap = lead.best - g.score;
-  return `<div class="leadbar" role="status">${I.trophy(16)}<span><b>${esc(lead.name)}</b> en tête : <b class="num">${fmtNum(lead.best)} pts</b>${gap > 0 ? ` · encore <span class="num">${fmtNum(gap)}</span> à gagner` : ` · tu le devances !`}</span></div>`;
+  return `<div class="gtop"><button class="roundbtn" data-g="quit" aria-label="Quitter">${I.close}</button><div class="prog" aria-label="Manche ${g.round + 1} sur 3">${lgSegs(g)}</div><span class="scorepill num">${fmtNum(g.score)}<small>PTS</small></span></div>${lgOn(g) ? lgBar(g) : ""}`;
 }
 function jokerBtn() {
   return ""; // v122 : les jokers sont retirés du jeu (décision du propriétaire, 6 déc. 2026) ; le code reste pour mémoire
@@ -105,7 +96,6 @@ function endProgress() {
 function vEnd() {
   if (game.tuto) return vEndTuto();
   const g = game, F = FORMATS[g.fmt], mine = g.practice ? [] : g.online ? playsOf(g.k).map((p, i) => i === g.tryIdx ? { score: g.score } : p) : store.plays[g.k];
-  const best = g.practice ? g.score : Math.max(...mine.map(p => p.score));
   const res = g.practice ? null : dayResults(g.k);
   const me = res && res.played.find(r => r.me);
   const left = g.practice || g.catchup ? 0 : triesOf(g.k) - mine.length;
@@ -113,11 +103,6 @@ function vEnd() {
   const maxP = g.manches.reduce((s, m, i) => s + F.max * CONFIG.mult[g.diffs[i] ?? 0], 0), ratio = g.score / maxP, kind = ratio >= .6 ? "good" : ratio >= .3 ? "mid" : "bad";
   const stamps = g.newStamps || [];
   const record = !g.practice && g.tryIdx > 0 && mine.slice(0, -1).every(p => p.score < g.score);
-  const tiles = me ? `<div class="stats3">
-      <div class="stile"><span class="sm">Rang du jour</span><b class="big num">N°${me.pos}</b><span class="sm">sur ${res.N} joueur${res.N > 1 ? "s" : ""}</span></div>
-      <div class="stile"><span class="sm">Boussoles</span><b class="big num">+${me.gems}</b><span class="sm">${I.compass(14)}${g.catchup ? "gagnées" : "provisoires"}</span></div>
-      <div class="stile"><span class="sm">Essai</span><b class="big num">${g.catchup ? "1/1" : `${g.tryIdx + 1}/${triesOf(g.k)}`}</b><span class="sm">${g.catchup ? "rattrapage" : `meilleur : ${fmtNum(best)}`}</span></div>
-    </div>` : g.online && g.submit === "pending" ? `<div class="stats3 att">${["Rang du jour", "Boussoles", "Essai"].map(t => `<div class="stile"><span class="sm">${t}</span><b class="big num">…</b><span class="sm">calcul</span></div>`).join("")}</div>` : "";
   const fold = (title, inner, open) => inner ? `<details class="fold"${open ? " open" : ""}><summary>${title}</summary><div class="foldbody">${inner}</div></details>` : "";
   const unlockList = [
     ...(g.newAch || []).map(a => `<div class="unlock ach"><span class="medal">${achIcon(a, 46)}</span><div><span class="mono">Succès débloqué</span><b>${esc(a.label)}</b><span class="usub">${esc(a.desc)}</span></div></div>`),
@@ -130,27 +115,19 @@ function vEnd() {
   const bd =`<div class="breakdown">${g.manches.map((m, i) => `<div class="bd">${mancheChip({ ...m, label: g.mlabel[i] || m.label })}<span>${g.diffs[i] != null ? diffChip(g.diffs[i]) : ""}</span><span class="num">${fmtNum(g.roundPts[i])}</span></div>`).join("")}</div>`;
   const stampsHtml = stamps.length ? `<div class="stamps">${stamps.slice(0, 18).map(id => `<span class="stamp" title="${esc(CBY[id] ? CBY[id].name : id)}">${CBY[id] ? flagOf(CBY[id]) : ""}</span>`).join("")}${stamps.length > 18 ? `<span class="stamp more num">+${stamps.length - 18}</span>` : ""}</div><span class="note">${Object.keys(store.carnet).length} pays tamponnés sur ${COUNTRIES.length}.</span>` : "";
   const learnedHtml = g.learned.length ? `<ul class="learnedlist">${g.learned.slice(0, 14).map(l => `<li><b>${fr(l.t)}</b>${l.f ? ` : ${fr(l.f)}` : ""}</li>`).join("")}</ul>` : "";
-  const actions = left > 0
-    ? `<button class="btn" data-g="replay"><span class="stack">Rejouer<small>Essai ${mine.length + 1} sur ${triesOf(g.k)} · nouvelles questions</small></span></button><button class="btn ghost" data-g="exit">Voir le classement</button>`
-    : `<button class="btn" data-g="exit">${g.practice ? "Retour" : "Voir le classement"}</button>`;
   const top = `<div class="endtop"><button class="backchip" data-g="exit" aria-label="${g.practice ? "Retour" : "Retour au classement"}"><span aria-hidden="true">‹</span> ${g.practice ? "Retour" : "Classement"}</button><span class="mono muted endlab">${esc(F.name)} · ${g.practice ? "entraînement" : g.catchup ? "rattrapage" : "essai " + (g.tryIdx + 1)}</span>${g.practice ? `<span class="flag mono">Non compté</span>` : `<button class="roundbtn" data-g="share" aria-label="Partager mon score">${I.share(20)}</button>`}</div>`;
   if (lgOn(g)) { const F2 = [fold("Ta prochaine étape", endProgress()), fold("Temps forts et rival", endRecap(g, res, me, record)), fold("Détail par manche", bd), fold(`Ce que tu as appris (${g.learned.length})`, learnedHtml), fold(`Carnet de voyage · +${stamps.length} pays`, stampsHtml)].join("");
-    return lgEnd(g, { haut: top, actions: left > 0 ? `<button class="btn" data-g="replay"><span class="stack">Rejouer<small>Essai ${mine.length + 1} sur ${triesOf(g.k)}</small></span></button><button class="btn ghost" data-g="exit">Classement</button>` : `<button class="btn" data-g="exit">Voir le classement</button>`, notes: g.online && srvSubmitNote(g) ? `<p class="note center" role="status">${esc(srvSubmitNote(g))}</p>` : "", debloque: g.lgFin ? unlocks : "", pet: `<div class="lgpet">${petAv(pet, "md", petName(pet))}<span><b>${esc(petName(pet))}</b> ${fr(petLine(pet.species, kind, g.k + g.tryIdx))}</span></div>`, volets: `<div class="folds">${F2}</div>` }); }
+    return lgEnd(g, { haut: top, actions: left > 0 ? `<button class="btn" data-g="replay"><span class="stack">Rejouer<small>Essai ${mine.length + 1} sur ${triesOf(g.k)}</small></span></button><button class="btn ghost" data-g="exit">Classement</button>` : `<button class="btn" data-g="exit">Voir le classement</button>`, notes: g.online && srvSubmitNote(g) ? `<p class="note center" role="status">${esc(srvSubmitNote(g))}</p>` : "", debloque: g.lgFin ? unlocks + (g.newUnlocks.length ? `<button class="btn ghost" data-g="topet">Voir mon familier</button>` : "") : "", pet: `<div class="lgpet">${petAv(pet, "md", petName(pet))}<span><b>${esc(petName(pet))}</b> ${fr(petLine(pet.species, kind, g.k + g.tryIdx))}</span></div>`, volets: `<div class="folds">${F2}</div>` }); }
+  // entraînement : rien ne compte, pas de classement
   return `
     ${top}
     <section class="endhero" aria-label="Ton score">
       <div class="react"><span class="rtile" role="img" aria-label="${esc(petName(pet))}, ${kind === "good" ? "tout content" : kind === "bad" ? "un peu triste" : "attentif"}">${petSVG(pet, { mood: kind === "good" ? "joy" : kind === "bad" ? "sad" : null })}</span><div class="say3"><b>${esc(petName(pet))}</b><span>${fr(petLine(pet.species, kind, g.k + g.tryIdx))}</span></div></div>
       <div class="endscore"><div class="v num">${fmtNum(g.score)}</div><div class="u">points</div>
-        ${record ? `<span class="recordtag">${I.trophy(16)}Nouveau record du jour</span>` : ""}
-        ${!g.practice && !record && best > g.score ? `<p class="muted endnote">Ton meilleur score du jour reste ${fmtNum(best)} pts.</p>` : ""}
       </div>
     </section>
-    ${me && me.boost ? `<p class="boostnote on" role="status"><span aria-hidden="true">⚡</span> Boost ×1,5 : ton score compte ${fmtNum(Math.round(g.score * 1.5))} pts dans le classement.</p>` : ""}
-    ${g.online && srvSubmitNote(g) ? `<p class="note center" role="status">${esc(srvSubmitNote(g))}</p>` : ""}
-    ${tiles}
     ${unlocks}
-    <div class="endactions">${actions}</div>
-    ${g.practice ? "" : `<section class="endrank" aria-label="Classement du jour"><div class="kicker">Classement · ${esc(F.name)}</div>${vRanking(g.k)}</section>`}
-    <div class="folds">${fold("Ta prochaine étape", endProgress(), true)}${fold("Temps forts et rival", endRecap(g, res, me, record))}${fold("Détail par manche", bd)}${fold(`Ce que tu as appris (${g.learned.length})`, learnedHtml)}${fold(`Carnet de voyage · +${stamps.length} pays`, stampsHtml)}</div>
+    <div class="endactions"><button class="btn" data-g="exit">Retour</button></div>
+    <div class="folds">${fold("Ta prochaine étape", endProgress(), true)}${fold("Détail par manche", bd)}${fold(`Ce que tu as appris (${g.learned.length})`, learnedHtml)}${fold(`Carnet de voyage · +${stamps.length} pays`, stampsHtml)}</div>
     ${g.newUnlocks.length ? `<button class="btn ghost" data-g="topet">Voir mon familier</button>` : ""}`;
 }
