@@ -148,24 +148,25 @@ function vFeed(k) {
   }).join("")}</div>`;
 }
 
-function vRanking(k) {
-  const res = dayResults(k);
+function vRanking(k, res0, o = {}) { // res0 : classement fourni (montée du score, pY_ligne.js) ; o.prov : boussoles pas encore connues
+  const res = res0 || dayResults(k), gm = r => o.prov || r.gems == null ? `<span class="gmv">${I.compass(12)}</span>` : `${r.boost ? "⚡ " : ""}+${r.gems} ${I.compass(12)}`;
   if (!res.played.length) return `<p class="note center">Aucun score pour l'instant.</p>`;
   // podium : 3 premiers (2, 1, 3 comme sur un vrai podium), puis des lignes simples
   const P = res.played, top = P.slice(0, 3), rest = P.slice(3);
   const crown = `<svg class="crown" viewBox="0 0 32 22" width="30" height="21" aria-hidden="true"><path d="M2 20 0 4l9 8 7-11 7 11 9-8-2 16z" fill="#FFC24A" stroke="#B8860B" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
-  const pcol = r => `<button class="pdc ${r.pos === 1 ? "first" : ""} ${r.me ? "me" : ""}" data-act="detail" data-v="${esc(r.id)}|${k}" aria-label="Détail des points de ${esc(r.name)}, ${fmtNum(r.best)} points, rang ${r.pos}" style="--c:${r.color}">${r.pos === 1 ? crown : ""}${avatar(r, r.pos === 1 ? "xl" : "lg")}<b class="num">${fmtNum(r.best)}<small> pts</small></b><span class="nm">${esc(r.name)}${r.me ? toi : ""}</span><small class="num gm">${r.boost ? "⚡ " : ""}+${r.gems} ${I.compass(12)}</small></button>`;
+  const pcol = r => `<button data-rid="${esc(r.id)}" class="pdc ${r.pos === 1 ? "first" : ""} ${r.me ? "me" : ""}" data-act="detail" data-v="${esc(r.id)}|${k}" aria-label="Détail des points de ${esc(r.name)}, ${fmtNum(r.best)} points, rang ${r.pos}" style="--c:${r.color}">${r.pos === 1 ? crown : ""}${avatar(r, r.pos === 1 ? "xl" : "lg")}<b class="num">${fmtNum(r.best)}<small> pts</small></b><span class="nm">${esc(r.name)}${r.me ? toi : ""}</span><small class="num gm">${gm(r)}</small></button>`;
   const order = top.length === 3 ? [top[1], top[0], top[2]] : top;
   const many = rest.length > 3, cut = many && !ui.rankAll, shown = cut ? rest.filter((r, i) => i < 2 || r.me) : rest; // classement long : top 5 + ta ligne
   let out = "", prev = -1;
   shown.forEach(r => {
     const idx = rest.indexOf(r); if (cut && prev >= 0 && idx - prev > 1) out += `<div class="rkgap" aria-hidden="true">⋯</div>`; prev = idx;
-    out += `<button class="rk2 ${r.me ? "me" : ""}" data-act="detail" data-v="${esc(r.id)}|${k}" aria-label="Détail des points de ${esc(r.name)}, ${fmtNum(r.best)} points, rang ${r.pos}" style="--c:${r.color}">
+    out += `<button data-rid="${esc(r.id)}" class="rk2 ${r.me ? "me" : ""}" data-act="detail" data-v="${esc(r.id)}|${k}" aria-label="Détail des points de ${esc(r.name)}, ${fmtNum(r.best)} points, rang ${r.pos}" style="--c:${r.color}">
       <span class="pos num">${r.pos}</span>${avatar(r, "md")}<span class="nm">${esc(r.name)}${r.me ? toi : ""}</span>
-      <span class="pts"><b class="num">${fmtNum(r.best)} pts</b><small class="num">${r.boost ? "⚡ " : ""}+${r.gems} ${I.compass(12)}</small></span>
+      <span class="pts"><b class="num">${fmtNum(r.best)} pts</b><small class="num">${gm(r)}</small></span>
     </button>`;
   });
   return `<div class="rank"><div class="pdm">${order.map(pcol).join("")}</div>${out ? `<div class="rk2list">${out}</div>` : ""}
+  ${lgEcart(res)}
   ${many ? `<button class="smallbtn ghost rkall" data-act="rankall">${ui.rankAll ? "Voir le top 5" : `Voir les ${rest.length - shown.length} autres`}</button>` : ""}
   ${res.waiting.length ? `<div class="waiting">${res.waiting.map(w => `<span class="w">${avatar(w, "sm")}${esc(w.name)} · pas encore joué</span>`).join("")}</div>` : ""}</div>`;
 }
@@ -259,9 +260,9 @@ function vSeasonBody() {
   <div class="chartbox">${chart}</div>
   <div class="spanel">${(ui.seasonAll || st.list.length <= 6 ? st.list : st.list.filter((r, i) => i < 5 || r.me)).map(r => {
     const pr = prev && prev.list.find(x => x.id === r.id);
-    const mv = pr ? (pr.rank > r.rank ? `<span class="up" aria-label="monte">↑</span>` : pr.rank < r.rank ? `<span class="down" aria-label="descend">↓</span>` : "") : "";
+    const mv = pr ? (pr.rank > r.rank ? `<span class="up" title="depuis hier"><span aria-hidden="true">↑</span><small> depuis hier</small></span>` : pr.rank < r.rank ? `<span class="down" title="depuis hier"><span aria-hidden="true">↓</span><small> depuis hier</small></span>` : "") : "";
     const on = CHART_STYLE === "modes" ? chartOn(r, st.list) : true;
-    return `<${CHART_STYLE === "modes" ? `button type="button" data-act="chartpick" data-v="${esc(r.id)}" aria-pressed="${on}" aria-label="${esc(r.name)} : ${on ? "masquer du" : "afficher sur le"} graphique"` : "div"} class="srow ${on ? "" : "off"}" style="--c:${r.color}">${avatar(r, "lg")}<div class="info"><div class="rk num">#${r.rank} ${mv}${r.me ? toi : ""}</div><b>${esc(r.name)}</b><span>${r.wins} jeu${r.wins > 1 ? "x" : ""} gagné${r.wins > 1 ? "s" : ""} (sur ${r.played})</span></div><div class="tot">${I.compass(34)}<b class="num">${fmtNum(r.total)}</b></div></${CHART_STYLE === "modes" ? "button" : "div"}>`;
+    return `<${CHART_STYLE === "modes" ? `button type="button" data-act="chartpick" data-v="${esc(r.id)}" aria-pressed="${on}" aria-label="${esc(r.name)} : ${on ? "masquer du" : "afficher sur le"} graphique"` : "div"} class="srow ${on ? "" : "off"}" style="--c:${r.color}">${avatar(r, "lg")}<div class="info"><div class="rk num">#${r.rank} ${mv}${r.me ? toi : ""}</div><b>${esc(r.name)}</b><span>${r.wins} jeu${r.wins > 1 ? "x" : ""} gagné${r.wins > 1 ? "s" : ""} (sur ${r.played})</span>${lgVoisin(st, r)}</div><div class="tot">${I.compass(34)}<b class="num">${fmtNum(r.total)}</b></div></${CHART_STYLE === "modes" ? "button" : "div"}>`;
   }).join("")}
   ${st.list.length > 6 ? `<button class="smallbtn ghost rkall" data-act="seasonall">${ui.seasonAll ? "Voir le top 5" : `Voir les ${st.list.length - st.list.filter((r, i) => i < 5 || r.me).length} autres`}</button>` : ""}
   <p class="note center light">Le total additionne tes boussoles de chaque jour : la moitié vient de ta place, l'autre de ton score, avec +5 % par jour de saison${srvOn() ? ". Les boussoles du jour sont provisoires jusqu'à la fin de la journée." : ". Les jours précédant ton arrivée sont simulés pour la démo."}</p>
@@ -361,7 +362,6 @@ function vSheet() {
   if (ui.sheet === "acct") return vAcctSheet();
   if (ui.sheet === "pushhelp") return vPushHelp();
   if (ui.sheet === "rxwho") return vRxWho();
-  if (ui.sheet === "reveal") return vReveal();
   if (ui.sheet === "install") return vInstallSheet();
   if (ui.sheet === "cer") return vCeremony();
   if (ui.sheet === "hall") return vHall();
@@ -512,8 +512,6 @@ document.addEventListener("click", e => {
     case "rankall": ui.rankAll = !ui.rankAll; render(); break;
     case "seasonall": ui.seasonAll = !ui.seasonAll; render(); break;
     case "rxwho": ui.rxEv = v; ui.sheet = "rxwho"; render(); break;
-    case "revskip": if (ui.reveal && !ui.reveal.skip) { ui.reveal.skip = true; render(); } break;
-    case "revgo": ui.reveal = null; ui.sheet = false; render(); break;
     case "cernext": if (ui.cer && ui.cer.step < (ui.cer.n || CER_STEPS.length) - 1) { ui.cer.step++; render(); } break;
     case "cerskip": if (ui.cer && ui.cer.pod > ui.cer.step) { ui.cer.step = ui.cer.pod; render(); } break; // v147
     case "cerprev": if (ui.cer && ui.cer.step > 0) { ui.cer.step--; render(); } break;

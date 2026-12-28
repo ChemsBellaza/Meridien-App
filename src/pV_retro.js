@@ -5,7 +5,7 @@
    Rien n'est enregistré avant retroFin() : c'est le serveur qui enregistre ce choix, une seule fois (pV_depart.js). R.tard : les cadeaux choisis plus tard, seuls. */
 const RETRO_DEPART = ["renard", "loutre", "lapin", "ours", "tortue"];
 const retroNeed = k => { const v = NEED_V2[k], n = v ? { k: v[0], v: v[1] } : SPECIES[k].need; return n ? { champ: "Gagner une saison", podium: "Un podium de saison" }[needK(n)] || (needK(n) === "gems" ? `${fmtNum(n.v)} boussoles` : reqText(n)) : "Un des cinq du départ"; }; // les seuils du nouveau chapitre
-function retroOuvre(o) { ui.retro = { etape: "scene", comp: RETRO_DEPART.includes(o.sp) ? o.sp : "", dons: [], connus: [], ...o }; openEveil({ species: o.sp, stage: String(o.stade), shiny: o.shiny }); render(); }
+function retroOuvre(o) { ui.retro = { etape: "scene", comp: RETRO_DEPART.includes(o.sp) ? o.sp : "", dons: [], connus: [], ...o }; openEveil({ species: o.sp, stage: String(o.stade), shiny: o.shiny }); ui.evo.comp = ui.retro.comp; render(); }
 function vRetourFin() {
   return `<h2>Un nouveau chapitre</h2><p>Tes familiers repartent du stade 1. Tes points, tes succès et ton historique restent.</p>
         <div class="cbtn"><button class="btn ghost" data-act="cinereplay">Revoir</button><button class="btn" data-act="retro" data-v="choix">Choisir mon compagnon</button></div>`;
@@ -58,6 +58,8 @@ function vRetro() {
     ${R.err ? `<p class="err" role="alert">${esc(R.err)}</p>` : ""}
     <div class="onbfoot"><button class="btn" data-act="retro" data-v="fin" ${R.envoi ? "disabled" : ""}>${R.envoi ? "Enregistrement…" : R.tard ? "Valider mes cadeaux" : `Commencer avec ${esc(nom(R.comp))}`}</button><button class="linkbtn plainlink" data-act="retro" data-v="dons">Modifier mes choix</button></div></div>`;
 }
+// les choix en cours survivent à une fermeture de l'appli ; rien n'est définitif avant retroFin()
+function retroNote() { const R = ui.retro; if (R && !R.tard && store.profile && !nvOn()) { store.profile.nvBr = { comp: R.comp, dons: R.dons, etape: ["dons", "recap"].includes(R.etape) ? R.etape : "" }; save(); } }
 function retroVa(v) {
   const R = ui.retro, [a, k] = v.split(":"); if (!R) return; let haut = true;
   if (a === "comp") { R.comp = k; R.dons = R.dons.filter(x => x !== k); haut = false; }
@@ -66,7 +68,7 @@ function retroVa(v) {
   else if (a === "tard") { R.dons = []; R.etape = "recap"; }
   else if (a === "fin") { retroFin(); return; }
   else { ui.evo = null; ui.evoQueue = []; R.etape = a; if (a === "dons" && !R.dons.length && !RETRO_DEPART.includes(R.sp)) R.dons = [R.sp]; }
-  const y = scrollY; render(); window.scrollTo(0, haut ? 0 : y);
+  retroNote(); const y = scrollY; render(); window.scrollTo(0, haut ? 0 : y);
   if (!haut) { const b = document.querySelector(`.retro [data-v="${v}"]`); if (b) b.focus({ preventScroll: true }); }
 }
 // le serveur enregistre, puis la scène du compagnon part tout de suite ; celles des cadeaux, toutes seules après le prochain score. Sans compte (page d'essai) : sur l'appareil

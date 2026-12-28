@@ -124,3 +124,5 @@ Le bilan des vrais comptes montrait un seul familier joué par joueur et cinq d�
 
 ## Veilleurs illustrés (v150, 22 déc., à valider)
 Chems fournit une collection approuvée de cinq Veilleurs. Les cinq sont intégrés à partir des planches, sans être redessinés (la tortue après confirmation de son dessin par Chems). Le dessin vectoriel reste en secours et pour les espèces sans illustration.
+## Entrée en jeu (v155, 28 déc.)
+Direction « Passer le méridien » choisie par Chems après audit et maquette : une ligne dorée remplace les rideaux de 14 h 30, un seul écran de lancement, « C'est parti » lance la partie, les règles derrière un bouton, le familier quitte cet écran. Cinq jeux ont leur geste propre, les autres suivront par lots.

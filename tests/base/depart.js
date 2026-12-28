@@ -14,12 +14,12 @@ const garde = async c => (await psql(DB, `select md5(coalesce(string_agg(a::text
   const cas = { a2: ["loutre", ["dragonperle", "paon"]], a3: ["ours", ["renard", "loutre"]], a4: ["renard", null], a5: ["lapin", ["tortue", "lion"]], a6: ["ours", ["tigre", "cigale"]] }, seul = process.argv[3];
   await Promise.all(Object.entries(cas).filter(([c]) => !seul || c === seul).map(async ([c, [comp, dons]]) => {
     let av = await row(c, "pet, pet_book"); const at = await garde(c), p = await ouvre(c); await entre(p); const s0 = await p.evaluate(() => ({ g: progress().games, gems: progress().gems, plays: progress().plays, acc: store.profile.pet.acc, carnet: Object.keys(store.carnet).length }));
-    ok(c + " la scène part seule", await libre(p)); let e = await etat(p); ok(c + " c'est la scène des retrouvailles", e.evo === "retour:" + av.pet.species && e.retro === "scene", [e.evo, e.retro]);
-    await passe(p); await p.waitForTimeout(200); e = await etat(p); ok(c + " choix du compagnon", e.retro === "choix", e.retro);
+    ok(c + " la scène part seule", await libre(p)); let e = await etat(p); ok(c + " c'est la scène des retrouvailles", e.evo === "eveil:" + av.pet.species && e.retro === "scene", [e.evo, e.retro]);
+    await p.waitForFunction(() => ui.evo && ui.evo.ready); await p.evaluate(() => document.querySelector('[data-act="cineskip"]').click()); await p.waitForSelector(".evcinq:not([hidden])"); await p.click(`.evcinq [data-v="${comp}"]`); await p.click('[data-act="eveilgo"]'); await p.waitForTimeout(200); e = await etat(p); ok(c + " compagnon choisi dans le décor, puis les cadeaux", e.retro === "dons", e.retro);
     av = await row(c, "pet, pet_book"); ok(c + " rien d'enregistré avant la fin", (await row(c, "fam_debut")).fam_debut === null);
     if (c === "a3") { // interruption : rechargement au milieu, puis la carte
-      await p.reload(); await p.waitForTimeout(1200); await p.evaluate(async () => { go("hub"); await srvSync(true); }); await p.waitForTimeout(2500); e = await etat(p); ok("a3 après coupure : pas de scène rejouée", !e.evo && !e.retro, e.evo); await p.evaluate(() => { if (ui.sheet) { ui.sheet = false; ui.cer = null; render(); } }); await p.screenshot({ path: "d-carte.png" }); ok("a3 jeu du jour accessible", await p.$('[data-act="gopen"]')); await p.click('[data-act="nv"][data-v="go"]'); }
-    const pre = (await etat(p)); await p.click(`[data-act="retro"][data-v="comp:${comp}"]`); await p.click('[data-act="retro"][data-v="dons"]');
+      await p.reload(); await p.waitForTimeout(1200); await p.evaluate(async () => { go("hub"); await srvSync(true); }); await p.waitForTimeout(2500); e = await etat(p); ok("a3 après coupure : pas de scène rejouée", !e.evo && !e.retro, e.evo); await p.evaluate(() => { if (ui.sheet) { ui.sheet = false; ui.cer = null; render(); } }); await p.screenshot({ path: "d-carte.png" }); ok("a3 jeu du jour accessible", await p.$('[data-act="gopen"]')); await p.click('[data-act="nv"][data-v="go"]'); ok("a3 choix retrouvés", await p.evaluate(() => ui.retro.etape === "dons" && ui.retro.comp === "ours")); await p.click('[data-act="retro"][data-v="choix"]'); await p.click(`[data-act="retro"][data-v="comp:${comp}"]`); await p.click('[data-act="retro"][data-v="dons"]'); }
+    
     if (c === "a6") ok("a6 le tigre est déjà proposé en cadeau", await p.$('[data-v="don:tigre"][aria-pressed="true"]'));
     if (dons) { for (const d of dons) if (!await p.$(`.rtg[data-v="don:${d}"][aria-pressed="true"]`)) await p.click(`.rtg[data-v="don:${d}"]`); await p.click('[data-act="retro"][data-v="recap"]'); } else await p.click('[data-act="retro"][data-v="tard"]');
     if (c === "a2") await p.screenshot({ path: "d-recap.png" });
@@ -28,7 +28,7 @@ const garde = async c => (await psql(DB, `select md5(coalesce(string_agg(a::text
     ok(c + " serveur : choix enregistré", r.fam_compagnon === comp && JSON.stringify(r.fam_dons) === JSON.stringify(dons), r);
     ok(c + " serveur : ancien familier et ancien carnet intacts", JSON.stringify(r.pet_v1) === JSON.stringify(av.pet) && JSON.stringify(r.pet_book) === JSON.stringify(av.pet_book));
     ok(c + " stade 1, normal, zéro partie", e.pet.species === comp && e.pet.stage === "1" && e.pet.shiny === "normal" && !e.book[comp].games && Object.keys(e.book).length <= 3, [e.pet, e.book]);
-    ok(c + " la scène du compagnon part", e.evo === "species:" + comp, e.evo);
+    ok(c + " la scène du compagnon part s'il change", e.evo === (comp === av.pet.species ? null : "species:" + comp), e.evo);
     ok(c + " ouverts : le compagnon et les cadeaux seulement", e.open.sort().join() === [comp, ...(dons || [])].sort().join(), e.open);
     ok(c + " points, parties, souvenirs, pays gardés", e.g.games === s0.g && e.g.gems === s0.gems && e.g.plays === s0.plays && e.pet.acc === s0.acc && e.g.carnet === s0.carnet, [s0, e.g]);
     await passe(p); e = await etat(p); ok(c + " retour à l'accueil", e.view === "hub" && !e.evo && !e.retro, [e.view, e.evo]);

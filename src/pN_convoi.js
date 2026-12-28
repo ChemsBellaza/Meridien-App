@@ -6,6 +6,14 @@
 FORMATS.convoi = { name: "Le Convoi", color: "#8A5A2B", eng: "convoi", per: 2, max: 300, man: "conts", conts: ["af", "eu", "as", "am"], map: true, special: true,
   sub: "Un convoi doit rejoindre l'arrivée de frontière en frontière. Une tempête peut fermer un pays en route : contourne." };
 CHRONO.convoi = 90;
+// un camion chargé, la tempête au-dessus de la route
+ART2.convoi = (r, rot) => bgr("#8A5A2B", "#99683A", rot) + `
+  <path d="M196 196H386" stroke="#FFF6EC" stroke-width="6" stroke-dasharray="16 13" stroke-linecap="round"/>
+  <g><rect x="206" y="108" width="98" height="62" rx="8" fill="#5E3A17" transform="translate(6 7)"/><rect x="206" y="108" width="98" height="62" rx="8" fill="#FFF6EC" stroke="#2A2333" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M239 110v58M272 110v58" stroke="#D9C6A5" stroke-width="5"/><path d="M308 170V126h30l22 22v22z" fill="#E8483B" stroke="#2A2333" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M322 137h12l11 12h-23z" fill="#CFE9F5" stroke="#2A2333" stroke-width="4" stroke-linejoin="round"/></g>
+  <g>${[232, 270, 338].map(x => `<circle cx="${x}" cy="174" r="14" fill="#2A2333"/><circle cx="${x}" cy="174" r="5" fill="#FFF6EC"/>`).join("")}</g>
+  <path d="M302 92a17 17 0 0 1-3-34 25 25 0 0 1 46-10 20 20 0 0 1 24 44z" fill="#CBD3E4" stroke="#2A2333" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M340 82l-14 23h13l-8 21 25-29h-14l9-15z" fill="#FFD45C" stroke="#2A2333" stroke-width="4" stroke-linejoin="round"/>
+  ${spark(222, 62, 9, "#FFD45C")}`;
 function convDist(to, avoid) { // distances (en frontières) vers « to » sans passer par « avoid »
   const G = itinGraph(), D = { [to]: 0 }, file = [to];
   for (let i = 0; i < file.length; i++) for (const n of G[file[i]] || []) if (!(n in D) && n !== avoid) { D[n] = D[file[i]] + 1; file.push(n); }

@@ -64,7 +64,7 @@ function nvDebut(e, s) {
   P.nv = { d: e.depart, comp, dons: e.dons || null, droit: !!e.droit, base: suite ? 0 : base, st: e.stats || {}, plus: nvVide(), pays: av ? av.pays : [] };
   P.pet = s && s.pet_v2 ? s.pet_v2 : suite ? P.pet : { ...defaultPet(comp), ...(V.pet && V.pet.acc ? { acc: V.pet.acc } : {}) };
   P.petBook = { [comp]: suite && (V.petBook || {})[comp] || { games: 0, days: [], vu: 1 } };
-  P.petBookV = 1; P.rencV = 1; delete P.scNeuf; delete P.attente; P.kept = compte;
+  P.petBookV = 1; P.rencV = 1; delete P.nvBr; delete P.scNeuf; delete P.attente; P.kept = compte;
   if (s && s.pet_book_v2) petBookMerge(s.pet_book_v2);
   P.seen = [...compte, ...unlockedIds(progress()).filter(x => x.includes("@"))];
   if (P.nv.dons) nvDons(P.nv.dons);
@@ -77,7 +77,7 @@ function nvDons(L) {
 }
 // interrupteur coupé : l'ancien chapitre revient, exactement où il était
 function nvRetour(s) {
-  const P = store.profile, V = P.vieux || {}; delete P.nv; delete P.vieux; delete P.nvVu;
+  const P = store.profile, V = P.vieux || {}; delete P.nv; delete P.vieux; delete P.nvVu; delete P.nvBr;
   NV_GARDE.forEach(k => { if (V[k] === undefined) delete P[k]; else P[k] = V[k]; });
   if (s) { P.pet = s.pet; if (s.pet_book) petBookMerge(s.pet_book); } ui.retro = null; save();
 }
@@ -87,8 +87,9 @@ const nvAttend = () => { const e = SRV.fam; return !!(e && e.actif && !e.commenc
 function nvLance(scene) {
   const P = store.profile, B = P.petBook || {}, K = [...(P.kept || []), ...(P.seen || [])], sp = P.pet.species;
   const o = { sp, stade: stageOf(P.pet), shiny: P.pet.shiny || "normal", parties: (B[sp] || {}).games || 0, connus: Object.keys(SPECIES).filter(k => k !== sp && (((B[k] || {}).games || 0) > 0 || K.includes("species:" + k))) };
-  P.nvVu = 1; save();
-  if (scene) retroOuvre(o); else { ui.retro = { comp: NV_ORDRE.includes(sp) ? sp : "", dons: [], ...o, etape: "choix" }; window.scrollTo(0, 0); render(); }
+  P.nvVu = 1; save(); const b = P.nvBr || {}; // choix déjà faits avant une fermeture : on les retrouve
+  if (b.comp) Object.assign(o, { comp: b.comp, dons: (b.dons || []).filter(k => k in SPECIES && k !== b.comp) });
+  if (scene) retroOuvre(o); else { ui.retro = { comp: NV_ORDRE.includes(sp) ? sp : "", dons: [], ...o, etape: b.comp && b.etape || "choix" }; window.scrollTo(0, 0); render(); }
 }
 // une seule fois toute seule ; ensuite une carte sur l'accueil et dans Moi. Jamais pendant une partie, une fenêtre ou une saisie
 let nvMin = 0;

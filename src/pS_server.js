@@ -680,15 +680,19 @@ function msgActions(ev) {
 /* jouer le jeu du jour : synchronisation avec le serveur d'abord (jour, essais restants) */
 function srvHomeMsg(m) { ui.homeMsg = m; if (!game) render(); clearTimeout(srvHomeMsg._t); srvHomeMsg._t = setTimeout(() => { ui.homeMsg = ""; if (!game && ui.view === "group") render(); }, 7000); }
 const SRV_PLAYMSG = { catchup_unavailable: "Ce jeu n'est plus disponible au rattrapage.", no_tries_left: "Tu as déjà joué tes 2 essais aujourd'hui. Reviens demain !", no_profile: "Ton profil n'existe pas encore en ligne." };
-async function playToday() {
+async function playToday(mode) {
+  // l'écran de lancement s'ouvre tout de suite ; la vérification (jour, essais restants) se fait pendant, et « C'est parti » l'attend
+  if (ui.busyPlay || game) return;
+  const n = playsOf(today()).length; if (n >= triesOf(today())) { if (!srvOn()) return; } else entOuvre(mode || (n ? "vite" : "entree"));
   if (!srvOn()) return startGame(false);
-  if (ui.busyPlay) return;
-  ui.busyPlay = true; render();
-  const ok = await srvSync(true);
+  ui.busyPlay = true; if (n < triesOf(today())) startGame(false); else render();
+  const g = game, ok = await srvSync(true);
   ui.busyPlay = false;
+  if (g && game !== g) { if (!game) render(); return; } // le joueur est reparti pendant la vérification
+  if (g && (!ok || playsOf(today()).length >= triesOf(today()))) exitGame();
   if (!ok) { render(); return srvHomeMsg(srvLost() ? srvMsg("session") : "Connexion nécessaire pour jouer le jeu du jour."); }
   if (playsOf(today()).length >= triesOf(today())) { render(); return srvHomeMsg(SRV_PLAYMSG.no_tries_left); }
-  startGame(false);
+  const reg = g && g.regles; startGame(false); if (reg && game) { game.regles = true; renderGame(); } // partie refaite avec le jour et l'essai confirmés par le serveur
 }
 // « C'est parti » : l'essai est compté par le serveur (jour et jeu décidés par lui)
 async function srvBeginTry(g) {
@@ -708,7 +712,7 @@ async function playCatchup(day) {
   ui.busyPlay = false;
   if (!ok) { render(); return srvHomeMsg(srvLost() ? srvMsg("session") : "Connexion nécessaire pour rattraper un jeu."); }
   if (!(SRV.catchup || []).some(x => x.day === day)) { render(); return srvHomeMsg("Ce jeu n'est plus disponible au rattrapage."); }
-  startGame(false, null, day);
+  entOuvre("vite"); startGame(false, null, day);
 }
 function vCatchup() { // cartes « Jeux à rattraper » de l'accueil
   const list = SRV.catchup || []; if (!list.length || !srvOn()) return "";
@@ -748,7 +752,7 @@ function srvSubmit(g) {
     if (r.state === "retry") { store.pending = store.pending || []; if (!store.pending.some(p => p.attempt === job.attempt)) { store.pending.push(job); save(); } g.submit = "queued"; }
     else g.submit = r.state === "ok" ? "ok" : "fail:" + r.error;
     await srvSync(true);
-    if (game === g && g.phase === "end") renderGame();
+    if (game === g && g.phase === "end") lgReponse(g);
   });
 }
 async function srvFlushPending() {
