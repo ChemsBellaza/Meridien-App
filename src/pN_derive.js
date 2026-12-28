@@ -6,6 +6,14 @@
 FORMATS.derive = { name: "La Dérive", color: "#1E8F8F", eng: "derive", per: 3, max: 300, man: "conts", conts: ["af", "eu", "as", "am"], map: true, special: true,
   sub: "Un pays a dérivé : fais glisser sa silhouette jusqu'à sa vraie place sur la carte. Plus tu es près, plus tu gagnes." };
 CHRONO.derive = 40;
+// un morceau de terre s'éloigne de sa place, restée vide
+const DER_ART = "M0 -34l22 -8 24 10 6 22 -12 16 4 20 -22 14 -20 -8 -8 12 -20 -10 4 -22 -14 -16 12 -20z";
+ART2.derive = (r, rot) => bgr("#1E8F8F", "#2C9E9E", rot) + `
+  <g transform="translate(330 82)"><path d="${DER_ART}" fill="#146B6B" stroke="#FFF6EC" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="translate(240 142)"><path d="${DER_ART}" fill="#0F5656" transform="translate(6 8)"/><path d="${DER_ART}" fill="#FFD45C" stroke="#2A2333" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 6V-26" stroke="#2A2333" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 -26l24 8 -24 9z" fill="#E8483B" stroke="#2A2333" stroke-width="4" stroke-linejoin="round"/></g>
+  <path d="M292 148q10 -4 16 -14M308 134l-14 2M308 134l2 13" fill="none" stroke="#FFF6EC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196 200q12 -11 24 0t24 0 24 0 24 0" fill="none" stroke="#BFECEC" stroke-width="6" stroke-linecap="round"/><path d="M314 178q12 -11 24 0t24 0" fill="none" stroke="#BFECEC" stroke-width="6" stroke-linecap="round"/>
+  ${spark(226, 58, 9, "#FFD45C")}`;
 const DER_TOL = [.22, .14, .08], DER_OUT = ["RUS", "USA", "CAN", "GRL", "ATA", "FJI", "KIR", "NZL", "IDN", "JPN", "PHL", "MDV"];
 function derInfo(id) { // centre et taille (km) d'après la boîte du tracé ; null si le pays n'a pas de tracé exploitable
   const s = MAP.shapes[id]; if (!s || !s.main || !s.mb) return null;

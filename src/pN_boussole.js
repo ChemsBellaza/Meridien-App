@@ -6,6 +6,13 @@
 FORMATS.boussole = { name: "La Boussole folle", color: "#C0502B", eng: "boussole", per: 3, max: 300, man: "kinds", kinds: FORMATS.distance.kinds, special: true,
   sub: "Le cadran est décalé : tourne l'aiguille vers l'arrivée en lisant ses lettres, puis estime la distance." };
 CHRONO.boussole = 45;
+// une boussole de poche tenue droite, mais dont le cadran a tourné
+ART2.boussole = (r, rot) => bgr("#C0502B", "#CC6040", rot) + `
+  <circle cx="293" cy="133" r="70" fill="#7E2F16"/><g><circle cx="286" cy="38" r="12" fill="none" stroke="#2A2333" stroke-width="7"/><rect x="276" y="46" width="20" height="16" rx="4" fill="#E09A1E" stroke="#2A2333" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="286" cy="126" r="70" fill="#FFD45C" stroke="#2A2333" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="286" cy="126" r="55" fill="#FFF6EC" stroke="#2A2333" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <g transform="rotate(38 286 126)">${["N", "E", "S", "O"].map((l, i) => { const a = i * Math.PI / 2; return `<text x="${f1(286 + 40 * Math.sin(a))}" y="${f1(133 - 40 * Math.cos(a))}" text-anchor="middle" font-size="19" font-weight="900" font-family="Unbounded, sans-serif" fill="${i ? "#2A2333" : "#E8483B"}">${l}</text>`; }).join("")}</g>
+  <g transform="rotate(-24 286 126)"><path d="M286 94l10 32h-20z" fill="#E8483B" stroke="#2A2333" stroke-width="4" stroke-linejoin="round"/><path d="M286 158l10-32h-20z" fill="#fff" stroke="#2A2333" stroke-width="4" stroke-linejoin="round"/><circle cx="286" cy="126" r="6" fill="#2A2333"/></g>
+  <path d="M194 104a96 96 0 0 1 16-38M210 66l-15 2M210 66l1 15" fill="none" stroke="#FFF6EC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M378 148a96 96 0 0 1-16 38M362 186l15-2M362 186l-1-15" fill="none" stroke="#FFF6EC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  ${spark(366, 52, 9, "#FFD45C")}`;
 const BOU_TOL = [20, 12, 6], BOU_WIND = ["nord", "nord-est", "est", "sud-est", "sud", "sud-ouest", "ouest", "nord-ouest"];
 const bouWind = a => BOU_WIND[Math.round(a / 45) % 8];
 function bouScore(g, q, a) { // part des points du cap : plein dans la tolérance, puis dégressif jusqu'à 60° de plus

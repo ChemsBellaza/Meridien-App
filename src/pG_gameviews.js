@@ -51,7 +51,7 @@ function renderGame() {
   } else if (g.phase === "diff") {
     const m = g.manches[g.round], X = g.exp ? FORMATS[g.exp.fmts[g.round]] : F, hint = (ENG[X.eng] || {}).diffHint; // le dimanche, g.fmt reste « megaquiz » jusqu'au choix : règles et aides viennent du mini-jeu
     body = `${gameTop()}${sun ? sunRoute(g.round) : ""}
-      <div class="theme-banner" style="--c:${bgOn(m.color)};--onc:${inkOn(m.color)}"><div><div class="kicker">Manche ${g.round + 1} sur 3</div><h2 class="display"${m.label.split(" ").some(w => w.length > 14) ? ` style="font-size:23px"` : ""}>${esc(m.label)}</h2></div><span class="bico">${mIcon(m, 58)}</span></div>
+      <div class="theme-banner" style="--c:${bgOn(m.color)};--onc:${inkOn(m.color)}"><div><div class="kicker">Manche ${g.round + 1} sur 3</div><h2 class="display"${m.label.split(" ").some(w => w.length > 14) ? ` style="font-size:23px"` : ""}>${esc(m.label)}</h2></div>${g.exp ? entMini(g) : `<span class="bico">${mIcon(m, 58)}</span>`}</div>
       ${tutoCoach(g)}
       ${g.exp && X.how ? howList(X) : g.exp && X !== F ? `<p class="qsub">${fr(X.sub)}</p>` : ""}
       <p class="qsub">Choisis ta difficulté pour cette manche.</p>
@@ -64,7 +64,7 @@ function renderGame() {
   $app.className = "";
   if (g.phase === "end" && !g.evoShown && g.newUnlocks && g.newUnlocks.some(u => ["stage", "species", "shiny"].includes(u.cat))) { g.evoShown = true; openUnlockFx(g); } // évolution, nouveau familier, nouvelles couleurs : animation(s), une seule fois
   setAppHTML(`${lance || `<div class="game"><div class="gwrap${enter ? " enter" : ""}${sun ? " sunday" : ""}">${body}</div></div>`}${ui.confirm ? vConfirm() : ""}${ui.evo ? vEvo() : ""}${ui.toast && ui.toast !== "copied" ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : ""}`);
-  if (lance) entApres(); else if (g.phase !== "diff") entDepFin();
+  if (lance) entApres(); else if (g.phase !== "diff") entDepFin(); else if (g.exp) entBandeau(g);
   afterGameRender();
   syncBack();
   if (g.phase === "end") announce(`Partie terminée : ${fmtNum(g.score)} points.`);

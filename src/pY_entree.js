@@ -35,18 +35,47 @@ function entTitre(nom, larg, haut, maxi) { // coupe le nom en lignes pour l'écr
 const ENT_ART = {};
 function entArt(fmt, k) { // l'illustration du jeu, sans son fond, ses rayons ni ses étincelles ; chaque pièce peut bouger seule
   if (ENT_ART[fmt + k]) return ENT_ART[fmt + k];
-  const d = document.createElement("div"); d.innerHTML = art(fmt, k);
-  const etincelle = { test: s => { const q = s.split("Q").slice(1).map(x => x.split(" ").slice(0, 2).join(" ")); return q.length === 4 && new Set(q).size === 1; } }, P = [...d.firstElementChild.children].slice(2).filter(n => !(n.tagName === "path" && etincelle.test(n.getAttribute("d") || "")));
-  return ENT_ART[fmt + k] = P.map((n, i) => { const t = n.tagName === "g" && n.getAttribute("transform"); return `<g data-p="${i}"${t ? ` data-t="${t}"` : ""}>${n.outerHTML}</g>`; }).join("");
+  const d = document.createElement("div"); d.innerHTML = art(fmt, k); let av = "", ap = "";
+  const etincelle = { test: s => { const q = s.split("Q").slice(1).map(x => x.split(" ").slice(0, 2).join(" ")); return q.length === 4 && new Set(q).size === 1; } }, tri = L => [...L].filter(n => !(n.tagName === "path" && etincelle.test(n.getAttribute("d") || "")));
+  let P = tri([...d.firstElementChild.children].slice(2)); if (P.length === 1 && P[0].tagName === "g") { av = `<g transform="${P[0].getAttribute("transform") || ""}">`; ap = "</g>"; P = tri(P[0].children); } // dessin tenu dans un seul groupe : on l'ouvre
+  return ENT_ART[fmt + k] = av + P.map((n, i) => `<g data-p="${i}">${n.outerHTML}</g>`).join("") + ap;
 }
-/* le geste de chaque jeu : i = pièce de l'illustration, u = secondes depuis l'ouverture. t : déplacement, c : centre, o : opacité. Les autres jeux : la pièce se pose. */
+/* le geste de chaque jeu : i = pièce de l'illustration, u = secondes depuis l'ouverture. t : déplacement, c : centre, o : opacité, l : part du trait déjà tracée. Les autres jeux : la pièce se pose. */
 const ENT_GESTE = {
   carte: (i, u) => { if (i === 9) { const p = enSeg(u, .62, .26); return { t: `translateY(${enMix(-190, 0, p * p)}px) scaleY(${1 - .2 * enCloche(enSeg(u, .88, .2))})`, c: "299px 115px", o: p > 0 ? 1 : 0 }; } if (i > 6) return { o: enSeg(u, i === 8 ? .75 : .5, .2) }; return { t: `scaleX(${Math.max(.02, enBack(enSeg(u, .18, .45)))})`, c: "286px 136px", o: u > .18 ? 1 : 0 }; },
   voisins: (i, u) => { const p = enOut(enSeg(u, .15, .6)), k = enCloche(enSeg(u, .62, .2)) * 5, s = i < 2 || i === 4 ? -1 : 1; return { t: `translateX(${s * enMix(170, 0, p) + s * k}px) rotate(${s * enMix(14, 0, p)}deg)`, c: s < 0 ? "260px 128px" : "340px 128px" }; },
   classement: (i, u) => { if (!i) return { o: enSeg(u, .75, .2) }; const n = (i - 1) % 4; return i < 5 ? { t: `scaleY(${Math.max(.01, enBack(enSeg(u, .16 + n * .12, .38)))})`, c: "300px 210px" } : { o: enSeg(u, .42 + n * .12, .12) }; },
   chaine: (i, u) => { if (i === 4) return { o: enSeg(u, .86, .12) }; const p = enBack(enSeg(u, .14 + i * .15, .36)); return { t: `translateY(${enMix(-210, 0, p)}px) rotate(${enMix(i % 2 ? 40 : -40, 0, p)}deg)`, c: `${233 + i * 46}px ${i % 2 ? 149 : 103}px`, o: p > 0 ? 1 : 0 }; },
-  megaquiz: (i, u) => { const p = enBack(enSeg(u, .42, .55)); return { t: `rotate(${enMix(-140, 0, p)}deg) scale(${Math.max(.01, p)})`, c: "296px 118px" }; }
+  megaquiz: (i, u) => { const p = enBack(enSeg(u, .42, .55)); return { t: `rotate(${enMix(-140, 0, p)}deg) scale(${Math.max(.01, p)})`, c: "296px 118px" }; },
+  // lot 2 : les jeux arrivés en semaine fin décembre
+  interro: (i, u) => { const C = [0, 0, 1, 1, 2, 2, 3, 4, 4, 5, 5][i], croix = [1, 3, 5, 8, 10].includes(i); if (i > 11) { const p = enOut(enSeg(u, .62, .4)); return { t: `translate(${enMix(90, 0, p)}px,${enMix(70, 0, p)}px)`, o: enSeg(u, .62, .12) }; } if (i === 11) return { t: `scale(${Math.max(.01, enBack(enSeg(u, .78, .25)))})`, c: "344px 148px" }; return croix ? { l: enSeg(u, .34 + C * .07, .12) } : { t: `translateY(${enMix(-30, 0, enBack(enSeg(u, .12 + C * .04, .3)))}px)`, o: enSeg(u, .12 + C * .04, .1) }; },
+  grandtour: (i, u) => { if (i < 2) return { l: enIO(enSeg(u, .2, .7)) }; const C = [0, 1, 1, 2, 2, 3, 3, 4][i - 2], X = [[204, 176], [246, 74], [304, 142], [340, 58], [384, 156]][C]; return { t: `scale(${Math.max(.01, enBack(enSeg(u, .16 + C * .15, .28)))})`, c: `${X[0]}px ${X[1]}px` }; },
+  echelle: (i, u) => i === 1 ? { t: `scale(${enMix(.35, 1, enBack(enSeg(u, .2, .55)))})`, c: "308px 128px", o: enSeg(u, .12, .1) } : i === 2 ? { t: `scale(${enMix(.5, 1, enBack(enSeg(u, .42, .4)))})`, c: "310px 130px", o: enSeg(u, .42, .1) } : { t: `rotate(${enMix(-50, 0, enOut3(enSeg(u, .15, .8)))}deg)`, c: "308px 128px", o: enSeg(u, .15, .3) },
+  douanier: (i, u) => { const choc = enCloche(enSeg(u, .7, .16)); if (i === 5) { const p = enSeg(u, .5, .2); return { t: `scale(${enMix(2.4, 1, p * p)}) rotate(${enMix(18, 0, p)}deg)`, c: "355px 129px", o: enSeg(u, .5, .08) }; } return { t: `translateY(${enMix(150, 0, enOut(enSeg(u, .12, .45))) + choc * 5}px) rotate(${choc * -2}deg)`, c: "264px 180px", o: enSeg(u, .12, .1) }; },
+  standard: (i, u) => { if (i === 7) { const p = enBack(enSeg(u, .5, .3)), s = enSeg(u, .75, .4); return { t: `rotate(${Math.sin(s * Math.PI * 6) * 9 * (1 - s)}deg) scale(${Math.max(.01, p)})`, c: "372px 108px" }; } if (i === 1) return { t: `rotate(${enMix(-420, 0, enOut3(enSeg(u, .14, .85)))}deg)`, c: "266px 112px", o: enSeg(u, .16, .1) }; return { t: `scale(${Math.max(.01, enBack(enSeg(u, .1, .4)))})`, c: "266px 112px" }; },
+  lamise: (i, u) => { if (i === 12) return { l: enIO(enSeg(u, .5, .42)) }; if (i === 13) return { t: `scale(${Math.max(.01, enBack(enSeg(u, .86, .2)))})`, c: "336px 32px" }; const [s, j] = i < 2 ? [0, i] : i < 6 ? [1, i - 2] : [2, i - 6], p = enSeg(u, .12 + s * .1 + j * .055, .2); return { t: `translateY(${enMix(-150, 0, p * p)}px)`, o: p > 0 ? 1 : 0 }; },
+  // les mini-jeux du dimanche : le geste se joue dans le bandeau de la manche
+  boussole: (i, u) => { const c = "286px 126px"; if (i === 2) return { t: `rotate(${enMix(-398, 0, enOut3(enSeg(u, .1, 1)))}deg)`, c }; if (i === 3) { const s = enSeg(u, .1, 1.1); return { t: `rotate(${Math.sin(s * Math.PI * 5) * 70 * (1 - s)}deg)`, c }; } return i > 3 ? { o: enSeg(u, .7, .3) } : {}; },
+  convoi: (i, u) => { if (i === 1 || i === 2) return { t: `translate(${enMix(-190, 0, enOut3(enSeg(u, .05, .7)))}px,${Math.abs(Math.sin(u * 22)) * -4 * (1 - enSeg(u, .2, .6))}px)`, o: enSeg(u, .05, .1) }; if (i === 3) return { t: `translateX(${enMix(90, 0, enOut3(enSeg(u, .35, .5)))}px)`, o: enSeg(u, .35, .2) }; if (i === 4) return { o: u < .8 ? 0 : u < .88 ? 1 : u < .94 ? .2 : 1 }; return {}; },
+  derive: (i, u) => { if (i === 1) { const p = enIO(enSeg(u, .15, .85)); return { t: `translate(${enMix(90, 0, p)}px,${enMix(-60, 0, p)}px) rotate(${10 * enCloche(p)}deg)`, c: "250px 142px" }; } if (!i) return { o: enSeg(u, .4, .3) }; if (i === 2) return { o: enSeg(u, .85, .2) }; return { t: `translateX(${Math.sin(u * 5) * 9 * (1 - enSeg(u, .3, .9))}px)` }; },
+  fleuve: (i, u) => { if (!i) return { t: `translateY(${enMix(50, 0, enBack(enSeg(u, .05, .4)))}px)`, o: enSeg(u, .05, .1) }; if (i < 3) return { l: enIO(enSeg(u, .2, .6)), o: u > .2 ? 1 : 0 }; if (i === 3) return { o: enSeg(u, .75, .2) }; const p = enOut3(enSeg(u, .45, .6)); return { t: `translate(${enMix(-70, 0, p)}px,${enMix(-14, 0, p) + 3 * Math.sin(u * 14) * (1 - p)}px)`, o: enSeg(u, .45, .12) }; },
+  frisev: (i, u) => i === 3 ? { l: enOut3(enSeg(u, .05, .5)) } : { t: `scaleY(${Math.max(.01, enBack(enSeg(u, .2 + i * .2, .38)))})`, c: "290px 196px" }
 };
+const entGeste = (r, f, u) => { const G = ENT_GESTE[f] || entPose1; r.querySelectorAll("[data-p]").forEach((e, i) => {
+  const o = u === null ? {} : G(i, u), x = e.firstElementChild; e.style.transform = o.t || ""; e.style.transformOrigin = o.c || ""; e.style.opacity = o.o === undefined ? "" : o.o;
+  if (o.l !== undefined && o.l < 1 && x.getTotalLength) { const n = x.dataset.n || (x.dataset.n = x.getTotalLength() + 1); x.style.strokeDasharray = `${n} ${n}`; x.style.strokeDashoffset = n * (1 - o.l); e.style.opacity = o.l > 0 ? e.style.opacity : 0; } else if (x.style.strokeDasharray) x.style.strokeDasharray = x.style.strokeDashoffset = "";
+}); };
+const entCadre = s => { const b = s.firstElementChild.getBBox(); if (b.width) s.setAttribute("viewBox", [b.x - 4, b.y - 4, b.width + 8, b.height + 8].map(v => v.toFixed(1)).join(" ")); };
+/* le dimanche, chaque manche a son mini-jeu : son illustration remplace l'icône du bandeau et joue son geste une fois à l'arrivée */
+const entMini = g => `<span class="entmini" aria-hidden="true"><svg preserveAspectRatio="xMidYMid meet" viewBox="180 30 216 200"><g>${entArt(g.exp.fmts[g.round], g.k)}</g></svg></span>`;
+let entMn = null;
+function entBandeau(g) {
+  const s = document.querySelector("#app .entmini svg"); if (!s) return; const f = g.exp.fmts[g.round], cle = [g.k, g.tryIdx, g.round].join("|");
+  try { entCadre(s); } catch (e) { return; }
+  if (reduceMotion() || document.hidden || entBandeau.vu === cle && !entMn) return;
+  if (entBandeau.vu !== cle) { entBandeau.vu = cle; if (entMn) cancelAnimationFrame(entMn.raf); entMn = { t0: performance.now() + (g.round ? 120 : 480), raf: 0 }; } else cancelAnimationFrame(entMn.raf); // 1re manche : le départ vient s'y poser d'abord
+  const A = entMn, pas = () => { if (entMn !== A) return; const e = document.querySelector("#app .entmini"), u = (performance.now() - A.t0) / 1000; if (!e || u > 1.35) { entMn = null; if (e) entGeste(e, f, null); return; } try { entGeste(e, f, Math.max(0, u)); } catch (x) { entMn = null; entGeste(e, f, null); return; } A.raf = requestAnimationFrame(pas); }; pas();
+}
 const entPose1 = (i, u) => ({ t: `translateY(${enMix(-46, 0, enBack(enSeg(u, .16 + Math.min(i, 8) * .05, .4)))}px)`, o: enSeg(u, .16 + Math.min(i, 8) * .05, .14) });
 
 /* ---------- l'écran de lancement ---------- */
@@ -85,7 +114,7 @@ function entApres() {
   try {
     const h = r.querySelector(".entn"), petit = innerHeight < 620, T = entTitre(FORMATS[game.fmt].name, h.clientWidth, innerWidth > 899 ? 260 : petit ? 74 : Math.min(150, innerHeight * .18), innerWidth > 899 ? 104 : 62);
     h.style.fontSize = T.px + "px"; h.innerHTML = T.L.map(x => `<span aria-hidden="true"><i>${esc(x)}</i></span>`).join("");
-    const s = r.querySelector(".entob svg"), b = s.firstElementChild.getBBox(); if (b.width) s.setAttribute("viewBox", [b.x - 4, b.y - 4, b.width + 8, b.height + 8].map(v => v.toFixed(1)).join(" "));
+    entCadre(r.querySelector(".entob svg"));
     if (ENT) entDraw((performance.now() - ENT.t0) / 1000);
   } catch (e) { entFin(); logError("entrée", e.message); }
 }
@@ -126,7 +155,7 @@ function entDraw(t) {
   fx.querySelectorAll("ellipse").forEach((e, i) => { e.setAttribute("cx", x); e.setAttribute("cy", H / 2); e.setAttribute("rx", (ouv(0) * [1, 1.28, 1.7][i]).toFixed(1)); e.setAttribute("ry", ry * [1, 1.04, 1.1][i]); e.setAttribute("stroke-width", [6, 3, 2][i]); e.style.opacity = u < 0 || u > .85 ? 0 : [1, .7, .4][i]; });
   // l'écran de lancement se remplit
   const g3 = 1.4 * enOut3(enSeg(uu, 0, 1.4)); if (!v) r.querySelectorAll(".entgr ellipse").forEach((e, i) => e.setAttribute("rx", Math.abs(330 * Math.sin(.3 + g3 + i * Math.PI / 6)).toFixed(1)));
-  const G = ENT_GESTE[game.fmt] || entPose1; r.querySelectorAll(".entob [data-p]").forEach((e, i) => { const o = v ? {} : G(i, uu); S(e, { transform: o.t || "", transformOrigin: o.c || "", opacity: o.o === undefined ? "" : o.o }); });
+  entGeste(r.querySelector(".entob"), game.fmt, v ? null : uu);
   const monte = (e, s, d = .4, y = 26) => S(e, { opacity: enSeg(uu, s * q, d * .6), transform: v ? "" : `translateY(${enMix(y, 0, enOut(enSeg(uu, s, d))).toFixed(1)}px)` });
   r.querySelectorAll(".entn i").forEach((e, i) => S(e, { transform: `translateY(${enMix(115, 0, enOut(enSeg(uu, (.3 + i * .09) * q, .5))).toFixed(1)}%)` }));
   monte(r.querySelector(".entk"), .34); monte(r.querySelector(".entp,.ghow"), .5); r.querySelectorAll(".entst b,.entst span").forEach((e, i) => monte(e, .58 + (i >> 1) * .06, .35, 12)); r.querySelectorAll(".entl").forEach((e, i) => S(e, { transform: `scaleX(${enCl(enOut3(enSeg(uu, .55 * q, .45)) * 3 - i)})` }));
@@ -136,7 +165,7 @@ function entFin() { // fin, passage ou secours : tout reprend sa place, sans tra
   const A = ENT; ENT = null; if (!A) return;
   cancelAnimationFrame(A.raf); clearTimeout(A.sur); clearTimeout(A.vib); A.fond.remove(); A.fx.remove();
   const r = document.querySelector("#app .ent"); if (!r) return;
-  r.removeAttribute("data-anim"); r.style.visibility = r.style.clipPath = ""; r.querySelectorAll("[data-p],.entn i,.entk,.entp,.ghow,.entst b,.entst span,.entl,.entgo,.ents,.entop").forEach(e => { e.style.transform = e.style.opacity = e.style.transformOrigin = ""; });
+  r.style.visibility = r.style.clipPath = ""; entGeste(r.querySelector(".entob"), "", null); r.querySelectorAll(".entn i,.entk,.entp,.ghow,.entst b,.entst span,.entl,.entgo,.ents,.entop").forEach(e => { e.style.transform = e.style.opacity = e.style.transformOrigin = ""; });
   const b = r.querySelector(".entgo"), f = document.activeElement; if (A.clavier && b && !b.disabled && (!f || f === document.body)) b.focus({ preventScroll: true });
 }
 
