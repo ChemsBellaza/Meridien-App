@@ -9,10 +9,10 @@ const exe = process.env.CHROME_PATH || undefined;        // chemin d'un Chrome/C
 const channel = process.env.BROWSER_CHANNEL || undefined; // ou "msedge" / "chrome" : utilise Edge ou Chrome déjà présents (aucun téléchargement)
 exports.chromium = { launch: (o = {}) => pw.launch({ ...o, ...(exe ? { executablePath: exe } : {}), ...(channel ? { channel } : {}) }) };
 exports.URL = pathToFileURL(path.join(ROOT, "dist", "meridien.html")).href;
-// première ouverture : bienvenue (et installation), choix du familier, sa scène (passée), puis le pseudo
+// première ouverture : bienvenue (et installation), l'éveil (passé), choix du familier, sa scène (passée), puis le pseudo
 exports.inscrire = async (page, nom = "Chems") => {
   for (const a of ["onbstart", "instnext"]) if (await page.$(`[data-act="${a}"]`)) await page.click(`[data-act="${a}"]`);
-  await page.click('[data-act="onbnext"]'); await page.click('[data-act="cineskip"]'); await page.click('.cend:not([hidden]) [data-act="rencpart"]'); await page.fill("#pseudo", nom);
+  await page.click('[data-act="cineskip"]'); await page.click('.evcinq [data-v="loutre"]'); await page.click('[data-act="eveilgo"]'); await page.click('[data-act="cineskip"]'); await page.click('.cend:not([hidden]) [data-act="rencpart"]'); await page.fill("#pseudo", nom);
   // l'inscription se fait sur le serveur, injoignable ici : le profil est créé sur l'appareil, sans compte
   await page.evaluate(nom => { store.profile = { name: nom, group: "Les Cartographes", code: "ABCD12", created: today(), pet: defaultPet(ui.draftPet), rencV: 1, tuto: { done: true, seen: { carnet: 1, caresse: 1 } }, newsSeen: NEWS[0].id, revealSeen: { local: today() } }; store.profile.seen = unlockedIds(progress()); save(); go("group"); }, nom);
 };

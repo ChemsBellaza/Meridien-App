@@ -5,7 +5,7 @@
    Rien n'est enregistré avant retroFin() : c'est le serveur qui enregistre ce choix, une seule fois (pV_depart.js). R.tard : les cadeaux choisis plus tard, seuls. */
 const RETRO_DEPART = ["renard", "loutre", "lapin", "ours", "tortue"];
 const retroNeed = k => { const v = NEED_V2[k], n = v ? { k: v[0], v: v[1] } : SPECIES[k].need; return n ? { champ: "Gagner une saison", podium: "Un podium de saison" }[needK(n)] || (needK(n) === "gems" ? `${fmtNum(n.v)} boussoles` : reqText(n)) : "Un des cinq du départ"; }; // les seuils du nouveau chapitre
-function retroOuvre(o) { ui.retro = { etape: "scene", comp: RETRO_DEPART.includes(o.sp) ? o.sp : "", dons: [], connus: [], ...o }; ui.evo = { ...evoState({ species: o.sp, stage: String(o.stade), shiny: o.shiny }, o.stade, 1, "retour"), parties: o.parties, demo: true }; render(); }
+function retroOuvre(o) { ui.retro = { etape: "scene", comp: RETRO_DEPART.includes(o.sp) ? o.sp : "", dons: [], connus: [], ...o }; openEveil({ species: o.sp, stage: String(o.stade), shiny: o.shiny }); render(); }
 function vRetourFin() {
   return `<h2>Un nouveau chapitre</h2><p>Tes familiers repartent du stade 1. Tes points, tes succès et ton historique restent.</p>
         <div class="cbtn"><button class="btn ghost" data-act="cinereplay">Revoir</button><button class="btn" data-act="retro" data-v="choix">Choisir mon compagnon</button></div>`;
@@ -79,5 +79,5 @@ async function retroFin() {
   } else if (R.tard) nvDons(dons);
   else { delete store.profile.nv; nvDebut({ compagnon: R.comp, dons, droit: true, depart: today(), stats: {} }, null); }
   ui.retro = null; ui.evo = null; ui.view = R.tard ? "me" : srvOn() ? "hub" : "group"; window.scrollTo(0, 0);
-  if (!R.tard) openRenc(store.profile.pet.species, { suite: "retro" }); render();
+  if (!R.tard && (R.comp !== R.sp || (R.stade || 1) < 1)) openRenc(store.profile.pet.species, { suite: "retro" }); render(); // il garde le même : ils viennent de se retrouver, une seule scène suffit
 }

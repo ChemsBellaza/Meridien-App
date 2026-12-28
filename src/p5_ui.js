@@ -463,8 +463,8 @@ document.addEventListener("click", e => {
   switch (a) {
     case "onbtab": captureDrafts(); ui.onbTab = v; render(); break;
     case "pickpet": captureDrafts(); if (speciesOpen(v, store.profile ? progress() : null)) { ui.draftPet = v; render(); } break;
-    case "onbstart": ui.onbStep = installWanted() && !ui.installSeen ? "install" : "pet"; window.scrollTo(0, 0); render(); break;
-    case "instnext": ui.installSeen = true; ui.onbStep = "pet"; window.scrollTo(0, 0); render(); break;
+    case "onbstart": ui.onbStep = installWanted() && !ui.installSeen ? "install" : "pet"; if (ui.onbStep === "pet") eveilNeuf(); window.scrollTo(0, 0); render(); break;
+    case "instnext": ui.installSeen = true; ui.onbStep = "pet"; eveilNeuf(); window.scrollTo(0, 0); render(); break;
     case "installpage": ui.sheet = "install"; render(); break;
     case "installlater": if (store.profile) { store.profile.installLater = addDays(today(), 7); save(); } render(); break;
     case "onbwelcome": ui.onbStep = "welcome"; render(); break;
@@ -474,6 +474,8 @@ document.addEventListener("click", e => {
     case "photo-rm": captureDrafts(); if (store.profile) { delete store.profile.photo; save(); srvPushPhoto(); } else ui.draftPhoto = null; render(); break;
     case "nv": nvVa(v); break;
     case "retro": retroVa(v); break;
+    case "eveilcomp": eveilComp(v); break;
+    case "eveilgo": eveilGo(); break;
     case "cinenext": if (cineOn(ui.evo)) cineNext(ui.evo); break;
     case "cineskip": if (cineOn(ui.evo)) cineSkip(ui.evo); break;
     case "cinechap": { const i = +v || 0; evoNext(); if (game) exitGame(); ui.prevView = "group"; ui.view = "pet"; openChap(i); window.scrollTo(0, 0); render(); break; }
@@ -482,7 +484,7 @@ document.addEventListener("click", e => {
     case "rencplay": ui.rencVus = { ...ui.rencVus, [v]: 1 }; ui.evo = { ...evoState(defaultPet(v), 1, 1, "species"), demo: true }; render(); break;
     case "rencjouer": equipSpecies(v); save(); if (srvOn()) srvPushPet(); evoNext(); announce(`${petName(store.profile.pet)} joue avec toi.`); game ? renderGame() : render(); break; // le choix reste au joueur : l'expérience va au familier équipé
     case "rencpart": { if (!ui.evo) break; const n = ui.evo.suite; ui.draftPet = ui.evo.species; ui.evo = null; if (n === "pickpet-ok") choisirPet(); else if (n === "retro") { window.scrollTo(0, 0); render(); } else { ui.onbStep = "form"; window.scrollTo(0, 0); render(); } break; }
-    case "cinereplay": if (rencOn(ui.evo)) { if (ui.evo.revoir) { const sp = ui.evo.species; ui.evo = null; openRenc(sp, { revoir: true }); render(); break; } ui.evo = { ...evoState(defaultPet(ui.evo.species), 1, 1, "species"), demo: true }; render(); break; } if (ui.evo.kind === "shiny" || ui.evo.kind === "retour") { const { species, stage, shiny, bg, from, to, kind, parties } = ui.evo; ui.evo = { ...evoState({ species, stage, shiny, bg }, from, to, kind), parties, demo: true }; render(); break; } ui.evo = { ...evoState({ ...defaultPet(ui.evo.species), stage: String(ui.evo.to) }, ui.evo.from, ui.evo.to), demo: true }; render(); break;
+    case "cinereplay": if (evOn(ui.evo)) { const e = ui.evo; openEveil(e.neuf ? null : { species: e.species, stage: e.stage, shiny: e.shiny }); render(); break; } if (rencOn(ui.evo)) { if (ui.evo.revoir) { const sp = ui.evo.species; ui.evo = null; openRenc(sp, { revoir: true }); render(); break; } ui.evo = { ...evoState(defaultPet(ui.evo.species), 1, 1, "species"), demo: true }; render(); break; } if (ui.evo.kind === "shiny" || ui.evo.kind === "retour") { const { species, stage, shiny, bg, from, to, kind, parties } = ui.evo; ui.evo = { ...evoState({ species, stage, shiny, bg }, from, to, kind), parties, demo: true }; render(); break; } ui.evo = { ...evoState({ ...defaultPet(ui.evo.species), stage: String(ui.evo.to) }, ui.evo.from, ui.evo.to), demo: true }; render(); break;
     case "evoclose": evoNext(); game ? renderGame() : render(); break;
     case "evoskipall": sceneToutPasser(); evoNext(); game ? renderGame() : render(); break; // v125 : ferme toute la file d'animations d'un coup
     case "scene": sceneJoue(v); render(); break;

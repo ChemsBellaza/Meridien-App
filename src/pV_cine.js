@@ -5,7 +5,7 @@
    Animations réduites : trois images fixes, sans mouvement. Aucun son. Rien n'est écrit dans la sauvegarde.
    Un familier chromatique joue la même scène, dans ses couleurs (dCh, pV_decor.js). Placé après pH7_lien.js, avant le premier rendu. Essai : ?essai=evolution */
 const CINE_T = {}; // étapes des rencontres, en secondes (CINE_T[1], posé par pV_rencontre.js) ; celles des évolutions : evolT(e)
-const cineOn = e => !!e && (e.kind === "species" ? rencOn(e) : cineStade(e));
+const cineOn = e => !!e && (evOn(e) ? !!ILLUS : e.kind === "species" ? rencOn(e) : cineStade(e));
 const cineStade = e => e.kind === "shiny" ? !!CHROS[e.species] : e.kind === "retour" || (e.kind || "stage") === "stage" && e.to === e.from + 1 && !!(EVOS[e.species] || {})[e.to];
 
 /* trois souvenirs courts, d'abord ceux des jours joués avec ce familier ; moins de deux : on montre le nombre de parties */
@@ -17,6 +17,7 @@ function cineMots(sp) {
 }
 
 function vCine() {
+  if (evOn(ui.evo)) return vEveil(); // l'ouverture du nouveau chapitre : pV_eveil.js
   if (rencOn(ui.evo)) return vRenc(); // un nouveau familier : pV_rencontre.js
   const e = ui.evo, S = SPECIES[e.species], D = (e.kind === "shiny" && (e.from = e.to = +e.stage || 1), evolScn(e)), q = (ui.evoQueue || []).length;
   if (!e.mots) e.mots = e.demo ? ["Canberra", "1969", "Le Danube"] : cineMots(e.species);
@@ -52,14 +53,15 @@ function cineStart(e) {
   cineRAF = requestAnimationFrame(loop);
 }
 // animations réduites : trois images tenues 2,5 s chacune
-function cineCalme(e, dt, T) { const K = [rencOn(e) ? T[1] - 1.1 : T[1], rencOn(e) ? T[4] - .2 : T[4] - .4, T[5]]; e.k = e.k || 0; e.hold = (e.hold || 0) + dt; if (e.hold > 2.5 && e.k < 2) { e.k++; e.hold = 0; } return K[e.k]; }
+function cineCalme(e, dt, T) { if (evOn(e)) { const K = evCalme(e); e.k = e.k || 0; e.hold = (e.hold || 0) + dt; if (e.hold > 2.8 && e.k < K.length - 1) { e.k++; e.hold = 0; } return K[e.k]; } const K = [rencOn(e) ? T[1] - 1.1 : T[1], rencOn(e) ? T[4] - .2 : T[4] - .4, T[5]]; e.k = e.k || 0; e.hold = (e.hold || 0) + dt; if (e.hold > 2.5 && e.k < 2) { e.k++; e.hold = 0; } return K[e.k]; }
 function cineNext(e) { // un toucher avance d'une étape
+  if (evOn(e)) return evNext(e);
   if (rencOn(e)) return rencNext(e);
   if (!e.ready) return; const T = cineT(e);
   if (reduceMotion()) { e.k = Math.min(2, (e.k || 0) + 1); e.hold = 0; if (e.t >= T[5]) return; cineStart(e); return; }
   evolNext(e);
 }
-function cineSkip(e) { const T = cineT(e); e.ready = true; e.k = 2; e.hold = 0; e.t = T[5]; if (reduceMotion()) cineStart(e); }
+function cineSkip(e) { if (evOn(e)) { e.ready = true; e.k = evCalme(e).length - 1; e.hold = 0; e.t = evFin(e); if (reduceMotion()) cineStart(e); return; } const T = cineT(e); e.ready = true; e.k = 2; e.hold = 0; e.t = T[5]; if (reduceMotion()) cineStart(e); }
 
 const cK = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
 const cOut = x => 1 - Math.pow(1 - x, 3), cInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -72,7 +74,7 @@ function cineGlow(c) { // halo doux, dessiné une fois puis recopié
   r.addColorStop(0, `rgba(${c},1)`); r.addColorStop(.35, `rgba(${c},.55)`); r.addColorStop(1, `rgba(${c},0)`); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return cineGlows[c] = k;
 }
 function cineDraw(e) {
-  return rencOn(e) ? rencDraw(e) : evolDraw(e);
+  return evOn(e) ? eveilDraw(e) : rencOn(e) ? rencDraw(e) : evolDraw(e);
 }
 // le décor vit encore un peu une fois la nouvelle forme en place
 function cineAmb(x, kind) {
