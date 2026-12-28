@@ -115,3 +115,6 @@ Audit UX comparé à Playus (analyse seule), puis pilotes montrés un par un et 
 
 ## Souvenirs de voyage (v149, 21 déc.)
 Six souvenirs gagnés en jouant, jamais achetés, portés un à la fois sur la tête ou au cou du Veilleur, gardés pour le compte. Choix : pas de boutique ni de dépense de boussoles, deux emplacements seulement pour ne pas abîmer le dessin, masqués sur les petits avatars. Pas de migration (champ `acc` dans `pet`). Non fait : déblocage vérifié par le serveur, couronne décalée sur les crêtes, souvenirs par saison ou par groupe.
+
+## Entrée en jeu (v155, 28 déc.)
+Direction « Passer le méridien » choisie par Chems après audit et maquette : une ligne dorée remplace les rideaux de 14 h 30, un seul écran de lancement, « C'est parti » lance la partie, les règles derrière un bouton, le familier quitte cet écran. Cinq jeux ont leur geste propre, les autres suivront par lots.
