@@ -3,6 +3,8 @@
 - **v165 (29 déc. 2026, pilote à valider, branche `claude/page-groupe`, rien en ligne) — La page du groupe : le podium et la course** (`src/pO_groupe.js` et `tests/groupe.test.js` nouveaux, `src/pO_nav.js`, `src/p5_ui.js`, `src/pZ_season.js`, `src/pK_stickers.js`, `src/pS_server.js`, `src/pR_retention.js`, `src/pM_mobile.js`, `src/pB_logic.js`, `src/head.html`, `src/pU_news.js`, `public/sw.js` v53) :
   - page à hauteur fixe : seul le fil (ou les scores) défile ; en-tête toujours visible ; ordinateur en deux colonnes ;
   - grande carte du jeu, même bouton au même endroit avant et après la partie (« Jouer », « Rejouer ») ; la couverture ouvre le détail (manches, compte à rebours, familier) ;
+  - sur téléphone, un seul en grand à l'arrivée : le jeu avant la partie, le podium ensuite ; la place gagnée va au chat (162 → 280 px sur 390 × 844) ;
+  - les boussoles gagnées sont sur chaque marche du jour, dans le titre pour qui n'est pas dans les trois premiers ;
   - podium à vraies marches sous le jeu, Jour ou Saison ; il ne s'anime que si le classement a changé ;
   - écrire, remonter le fil ou avoir un petit écran (moins de 740 px) replie le jeu et le podium, l'un au-dessus de l'autre ; un toucher sur le petit podium les rouvre ;
   - chat ancré sur les derniers messages, position de lecture gardée ; un seul panneau Mimiques | GIF, douze mimiques, un toucher envoie et ferme ; les anciens autocollants restent lisibles ; l'heure s'affiche au toucher d'un message ;

@@ -1,13 +1,15 @@
 /* =================== LA PAGE DU GROUPE (v165) ===================
    Le jeu du jour en grand, le podium dessous, puis « Chat | Scores ». La page tient dans l'écran : seul le fil (ou les scores) défile.
+   Sur téléphone, un seul des deux est en grand : le jeu tant qu'on n'a pas joué, le podium ensuite. La place gagnée va au chat.
    Repliée (on écrit, on remonte le fil, petit écran) : une bande pour jouer et un petit podium, l'un sous l'autre.
    Aucun calcul ici : dayResults(), standings() et les mêmes règles de rang que partout. Uniquement des fonctions déclarées (chargé avant p5_ui).
-   ui.seg : "chat" | "scores" · ui.gpS : "day" | "season" · ui.gpF : face choisie du podium · ui.gpR : repliée (null = selon l'écran). */
+   ui.seg : "chat" | "scores" · ui.gpS : "day" | "season" · ui.gpF : face choisie du podium · ui.gpR : repliée (null = selon l'écran) · ui.gpX : "jeu" | "pod" en grand (null = selon la partie). */
 const gpLa = () => ui.view === "group" && ui.tab === "today" && !(srvOn() && !SRV.group);
 const gpGrand = () => innerWidth >= 900 && innerHeight >= 640; // ordinateur : tout est visible, rien ne se replie
 function gpRepli() { return gpGrand() ? false : ui.gpR === undefined || ui.gpR === null ? innerHeight < 740 : ui.gpR; }
-const gpCls = () => !gpLa() ? "" : " gpage" + (gpRepli() ? " gp-r" : "") + (ui.seg === "scores" ? " gp-s" : "") + (ui.stickers ? " gp-p" : "");
-function gpNeuf() { ui.gpR = null; ui.gpF = null; ui.seg = "chat"; ui.gpS = "day"; ui.stickers = false; ui.reactOpen = null; GPF.cle = ""; } // on arrive sur la page
+const gpX = () => gpGrand() || (innerHeight >= 980 && innerWidth < 900) ? "" : ui.gpX || (myToday().used ? "pod" : "jeu"); // "" : la place ne manque pas, tout en grand
+const gpCls = () => !gpLa() ? "" : " gpage" + (gpRepli() ? " gp-r" : "") + (gpX() ? " gp-x" + gpX() : "") + (ui.seg === "scores" ? " gp-s" : "") + (ui.stickers ? " gp-p" : "");
+function gpNeuf() { ui.gpR = null; ui.gpX = null; ui.gpF = null; ui.seg = "chat"; ui.gpS = "day"; ui.stickers = false; ui.reactOpen = null; GPF.cle = ""; } // on arrive sur la page
 const gpRang = n => n + (n === 1 ? "er" : "e"), gpNom = p => (p.me ? "Toi" : esc(p.name));
 const gpEt = L => (L.length < 2 ? L.join("") : L.slice(0, -1).join(", ") + " et " + L[L.length - 1]);
 
@@ -19,14 +21,15 @@ function gpFam(pet, opt = {}) {
 
 /* ---------- le podium : de vraies marches, 2 · 1 · 3 ---------- */
 const GP_COUR = `<svg class="gp-cw" viewBox="0 0 48 30" aria-hidden="true"><path d="M5 27L2 7l12 8L24 2l10 13 12-8-3 20z" fill="#FFC24A" stroke="#29212F" stroke-width="3" stroke-linejoin="round"/></svg>`;
+const gpGain = p => (p.gems ? `<small class="gp-gn num">+${fmtNum(p.gems)}${I.compass(14)}</small>` : ""); // boussoles du jour, telles que dayResults() les donne
 const gpTop = L => L.slice(0, 3);
 const gpJour = k => dayResults(k).played.map(p => ({ p, v: p.best, r: p.pos })), gpSaison = st => (st.list.some(r => r.total > 0) ? st.list.map(p => ({ p, v: p.total, r: p.rank })) : []);
-const gpDit = (L, mot) => gpTop(L).map(x => `${gpRang(x.r)} ${gpNom(x.p)}, ${fmtNum(x.v)} ${mot}`).join(" ; ");
+const gpDit = (L, mot) => gpTop(L).map(x => `${gpRang(x.r)} ${gpNom(x.p)}, ${fmtNum(x.v)} ${mot}${mot === "points" && x.p.gems ? `, ${fmtNum(x.p.gems)} boussoles` : ""}`).join(" ; ");
 function gpPod(L, o = {}) { // o.det : jour, chaque marche ouvre le détail des points ; o.t : animation d'arrivée commencée il y a t ms
   return `<span class="gp-sn${o.t === undefined ? "" : " arr"}"${o.t ? ` style="--t:${-Math.round(o.t)}ms"` : ""}>${[1, 0, 2].map(i => {
     const x = L[i]; if (!x) return `<span class="gp-k k${i + 1} vide"><span class="gp-ma"></span></span>`;
-    const h = `<span class="gp-ro">${x.r === 1 ? GP_COUR : ""}${avatar(x.p)}<i class="gp-rk num">${x.r}</i></span><span class="gp-ma"><b class="num">${fmtNum(x.v)}</b><u>${gpNom(x.p)}</u></span>`, c = `gp-k k${i + 1}${x.p.me ? " moi" : ""}`;
-    return o.det ? `<button class="${c}" data-act="detail" data-v="${esc(x.p.id)}|${o.det}" aria-label="Détail des points de ${esc(x.p.name)}, ${fmtNum(x.v)} points, ${gpRang(x.r)}">${h}</button>` : `<span class="${c}">${h}</span>`;
+    const h = `<span class="gp-ro">${x.r === 1 ? GP_COUR : ""}${avatar(x.p)}<i class="gp-rk num">${x.r}</i></span><span class="gp-ma"><b class="num">${fmtNum(x.v)}${o.sea ? I.compass(15) : ""}</b><u>${gpNom(x.p)}</u>${o.sea ? "" : gpGain(x.p)}</span>`, c = `gp-k k${i + 1}${x.p.me ? " moi" : ""}`;
+    return o.det ? `<button class="${c}" data-act="detail" data-v="${esc(x.p.id)}|${o.det}" aria-label="Détail des points de ${esc(x.p.name)}, ${fmtNum(x.v)} points, ${gpRang(x.r)}${x.p.gems ? `, ${fmtNum(x.p.gems)} boussoles` : ""}">${h}</button>` : `<span class="${c}">${h}</span>`;
   }).join("")}</span>`;
 }
 // l'arrivée ne se joue que si le classement a changé depuis la dernière fois sur ce téléphone
@@ -45,10 +48,10 @@ function gpEcart(L, unite, vide) { // « 116 derrière Léa » : le plus proche 
 function gpPodium(k, st) {
   const J = gpJour(k), S = gpSaison(st), f = ui.gpF || (J.length ? "day" : "season"), L = f === "day" ? J : S, me = L.find(x => x.p.me), n = J.length;
   const e = gpEcart(L, ""), T = f === "season" ? (me ? [`${gpRang(me.r)} de la saison`, me.v > 0 || e ? e.replace(/^(\d[\d\s\u202f\u00a0]*)/, "$1 boussoles ").replace("  ", " ") : ""] : ["La saison commence", "Aucune boussole pour l’instant"])
-    : !n ? ["À qui l’or ?", "Personne n’a encore joué"] : !me ? ["Le podium", n === 1 ? `${gpNom(J[0].p)} a déjà joué` : `${n} joueurs ont déjà joué`] : [`${fmtNum(me.v)} pts`, n === 1 ? "Tu ouvres le classement" : `${gpRang(me.r)}, ${e}`];
+    : !n ? ["À qui l’or ?", "Personne n’a encore joué"] : !me ? ["Le podium", n === 1 ? `${gpNom(J[0].p)} a déjà joué` : `${n} joueurs ont déjà joué`] : [`${fmtNum(me.v)} pts${gpTop(L).includes(me) ? "" : " " + gpGain(me.p)}`, n === 1 ? "Tu ouvres le classement" : `${gpRang(me.r)}, ${e}`];
   const mot = f === "day" ? "points" : "boussoles", tg = (v, t) => `<button data-act="gpface" data-v="${v}" aria-pressed="${f === v}">${t}</button>`;
   return { L, mot, html: `<section class="gp-po" aria-label="Podium"><div class="gp-ti"><span><b>${T[0]}</b><small>${T[1]}</small></span><span class="gp-tg" role="group" aria-label="Podium du jour ou de la saison">${tg("day", "Jour")}${tg("season", "Saison")}</span></div>
-    <button class="gp-pb" data-act="gpvoir" data-v="${f}" aria-label="${L.length ? gpDit(L, mot) + ". " : ""}${f === "day" ? "Voir les scores du jour" : "Voir les courbes de la saison"}">${gpPod(L, { t: gpRepli() ? undefined : gpArrive((SRV.gid || "local") + f, L) })}</button></section>` };
+    <button class="gp-pb" data-act="gpvoir" data-v="${f}" aria-label="${L.length ? gpDit(L, mot) + ". " : ""}${f === "day" ? "Voir les scores du jour" : "Voir les courbes de la saison"}">${gpPod(L, { sea: f === "season", t: gpRepli() || gpX() === "jeu" ? undefined : gpArrive((SRV.gid || "local") + f, L) })}</button></section>` };
 }
 
 /* ---------- le jeu du jour ---------- */
@@ -61,7 +64,7 @@ function gpJeu(k, replie) {
   const fmt = fmtOf(k), F = FORMATS[fmt], E = gpJeuEtat(k), nom = esc(F.name), go = c => !E.left ? "" : ui.busyPlay ? `<button class="${c}" disabled>Connexion…</button>` : `<button class="${c}" data-act="play" aria-label="${E.mot} : ${nom}">${E.mot}</button>`;
   const plus = [srvOn() && SRV.boost && SRV.boost.active_today ? "Boost actif" : srvOn() && SRV.boost && SRV.boost.can_use && !E.mt.used ? "Boost ×1,5" : "", srvOn() && (SRV.catchup || []).length ? `${SRV.catchup.length} à rattraper` : "", srvLost() ? "" : gpInfo()].filter(Boolean).slice(0, 2);
   const grand = `<section class="today gp-j" aria-label="Jeu du jour"><button class="cover coverbtn" data-act="jeudet" aria-haspopup="dialog" aria-label="${nom}. ${E.puce.replace(" ›", "")}${plus.length ? ". " + plus.join(", ") : ""}. Voir le détail du jeu">${art(fmt, k)}${labels(E.puce, nom)}${plus.length ? `<span class="gp-pl">${plus.map(x => `<i>${x}</i>`).join("")}</span>` : ""}</button>${go(`btn${firstRun() ? " pulse" : ""}`)}</section>`;
-  const bande = `<section class="today gp-b" aria-label="Jeu du jour" style="--g:${F.color}"><button class="${replie ? "cover" : ""} gp-bc" data-act="jeudet" aria-haspopup="dialog" aria-label="${nom}. ${E.puce.replace(" ›", "")}. Voir le détail du jeu"><span class="labels"><span class="lab">${nom}</span></span></button>${go("gp-go")}</section>`;
+  const bande = `<section class="today gp-b" aria-label="Jeu du jour" style="--g:${F.color}"><button class="${replie ? "cover" : ""} gp-bc" data-act="jeudet" aria-haspopup="dialog" aria-label="${nom}. ${E.puce.replace(" ›", "")}. Voir le détail du jeu"><span class="labels"><span class="lab">${nom}</span></span>${E.left ? "" : `<span class="gp-de">${E.puce.replace("Nouveau jeu dans", "Prochain :")}</span>`}</button>${go("gp-go")}</section>`;
   return replie ? bande + grand : grand + bande; // « .today .cover » en tête : c'est là que se pose l'entrée dans le groupe (pY_reveal.js)
 }
 // « 3 manches › » : tout ce qui entoure le jeu, sans prendre de place sur la page
@@ -93,9 +96,9 @@ function gpHead() {
 }
 function vToday() {
   const k = today(), R = gpRepli(), P = gpPodium(k, standings(k)), sc = ui.seg === "scores"; if (!sc) chatMarkSeen();
-  const mini = `<button class="gp-mp" data-act="gpouvre" aria-label="${P.L.length ? gpDit(P.L, P.mot) : "À qui l’or ? Personne n’a encore joué"}. Agrandir le podium">${P.L.length ? gpPod(P.L) : `<span class="gp-vi">À qui l’or ?</span>`}<svg class="gp-ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>`;
+  const mini = `<button class="gp-mp" data-act="gpouvre" aria-label="${P.L.length ? gpDit(P.L, P.mot) : "À qui l’or ? Personne n’a encore joué"}. Agrandir le podium">${P.L.length ? gpPod(P.L, { sea: P.mot === "boussoles" }) : `<span class="gp-vi">À qui l’or ?</span>`}<svg class="gp-ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>`;
   const tab = (v, t) => `<button role="tab" data-act="seg" data-v="${v}" aria-selected="${(v === "scores") === sc}">${t}</button>`;
-  return `${gpHead()}<div class="gp-g">${gpAvis(k)}${gpJeu(k, R)}${mini}${P.html}</div>
+  return `${gpHead()}<div class="gp-g">${gpAvis(k)}${gpJeu(k, R || gpX() === "pod")}${mini}${P.html}</div>
   <div class="gp-d"><div class="gp-cs" role="tablist" aria-label="Chat ou scores">${tab("chat", "Chat")}${tab("scores", "Scores")}</div>${sc ? vScores(k) : vFeed(k) + vComposer()}</div>`;
 }
 function vScores(k) {
@@ -154,7 +157,7 @@ let gpW = 0; addEventListener("resize", () => { const v = [gpGrand(), innerWidth
 function gpAct(a, v) { // actions de la page (appelé par p5_ui)
   if (a === "gpface") { ui.gpF = v; render(); announce(v === "day" ? "Podium du jour" : "Podium de la saison"); }
   else if (a === "gpvoir") { ui.seg = "scores"; ui.gpS = v; if (v === "season") ui.chartMode = "lines"; GPF.sy = 0; render(); gpFocus("scores"); }
-  else if (a === "gpouvre") { if (innerHeight < 740 || innerWidth >= 640) { ui.seg = "scores"; ui.gpS = "day"; render(); gpFocus("scores"); } else { ui.gpR = false; render(); const b = $app.querySelector("[data-act=gpface]"); if (b) b.focus({ preventScroll: true }); } }
+  else if (a === "gpouvre") { if (innerHeight < 740 || innerWidth >= 640) { ui.seg = "scores"; ui.gpS = "day"; render(); gpFocus("scores"); } else { ui.gpR = false; ui.gpX = "pod"; render(); const b = $app.querySelector("[data-act=gpface]"); if (b) b.focus({ preventScroll: true }); } }
   else if (a === "gps") { ui.gpS = v; ui.rankAll = false; const s = document.getElementById("gpsc"); if (s) s.scrollTop = 0; render(); }
   else if (a === "jeudet") { ui.sheet = "jeu"; ui.stickers = false; render(); updateCountdown(); }
 }
