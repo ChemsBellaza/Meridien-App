@@ -96,6 +96,11 @@ function reactionsOf(k, ev) {
 function reactRow(k, ev) {
   const { counts, mine } = reactionsOf(k, ev), keys = Object.keys(counts);
   const open = ui.reactOpen === ev.id;
+  if (srvOn()) { // v165 : on voit qui a réagi
+    const R = (SRV.reacts || []).filter(r => r.target_id === ev.rid), pl = players(), qui = r => (r.user_id === myUid() ? pl[0] : pl.find(p => p.id === r.user_id)), V = R.map(r => ({ e: r.emoji, p: qui(r) })).filter(x => x.p);
+    return `${V.length ? `<button class="gp-rx" data-act="rxwho" data-v="${ev.id}" aria-label="Réactions : ${V.map(x => `${x.p.me ? "toi" : esc(x.p.name)} ${x.e}`).join(", ")}">${V.slice(0, 5).map(x => `<span>${gpFam(x.p.pet)}<i>${x.e}</i></span>`).join("")}${V.length > 5 ? `<b class="num">+${V.length - 5}</b>` : ""}</button>` : ""}
+    ${open ? `<span class="rxpick" role="group" aria-label="Réagir">${REACTS.map(e => `<button data-act="react" data-v="${ev.id}|${e}" aria-label="${e}" aria-pressed="${mine === e}">${e}</button>`).join("")}</span>${msgActions(ev)}` : ""}`;
+  }
   return `${keys.length ? `<span class="reacts">${keys.map(e => `<button class="rx ${mine === e ? "me" : ""}" data-act="react" data-v="${ev.id}|${e}" aria-label="${e} ${counts[e]}">${e}<b class="num">${counts[e]}</b></button>`).join("")}${srvOn() ? `<button class="rxwho" data-act="rxwho" data-v="${ev.id}" aria-label="Voir qui a réagi">👥</button>` : ""}</span>` : ""}
     ${open ? `<span class="rxpick" role="group" aria-label="Réagir">${REACTS.map(e => `<button data-act="react" data-v="${ev.id}|${e}" aria-pressed="${mine === e}">${e}</button>`).join("")}</span>${srvOn() ? msgActions(ev) : ""}` : ""}`;
 }

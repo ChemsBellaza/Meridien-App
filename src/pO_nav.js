@@ -63,78 +63,14 @@ function vGroupHead(screen, sub) {
   return `<header class="ghead"><div class="ghline" role="group" aria-label="Groupe affiché"><h1 class="ghname">${esc(cur.name)}</h1>${tabs}</div>
     <div class="ghsub"><small>${screen}${sub ? ` · ${sub}` : ""}</small>${facesEl}</div></header>`;
 }
-// sous le jeu, dès qu'on a joué : ton score, ta place, le podium du jour ; un toucher mène au classement du jour
-function vDayPeek(k) {
-  const mt = myToday(); if (!mt.used) return "";
-  const res = dayResults(k), P = res.played, me = P.find(r => r.me), top = P.slice(0, 3);
-  const row = r => `<span class="pk ${r.me ? "me" : ""}">${avatar(r, r.pos === 1 ? "lg" : "md")}<b class="num">${fmtNum(r.best)}</b><small>${r.me ? "toi" : esc(r.name)}</small><i class="num">${r.pos}</i></span>`;
-  const order = top.length === 3 ? [top[1], top[0], top[2]] : top;
-  return `<button class="peek" data-act="peekday" aria-label="Classement du jour : tu es ${me ? me.pos + "e sur " + res.N : "classé"}. Voir le classement complet">
-    <span class="pkhead"><b>Ton score : ${fmtNum(mt.best)} pts</b><small>${me ? `${me.pos}${me.pos === 1 ? "re" : "e"} sur ${res.N} pour l'instant` : ""}</small></span>
-    <span class="pkpod">${order.map(row).join("")}</span>${me && me.pos > 3 ? `<span class="pkme">${row(me)}</span>` : ""}
-    <span class="pkgo">Voir le classement du jour ›</span></button>`;
-}
 // glisser sur le classement du jour : jour précédent / suivant (en plus des boutons ‹ ›)
 (() => { let x0 = null, y0 = 0;
   document.addEventListener("touchstart", e => { const z = e.target.closest && e.target.closest("[data-swipe=rday]"); x0 = z ? e.touches[0].clientX : null; y0 = z ? e.touches[0].clientY : 0; }, { passive: true });
   document.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { const b = document.querySelector(`[data-act=rday][data-v="${dx > 0 ? -1 : 1}"]`); if (b && !b.disabled) b.click(); } }, { passive: true });
 })();
-// la barre de message n'apparaît que lorsque le chat est à l'écran (elle ne recouvre plus le jeu)
-let chatIO = null;
-function watchChat() {
-  if (chatIO) chatIO.disconnect(); const z = document.querySelector(".chath");
-  if (!z || !("IntersectionObserver" in window)) { document.documentElement.classList.add("chatin"); return; }
-  chatIO = new IntersectionObserver(es => es.forEach(e => document.documentElement.classList.toggle("chatin", e.isIntersecting || e.boundingClientRect.top < 0)));
-  chatIO.observe(z);
-}
-/* ---------- Aujourd'hui : le groupe, avec « Chat | Scores » en bas de page ---------- */
+/* ---------- Aujourd'hui : la page du groupe est dans pO_groupe.js ---------- */
 const chatShown = () => ui.view === "group" && ui.tab === "today" && ui.seg !== "scores";
-function vComposer() {
-  return `<div class="composer">${ui.chatMsg ? `<p class="chatmsg" id="chatmsg" role="status">${esc(ui.chatMsg)}</p>` : ""}${ui.stickers ? stickerPanel() : ""}<form id="msgForm"><button type="button" class="stkopen" data-act="stkopen" aria-label="Autocollants" aria-expanded="${!!ui.stickers && ui.stkMode !== "gif"}">😀</button>${gifOn() ? `<button type="button" class="stkopen gifopen" data-act="gifopen" aria-label="GIF" aria-expanded="${!!ui.stickers && ui.stkMode === "gif"}">GIF</button>` : ""}<input id="msg" maxlength="200" placeholder="Écrire un message…" autocomplete="off" aria-label="Message au groupe"><button type="submit" class="sendbtn" aria-label="Envoyer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form></div>`;
-}
-function vChatScores(k) {
-  ui.seg = "chat"; chatMarkSeen(); // pilote : le classement du jour vit dans Classement, résumé sous le jeu
-  return `<h2 class="chath">Le chat du groupe</h2>${vFeed(k)}${vComposer()}`;
-}
-function vToday() {
-  const k = today(), fmt = fmtOf(k), F = FORMATS[fmt], mans = manchesAffichees(k, fmt);
-  const st = standings(k), me = st.list.find(r => r.me), mt = myToday(), left = triesOf(k) - mt.used, pet = store.profile.pet;
-  let btn;
-  if (ui.busyPlay) btn = `<button class="btn" disabled><span class="stack">Connexion…<small>Vérification de ton jeu du jour</small></span></button>`;
-  else if (left === triesOf(k)) btn = `<button class="btn ${firstRun() ? "pulse" : ""}" data-act="play"><span class="stack">Jouer<small>${triesOf(k) > 1 ? triesOf(k) + " essais · le meilleur compte" : "1 seul essai · jeu spécial du dimanche"}</small></span></button>`;
-  else if (left > 0) btn = `<button class="btn" data-act="play"><span class="stack">Rejouer<small>Dernier essai · nouvelles questions · meilleur : ${fmtNum(mt.best)} pts</small></span></button>`;
-  else btn = "";
-  const hello = petToday(pet, k, mt.used, left, mt.best);
-  const notice = groupNotice(), news = notice.includes('data-act="news"') ? "" : vNewsCard();
-  const extras = srvOn() ? "" : `${vMust()}${news}`; // en ligne, ces cartes sont sur l'accueil
-  return `${vGroupHead("Aujourd'hui", `jeu n°${issueNo(k)} · ${longDate(k)}`)}
-  ${firstRun() && left === triesOf(k) ? coach("Voici ton jeu du jour. Touche « Jouer » 👇") : ""}
-  <section class="today" aria-label="Jeu du jour">
-    ${left > 0 && !ui.busyPlay ? `<button class="cover coverbtn" data-act="play" aria-label="Jouer au jeu du jour : ${esc(F.name)}">${art(fmt, k)}${labels(`Jeu du jour · 3 manches`, F.name)}</button>` : `<div class="cover">${art(fmt, k)}${labels(`Jeu du jour · 3 manches`, F.name)}</div>`}
-    <div class="tbody">
-      ${btn}
-      ${vBoost()}
-      ${ui.homeMsg ? `<p class="err" role="alert">${esc(ui.homeMsg)}</p>` : ""}
-      ${vCatchup()}
-      <p class="sub">${fr(F.sub)}</p>
-      <div class="rounds">${mans.map((m, i) => roundChip(m, i)).join("")}</div>
-      <div class="countdown">Prochain jeu dans <b id="cd" class="num">--:--:--</b>${srvOn() ? ` <small>(à ${String(Math.floor(CONFIG.dayStartMin / 60)).padStart(2, "0")} h ${String(CONFIG.dayStartMin % 60).padStart(2, "0")}, heure de Barcelone)</small>` : ""}</div>
-      ${filThread(1 - ((typeof srvSecondsLeft === "function" && srvSecondsLeft() !== null) ? srvSecondsLeft() : 86400 - (new Date().getHours() * 3600 + new Date().getMinutes() * 60)) / 86400,"Le jour avance vers le prochain Appel")}
-    </div>
-  </section>
-  ${vDayPeek(k)}
-  ${notice}
-  <div class="pills">
-    ${pill(I.compass(26), fmtNum(me.total), "season", `${fmtNum(me.total)} boussoles`)}
-    ${pill(I.trophy(26), "#" + me.rank, "season", `Classement de saison : rang ${me.rank} sur ${st.list.length}`, "Classement")}
-  </div>
-  ${streakStrip()}
-  <button class="petline" data-act="pet" aria-label="Mon familier. ${esc(petDesc(pet))}">${petAv(pet, "md", petName(pet))}<span><b>${esc(petName(pet))}</b> ${fr(hello)}</span></button>
-  ${lienInvite(pet)}
-  ${extras}
-  ${vChatScores(k)}`;
-}
 
 /* ---------- Classement : la saison ou le jour ---------- */
 function vRankTab() {
@@ -155,7 +91,7 @@ function vDayRank() {
     <button class="dnb" data-act="rday" data-v="1" ${last ? "disabled" : ""} aria-label="Jour suivant">›</button></div>
   ${!last ? `<button class="linkbtn plainlink dntoday" data-act="rday" data-v="today">Revenir à aujourd'hui</button>` : ""}
   <div class="dgame">${hidden ? `<span class="dgart mystery">${artMystery(revKey())}</span><span><b>Jeu surprise</b><small>Joue pour le découvrir</small></span>` : `<span class="dgart">${art(f, d)}</span><span><b>${esc(F.name)}</b><small>${manchesAffichees(d, f).map(m => esc(m.name || m.label || "")).filter(Boolean).join(" · ")}</small></span>`}</div>
-  <div class="dswipe" data-swipe="rday">${vRanking(d)}</div>${pointsLink()}`;
+  <div class="dswipe" data-swipe="rday">${vRanking(d, null, { pod: 1 })}</div>${pointsLink()}`;
 }
 
 // l'écran du groupe affiché : selon l'onglet
@@ -194,9 +130,8 @@ function vMe() {
 }
 
 /* ---------- changement d'onglet ---------- */
-function chatToEnd() { if (chatShown() && !game && !ui.sheet) window.scrollTo(0, document.body.scrollHeight); }
 function navTo(v) {
-  ui.sheet = false; ui.stickers = false;
+  ui.sheet = false; gpNeuf();
   if (v === "me") go("me");
   else if (v === "hub") { go("hub"); srvLoadHub(); }
   else { ui.tab = v; go("group"); }

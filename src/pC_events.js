@@ -48,7 +48,7 @@ document.addEventListener("submit", e => {
     const k = today(); (store.chat[k] = store.chat[k] || []).push({ from: "me", text, at: minutesNow() });
     save(); render();
     const f = document.getElementById("msg"); if (f) f.focus();
-    window.scrollTo(0, document.body.scrollHeight);
+    chatToEnd();
   }
 });
 

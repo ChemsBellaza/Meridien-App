@@ -54,13 +54,13 @@ function render() {
   if (ui.sheet && store.profile && store.profile.pet) html += vSheet();
   if (ui.confirm) html += vConfirm();
   if (ui.evo) html += vEvo();
-  setAppHTML(html);
+  gpAvant(); setAppHTML(html);
   // v127 : fondu d'entrée quand on change d'écran (vue, onglet, jour), pas à chaque réaffichage ni quand on bascule Chat / Scores ; pas au tout premier affichage
   const ek = [ui.view, ui.tab, ui.rsub, ui.dayKey, store.profile ? 1 : 0].join("|"), enter = ui.enterKey !== undefined && ek !== ui.enterKey;
   ui.enterKey = ek;
-  $app.className = "app" + (/<nav class="tabbar[ "]/.test(html) ? " hastabs" : "") + (chatShown() ? " chatview" : "") + (ui.view === "group" && ui.tab === "scores" && ui.rsub !== "day" && store.profile ? " dotted" : "") + (enter ? " enter" : "");
+  $app.className = "app" + (/<nav class="tabbar[ "]/.test(html) ? " hastabs" : "") + gpCls() + (ui.view === "group" && ui.tab === "scores" && ui.rsub !== "day" && store.profile ? " dotted" : "") + (enter ? " enter" : "");
   bindAfterRender();
-  watchChat();
+  gpApres();
   syncBack();
   revApres();
 }
@@ -139,16 +139,6 @@ function myToday() {
   return { used: mine.length, best: mine.length ? Math.max(...mine.map(p => p.score)) : null };
 }
 
-function vFeed(k) {
-  const ev = feed(k), lead = dayResults(k).played[0];
-  if (!ev.length) return `<div class="feed"><p class="note center">${srvOn() ? "Personne n'a encore joué ni écrit aujourd'hui. Lance le jeu, ou dis bonjour à ton groupe !" : "Personne n'a encore joué aujourd'hui. Lance le jeu !"}</p></div>`;
-  return `<div class="feed">${ev.map(e => {
-    if (e.type === "launch") return `<div class="fpill">${avatar(e.p, "sm")}<span><b>Jeu lancé</b><small>${esc(e.p.name)} ${hm(e.at)}</small></span></div>`;
-    if (e.type === "score") return `<div class="fitem"><button class="fpill ${e.best && lead && e.p.id === lead.id ? "best" : ""}" data-act="reactopen" data-v="${e.id}" aria-label="Réagir au score de ${esc(e.p.name)}">${avatar(e.p, "sm")}<span><b>Score : ${fmtNum(e.score)} pts</b><small>${esc(e.p.name)} ${hm(e.at)}</small></span></button>${reactRow(k, e)}</div>`;
-    return `<div class="msg ${e.mine ? "me" : ""}" data-mid="${esc(e.mid || "")}">${e.mine ? "" : avatar(e.p, "md")}<div class="mcol"><button class="bubble" data-act="reactopen" data-v="${e.id}">${e.mine ? "" : `<span class="who" style="--wc:${e.p.color}">${esc(e.p.name)}</span>`}<span class="tx ${msgKind(e.text)}">${msgBody(e)}</span><span class="at num">${hm(e.at)}</span></button>${reactRow(k, e)}</div></div>`;
-  }).join("")}</div>`;
-}
-
 function vRanking(k, res0, o = {}) { // res0 : classement fourni (montée du score, pY_ligne.js) ; o.prov : boussoles pas encore connues
   const res = res0 || dayResults(k), gm = r => o.prov || r.gems == null ? `<span class="gmv">${I.compass(12)}</span>` : `${r.boost ? "⚡ " : ""}+${r.gems} ${I.compass(12)}`;
   if (!res.played.length) return `<p class="note center">Aucun score pour l'instant.</p>`;
@@ -166,7 +156,7 @@ function vRanking(k, res0, o = {}) { // res0 : classement fourni (montée du sco
       <span class="pts"><b class="num">${fmtNum(r.best)} pts</b><small class="num">${gm(r)}</small></span>
     </button>`;
   });
-  return `<div class="rank"><div class="pdm">${order.map(pcol).join("")}</div>${out ? `<div class="rk2list">${out}</div>` : ""}
+  return `<div class="rank">${o.pod ? `<div class="gp-po seul">${gpPod(P.map(p => ({ p, v: p.best, r: p.pos })), { det: k })}</div>` : `<div class="pdm">${order.map(pcol).join("")}</div>`}${out ? `<div class="rk2list">${out}</div>` : ""}
   ${lgEcart(res)}
   ${many ? `<button class="smallbtn ghost rkall" data-act="rankall">${ui.rankAll ? "Voir le top 5" : `Voir les ${rest.length - shown.length} autres`}</button>` : ""}
   ${res.waiting.length ? `<div class="waiting">${res.waiting.map(w => `<span class="w">${avatar(w, "sm")}${esc(w.name)} · pas encore joué</span>`).join("")}</div>` : ""}</div>`;
@@ -251,20 +241,20 @@ function vDay(d) {
     <div class="sheetbody">${dayBody(d)}</div></div>`;
 }
 
-function vSeasonBody() {
+function vSeasonBody(court) { // court : dans la page du groupe, sans le grand titre
   const k = today(), st = standings(k), prev = diffDays(st.S.start, k) > 0 ? standings(addDays(k, -1)) : null;
   const leftDays = diffDays(k, st.S.end);
   const chart = seasonChart(st);
   return `
-  <div class="stitle">${I.laurel()}<div><h2>Saison ${st.S.n}</h2><p>${leftDays === 0 ? "dernier jour" : `encore ${leftDays} jour${leftDays > 1 ? "s" : ""}`}</p></div>${I.laurel(true)}</div>
-  <div class="datepill">${shortDate(st.S.start)} – ${shortDate(st.S.end)}</div>
+  ${court ? "" : `<div class="stitle">${I.laurel()}<div><h2>Saison ${st.S.n}</h2><p>${leftDays === 0 ? "dernier jour" : `encore ${leftDays} jour${leftDays > 1 ? "s" : ""}`}</p></div>${I.laurel(true)}</div>
+  <div class="datepill">${shortDate(st.S.start)} – ${shortDate(st.S.end)}</div>`}
   <div class="chartbox">${chart}</div>
-  <div class="spanel">${(ui.seasonAll || st.list.length <= 6 ? st.list : st.list.filter((r, i) => i < 5 || r.me)).map(r => {
+  ${chartMode() === "lines" ? `<div id="linl" class="linl">${linListe(st)}</div><div class="linn">` : `<div class="spanel">${(ui.seasonAll || st.list.length <= 6 ? st.list : st.list.filter((r, i) => i < 5 || r.me)).map(r => {
     const pr = prev && prev.list.find(x => x.id === r.id);
     const mv = pr ? (pr.rank > r.rank ? `<span class="up" title="depuis hier"><span aria-hidden="true">↑</span><small> depuis hier</small></span>` : pr.rank < r.rank ? `<span class="down" title="depuis hier"><span aria-hidden="true">↓</span><small> depuis hier</small></span>` : "") : "";
     const on = CHART_STYLE === "modes" ? chartOn(r, st.list) : true;
     return `<${CHART_STYLE === "modes" ? `button type="button" data-act="chartpick" data-v="${esc(r.id)}" aria-pressed="${on}" aria-label="${esc(r.name)} : ${on ? "masquer du" : "afficher sur le"} graphique"` : "div"} class="srow ${on ? "" : "off"}" style="--c:${r.color}">${avatar(r, "lg")}<div class="info"><div class="rk num">#${r.rank} ${mv}${r.me ? toi : ""}</div><b>${esc(r.name)}</b><span>${r.wins} jeu${r.wins > 1 ? "x" : ""} gagné${r.wins > 1 ? "s" : ""} (sur ${r.played})</span>${lgVoisin(st, r)}</div><div class="tot">${I.compass(34)}<b class="num">${fmtNum(r.total)}</b></div></${CHART_STYLE === "modes" ? "button" : "div"}>`;
-  }).join("")}
+  }).join("")}`}
   ${st.list.length > 6 ? `<button class="smallbtn ghost rkall" data-act="seasonall">${ui.seasonAll ? "Voir le top 5" : `Voir les ${st.list.length - st.list.filter((r, i) => i < 5 || r.me).length} autres`}</button>` : ""}
   <p class="note center light">Le total additionne tes boussoles de chaque jour : la moitié vient de ta place, l'autre de ton score, avec +5 % par jour de saison${srvOn() ? ". Les boussoles du jour sont provisoires jusqu'à la fin de la journée." : ". Les jours précédant ton arrivée sont simulés pour la démo."}</p>
   ${pointsLink()}</div>`;
@@ -355,6 +345,7 @@ function vProfile() {
 }
 
 function vSheet() {
+  if (ui.sheet === "jeu") return vJeuSheet();
   if (ui.sheet === "news") return vNewsSheet();
   if (ui.sheet === "histoire") return vHistoireSheet();
   if (ui.sheet === "planches") return vPlanchesSheet();
@@ -526,12 +517,14 @@ document.addEventListener("click", e => {
     case "rename": ui.sheet = "rename"; ui.renameMsg = ""; render(); break;
     case "hub": ui.sheet = false; go("hub"); srvLoadHub(); break;
     case "nav": navTo(v); break;
-    case "gchip": if (v !== SRV.gid) { ui.homeMsg = ""; ui.stickers = false; ui.rankAll = false; ui.seasonAll = false; ui.chartSel = null; ui.raceDay = null; announce("Groupe affiché : " + ((SRV.groups || []).find(g => g.id === v) || {}).name); revEntre(v); srvSwitchGroup(v); } break;
-    case "seg": ui.seg = v === "scores" ? "scores" : "chat"; ui.stickers = false; render(); break;
+    case "gchip": if (v !== SRV.gid) { ui.homeMsg = ""; gpNeuf(); ui.rankAll = false; ui.seasonAll = false; ui.chartSel = null; ui.raceDay = null; announce("Groupe affiché : " + ((SRV.groups || []).find(g => g.id === v) || {}).name); revEntre(v); srvSwitchGroup(v); } break;
+    case "seg": if (gpLa() && v === "scores" && ui.seg !== "scores") ui.gpS = "day"; ui.seg = v === "scores" ? "scores" : "chat"; ui.stickers = false; render(); break;
+    case "gpface": case "gpvoir": case "gpouvre": case "gps": case "jeudet": gpAct(a, v); break;
+    case "linday": linJour(+v); break;
     case "rsub": ui.rsub = v; render(); break;
     case "rday": { const k = today(), S = seasonOf(k), d = rdayOf(); ui.rday = v === "today" ? k : addDays(d, +v); if (ui.rday < S.start) ui.rday = S.start; if (ui.rday > k) ui.rday = k; ui.rankAll = false; render(); announce(ui.rday === k ? "Aujourd'hui" : longDate(ui.rday)); break; } // pilote navigation
     case "peekday": ui.tab = "scores"; ui.rsub = "day"; ui.rday = today(); window.scrollTo(0, 0); render(); break;
-    case "gopen": ui.view = "group"; ui.tab = "today"; window.scrollTo(0, 0); revEntre(v); srvSwitchGroup(v); break;
+    case "gopen": gpNeuf(); ui.view = "group"; ui.tab = "today"; window.scrollTo(0, 0); revEntre(v); srvSwitchGroup(v); break;
     case "hubnew": case "hubjoin": ui.sheet = "groups"; ui.gadd = { mode: a === "hubnew" ? "create" : "join", msg: "" }; render(); break;
     case "groups": ui.sheet = "groups"; ui.gadd = null; render(); srvLoadGroups().then(() => { if (ui.sheet === "groups" && !game) render(); }); break;
     case "gswitch": srvSwitchGroup(v); break;
@@ -548,7 +541,7 @@ document.addEventListener("click", e => {
     case "raceday": { const nd = RACE_ST ? RACE_ST.days.length : 0, cur = ui.raceDay === undefined || ui.raceDay === null ? nd : ui.raceDay; raceStop(); ui.raceDay = Math.max(0, Math.min(nd, cur + (+v || 0))); raceDraw(); break; }
     case "raceplay": racePlay(); break;
     case "learnall": ui.learnAll = !ui.learnAll; render(); break;
-    case "stkclose": ui.stickers = false; render(); break;
+    case "stkclose": gpFerme(); break;
     case "gifq": { GIF.q = v; const gi = document.getElementById("gifq"); if (gi) gi.value = v; document.querySelectorAll(".gifidea").forEach(b => b.classList.toggle("on", b.dataset.v === v)); gifFetch(v); break; }
     case "stkcat": ui.stkCat = v; render(); break;
     case "gifsend": sendGif(v); break;

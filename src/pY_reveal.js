@@ -166,7 +166,7 @@ function revDraw(t) {
   if (d <= 0 || !A.pan) { b.style.visibility = "hidden"; a.style.clipPath = "none"; return; }
   // la couverture
   const pt = F.top * z, pan = A.pan; pan.style.visibility = "visible"; pan.style.background = z > 0 ? `color-mix(in srgb, ${A.plein} ${(z * 100).toFixed(0)}%, ${A.C.bg})` : A.C.bg; pan.style.clipPath = `inset(${pt.toFixed(1)}px ${((W - F.right) * z).toFixed(1)}px ${((H - F.bottom) * z).toFixed(1)}px ${(F.left * z).toFixed(1)}px round ${(z * (ici ? 22 : 0)).toFixed(1)}px)`;
-  const s0 = large ? Math.min(H * .66, W * .42) : Math.min(W * .92, H * .45), x0 = large ? W * .52 : (W - s0) / 2, y0 = H * (large ? .18 : .16), ech = F.width / 400, s = enMix(s0, A.bo[2] * ech, z), x = enMix(x0, F.left + A.bo[0] * ech, z), y = enMix(y0, F.top + A.bo[1] * ech, z);
+  const s0 = large ? Math.min(H * .66, W * .42) : Math.min(W * .92, H * .45), x0 = large ? W * .52 : (W - s0) / 2, y0 = H * (large ? .18 : .16), ech = F.width / 400, s = enMix(s0, A.bo[2] * ech, z), x = enMix(x0, F.left + A.bo[0] * ech, z), y = enMix(y0, F.top + (ici ? Math.min(0, (F.height - 240 * ech) / 2) : 0) + A.bo[1] * ech, z);
   A.ob.style.width = A.ob.style.height = s0 + "px"; A.ob.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(s / s0).toFixed(4)})`; A.ray.style.transform = `translate(${(x + s / 2).toFixed(1)}px,${(y + s / 2).toFixed(1)}px)`;
   entGeste(A.ob, A.f, t > REV_T.range ? null : (u - .12) * 1.15);
   const Q = lab ? lab.getBoundingClientRect() : { left: F.left + 24, top: F.bottom - 50 }, k1 = 21 / A.tj.px; revLigne(A.j, A.xj, z); A.j.style.transform = `translate(${enMix(large ? A.marge : 22, Q.left + 12, z).toFixed(1)}px,${enMix(H * (large ? .38 : .69), Q.top + 5, z).toFixed(1)}px) scale(${enMix(1, k1, z).toFixed(4)})`;
