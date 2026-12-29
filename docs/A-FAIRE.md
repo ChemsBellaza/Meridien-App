@@ -3,6 +3,8 @@
 > Mis à jour le 19 novembre 2026 (après la v43). Cocher (✅) ou déplacer dans « Fait » à chaque lot. Remplace progressivement `ROADMAP.md` (ancien plan par lots).
 
 ## 1. À faire par Chems (je ne peux pas le faire à sa place)
+- [ ] **v165, page du groupe à la verticale (PR 42, contient la PR 41)** : validée par Chems le 29 déc., scores compacts compris. Reste à fusionner quand Chems le décide, puis à vérifier sur téléphone (clavier, défilement).
+- [ ] **v164, Le monde s'ouvre (PR 41)** : fusionner quand tu veux la mettre en ligne.
 - [x] **v154b, La Mise pour tous le 28 décembre (Chems)** : 1) fusionner la PR ; 2) coller `supabase/migrations/20261228000000_la_mise_semaine.sql` dans le SQL Editor **avant le lundi 28 décembre 2026, 14 h 30** ; le résultat doit commencer par « 2026-12-28 · 1 · lamise » puis « 2026-12-29 · 46 » ; 3) demander aux groupes de fermer et rouvrir l'appli deux fois. Les journées de La Mise sont écrites jusqu'au 23 novembre 2027 : en ajouter avant cette date. Fait le 27 décembre 2026.
 - [ ] **v156, La ligne (PR 38, avec la v155)** : fusionner, puis essayer sur un vrai téléphone avec le vrai serveur (montée du score, réponse lente, Boost).
 - [ ] **v155, entrée en jeu (branche `claude/entree-en-jeu`)** : pilote validé ; fusionner la PR, puis essayer sur un vrai téléphone avec le vrai serveur. Les cinq lots de gestes sont faits : tous les jeux au calendrier ont le leur.

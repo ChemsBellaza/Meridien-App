@@ -288,43 +288,49 @@ const CHART_STYLE = "modes"; // "modes" (v54 : Course + Courbes) | "voyage" (v52
 function seasonChart(st) {
   if (CHART_STYLE === "classique") return seasonChartClassic(st);
   if (CHART_STYLE === "voyage") return seasonChartVoyage(st);
-  const mode = chartMode(), all = !!ui.chartAll, list = st.list;
+  const all = !!ui.chartAll, list = st.list;
   RACE_ST = st;
-  const sw = `<div class="seg chartmode" role="group" aria-label="Type de graphique"><button data-act="chartmode" data-v="race" aria-pressed="${mode === "race"}">Course</button><button data-act="chartmode" data-v="lines" aria-pressed="${mode === "lines"}">Courbes</button></div>`;
-  const toggle = list.length > 4 ? `<button type="button" class="smallbtn ghost chartall" data-act="chartall" aria-pressed="${all}">${all ? "Voir le top 3 et moi" : "Voir tous les joueurs"}</button>` : "";
-  return `${sw}${mode === "race" ? seasonRace(st) : seasonLines(st)}<p class="note center light chartnote">Touche un joueur dans la liste pour l’afficher ou le masquer.</p>${toggle}`;
+  const toggle = list.length > 6 ? `<button type="button" class="smallbtn ghost chartall" data-act="chartall" aria-pressed="${all}">${all ? "Voir le top 3 et moi" : "Voir tous les joueurs"}</button>` : "";
+  return `${seasonRace(st)}<p class="note center light chartnote">Touche un joueur dans la liste pour l’afficher ou le masquer.</p>${toggle}`;
 }
 let RACE_ST = null;
-const chartMode = () => { if (ui.chartMode) return ui.chartMode; let m = ""; try { m = localStorage.getItem("meridien.chartmode") || ""; } catch (e) {} return ui.chartMode = m === "lines" ? "lines" : "race"; };
 // qui est visible : par défaut toi + le top 3 ; « Voir tous » = tout le monde ; sinon la sélection faite en touchant les joueurs
-const chartOn = (r, list) => ui.chartSel ? ui.chartSel.includes(r.id) : !!(ui.chartAll || r.me || list.slice(0, 3).some(x => x.id === r.id));
+const chartOn = (r, list) => ui.chartSel ? ui.chartSel.includes(r.id) : !!(ui.chartAll || list.length <= 6 || r.me || list.slice(0, 3).some(x => x.id === r.id));
 
 /* ---------- mode « Course » (pilote motion) : une barre par joueur, le familier au bout.
    Les lignes restent dans la page d'un jour à l'autre (repérées par data-rid) : seules leur position (translateY),
    la longueur des barres et les chiffres sont animés. L'échelle suit le leader du jour affiché.
    Lecture : ~450 ms par jour, ralentie sur les 3 derniers jours. État de base = état final (réduire les animations). ---------- */
-const RACE_H = 66;
 let RACE_PLAY = null; // minuterie de lecture en cours
 function raceState(st, d) {
   const val = r => r.series[Math.min(d, r.series.length - 1)] || 0, list = st.list;
   const rows = list.filter(r => chartOn(r, list)).sort((a, b) => val(b) - val(a) || a.rank - b.rank), mx = Math.max(1, ...rows.map(val));
-  return rows.map((r, i) => ({ r, i, v: val(r), w: val(r) / mx, rk: 1 + list.filter(x => val(x) > val(r)).length }));
+  const g = r => (d > 0 ? val(r) - (r.series[Math.min(d - 1, r.series.length - 1)] || 0) : 0);
+  return rows.map((r, i) => ({ r, i, v: val(r), g: g(r), w: val(r) / mx, rk: 1 + list.filter(x => val(x) > val(r)).length }));
 }
+const raceGain = (o, d) => (d < 1 ? "" : o.g > 0 ? "+" + fmtNum(o.g) : "pas joué");
+// ce qui s'est vraiment passé ce jour-là : un dépassement, sinon la tête du classement
+function racePhrase(st, d) {
+  if (d < 1) return "Tout le monde part de zéro"; const A = raceState(st, d - 1), B = raceState(st, d), v = (S, r) => S.find(o => o.r.id === r.id).v, nom = r => (r.me ? "toi" : esc(r.name));
+  if (d > 1) for (const o of B) { const P = B.filter(x => x !== o && v(A, x.r) > v(A, o.r) && x.v < o.v); if (P.length === 1 && P[0].r.me) return `<b>${esc(o.r.name)}</b> te passe`; if (P.length) return `<b>${o.r.me ? "Tu" : esc(o.r.name)}</b> ${o.r.me ? "passes" : "passe"} ${gpEt(P.map(x => nom(x.r)))}`; }
+  const T = B.filter(o => o.v > 0 && o.rk === 1); if (!T.length) return "Personne n’a encore de boussoles";
+  return T.length > 1 ? `${gpEt(T.map(o => (o.r.me ? "Toi" : esc(o.r.name))))} à égalité en tête` : `<b>${T[0].r.me ? "Tu" : esc(T[0].r.name)}</b> ${T[0].r.me ? (d > 1 ? "gardes" : "prends") : (d > 1 ? "garde" : "prend")} la tête`;
+}
+const raceTics = (nd, d) => Array.from({ length: CONFIG.seasonDays }, (_, i) => `<i class="${i < d ? "on" : i < nd ? "" : "fu"}"></i>`).join("");
 function raceRows(st, d) {
   const S = raceState(st, d);
   if (!S.length) return `<p class="note center light">Aucun joueur affiché. Touche un joueur dans la liste.</p>`;
-  return `<div class="rcwrap" style="height:${S.length * RACE_H}px">${S.map(o => `<div class="rc ${o.r.me ? "me" : ""}" data-rid="${esc(o.r.id)}" data-i="${o.i}" style="--c:${o.r.color};transform:translateY(${o.i * RACE_H}px)"><span class="rn num">${o.rk}</span><div class="rmain"><span class="rnm">${esc(o.r.name)}${o.r.me ? toi : ""}</span><div class="rtrack"><span class="rbar" style="width:${(o.w * 100).toFixed(1)}%"><span class="rtip">${avatar(o.r, "md")}<i class="rup" aria-hidden="true">↑</i></span></span></div></div><span class="rv num"><span class="rvn" data-v="${o.v}">${fmtNum(o.v)}</span>${I.compass(16)}</span></div>`).join("")}</div>`;
+  return `<div class="rcwrap" style="--n:${S.length}">${S.map(o => `<div class="rc ${o.r.me ? "me" : ""}" data-rid="${esc(o.r.id)}" data-i="${o.i}" style="--c:${o.r.color};--i:${o.i}"><span class="rn num">${o.rk}</span><div class="rmain"><span class="rnm">${esc(o.r.name)}${o.r.me ? toi : ""}</span><div class="rtrack"><span class="rbar" style="width:${(o.w * 100).toFixed(1)}%"><i class="rgain" style="width:${o.v ? (100 * o.g / o.v).toFixed(1) : 0}%"></i><span class="rtip">${avatar(o.r, "md")}<i class="rup" aria-hidden="true">↑</i></span></span></div></div><span class="rv num"><span class="rvn" data-v="${o.v}">${fmtNum(o.v)}</span>${I.compass(16)}<small class="rvg">${raceGain(o, d)}</small></span></div>`).join("")}</div>`;
 }
+const raceMot = () => (RACE_PLAY ? `${RACE_ICO.pause}<span>Pause</span>` : `${RACE_ICO.play}<span>Revoir</span>`);
 const RACE_ICO = { play: `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>`, pause: `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg>` };
 function seasonRace(st) {
   const nd = st.days.length;
-  // lecture automatique une seule fois par jour, à la première visite (jamais avec « réduire les animations »)
-  let auto = ""; try { auto = localStorage.getItem("meridien.raceauto") || ""; } catch (e) {}
-  if (!RACE_PLAY && auto !== today() && !reduceMotion() && nd > 1) { try { localStorage.setItem("meridien.raceauto", today()); } catch (e) {} ui.raceDay = 0; later(racePlay, 500); }
+  // elle s'ouvre toujours sur le dernier jour ; elle ne se rejoue que si on le demande (« Revoir »)
   const dd = Math.max(0, Math.min(nd, ui.raceDay === undefined || ui.raceDay === null ? nd : ui.raceDay));
   return `<div class="race">
-    <div id="racedate" class="rdate big" aria-live="polite">${raceDateLabel(st, dd)}</div>
-    <div class="rday"><button class="plain rplay" data-act="raceplay" aria-label="${RACE_PLAY ? "Mettre en pause" : "Rejouer la saison"}">${RACE_PLAY ? RACE_ICO.pause : RACE_ICO.play}</button><button class="plain" data-act="raceday" data-v="-1" aria-label="Jour précédent">‹</button><input id="raceDay" type="range" min="0" max="${nd}" step="1" value="${dd}" aria-label="Jour de la saison"><button class="plain" data-act="raceday" data-v="1" aria-label="Jour suivant">›</button></div>
+    <div class="rday"><button class="plain rplay" data-act="raceplay" aria-label="${RACE_PLAY ? "Mettre en pause" : "Rejouer la saison"}">${raceMot()}</button><button class="plain" data-act="raceday" data-v="-1" aria-label="Jour précédent">‹</button><span class="rtics"><b id="racedate" class="rdate" aria-live="polite">${raceDateLabel(st, dd)}</b><span id="rtics" aria-hidden="true">${raceTics(nd, dd)}</span><input id="raceDay" type="range" min="0" max="${CONFIG.seasonDays}" step="1" value="${dd}" aria-label="Jour de la saison" aria-valuetext="${raceDateLabel(st, dd)}"></span><button class="plain" data-act="raceday" data-v="1" aria-label="Jour suivant">›</button></div>
+    <p id="racephrase" class="racephrase">${racePhrase(st, dd)}</p>
     <div id="racebody" class="racebody">${raceRows(st, dd)}</div></div>`;
 }
 const raceDateLabel = (st, d) => d === 0 ? "Début de la saison" : (d === st.days.length ? "Aujourd’hui" : `Jour ${d} · ${shortDate(st.days[d - 1])}`);
@@ -336,20 +342,21 @@ function raceCount(el, to) { // le chiffre défile jusqu'à sa valeur
 function raceDraw() {
   if (!RACE_ST) return; const st = RACE_ST, nd = st.days.length, d = Math.max(0, Math.min(nd, ui.raceDay === undefined || ui.raceDay === null ? nd : ui.raceDay));
   const b = document.getElementById("racebody"), t = document.getElementById("racedate"), s = document.getElementById("raceDay");
-  if (t) t.textContent = raceDateLabel(st, d); if (s && +s.value !== d) s.value = d;
+  if (t) t.textContent = raceDateLabel(st, d); if (s) { if (+s.value !== d) s.value = d; s.setAttribute("aria-valuetext", raceDateLabel(st, d)); } const ph = document.getElementById("racephrase"), ti = document.getElementById("rtics"); if (ph) ph.innerHTML = racePhrase(st, d); if (ti) ti.innerHTML = raceTics(nd, d);
   if (!b) return; const S = raceState(st, d), wrap = b.querySelector(".rcwrap");
   const els = wrap ? [...wrap.children] : [];
   if (!wrap || els.length !== S.length || S.some(o => !wrap.querySelector(`[data-rid="${CSS.escape(o.r.id)}"]`))) { b.innerHTML = raceRows(st, d); return; }
   S.forEach(o => {
     const el = wrap.querySelector(`[data-rid="${CSS.escape(o.r.id)}"]`), was = +el.dataset.i;
-    el.dataset.i = o.i; el.style.transform = `translateY(${o.i * RACE_H}px)`; el.style.zIndex = o.i < was ? 3 : o.i > was ? 1 : 2;
+    el.dataset.i = o.i; el.style.setProperty("--i", o.i); el.style.zIndex = o.i < was ? 3 : o.i > was ? 1 : 2;
     el.querySelector(".rbar").style.width = (o.w * 100).toFixed(1) + "%"; el.querySelector(".rn").textContent = o.rk;
-    raceCount(el.querySelector(".rvn"), o.v);
+    raceCount(el.querySelector(".rvn"), o.v); el.querySelector(".rvg").textContent = raceGain(o, d); el.querySelector(".rgain").style.width = (o.v ? 100 * o.g / o.v : 0).toFixed(1) + "%";
     if (o.i < was) { el.classList.remove("pass"); void el.offsetWidth; el.classList.add("pass"); } // dépassement : petit élan du familier
   });
 }
+function raceFixe() { if (RACE_ST && ui.raceDay >= RACE_ST.days.length) ui.raceDay = null; } // au bout : « le dernier jour », même quand un nouveau jour arrive
 function raceStop() { if (RACE_PLAY) clearTimeout(RACE_PLAY); RACE_PLAY = null; raceBtn(); }
-function raceBtn() { const b = document.querySelector("[data-act=raceplay]"); if (b) { b.innerHTML = RACE_PLAY ? RACE_ICO.pause : RACE_ICO.play; b.setAttribute("aria-label", RACE_PLAY ? "Mettre en pause" : "Rejouer la saison"); } }
+function raceBtn() { const b = document.querySelector("[data-act=raceplay]"); if (b) { b.innerHTML = raceMot(); b.setAttribute("aria-label", RACE_PLAY ? "Mettre en pause" : "Rejouer la saison"); } }
 function racePlay() { // lecture / pause ; repart du début si on était à la fin
   if (!RACE_ST) return; if (RACE_PLAY) { raceStop(); return; }
   const nd = RACE_ST.days.length; let d = ui.raceDay === undefined || ui.raceDay === null || ui.raceDay >= nd ? 0 : ui.raceDay;
@@ -361,41 +368,7 @@ function racePlay() { // lecture / pause ; repart du début si on était à la f
   };
   RACE_PLAY = -1; raceBtn(); step();
 }
-document.addEventListener("input", e => { if (e.target && e.target.id === "raceDay") { raceStop(); ui.raceDay = +e.target.value; raceDraw(); } });
-
-/* ---------- mode « Courbes » : classique et lisible. Lignes droites, pas d'aire, pas de décor ; le familier au bout ---------- */
-function seasonLines(st) {
-  const W = 360, H = 260, L = 34, Rr = 42, T = 14, B = 28, list = st.list;
-  let first = Infinity; list.forEach(r => { const j = r.series.findIndex(v => v > 0); if (j >= 0) first = Math.min(first, j); });
-  const start = isFinite(first) ? Math.max(0, first - 1) : 0;
-  const ser = r => { const s = r.series.slice(start); return s.length < 2 ? [0, ...s] : s; };
-  const m = Math.max(1, ...list.map(r => ser(r).length - 1));
-  const maxV = Math.max(100, ...list.map(r => r.total)), step = maxV > 1000 ? 500 : maxV > 400 ? 200 : maxV > 200 ? 100 : 50;
-  let top = Math.ceil(maxV / step) * step; if (top / step > 4) top = Math.ceil(maxV / (step * 2)) * step * 2;
-  const X = i => L + (W - L - Rr) * (i / m), Y = v => T + (H - T - B) * (1 - v / top), yb = H - B, xr = W - Rr, cx = (L + xr) / 2;
-  const f = (n, d = 1) => (+n).toFixed(d);
-  let bg = ""; // seul clin d'œil au thème : de fins méridiens en fond
-  for (let i = 0; i <= 6; i++) { const x = L + (xr - L) * (i / 6), bow = (x - cx) * 0.22; bg += `<path d="M${f(x)} ${T} Q${f(x + bow)} ${f((T + yb) / 2)} ${f(x)} ${yb}" fill="none" stroke="var(--grid)" stroke-width="1" opacity=".16"/>`; }
-  let grid = ""; const gstep = top / Math.min(4, Math.round(top / step));
-  for (let v = 0; v <= top + 0.1; v += gstep) grid += `<line x1="${L}" x2="${xr}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="var(--grid)" stroke-width="1" opacity="${v === 0 ? .9 : .45}"/><text x="${L - 6}" y="${f(Y(v) + 4)}" text-anchor="end" font-size="11" font-weight="800" font-family="Nunito, sans-serif" fill="var(--ink-2)">${fmtNum(v)}</text>`;
-  [[1, "start"], ...(m >= 8 ? [[Math.round((m + 1) / 2), "middle"]] : []), [m, "end"]].forEach(([i, anc]) => { const d = st.days[start + i - 1]; if (d && (i === m || m > 2)) grid += `<text x="${f(X(i))}" y="${H - 8}" text-anchor="${anc}" font-size="11" font-weight="800" font-family="Nunito, sans-serif" fill="var(--ink-2)">${shortDate(d)}</text>`; });
-  const draw = list.filter(r => chartOn(r, list)).sort((a, b) => (a.me ? 1 : 0) - (b.me ? 1 : 0) || a.total - b.total); // ta ligne au-dessus
-  if (!draw.length) return `<p class="note center light">Aucun joueur affiché. Touche un joueur dans la liste.</p>`;
-  let lines = "", ends = [];
-  draw.forEach(r => {
-    const pts = ser(r).map((v, i) => [X(i), Y(v)]), last = pts[pts.length - 1];
-    lines += `<polyline class="cline" pathLength="1" points="${pts.map(p => f(p[0]) + "," + f(p[1])).join(" ")}" fill="none" stroke="${r.color}" stroke-width="${r.me ? 4 : 3}" stroke-linecap="round" stroke-linejoin="round"/>`;
-    ends.push({ r, x: last[0], y: last[1], ly: last[1] });
-  });
-  ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].ly - ends[i - 1].ly < 32) ends[i].ly = ends[i - 1].ly + 32;
-  const over = ends.length ? ends[ends.length - 1].ly - (yb - 14) : 0; if (over > 0) ends.forEach(e => { e.ly -= over; });
-  const marks = ends.map((e, n) => { const mx = W - Rr + 22, c = e.r.color, id = "cl" + n, R = 15, p = e.r;
-    const face = p.photo ? `<image href="${esc(p.photo)}" x="${mx - R}" y="${f(e.ly - R)}" width="${R * 2}" height="${R * 2}" preserveAspectRatio="xMidYMid slice"/>`
-      : p.pet ? petSVG(p.pet, { head: true, plain: true }).replace("<svg ", `<svg x="${mx - R}" y="${f(e.ly - R)}" width="${R * 2}" height="${R * 2}" `) : "";
-    return `<clipPath id="${id}"><circle cx="${mx}" cy="${f(e.ly)}" r="${R}"/></clipPath><circle cx="${f(e.x)}" cy="${f(e.y)}" r="4.5" fill="${c}" stroke="var(--paper)" stroke-width="2"/><line x1="${f(e.x + 5)}" y1="${f(e.y)}" x2="${mx - R}" y2="${f(e.ly)}" stroke="${c}" stroke-width="1.4" opacity=".6"/><circle cx="${mx}" cy="${f(e.ly)}" r="${R + 2}" fill="${c}"/><g clip-path="url(#${id})">${face}</g><circle cx="${mx}" cy="${f(e.ly)}" r="${R + 2}" fill="none" stroke="${p.me ? "#FFC24A" : "var(--paper)"}" stroke-width="${p.me ? 3 : 1.6}"/>`; }).join("");
-  const lead = list[0], aria = `Évolution des boussoles cumulées. ${lead ? `${lead.name} est premier avec ${fmtNum(lead.total)} boussoles.` : ""}`;
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">${bg}${grid}${lines}${marks}</svg>`;
-}
+document.addEventListener("input", e => { if (e.target && e.target.id === "raceDay") { raceStop(); ui.raceDay = +e.target.value; raceFixe(); raceDraw(); } });
 
 /* ---------- graphique « Voyage » : un trajet autour du globe, les familiers avancent d'étape en étape ---------- */
 function seasonChartVoyage(st) {

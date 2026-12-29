@@ -78,7 +78,7 @@ function exitGame(jour) { // jour : « Voir le classement » ouvre le classement
   if (game.tuto) tutoDone();
   stopTimer();
   game = null; ui.confirm = null;
-  ui.view = "group"; if (!wasPractice) { ui.tab = "today"; ui.seg = "scores"; }
+  ui.view = "group"; if (!wasPractice) { ui.tab = "today"; gpNeuf(jour ? "" : "cp"); } // retour sur le podium
   if (jour) { ui.tab = "scores"; ui.rsub = "day"; ui.rday = jour; }
   window.scrollTo(0, 0); render();
 }

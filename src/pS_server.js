@@ -355,8 +355,14 @@ function accountSheetBlock() {
    y renvoient dès que srvOn() est vrai ; les écrans ne changent pas. Plus aucun joueur simulé pour ces profils. */
 function srvOn() { try { return !!(store.profile && store.profile.srv); } catch (e) { return false; } }
 const myUid = () => (store.profile && store.profile.srv && store.profile.srv.uid) || (SRV.sess && SRV.sess.user && SRV.sess.user.id) || "";
-const SRV_TZ = "Europe/Madrid", SRV_COLORS = ["#EF6F68", "#17977F", "#F0993B", "#4A86EE", "#D9579E", "#7A9E2E", "#8D78F0", "#2BA3B8"];
-const colorOf = id => { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return SRV_COLORS[h % SRV_COLORS.length]; };
+const SRV_TZ = "Europe/Madrid", SRV_COLORS = ["#E58A1C", "#1E9FB6", "#E2589F", "#7FA32A", "#2F6FD0", "#D94A38", "#0F8F6B", "#9A6233", "#66717F"]; // v165 : distinctes deux à deux, le violet est réservé au joueur
+const SRV_COL = {}; // une couleur par joueur du groupe affiché, dans l'ordre d'arrivée ; elle ne change plus pendant la visite
+const colorOf = id => {
+  const M = SRV.members || [], G = SRV_COL[SRV.gid] = SRV_COL[SRV.gid] || {};
+  if (!G[id] && M.some(m => m.user_id === id)) M.forEach(m => { if (!G[m.user_id] && m.user_id !== myUid()) { const pris = Object.values(G); G[m.user_id] = SRV_COLORS.find(c => !pris.includes(c)) || SRV_COLORS[pris.length % SRV_COLORS.length]; } });
+  if (G[id]) return G[id];
+  let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return SRV_COLORS[h % SRV_COLORS.length];
+};
 
 /* horloge : heure du serveur + temps écoulé mesuré par le navigateur (insensible aux changements de date du téléphone) */
 let srvFmtCache = null;
@@ -597,10 +603,10 @@ async function srvLoadChat() {
   const sig = SRV.msgs.map(x => x.id).join() + "|" + SRV.reacts.map(x => x.target_id + x.emoji + x.user_id).join();
   const changed = sig !== SRV.chatSig; SRV.chatSig = sig; return changed;
 }
-const chatOpen = () => srvOn() && !srvLost() && !document.hidden && typeof game !== "undefined" && !game && ui.view === "group" && ui.tab === "today" && ui.seg !== "scores" && !ui.sheet && !ui.confirm && !ui.evo;
+const chatOpen = () => srvOn() && !srvLost() && !document.hidden && typeof game !== "undefined" && !game && ui.view === "group" && ui.tab === "today" && !ui.sheet && !ui.confirm && !ui.evo;
 function srvRepaintFeed() { // met à jour le fil sans toucher au champ de saisie
-  const f = document.querySelector(".feed"); if (!f) return render();
-  const t = document.createElement("div"); t.innerHTML = vFeed(today()); f.replaceWith(t.firstElementChild);
+  const f = document.querySelector(".feed"); if (!f) return render(); gpAvant();
+  const t = document.createElement("div"); t.innerHTML = vFeed(today()); f.replaceWith(t.firstElementChild); gpApres();
 }
 setInterval(async () => {
   if (!chatOpen()) return;
@@ -616,7 +622,7 @@ async function srvSendMessage(text, inp) {
   const m = Array.isArray(r.data) ? r.data[0] : r.data;
   if (m) { m.profiles = { pseudo: store.profile.name, pet: store.profile.pet }; SRV.msgs.push(m); }
   if (inp) inp.value = "";
-  ui.chatMsg = ""; srvRepaintFeed(); window.scrollTo(0, document.body.scrollHeight);
+  ui.chatMsg = ""; if (m && stickerOf(text)) { ui.gpGo = m.id; setTimeout(() => { ui.gpGo = null; }, 2000); } srvRepaintFeed(); chatToEnd();
 }
 const rxTarget = evId => onlineFeed(today()).find(e => e.id === evId);
 function onlineReactions(ev) {

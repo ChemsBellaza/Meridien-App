@@ -6,7 +6,6 @@
       celle de Supabase, à créer sur developers.giphy.com). Un GIF est un message « ::g:<identifiant Giphy> » ; les images viennent de
       media.giphy.com. Seuls les profils en ligne l'utilisent. Seuls les GIF classés « pg » sont proposés. */
 const GIPHY_KEY = "H9BpKyAedVHMXt3CqpZS60KsdpXFKvus"; // clé Giphy du propriétaire (publique par conception) ; vide = pas d'onglet GIF
-const STK_CATS = [["joie", "Joie", "🎉"], ["rire", "Rire", "😂"], ["surprise", "Idées", "😮"], ["humeur", "Humeur", "😢"], ["amour", "Amour", "❤️"], ["salut", "Salut", "👋"], ["jeu", "Jeu", "🧭"], ["vie", "Vie", "☕"]];
 const STICKERS = [
   // joie
   { id: "bravo", cat: "joie", label: "Bravo !", ico: "👏", mood: "joy", anim: "bounce" },
@@ -92,12 +91,24 @@ const stickerOf = text => { const m = /^::s:([a-z0-9]+)$/.exec(text || ""); retu
 const gifOf = text => { const m = /^::g:([A-Za-z0-9]{5,32})$/.exec(text || ""); return m ? m[1] : null; };
 const gifUrl = id => `https://media.giphy.com/media/${id}/200w.gif`;
 const msgKind = text => (stickerOf(text) ? "sticker" : gifOf(text) ? "gifmsg" : "");
-function stickerHTML(id, pet) {
+// v165 : douze mimiques dans le panneau, une expression et un geste chacune. Les identifiants existaient déjà : un téléphone pas encore à jour sait les afficher,
+// et les anciens autocollants encore dans un fil gardent leur texte, dessinés de la même façon.
+const MIMIQUES = { champion: ["Gagné", "joy", "", "saut"], bravoi: ["Bien joué", "joy", "", "bal"], amour: ["Merci", "joy", "", "souf"], revanche: ["Revanche", "joy", "malin", "fonce"], facile: ["Trop facile", "joy", "malin", "bal"], choc: ["Quoi\u00a0?", null, "surprise", "recul"],
+  tete: ["Impossible", null, "surprise", "trem"], rate: ["Raté", "sad", "", "tombe"], aie: ["Si près", "sad", "", "bal"], grr: ["Grr", "sad", "boude", "trem"], courage: ["Courage", null, "", "saut"], bye: ["À demain", null, "dodo", "souf"] };
+const MIM_ANIM = { bounce: "saut", pulse: "souf", wiggle: "bal", pop: "saut", tilt: "bal", shake: "trem", droop: "tombe" };
+function stickerHTML(id, pet, go) {
   const s = STICKERS.find(x => x.id === id); if (!s) return "";
-  return `<span class="stk ${s.anim}" role="img" aria-label="${esc(s.label)}"><span class="stkpet">${petSVG(pet, { plain: true, mood: s.mood, fine: s.fine })}</span><i class="stkico" aria-hidden="true">${s.ico}</i><b class="stklab">${esc(s.label)}</b></span>`;
+  const [lab, mood, fine, geste] = MIMIQUES[id] || [s.label, s.mood, s.fine, MIM_ANIM[s.anim] || "souf"];
+  return `<span class="gp-mi ${geste}${go ? " go" : ""}" role="img" aria-label="${esc(lab)}"><i>${gpFam(pet, { mood, fine: fine || undefined })}</i><b>${esc(lab)}</b></span>`;
+}
+// celles qui vont avec le moment passent devant
+function mimOrdre() {
+  const k = today(), P = dayResults(k).played, me = P.find(p => p.me), n = P.length;
+  const t = !n ? ["courage", "revanche", "amour"] : !me ? ["courage", "choc", "bravoi"] : me.pos === 1 && n > 1 ? ["champion", "facile", "amour"] : me.pos <= 3 ? ["revanche", "bravoi", "aie"] : ["rate", "grr", "bravoi"];
+  return [...t, ...Object.keys(MIMIQUES).filter(x => !t.includes(x))];
 }
 // contenu d'une bulle de message : autocollant, GIF ou texte
-const msgBody = e => { const id = stickerOf(e.text), g = gifOf(e.text); return id ? stickerHTML(id, (e.p && e.p.pet) || store.profile.pet) : g ? `<img class="gifimg" src="${gifUrl(g)}" alt="GIF" loading="lazy" referrerpolicy="no-referrer">` : esc(e.text); };
+const msgBody = (e, go) => { const id = stickerOf(e.text), g = gifOf(e.text); return id ? stickerHTML(id, (e.p && e.p.pet) || store.profile.pet, go) : g ? `<img class="gifimg" src="${gifUrl(g)}" alt="GIF" loading="lazy" referrerpolicy="no-referrer">` : esc(e.text); };
 
 /* ---------- panneau : onglets de thèmes + GIF ---------- */
 const GIF = { q: "", res: [], busy: false, err: "", cache: {}, t: 0 };
@@ -105,18 +116,18 @@ const gifOn = () => !!GIPHY_KEY && srvOn();
 const GIF_IDEAS = ["Bravo", "Rire", "Applaudir", "Wow", "Merci", "Triste", "Danse", "Facepalm"];
 function stickerPanel() {
   const gif = ui.stkMode === "gif" && gifOn();
-  const close = `<button type="button" class="stkclose" data-act="stkclose" aria-label="Fermer le panneau">✕</button>`;
+  const tb = (a, v, t) => `<button type="button" data-act="${a}" aria-pressed="${gif === v}">${t}</button>`;
+  const tete = `<div class="gp-pt" role="group" aria-label="Mimiques ou GIF">${gif ? tb("stkopen", false, "Mimiques") : `<button type="button" aria-pressed="true">Mimiques</button>`}${gifOn() ? (gif ? `<button type="button" aria-pressed="true">GIF</button>` : tb("gifopen", true, "GIF")) : ""}<button type="button" class="stkclose" data-act="stkclose" aria-label="Fermer le panneau">✕</button></div>`;
   if (gif) {
     if (!GIF.res.length && !GIF.busy && !GIF.err) setTimeout(() => gifFetch(GIF.q), 0);
     return `<div class="stkpanel gifmode" role="group" aria-label="Rechercher un GIF">
-      <div class="stkhead"><div class="gifbar"><input id="gifq" type="search" class="gifq" maxlength="40" placeholder="Chercher un GIF…" aria-label="Chercher un GIF" value="${esc(GIF.q)}" autocomplete="off" enterkeyhint="search">${close}</div>
+      ${tete}<div class="stkhead"><div class="gifbar"><input id="gifq" type="search" class="gifq" maxlength="40" placeholder="Chercher un GIF…" aria-label="Chercher un GIF" value="${esc(GIF.q)}" autocomplete="off" enterkeyhint="search"></div>
         <div class="gifideas" role="group" aria-label="Idées de recherche">${GIF_IDEAS.map(w => `<button type="button" class="gifidea ${GIF.q.toLowerCase() === w.toLowerCase() ? "on" : ""}" data-act="gifq" data-v="${esc(w)}">${esc(w)}</button>`).join("")}</div></div>
       <div class="stkscroll"><div class="gifgrid" id="gifgrid">${gifGridHTML()}</div><small class="giphycred">Propulsé par GIPHY · les recherches passent par Giphy</small></div></div>`;
   }
-  const cur = STK_CATS.some(c => c[0] === ui.stkCat) ? ui.stkCat : STK_CATS[0][0];
-  const tabs = `<div class="stkhead"><div class="stkbar"><div class="stktabs" role="tablist" aria-label="Thèmes">${STK_CATS.map(([id, lab, ico]) => `<button type="button" role="tab" class="stktab ${id === cur ? "on" : ""}" aria-selected="${id === cur}" data-act="stkcat" data-v="${id}"><span aria-hidden="true">${ico}</span><b>${esc(lab)}</b></button>`).join("")}</div>${close}</div></div>`;
-  return `<div class="stkpanel" role="group" aria-label="Autocollants">${tabs}<div class="stkscroll"><div class="stkgrid">${STICKERS.filter(s => s.cat === cur).map(s => `<button type="button" class="stkbtn" data-act="stksend" data-v="${s.id}" aria-label="Envoyer : ${esc(s.label)}">${stickerHTML(s.id, store.profile.pet)}</button>`).join("")}</div></div></div>`;
-}function gifGridHTML() {
+  return `<div class="stkpanel" role="group" aria-label="Mimiques">${tete}<div class="gp-gr">${mimOrdre().map(id => `<button type="button" class="stkbtn" data-act="stksend" data-v="${id}" aria-label="Envoyer : ${esc(MIMIQUES[id][0])}">${stickerHTML(id, store.profile.pet)}</button>`).join("")}</div></div>`;
+}
+function gifGridHTML() {
   if (GIF.busy && !GIF.res.length) return `<p class="note">Recherche…</p>`;
   if (GIF.err) return `<p class="note" role="status">${esc(GIF.err)}</p>`;
   if (!GIF.res.length) return `<p class="note">Aucun GIF trouvé.</p>`;
@@ -144,7 +155,7 @@ document.addEventListener("input", e => { // recherche de GIF : on attend une pa
 function sendSticker(id) {
   ui.stickers = false;
   if (srvOn()) { srvSendMessage("::s:" + id, null); render(); return; }
-  const k = today(); (store.chat[k] = store.chat[k] || []).push({ from: "me", text: "::s:" + id, at: minutesNow() }); save(); render(); window.scrollTo(0, document.body.scrollHeight);
+  const k = today(); (store.chat[k] = store.chat[k] || []).push({ from: "me", text: "::s:" + id, at: minutesNow() }); save(); render(); chatToEnd();
 }
 function sendGif(id) {
   if (!gifOn() || !/^[A-Za-z0-9]{5,32}$/.test(id || "")) return;

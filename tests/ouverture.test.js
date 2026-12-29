@@ -47,7 +47,7 @@ const { chromium, URL: APP } = require("./lib");
     },
     async () => { // hors ligne (profil local), message en cours, dimanche
       const p = await ouvre({ local: 1, jour: "2027-01-03" }); let e = await etat(p); ok("dimanche : elle part", e.scene, e); ok("dimanche : La Grande Expédition", await p.evaluate(() => REV.f === "megaquiz")); await attendFin(p); e = await etat(p); ok("dimanche : page du groupe", fini(e) && e.page, e);
-      await p.evaluate(() => { document.documentElement.classList.add("chatin"); const m = document.getElementById("msg"); m.value = "coucou"; m.focus(); store.profile.revealSeen = {}; }); ok("un message en cours n'est pas coupé", await p.evaluate(() => document.activeElement.id === "msg" && !revealDue()), await p.evaluate(() => document.activeElement.id));
+      await p.evaluate(() => { gpVa("ct"); gpEtat(); const m = document.getElementById("msg"); m.value = "coucou"; m.focus(); store.profile.revealSeen = {}; }); ok("un message en cours n'est pas coupé", await p.evaluate(() => document.activeElement.id === "msg" && !revealDue()), await p.evaluate(() => document.activeElement.id));
     },
     async () => { // animations réduites, grand écran, accueil
       const p = await ouvre({ calme: 1 }); await touche(p, "G2"); await pause(p, 500); ok("animations réduites : image fixe", await p.evaluate(() => { const c = REV.cv.getContext("2d"), a = c.getImageData(0, 0, 60, 60).data.join(); return !!REV && !!a; }).catch(() => p.evaluate(() => !!REV))); await attendFin(p); let e = await etat(p); ok("animations réduites : page du groupe", fini(e) && e.page, e);

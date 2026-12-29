@@ -1,5 +1,5 @@
 /* ---------- état de l'interface ---------- */
-const ui = { view: store.profile ? (store.profile.srv ? "hub" : "group") : "onboard", tab: "today", seg: "chat", rsub: "season", sheet: false, onbTab: "create", onbStep: "welcome", petTab: "species", dayKey: null, confirm: null, toast: "", draftPet: "renard", draftName: "", draftGroup: "Les Cartographes", draftCode: "", draftPhoto: null, prevView: "group" };
+const ui = { view: store.profile ? (store.profile.srv ? "hub" : "group") : "onboard", tab: "today", rsub: "season", sheet: false, onbTab: "create", onbStep: "welcome", petTab: "species", dayKey: null, confirm: null, toast: "", draftPet: "renard", draftName: "", draftGroup: "Les Cartographes", draftCode: "", draftPhoto: null, prevView: "group" };
 let game = null;
 // lien d'invitation (…/?code=ABC123) : le code est prérempli (inscription) ou proposé dans « Rejoindre un groupe » (profil existant)
 try { const c = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); if (c.length >= 4) { ui.draftCode = c; ui.onbTab = "join"; ui.joinLink = c; history.replaceState(null, "", location.pathname); } } catch (e) {}
@@ -54,13 +54,13 @@ function render() {
   if (ui.sheet && store.profile && store.profile.pet) html += vSheet();
   if (ui.confirm) html += vConfirm();
   if (ui.evo) html += vEvo();
-  setAppHTML(html);
+  gpAvant(); setAppHTML(html);
   // v127 : fondu d'entrée quand on change d'écran (vue, onglet, jour), pas à chaque réaffichage ni quand on bascule Chat / Scores ; pas au tout premier affichage
   const ek = [ui.view, ui.tab, ui.rsub, ui.dayKey, store.profile ? 1 : 0].join("|"), enter = ui.enterKey !== undefined && ek !== ui.enterKey;
   ui.enterKey = ek;
-  $app.className = "app" + (/<nav class="tabbar[ "]/.test(html) ? " hastabs" : "") + (chatShown() ? " chatview" : "") + (ui.view === "group" && ui.tab === "scores" && ui.rsub !== "day" && store.profile ? " dotted" : "") + (enter ? " enter" : "");
+  $app.className = "app" + (/<nav class="tabbar[ "]/.test(html) ? " hastabs" : "") + gpCls() + (ui.view === "group" && ui.tab === "scores" && ui.rsub !== "day" && store.profile ? " dotted" : "") + (enter ? " enter" : "");
   bindAfterRender();
-  watchChat();
+  gpApres();
   syncBack();
   revApres();
 }
@@ -139,16 +139,6 @@ function myToday() {
   return { used: mine.length, best: mine.length ? Math.max(...mine.map(p => p.score)) : null };
 }
 
-function vFeed(k) {
-  const ev = feed(k), lead = dayResults(k).played[0];
-  if (!ev.length) return `<div class="feed"><p class="note center">${srvOn() ? "Personne n'a encore joué ni écrit aujourd'hui. Lance le jeu, ou dis bonjour à ton groupe !" : "Personne n'a encore joué aujourd'hui. Lance le jeu !"}</p></div>`;
-  return `<div class="feed">${ev.map(e => {
-    if (e.type === "launch") return `<div class="fpill">${avatar(e.p, "sm")}<span><b>Jeu lancé</b><small>${esc(e.p.name)} ${hm(e.at)}</small></span></div>`;
-    if (e.type === "score") return `<div class="fitem"><button class="fpill ${e.best && lead && e.p.id === lead.id ? "best" : ""}" data-act="reactopen" data-v="${e.id}" aria-label="Réagir au score de ${esc(e.p.name)}">${avatar(e.p, "sm")}<span><b>Score : ${fmtNum(e.score)} pts</b><small>${esc(e.p.name)} ${hm(e.at)}</small></span></button>${reactRow(k, e)}</div>`;
-    return `<div class="msg ${e.mine ? "me" : ""}" data-mid="${esc(e.mid || "")}">${e.mine ? "" : avatar(e.p, "md")}<div class="mcol"><button class="bubble" data-act="reactopen" data-v="${e.id}">${e.mine ? "" : `<span class="who" style="--wc:${e.p.color}">${esc(e.p.name)}</span>`}<span class="tx ${msgKind(e.text)}">${msgBody(e)}</span><span class="at num">${hm(e.at)}</span></button>${reactRow(k, e)}</div></div>`;
-  }).join("")}</div>`;
-}
-
 function vRanking(k, res0, o = {}) { // res0 : classement fourni (montée du score, pY_ligne.js) ; o.prov : boussoles pas encore connues
   const res = res0 || dayResults(k), gm = r => o.prov || r.gems == null ? `<span class="gmv">${I.compass(12)}</span>` : `${r.boost ? "⚡ " : ""}+${r.gems} ${I.compass(12)}`;
   if (!res.played.length) return `<p class="note center">Aucun score pour l'instant.</p>`;
@@ -166,7 +156,7 @@ function vRanking(k, res0, o = {}) { // res0 : classement fourni (montée du sco
       <span class="pts"><b class="num">${fmtNum(r.best)} pts</b><small class="num">${gm(r)}</small></span>
     </button>`;
   });
-  return `<div class="rank"><div class="pdm">${order.map(pcol).join("")}</div>${out ? `<div class="rk2list">${out}</div>` : ""}
+  return `<div class="rank">${o.pod ? `<div class="gp-po seul">${gpPod(P.map(p => ({ p, v: p.best, r: p.pos })), { det: k })}</div>` : `<div class="pdm">${order.map(pcol).join("")}</div>`}${out ? `<div class="rk2list">${out}</div>` : ""}
   ${lgEcart(res)}
   ${many ? `<button class="smallbtn ghost rkall" data-act="rankall">${ui.rankAll ? "Voir le top 5" : `Voir les ${rest.length - shown.length} autres`}</button>` : ""}
   ${res.waiting.length ? `<div class="waiting">${res.waiting.map(w => `<span class="w">${avatar(w, "sm")}${esc(w.name)} · pas encore joué</span>`).join("")}</div>` : ""}</div>`;
@@ -355,6 +345,7 @@ function vProfile() {
 }
 
 function vSheet() {
+  if (ui.sheet === "jeu") return vJeuSheet();
   if (ui.sheet === "news") return vNewsSheet();
   if (ui.sheet === "histoire") return vHistoireSheet();
   if (ui.sheet === "planches") return vPlanchesSheet();
@@ -526,12 +517,12 @@ document.addEventListener("click", e => {
     case "rename": ui.sheet = "rename"; ui.renameMsg = ""; render(); break;
     case "hub": ui.sheet = false; go("hub"); srvLoadHub(); break;
     case "nav": navTo(v); break;
-    case "gchip": if (v !== SRV.gid) { ui.homeMsg = ""; ui.stickers = false; ui.rankAll = false; ui.seasonAll = false; ui.chartSel = null; ui.raceDay = null; announce("Groupe affiché : " + ((SRV.groups || []).find(g => g.id === v) || {}).name); revEntre(v); srvSwitchGroup(v); } break;
-    case "seg": ui.seg = v === "scores" ? "scores" : "chat"; ui.stickers = false; render(); break;
-    case "rsub": ui.rsub = v; render(); break;
+    case "gchip": if (v !== SRV.gid) { ui.homeMsg = ""; gpNeuf(); ui.rankAll = false; ui.seasonAll = false; ui.chartSel = null; ui.raceDay = null; announce("Groupe affiché : " + ((SRV.groups || []).find(g => g.id === v) || {}).name); revEntre(v); srvSwitchGroup(v); } break;
+    case "gpface": case "gpgo": case "gptout": case "jeudet": gpAct(a, v); break;
+    case "rsub": raceStop(); ui.raceDay = null; ui.rsub = v; render(); break;
     case "rday": { const k = today(), S = seasonOf(k), d = rdayOf(); ui.rday = v === "today" ? k : addDays(d, +v); if (ui.rday < S.start) ui.rday = S.start; if (ui.rday > k) ui.rday = k; ui.rankAll = false; render(); announce(ui.rday === k ? "Aujourd'hui" : longDate(ui.rday)); break; } // pilote navigation
     case "peekday": ui.tab = "scores"; ui.rsub = "day"; ui.rday = today(); window.scrollTo(0, 0); render(); break;
-    case "gopen": ui.view = "group"; ui.tab = "today"; window.scrollTo(0, 0); revEntre(v); srvSwitchGroup(v); break;
+    case "gopen": gpNeuf(); ui.view = "group"; ui.tab = "today"; window.scrollTo(0, 0); revEntre(v); srvSwitchGroup(v); break;
     case "hubnew": case "hubjoin": ui.sheet = "groups"; ui.gadd = { mode: a === "hubnew" ? "create" : "join", msg: "" }; render(); break;
     case "groups": ui.sheet = "groups"; ui.gadd = null; render(); srvLoadGroups().then(() => { if (ui.sheet === "groups" && !game) render(); }); break;
     case "gswitch": srvSwitchGroup(v); break;
@@ -543,12 +534,11 @@ document.addEventListener("click", e => {
     case "stkopen": ui.stickers = !(ui.stickers && ui.stkMode !== "gif"); ui.stkMode = "stk"; render(); break;
     case "gifopen": ui.stickers = !(ui.stickers && ui.stkMode === "gif"); ui.stkMode = "gif"; render(); break;
     case "chartall": ui.chartAll = !ui.chartAll; ui.chartSel = null; render(); break;
-    case "chartmode": ui.chartMode = v === "lines" ? "lines" : "race"; try { localStorage.setItem("meridien.chartmode", ui.chartMode); } catch (e) {} render(); break;
     case "chartpick": { const sl = standings(today()).list, cur = sl.filter(r => chartOn(r, sl)).map(r => r.id); ui.chartSel = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v]; render(); break; }
-    case "raceday": { const nd = RACE_ST ? RACE_ST.days.length : 0, cur = ui.raceDay === undefined || ui.raceDay === null ? nd : ui.raceDay; raceStop(); ui.raceDay = Math.max(0, Math.min(nd, cur + (+v || 0))); raceDraw(); break; }
+    case "raceday": { const nd = RACE_ST ? RACE_ST.days.length : 0, cur = ui.raceDay === undefined || ui.raceDay === null ? nd : ui.raceDay; raceStop(); ui.raceDay = Math.max(0, Math.min(nd, cur + (+v || 0))); raceFixe(); raceDraw(); break; }
     case "raceplay": racePlay(); break;
     case "learnall": ui.learnAll = !ui.learnAll; render(); break;
-    case "stkclose": ui.stickers = false; render(); break;
+    case "stkclose": gpFerme(); break;
     case "gifq": { GIF.q = v; const gi = document.getElementById("gifq"); if (gi) gi.value = v; document.querySelectorAll(".gifidea").forEach(b => b.classList.toggle("on", b.dataset.v === v)); gifFetch(v); break; }
     case "stkcat": ui.stkCat = v; render(); break;
     case "gifsend": sendGif(v); break;
@@ -561,7 +551,7 @@ document.addEventListener("click", e => {
     case "points": ui.sheet = "points"; render(); break;
     case "history": ui.sheet = false; if (!["history", "day"].includes(ui.view)) ui.histFrom = ui.view; go("history"); if (srvOn()) srvLoadHistory(); break;
     case "hmode": ui.hmode = v; render(); break;
-    case "season": ui.sheet = false; ui.tab = "scores"; ui.rsub = "season"; go("group"); break;
+    case "season": raceStop(); ui.raceDay = null; ui.sheet = false; ui.tab = "scores"; ui.rsub = "season"; go("group"); break;
     case "pet": ui.sheet = false; go("pet"); break;
     case "pettab": ui.petTab = v; render(); break;
     case "carnet": ui.sheet = false; go("carnet"); break;

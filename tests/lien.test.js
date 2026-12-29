@@ -15,7 +15,7 @@ const { chromium, URL: APP } = require("./lib");
 
   // 1) avant la première partie : pas d'invitation, la carte explique quoi faire
   await prof(0); ok("pas d'invitation avant de jouer", !(await p.$(".pinvite")));
-  await tap('[data-act="pet"]'); ok("fiche ouverte", await p.$(".dexcard button.stage"));
+  await tap('[data-act="jeudet"]'); await tap('[data-act="gopet"]'); ok("fiche ouverte", await p.$(".dexcard button.stage"));
   ok("carte : jouer d'abord", /Joue ton jeu du jour/.test(await p.textContent('[aria-label="Votre carte"]')));
 
   // 2) caresse : l'expression et la phrase changent

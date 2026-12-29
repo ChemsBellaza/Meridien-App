@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v165", date: "29 déc.", title: "Le podium entre dans ton groupe", text: "Le jeu en grand, le podium juste dessous, le chat au bout de la page. Au-dessus du podium, passe du jour à la saison : la course dit qui a doublé qui. Ton familier a douze mimiques, un toucher suffit." },
   { id: "v164", date: "29 déc.", title: "Le monde s’ouvre sur ton jeu", text: "Entre dans un groupe : le globe tourne, les familiers de tes amis arrivent, et le méridien ouvre le monde sur le jeu du jour. Un toucher passe la scène. Les entrées suivantes sont presque immédiates." },
   { id: "v162", date: "28 déc.", title: "Un nouveau chapitre avec tes familiers", text: "Les familiers recommencent au stade 1. Tes points, tes succès et ton historique restent. Pour te remercier du chemin déjà fait, tu choisis un compagnon parmi cinq, puis deux familiers en cadeau, n’importe lesquels. Les autres se rencontrent en jouant. Tu peux aussi revoir toutes tes cinématiques depuis la fiche de ton familier." },
   { id: "v158", date: "28 déc.", title: "Tes familiers, entièrement redessinés", text: "Les 24 familiers ont un nouveau dessin, dans l’esprit d’un carnet de voyage, du stade 1 au stade 3. Ils ont chacun plusieurs expressions : touche le tien sur sa fiche, il réagit." },

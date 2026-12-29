@@ -15,7 +15,9 @@
   const editing = () => { const a = document.activeElement; return !!(a && a.matches && a.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]),textarea,[contenteditable="true"]')); };
   // la barre de message se cale sur le BAS DE L'ÉCRAN VISIBLE (et non sur celui de la page) : sur iPhone, après le clavier, la page peut garder
   // une hauteur « raccourcie » et la barre restait flottante au milieu ; le bas de visualViewport, lui, est toujours juste
-  const pin = () => { document.documentElement.style.setProperty("--vvb", Math.round(vv.offsetTop + vv.height) + "px"); document.documentElement.classList.add("hasvv"); };
+  const pin = () => { const S = document.documentElement.style, z = vv.scale > 1.01; S.setProperty("--vvb", Math.round(vv.offsetTop + vv.height) + "px");
+    z ? (S.removeProperty("--vvt"), S.removeProperty("--vvh")) : (S.setProperty("--vvt", Math.round(vv.offsetTop) + "px"), S.setProperty("--vvh", Math.round(vv.height) + "px")); // la page du groupe remplit l'écran visible (sauf si on a zoomé avec les doigts)
+    document.documentElement.classList.add("hasvv"); };
   const update = () => {
     pin();
     // v95 : pendant la saisie d'un message sur écran tactile, la barre d'onglets se retire (Android réduit la page au lieu de signaler le clavier)
@@ -56,7 +58,7 @@ window.addEventListener("popstate", () => {
   else if (ui.sheet) { ui.sheet = false; render(); }
   else if (onbDeep()) onbBackStep();
   else if (ui.view === "recover") { ui.rec = null; ui.view = store.profile ? "group" : "onboard"; render(); }
-  else if (store.profile && !isRootView()) { const b = document.querySelector('[data-act="back"]'); if (b) b.click(); else if (ui.view === "group" && ui.tab === "today" && srvOn()) go("hub"); else { ui.tab = "today"; go("group"); } }
+  else if (store.profile && !isRootView()) { const b = document.querySelector('[data-act="back"]'); if (b) b.click(); else if (gpLa() && ui.stickers) gpFerme(); else if (ui.view === "group" && ui.tab === "today" && srvOn()) go("hub"); else { ui.tab = "today"; go("group"); } }
   syncBack();
 });
 
