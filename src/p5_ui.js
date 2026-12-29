@@ -62,6 +62,7 @@ function render() {
   bindAfterRender();
   watchChat();
   syncBack();
+  revApres();
 }
 
 const backBtn = (act = "back", label = "Retour") => `<button class="roundbtn" data-act="${act}" aria-label="${label}">${I.back}</button>`;
@@ -354,7 +355,6 @@ function vProfile() {
 }
 
 function vSheet() {
-  if (ui.sheet === "reveal") return vReveal();
   if (ui.sheet === "news") return vNewsSheet();
   if (ui.sheet === "histoire") return vHistoireSheet();
   if (ui.sheet === "planches") return vPlanchesSheet();
@@ -473,8 +473,6 @@ document.addEventListener("click", e => {
     case "onbback": captureDrafts(); ui.onbStep = "pet"; render(); break;
     case "pickpet-ok": if (rencDepart(ui.draftPet, "pickpet-ok")) { render(); break; } choisirPet(); break;
     case "photo-rm": captureDrafts(); if (store.profile) { delete store.profile.photo; save(); srvPushPhoto(); } else ui.draftPhoto = null; render(); break;
-    case "revskip": if (ui.reveal && !ui.reveal.skip) { ui.reveal.skip = true; render(); } break;
-    case "revgo": ui.reveal = null; ui.sheet = false; render(); break;
     case "nv": nvVa(v); break;
     case "retro": retroVa(v); break;
     case "eveilcomp": eveilComp(v); break;
@@ -528,12 +526,12 @@ document.addEventListener("click", e => {
     case "rename": ui.sheet = "rename"; ui.renameMsg = ""; render(); break;
     case "hub": ui.sheet = false; go("hub"); srvLoadHub(); break;
     case "nav": navTo(v); break;
-    case "gchip": if (v !== SRV.gid) { ui.homeMsg = ""; ui.stickers = false; ui.rankAll = false; ui.seasonAll = false; ui.chartSel = null; ui.raceDay = null; announce("Groupe affiché : " + ((SRV.groups || []).find(g => g.id === v) || {}).name); srvSwitchGroup(v); } break;
+    case "gchip": if (v !== SRV.gid) { ui.homeMsg = ""; ui.stickers = false; ui.rankAll = false; ui.seasonAll = false; ui.chartSel = null; ui.raceDay = null; announce("Groupe affiché : " + ((SRV.groups || []).find(g => g.id === v) || {}).name); revEntre(v); srvSwitchGroup(v); } break;
     case "seg": ui.seg = v === "scores" ? "scores" : "chat"; ui.stickers = false; render(); break;
     case "rsub": ui.rsub = v; render(); break;
     case "rday": { const k = today(), S = seasonOf(k), d = rdayOf(); ui.rday = v === "today" ? k : addDays(d, +v); if (ui.rday < S.start) ui.rday = S.start; if (ui.rday > k) ui.rday = k; ui.rankAll = false; render(); announce(ui.rday === k ? "Aujourd'hui" : longDate(ui.rday)); break; } // pilote navigation
     case "peekday": ui.tab = "scores"; ui.rsub = "day"; ui.rday = today(); window.scrollTo(0, 0); render(); break;
-    case "gopen": ui.view = "group"; ui.tab = "today"; window.scrollTo(0, 0); srvSwitchGroup(v); break;
+    case "gopen": ui.view = "group"; ui.tab = "today"; window.scrollTo(0, 0); revEntre(v); srvSwitchGroup(v); break;
     case "hubnew": case "hubjoin": ui.sheet = "groups"; ui.gadd = { mode: a === "hubnew" ? "create" : "join", msg: "" }; render(); break;
     case "groups": ui.sheet = "groups"; ui.gadd = null; render(); srvLoadGroups().then(() => { if (ui.sheet === "groups" && !game) render(); }); break;
     case "gswitch": srvSwitchGroup(v); break;
