@@ -91,22 +91,65 @@ const stickerOf = text => { const m = /^::s:([a-z0-9]+)$/.exec(text || ""); retu
 const gifOf = text => { const m = /^::g:([A-Za-z0-9]{5,32})$/.exec(text || ""); return m ? m[1] : null; };
 const gifUrl = id => `https://media.giphy.com/media/${id}/200w.gif`;
 const msgKind = text => (stickerOf(text) ? "sticker" : gifOf(text) ? "gifmsg" : "");
-// v165 : douze mimiques dans le panneau, une expression et un geste chacune. Les identifiants existaient déjà : un téléphone pas encore à jour sait les afficher,
-// et les anciens autocollants encore dans un fil gardent leur texte, dessinés de la même façon.
-const MIMIQUES = { champion: ["Gagné", "joy", "", "saut"], bravoi: ["Bien joué", "joy", "", "bal"], amour: ["Merci", "joy", "", "souf"], revanche: ["Revanche", "joy", "malin", "fonce"], facile: ["Trop facile", "joy", "malin", "bal"], choc: ["Quoi\u00a0?", null, "surprise", "recul"],
-  tete: ["Impossible", null, "surprise", "trem"], rate: ["Raté", "sad", "", "tombe"], aie: ["Si près", "sad", "", "bal"], grr: ["Grr", "sad", "boude", "trem"], courage: ["Courage", null, "", "saut"], bye: ["À demain", null, "dodo", "souf"] };
-const MIM_ANIM = { bounce: "saut", pulse: "souf", wiggle: "bal", pop: "saut", tilt: "bal", shake: "trem", droop: "tombe" };
-function stickerHTML(id, pet, go) {
+/* ---------- les douze émotions (v167) ----------
+   Une petite scène par émotion : ton familier passe d'un visage à un autre (ses dessins habituels, cadrés sur la tête), puis un accessoire arrive.
+   Les identifiants existaient déjà : un téléphone pas encore à jour sait les afficher, et les anciens autocollants gardent leur texte.
+   [nom, visage de départ, visage d'arrivée, geste, accessoire, fond] ; "" = visage de tous les jours. */
+const EMOS = {
+  champion: ["Gagné", "surprise", "joie", "saut", "couronne", "#FFD67A"], facile: ["Trop facile", "dodo", "malin", "doux", "coche", "#9ADFC6"],
+  revanche: ["Revanche", "boude", "malin", "fonce", "drapeau", "#F7A48B"], amour: ["Merci", "", "joie", "doux", "coeurs", "#F9BAD0"],
+  rate: ["Raté", "surprise", "triste", "tombe", "nuage", "#B9C3D9"], aie: ["Si près", "joie", "triste", "tombe", "cible", "#F2CDA0"],
+  tete: ["Impossible", "", "surprise", "trem", "excl", "#F6A79B"], grr: ["Grr", "triste", "boude", "trem", "gribouille", "#E8917F"],
+  bravoi: ["Bien joué", "surprise", "joie", "saut", "etoiles", "#A8D98C"], courage: ["Courage", "malin", "", "saut", "fanion", "#8FCBEA"],
+  choc: ["Quoi\u00a0?", "", "surprise", "recul", "question", "#B7A8F2"], bye: ["À demain", "", "dodo", "doux", "lune", "#5B50A8"]
+};
+const EMO_RANGS = { gagne: ["Quand ça gagne", ["champion", "facile", "revanche", "amour"]], perd: ["Quand ça perd", ["rate", "aie", "tete", "grr"]], autres: ["Pour les autres", ["bravoi", "courage", "choc", "bye"]] };
+const EMO_GESTE = { bounce: "saut", pulse: "doux", wiggle: "doux", pop: "saut", tilt: "doux", shake: "trem", droop: "tombe" }; // anciens autocollants
+const EMO_T = 'stroke="#29212F" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"';
+const emoEtoile = (x,y,r,f)=> `<path d="${Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.48:r;return(i?"L":"M")+(x+q*Math.cos(a)).toFixed(1)+" "+(y+q*Math.sin(a)).toFixed(1)}).join("")}Z" fill="${f}" ${EMO_T}/>`;
+const emoCoeur = (x,y,s,f)=> `<path d="M${x} ${y+6*s}C${x-11*s} ${y-1*s} ${x-7*s} ${y-10*s} ${x} ${y-4*s}C${x+7*s} ${y-10*s} ${x+11*s} ${y-1*s} ${x} ${y+6*s}Z" fill="${f}" ${EMO_T}/>`;
+// dessinés dans le repère de la vignette ; h : le sommet de la tête (x, h)
+const EMO_ACC = {
+ couronne:h => `<g class="eP chute"><path d="M${h.x-15} ${h.h+3}l-3-17 9 7 9-12 9 12 9-7-3 17z" fill="#FFC24A" ${EMO_T}/><circle cx="${h.x}" cy="${h.h-2}" r="2.2" fill="#E2589F"/></g>`,
+ coche:()=> `<g class="eP"><circle cx="99" cy="30" r="13" fill="#7FD6B4" ${EMO_T}/><path d="M93 30l4.5 5 8-9.500" fill="none" ${EMO_T} stroke-width="3.6"/></g>`,
+ drapeau:()=> `<g class="eP drap"><path d="M104 80V10" ${EMO_T} stroke-width="3.6" fill="none"/><path d="M104 11c7-5 12 4 20 0v18c-8 4-13-5-20 0z" fill="#E5483A" ${EMO_T}/></g>`,
+ coeurs:()=> `<g class="eP monte">${emoCoeur(98,34,1.5,"#E2589F")}${emoCoeur(20,30,1.05,"#FF8FB8")}${emoCoeur(108,10,.85,"#FF8FB8")}</g>`,
+ nuage:()=> `<g class="eP"><path d="M78 22a10 10 0 0 1 4-19 13 13 0 0 1 24 2 8.500 8.500 0 0 1 3 17z" fill="#8D93A8" ${EMO_T}/></g><g stroke="#4AA3D8" stroke-width="3.4" stroke-linecap="round"><path class="ePl" d="M84 29l-2 7"/><path class="ePl" d="M95 31l-2 7"/><path class="ePl" d="M106 29l-2 7"/></g>`,
+ cible:()=> `<g class="eP"><circle cx="99" cy="28" r="16" fill="#fff" ${EMO_T}/><circle cx="99" cy="28" r="9.500" fill="#E5483A"/><circle cx="99" cy="28" r="4" fill="#fff"/></g><g class="eP fleche"><path d="M108 21L124 3" fill="none" ${EMO_T} stroke-width="3.6"/><path d="M117 11l1-9 5-5 1 7 7 1-5 5z" fill="#7FD6B4" ${EMO_T}/></g>`,
+ excl:()=> `<g class="eP" fill="#E5483A" ${EMO_T}><path d="M90 8l11-2-3 24-6 .500z"/><circle cx="95.500" cy="38" r="4"/><path d="M106 10l11 1-6 22-6-1z"/><circle cx="107" cy="41" r="4"/></g>`,
+ gribouille:()=> `<g class="eP"><path d="M86 26c-4-12 14-22 24-13s2 24-9 22-9-15 1-16 11 9 4 11" fill="none" stroke="#29212F" stroke-width="4" stroke-linecap="round"/></g>`,
+ etoiles:()=> `<g class="eP monte">${emoEtoile(100,28,14,"#FFC24A")}${emoEtoile(18,34,9,"#FFE08A")}${emoEtoile(84,4,7,"#FFE08A")}</g>`,
+ fanion:()=> `<g class="eP drap"><path d="M20 84L14 14" ${EMO_T} stroke-width="3.6" fill="none"/><path d="M14 15l27 8-25 12z" fill="#FFC24A" ${EMO_T}/></g>`,
+ question:()=> `<g class="eP"><path d="M89 18c0-17 26-16 25 1 0 9-9 9-10 16h-8c0-11 9-11 9-17 0-5-7-5-8 1z" fill="#fff" ${EMO_T}/><circle cx="100" cy="43" r="4.300" fill="#fff" ${EMO_T}/></g>`,
+ lune:()=> `<g class="eP"><path d="M104 8a15 15 0 1 0 13 23 13 13 0 0 1-13-23z" fill="#FFE08A" ${EMO_T}/></g><g class="eP monte"><g><path d="M18 30h9l-9 10h9" fill="none" stroke="#29212F" stroke-width="7.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 30h9l-9 10h9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M30 12h7.2l-7.2 8.0h7.2" fill="none" stroke="#29212F" stroke-width="7.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 12h7.2l-7.2 8.0h7.2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>`};
+let emoN = 0;
+const emoVis = v => ({ mood: { joie: "joy", triste: "sad" }[v] || null, fine: /^(surprise|malin|boude|dodo)$/.test(v) ? v : undefined, noFX: true, noacc: true });
+const emoCorps = (pet, v) => creatureSVG(pet, emoVis(v)).svg.replace(/<ellipse[^>]*fill="#000"[^>]*\/>/, "");
+const emoBox = (pet, v) => ILLUS[illusName(pet, emoVis(v))] || [6, 0, 108, 114, 60, 45, 22]; // cadre de l'image, puis centre et rayon de la tête
+const emoEnvers = (pet, v) => pet.species === "colibri" && v === "joie"; // sa joie est un looping, dessiné tête en bas : on le remet à l'endroit
+function emoPose(pet, v) { // toutes les têtes à la même taille et à la même place ; un familier couché descend au bas du cercle
+  const [, y, , h, hx, hy, hr] = emoBox(pet, v), k = Math.min(25 / hr, 1.75), cy = Math.min(v === "dodo" ? 78 : 62, Math.max(50, 106 - (y + h - hy) * k));
+  if (emoEnvers(pet, v)) return { t: `translate(60 50) scale(${k.toFixed(3)}) rotate(180) translate(${-hx} ${-hy})`, x: 60, h: 24 };
+  return { t: `translate(${(60 - hx * k).toFixed(1)} ${(cy - hy * k).toFixed(1)}) scale(${k.toFixed(3)})`, x: 60, h: Math.max(4, cy - Math.min(hr * k * 1.02, (hy - y) * k)) };
+}
+function emoDe(id, pet) { const e = EMOS[id]; return e && id === "courage" && pet.species === "koala" && stageOf(pet) < 3 ? [e[0], "joie", "malin", ...e.slice(3)] : e; } // le jeune koala dort dans son dessin habituel
+function stickerHTML(id, pet, go) { // go : la scène se joue ; sinon, sa dernière image
   const s = STICKERS.find(x => x.id === id); if (!s) return "";
-  const [lab, mood, fine, geste] = MIMIQUES[id] || [s.label, s.mood, s.fine, MIM_ANIM[s.anim] || "souf"];
-  return `<span class="gp-mi ${geste}${go ? " go" : ""}" role="img" aria-label="${esc(lab)}"><i>${gpFam(pet, { mood, fine: fine || undefined })}</i><b>${esc(lab)}</b></span>`;
+  const [lab, a, b, geste, acc, fond] = emoDe(id, pet) || [s.label, "", s.fine || { joy: "joie", sad: "triste" }[s.mood] || "", EMO_GESTE[s.anim] || "doux", "", "#DDD6F3"], B = emoPose(pet, b), c = "emo" + (++emoN), t = go && ui.gpGoT ? Math.round(ui.gpGoT - performance.now()) : 0;
+  return `<span class="emo${go ? " go" : ""}" role="img" aria-label="${esc(lab)}"${t ? ` style="--t:${t}ms"` : ""}><svg viewBox="0 -6 122 122" aria-hidden="true"><defs><clipPath id="${c}"><path d="M14 64a46 46 0 0 0 92 0c0-10-4-18-6-26C96 6 84-14 60-14S24 6 20 38c-2 8-6 16-6 26z"/></clipPath></defs><circle cx="60" cy="64" r="46" fill="${fond}" ${EMO_T}/><g clip-path="url(#${c})"><g class="eA ${geste}">${go && EMOS[id] ? `<g class="eU"><g transform="${emoPose(pet, a).t}">${emoCorps(pet, a)}</g></g>` : ""}<g class="${EMOS[id] ? "eV" : ""}"><g transform="${B.t}">${emoCorps(pet, b)}</g></g></g></g><path d="M14 64a46 46 0 0 0 92 0" fill="none" ${EMO_T}/>${acc ? EMO_ACC[acc](B) : ""}</svg><b>${esc(lab)}</b></span>`;
 }
-// celles qui vont avec le moment passent devant
-function mimOrdre() {
-  const k = today(), P = dayResults(k).played, me = P.find(p => p.me), n = P.length;
-  const t = !n ? ["courage", "revanche", "amour"] : !me ? ["courage", "choc", "bravoi"] : me.pos === 1 && n > 1 ? ["champion", "facile", "amour"] : me.pos <= 3 ? ["revanche", "bravoi", "aie"] : ["rate", "grr", "bravoi"];
-  return [...t, ...Object.keys(MIMIQUES).filter(x => !t.includes(x))];
+// les deux visages sont chargés avant de jouer la scène ; on n'attend jamais plus d'une seconde et demie
+function emoPret(id, pet) {
+  const e = emoDe(id, pet); if (!e) return Promise.resolve();
+  const L = [e[1], e[2]].flatMap(v => [...emoCorps(pet, v).matchAll(/href="([^"]+\.webp[^"]*)"/g)].map(m => { const i = new Image(); i.src = m[1]; return i.decode().catch(() => {}); }));
+  return Promise.race([Promise.all(L), new Promise(r => setTimeout(r, 1500))]);
 }
+// le visage du familier pour une réaction ; la donnée enregistrée reste l'emoji
+const EMO_REACT = { "👍": "", "😂": "joie", "🔥": "malin", "😮": "surprise", "👏": "joie" };
+function emoTete(pet, e) { const v = EMO_REACT[e] || "", [, , , , hx, hy, hr] = emoBox(pet, v), r = hr * 1.45; return `<svg viewBox="${[hx - r, hy - r * 1.06, 2 * r, 2 * r].map(f1).join(" ")}" aria-hidden="true">${emoEnvers(pet, v) ? `<g transform="rotate(180 ${hx} ${hy})">${emoCorps(pet, v)}</g>` : emoCorps(pet, v)}</svg>`; }
+// la ligne qui va avec ta place du jour passe devant
+function emoOrdre() { const me = dayResults(today()).played.find(p => p.me); return !me ? ["autres", "gagne", "perd"] : me.pos === 1 ? ["gagne", "autres", "perd"] : me.pos <= 3 ? ["gagne", "perd", "autres"] : ["perd", "autres", "gagne"]; }
+function emoJoue(mid) { ui.gpGo = mid; ui.gpGoT = performance.now(); clearTimeout(emoJoue.t); emoJoue.t = setTimeout(() => { ui.gpGo = null; ui.gpGoT = 0; }, 4000); } // une seule fois ; un réaffichage reprend la scène où elle en était
 // contenu d'une bulle de message : autocollant, GIF ou texte
 const msgBody = (e, go) => { const id = stickerOf(e.text), g = gifOf(e.text); return id ? stickerHTML(id, (e.p && e.p.pet) || store.profile.pet, go) : g ? `<img class="gifimg" src="${gifUrl(g)}" alt="GIF" loading="lazy" referrerpolicy="no-referrer">` : esc(e.text); };
 
@@ -125,7 +168,7 @@ function stickerPanel() {
         <div class="gifideas" role="group" aria-label="Idées de recherche">${GIF_IDEAS.map(w => `<button type="button" class="gifidea ${GIF.q.toLowerCase() === w.toLowerCase() ? "on" : ""}" data-act="gifq" data-v="${esc(w)}">${esc(w)}</button>`).join("")}</div></div>
       <div class="stkscroll"><div class="gifgrid" id="gifgrid">${gifGridHTML()}</div><small class="giphycred">Propulsé par GIPHY · les recherches passent par Giphy</small></div></div>`;
   }
-  return `<div class="stkpanel" role="group" aria-label="Mimiques">${tete}<div class="gp-gr">${mimOrdre().map(id => `<button type="button" class="stkbtn" data-act="stksend" data-v="${id}" aria-label="Envoyer : ${esc(MIMIQUES[id][0])}">${stickerHTML(id, store.profile.pet)}</button>`).join("")}</div></div>`;
+  return `<div class="stkpanel" role="group" aria-label="Mimiques">${tete}<div class="gp-gr">${emoOrdre().map(k => `<h3>${EMO_RANGS[k][0]}</h3><div>${EMO_RANGS[k][1].map(id => `<button type="button" class="stkbtn" data-act="stksend" data-v="${id}" aria-label="Envoyer : ${esc(EMOS[id][0])}">${stickerHTML(id, store.profile.pet)}</button>`).join("")}</div>`).join("")}</div></div>`;
 }
 function gifGridHTML() {
   if (GIF.busy && !GIF.res.length) return `<p class="note">Recherche…</p>`;
