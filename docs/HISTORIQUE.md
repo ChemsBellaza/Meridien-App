@@ -126,5 +126,5 @@ Le bilan des vrais comptes montrait un seul familier joué par joueur et cinq d�
 Chems fournit une collection approuvée de cinq Veilleurs. Les cinq sont intégrés à partir des planches, sans être redessinés (la tortue après confirmation de son dessin par Chems). Le dessin vectoriel reste en secours et pour les espèces sans illustration.
 ## Entrée en jeu (v155, 28 déc.)
 Direction « Passer le méridien » choisie par Chems après audit et maquette : une ligne dorée remplace les rideaux de 14 h 30, un seul écran de lancement, « C'est parti » lance la partie, les règles derrière un bouton, le familier quitte cet écran. Cinq jeux ont leur geste propre, les autres suivront par lots.
-## Entrée dans un groupe (v164, 29 déc., pilote)
+## Entrée dans un groupe (v164, 29 déc., validée)
 Chems juge la révélation de 14 h 30 « générée par une IA » et sans lien avec Méridien. Direction « Le monde s'ouvre » validée sur maquette jouable : elle part seule à l'entrée du groupe, elle reste courte, elle ramène toujours à la page du groupe et le jeu ne s'ouvre que par « Jouer ». Écartés : le carnet tamponné (déjà pris par la fin de saison) et le fil lumineux dans la nuit (anonyme).
