@@ -75,6 +75,7 @@ Fichiers statiques dans `public/` (manifeste, `sw.js`, `icons/`), copiés dans `
 - Retour tactile : `buzz(ms)` (Android seulement, réglable). Pas de survol (`:hover`) comme seule indication.
 - `pM_mobile.js` est placé juste après `pA_core.js` dans `order.json` (même raison que `pT_tuto.js`).
 - **Navigation (v102, `pO_nav.js`)** : onglets Accueil (`ui.view "hub"`, profils en ligne), Aujourd'hui (`ui.view "group"`, `ui.tab "today"` : jeu du jour puis « Chat | Scores », `ui.seg`), Classement (`ui.tab "scores"`, `ui.rsub`) et Moi. Pas d'onglet Discussion ni de menu ☰ : le chat reste dans le groupe (demande du propriétaire). La classe `hastabs` place la barre de message au-dessus des onglets ; la tester en compte EN LIGNE. Avant d'ajouter une classe CSS, vérifier qu'elle n'existe pas déjà dans `head.html`.
+- **Moi et mon familier (v168, `pO_moi.js`)** : `vMe`, puis `vPet` en trois onglets (`ui.ft` : "ens", "che", "col" ; `ui.fchro` pour les chromatiques). « Son style » est la fenêtre `ui.sheet "style"`. Affichage seulement : les règles restent dans `p2_pets_data.js`, `pH7_lien.js`, `pV_depart.js` et `pP7_chroma.js`.
 
 ## Accessibilité : acquis à ne pas casser
 - Texte violet : `var(--purple-t)` (≥ 4,5:1 clair et sombre), jamais `var(--purple)` pour du texte.

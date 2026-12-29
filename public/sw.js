@@ -3,7 +3,7 @@
    sans réseau, la dernière version vue s'ouvre quand même. Aucune donnée du joueur n'y transite
    (la sauvegarde reste dans localStorage). Pour forcer un vidage du cache, changer CACHE.
    Les dessins des Veilleurs (18 Mo) ont leur propre cache, gardé d'une version à l'autre : seuls les manquants sont téléchargés. Le changer seulement si des dessins changent. */
-const CACHE = "meridien-v53", IMAGES = "meridien-veilleurs-v1";
+const CACHE = "meridien-v54", IMAGES = "meridien-veilleurs-v1";
 const cacheDe = url => /\/(veilleurs|chroma)\/[^/]+\.webp/.test(url) ? IMAGES : CACHE;
 const BASE = self.registration.scope;
 const PRECACHE = ["./", "index.html", "manifest.webmanifest", "logo.svg", "icons/favicon-64.png", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "fonts/nunito-latin.woff2", "fonts/nunito-latin-ext.woff2", "fonts/unbounded-latin.woff2"];

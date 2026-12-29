@@ -29,7 +29,7 @@ const { chromium, URL: APP } = require("./lib");
       await auto(p); let r = await etat(p); const a = r.e; ok("la scène part toute seule, l’autre suit", r.f.length === 2 && await p.evaluate(() => ui.evoQueue.length === 1) && await p.$('[data-act="evoskipall"]'), r);
       await fin(p); await p.click('.cbtn [data-act="evoclose"]'); await auto(p); r = await etat(p); const c = r.e; ok("la deuxième enchaîne", c !== a && r.vu.includes(a) && r.pet === "loutre", r);
       await p.evaluate(() => { ui.evo = null; ui.evoQueue = []; renderGame(); }); ok("scène coupée : toujours à rencontrer", (await etat(p)).f.join() === c);
-      const fiche = () => p.evaluate(() => { game = null; ui.perso = true; ui.petTab = "species"; go("pet"); render(); });
+      const fiche = () => p.evaluate(() => { game = null; ui.ft = "col"; ui.fchro = false; go("pet"); });
       await fiche(); ok("collection : silhouette « Nouveau »", /Nouveau/.test(await p.textContent(`[data-act="equip"][data-v="species|${c}"]`))); ok("elle ne part pas toute seule hors d’un score", await rien(p));
       await partie(p); await p.evaluate(() => exitGame()); await auto(p); ok("score suivant : elle revient, même si l’écran est quitté", (await etat(p)).e === c && await p.$(".cine"));
       await p.evaluate(() => { ui.evo = null; }); await partie(p); await p.evaluate(() => { exitGame(); startGame(true, "quiz"); chooseDiff(0); stopTimer(); }); ok("jamais pendant une partie", await rien(p));
@@ -37,7 +37,7 @@ const { chromium, URL: APP } = require("./lib");
       await fiche(); await p.click(`[data-act="equip"][data-v="species|${c}"]`); ok("la toucher ouvre sa scène", (await etat(p)).e === c); await fin(p); await p.click('[data-act="rencjouer"]'); r = await etat(p); ok("jouer avec lui", r.pet === c && !r.f.length && !r.e, r);
       await partie(p); ok("déjà rencontré : plus jamais tout seul", await rien(p)); await fiche();
       await p.click(`[data-act="equip"][data-v="species|${a}"]`); r = await etat(p); ok("déjà connu : changement direct", r.pet === a && !r.e, r);
-      await p.click('[data-act="scene"][data-v$="|r"]'); await p.waitForFunction(() => ui.evo && ui.evo.ready); await fin(p); await p.click('[data-act="cinereplay"]'); await p.waitForFunction(() => ui.evo && ui.evo.revoir && ui.evo.ready); await fin(p); await p.screenshot({ path: "rdv-revoir.png" }); await p.click('.cbtn [data-act="evoclose"]'); r = await etat(p); ok("revoir depuis la fiche, rien ne change", r.pet === a && !r.e, r);
+      await p.click('[data-act="ftab"][data-v="che"]'); await p.click('[data-act="scene"][data-v$="|r"]'); await p.waitForFunction(() => ui.evo && ui.evo.ready); await fin(p); await p.click('[data-act="cinereplay"]'); await p.waitForFunction(() => ui.evo && ui.evo.revoir && ui.evo.ready); await fin(p); await p.screenshot({ path: "rdv-revoir.png" }); await p.click('.cbtn [data-act="evoclose"]'); r = await etat(p); ok("revoir depuis la fiche, rien ne change", r.pet === a && !r.e, r);
       await p.screenshot({ path: "rdv-fiche.png", fullPage: true });
     })(),
     (async () => { // anciens joueurs, synchronisation, évolution et changement dans la même partie

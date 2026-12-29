@@ -33,4 +33,3 @@ const CHROMA = {
 const chOn = pet => pet.shiny === "shiny" && pet.species in CHROMA;
 // un texte du familier, avec les couleurs qu'il porte
 const chDit = (pet, txt) => (chOn(pet) && CHROMA[pet.species][2] || []).reduce((t, [a, b]) => t.split(a).join(b), txt);
-const chFiche = pet => chOn(pet) ? `<div class="chro"><b>✦ ${fr(CHROMA[pet.species][0])}</b><p>${fr(CHROMA[pet.species][1])}</p></div>` : "";

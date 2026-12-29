@@ -15,14 +15,14 @@ const { chromium, URL: APP } = require("./lib");
 
   // 1) avant la première partie : pas d'invitation, la carte explique quoi faire
   await prof(0); ok("pas d'invitation avant de jouer", !(await p.$(".pinvite")));
-  await tap('[data-act="jeudet"]'); await tap('[data-act="gopet"]'); ok("fiche ouverte", await p.$(".dexcard button.stage"));
-  ok("carte : jouer d'abord", /Joue ton jeu du jour/.test(await p.textContent('[aria-label="Votre carte"]')));
+  await tap('[data-act="jeudet"]'); await tap('[data-act="gopet"]'); ok("fiche ouverte", await p.$(".fsc button.fwho"));
+  ok("carte : jouer d'abord", /Joue ton jeu du jour/.test(await p.textContent('[aria-label="Vos souvenirs"]')));
 
   // 2) caresse : l'expression et la phrase changent
-  const im = () => p.$eval(".dexcard .stage", e => (e.innerHTML.match(/veilleurs\/[^"]+/) || ["vecteur"])[0]), av = await im(), sv = await p.textContent("#petsay");
-  await p.focus(".dexcard .stage"); await p.keyboard.press("Enter"); await p.waitForTimeout(500); // au clavier
+  const im = () => p.$eval(".fwho", e => (e.innerHTML.match(/veilleurs\/[^"]+/) || ["vecteur"])[0]), av = await im(), sv = await p.textContent("#petsay");
+  await p.focus(".fwho"); await p.keyboard.press("Enter"); await p.waitForTimeout(500); // au clavier
   ok("caresse au clavier", (await p.textContent("#petsay")) !== sv);
-  const vus = new Set([av]); for (let i = 0; i < 5; i++) { await tap(".dexcard .stage"); await p.waitForTimeout(700); vus.add(await im()); }
+  const vus = new Set([av]); for (let i = 0; i < 5; i++) { await tap(".fwho"); await p.waitForTimeout(700); vus.add(await im()); }
   ok("plusieurs expressions", url.startsWith("file:") ? true : vus.size >= 5, [...vus]);
 
   // 3) chapitre qui s'ouvre à la 8e partie, annoncé puis lu
@@ -38,30 +38,30 @@ const { chromium, URL: APP } = require("./lib");
   ok("lecteur ouvert au bon chapitre", /Chapitre 2 sur 8/.test(await p.textContent(".histoire")));
   ok("lecture gardée", (await ev(() => store.profile.petBook.renard.lu)).includes(1));
   await tap('.histoire [data-act="chap"][data-v="2"]'); ok("chapitre verrouillé masqué", /\?\?\?/.test(await p.textContent(".histoire h3")) && !(await ev(() => store.profile.petBook.renard.lu)).includes(2));
-  await p.goBack(); await p.waitForTimeout(300); ok("retour ferme le lecteur", !(await p.$(".histoire")) && await p.$(".dexcard"));
+  await p.goBack(); await p.waitForTimeout(300); ok("retour ferme le lecteur", !(await p.$(".histoire")) && await p.$(".fsc"));
 
   // 4) la carte à deux : invitation, partie complète, reprise après rechargement, une fois par jour
   const avant = await ev(() => [petProg("renard").games, progress().gems, Object.keys(store.plays).length].join());
-  await tap('.lien [data-act="memo"]'); ok("séance ouverte", await p.$(".mq"));
-  await tap('[data-act="memorep"][data-v="0"]'); ok("bonne réponse : un point", (await ev(() => filOf("renard"))) === 1);
+  ok("première question sur la page du familier", await p.$('.fqs [data-act="memorep"]') && !(await ev(() => !!store.memo)));
+  await tap('[data-act="memorep"][data-v="0"]'); ok("séance ouverte", await p.$(".fmh")); ok("bonne réponse : un point", (await ev(() => filOf("renard"))) === 1);
   ok("réponses bloquées ensuite", await p.$eval('[data-act="memorep"]', e => e.disabled));
   await ev(() => memoAnswer(0)); ok("double appui sans effet", (await ev(() => [filOf("renard"), store.memo.a.length].join())) === "1,1");
   await p.reload(); await p.waitForTimeout(400); await ev(() => { go("pet"); });
-  ok("reprise après rechargement", /Reprendre/.test(await p.textContent('.lien [data-act="memo"]')));
-  await tap('.lien [data-act="memo"]'); ok("reprise à la 2e question", /2\/3/.test(await p.textContent(".mcount")));
-  await tap('[data-act="memorep"][data-v="1"]'); ok("erreur : pas de point, bonne réponse montrée", (await ev(() => filOf("renard"))) === 1 && await p.$(".opt.ok"));
+  ok("reprise après rechargement", /On continue/.test(await p.textContent(".fqs")));
+  await tap('[data-act="memorep"][data-v="1"]'); ok("reprise à la 2e question", /Souvenir 2 sur 3/.test(await p.getAttribute(".fp3", "aria-label"))); ok("erreur : pas de point, bonne réponse montrée", (await ev(() => filOf("renard"))) === 1 && await p.$(".frp .ok") && await p.$(".frp .ko"));
   await tap('[data-act="memonext"]'); await tap('[data-act="memorep"][data-v="0"]'); await tap('[data-act="memonext"]');
-  ok("fin de séance", /\+2 points sur sa carte/.test(await p.textContent(".mres")));
-  await p.goBack(); await p.waitForTimeout(300); ok("retour à la fiche", await p.$(".dexcard"));
-  ok("une fois par jour", !(await p.$('.lien [data-act="memo"]')) && /C'est fait/.test(await p.textContent('[aria-label="Votre carte"]')));
+  ok("fin de séance", /2 souvenirs retrouvés/.test(await p.textContent(".mres")));
+  await p.goBack(); await p.waitForTimeout(300); ok("retour à la fiche", await p.$(".fsc"));
+  ok("une fois par jour", !(await p.$('[data-act="memorep"]')) && /C’est fait/.test(await p.textContent('[aria-label="Vos souvenirs"]')));
   const g = await ev(() => [petProg("renard").games, progress().gems, Object.keys(store.plays).length].join()); ok("aucun effet sur les parties, les boussoles et le classement", g === avant, [avant, g]);
   const demain = await ev(() => { const t = today(); store.learned.forEach(l => { l.d = addDays(t, -9); }); const a = memoPick(t, "renard").map(q => q.key), r = store.learned.filter(l => l.r).map(l => l.t + "|" + l.f); return [a.some(x => r.includes(x)), a.length]; });
   ok("un souvenir retrouvé ne revient pas tout de suite", !demain[0], demain);
 
   // 5) carte terminée, puis la suivante
   await ev(() => { delete store.memo; store.learned.forEach(l => delete l.r); petXPOf("renard").fil = 9; go("pet"); });
-  await tap('.lien [data-act="memo"]'); for (let i = 0; i < 3; i++) { await tap('[data-act="memorep"][data-v="0"]'); await tap('[data-act="memonext"]'); }
-  ok("carte terminée", /Carte n° 1 terminée/.test(await p.textContent(".mres")));
+  for (let i = 0; i < 3; i++) { await tap('[data-act="memorep"][data-v="0"]'); await tap('[data-act="memonext"]'); }
+  ok("carte terminée", /Votre carte est terminée/.test(await p.textContent(".mres")) && await p.$(".frec"));
+  await tap('.fqs [data-act="back"]'); await tap('[data-act="cartes"]'); ok("cartes terminées à revoir, avec leur récit", (await p.$$(".fvc article")).length === 1 && /raconte/.test(await p.textContent(".fvc"))); await p.keyboard.press("Escape");
   ok("carte suivante", (await ev(() => { petXPOf("renard").fil = 13; const c = carteState("renard"); petXPOf("renard").fil = 12; return [c.no, c.at].join(); })) === "1,1");
 
   // 6) fusion entre deux appareils, données absentes ou abîmées, anciennes données

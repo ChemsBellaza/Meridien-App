@@ -58,8 +58,8 @@ const { chromium, URL: APP } = require("./lib");
   await p.evaluate(() => { const X = petXPOf("ours"); X.days = [4, 3, 2, 1].map(i => addDays(today(), -i)); }); f = await fin(); ok("chromatique après 5 jours de suite avec lui", f.r.includes("shiny:shiny"), f);
 
   // écrans
-  const vues = await p.evaluate(() => { exitGame(); const out = {}; for (const v of ["pet", "profile", "me"]) { ui.view = v; render(); out[v] = document.body.innerText; } return out; });
-  ok("fiche : à rencontrer, avec les compteurs", /À rencontrer/.test(vues.pet) && /0 sur 5/.test(vues.pet) && !/undefined|\bn_/.test(vues.pet + vues.profile + vues.me), [vues.pet.slice(-420), (vues.pet + vues.profile + vues.me).match(/.{30}(undefined|\bn_).{20}/)]); ok("Moi : premier voyage", /Premier voyage/.test(vues.me));
+  const vues = await p.evaluate(() => { exitGame(); const out = {}; for (const v of ["pet", "profile", "me"]) { ui.view = v; ui.ft = "col"; render(); out[v] = document.body.innerText; } return out; });
+  ok("fiche : à rencontrer, avec les compteurs", /Bientôt là/.test(vues.pet) && /0\/5/.test(vues.pet) && !/undefined|\bn_/.test(vues.pet + vues.profile + vues.me), [vues.pet.slice(-420), (vues.pet + vues.profile + vues.me).match(/.{30}(undefined|\bn_).{20}/)]); ok("collection : premier voyage", /Premier voyage/.test(vues.pet));
   // carnet envoyé, puis relu sur un autre appareil
   const carnet = await p.evaluate(() => { for (const s of Object.keys(SPECIES)) petXPOf(s).days = Array.from({ length: 60 }, (_, i) => addDays("2027-02-20", -i)); store.profile.nv.pays = ["FR", "ES"].filter(c => CBY[c]); const B = petBookFull(); return { B, n: JSON.stringify(B).length }; });
   ok("carnet sous la limite de la base", carnet.n < 16000 && Object.keys(carnet.B).length > 24, carnet.n);

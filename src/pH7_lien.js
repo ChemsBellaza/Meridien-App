@@ -63,23 +63,14 @@ function vHistoireSheet() {
     <div class="btnrow"><button class="btn ghost" data-act="chap" data-v="${i - 1}" ${i === 0 ? "disabled" : ""}>Précédent</button><button class="btn" data-act="chap" data-v="${i + 1}" ${i >= L.length - 1 ? "disabled" : ""}>Suivant</button></div>
   </div></div>`;
 }
-// bloc de la fiche : où en est l'histoire, un seul bouton
-function petStory(pet) {
-  const L = petChapters(pet); if (!L.length) return "";
-  const neu = chapNew(pet), open = L.filter(c => c.open).length, next = L.find(c => !c.open), last = L.reduce((m, c, i) => (c.open ? i : m), 0), at = neu >= 0 ? neu : last;
-  return `<section class="lien story" aria-label="Son histoire"><div class="lhead"><h2>Son histoire</h2><small>${open} chapitre${open > 1 ? "s" : ""} sur ${L.length}</small></div>
-    <button class="chapgo" data-act="chap" data-v="${at}">${chapScene(pet, at, true)}<span class="grow">${neu >= 0 ? `<span class="newtag">Nouveau</span>` : ""}<b>Chapitre ${at + 1} · ${esc(L[at].title)}</b><small>${neu >= 0 ? "À lire maintenant" : "Relire son histoire"}</small></span><span class="nchev" aria-hidden="true">›</span></button>
-    ${next ? `<p class="note">${I.lock} <span><b>Chapitre ${L.indexOf(next) + 1}.</b> ${fr(next.why)}</span></p>` : `<p class="note">Tu connais toute son histoire.</p>`}</section>`;
-}
-
 /* ---------- 2) toucher son familier : il réagit avec ses vraies expressions ---------- */
 const CARESSE = [["joie", { mood: "joy" }], ["malin", { fine: "malin" }], ["surprise", { fine: "surprise" }], ["joie", { mood: "joy" }], ["boude", { fine: "boude" }], ["dodo", { fine: "dodo" }]];
 const CARESSE_DIT = { surprise: ["Oh ! Je ne t'avais pas entendu.", "Hein ? Quoi ? Où ça ?"], boude: ["Bon. Ça fait beaucoup de chatouilles.", "Je réfléchissais, moi."], dodo: ["Zzz… cinq minutes…", "Je ferme juste un œil. Ou deux."] };
 function caresse() {
-  const pet = store.profile.pet, S = SPECIES[pet.species], stage = document.querySelector(".dexcard .stage"), say = document.getElementById("petsay"); if (!stage || !say) return;
+  const pet = store.profile.pet, S = SPECIES[pet.species], stage = document.querySelector(".fwho"), say = document.getElementById("petsay"); if (!stage || !say) return;
   const T = store.profile.tuto; if (T && !(T.seen || {}).caresse) { (T.seen = T.seen || {}).caresse = true; save(); }
   const n = ui.caresse = (ui.caresse || 0) + 1, [m, o] = CARESSE[(n - 1) % CARESSE.length], pool = m === "malin" ? [S.quote] : CARESSE_DIT[m] || S.lines.hello;
-  const show = () => { if (!stage.isConnected || ui.caresse !== n) return; stage.innerHTML = petSVG(pet, o); stage.classList.remove("hop"); void stage.offsetWidth; stage.classList.add("hop"); say.innerHTML = `« ${fr(pool[Math.floor((n - 1) / CARESSE.length) % pool.length])} »`; };
+  const show = () => { if (!stage.isConnected || ui.caresse !== n) return; stage.innerHTML = famImg(pet, o); stage.classList.remove("hop"); void stage.offsetWidth; stage.classList.add("hop"); say.innerHTML = fr(pool[Math.floor((n - 1) / CARESSE.length) % pool.length]); };
   const name = illusName(pet, o); buzz(12);
   illusPret(pet, CARESSE.map(c => c[1]));
   if (!name) return show();
@@ -159,48 +150,11 @@ function memoAnswer(v) {
   save(); if (srvOn()) srvPushPet(); buzz(ok ? 12 : [30, 40, 30]);
   announce(ok ? "Oui, c'est ça. Un point de la carte réapparaît." : `C'était ${q.ok}.`); render();
 }
-function vMemo() {
-  const M = store.memo, pet = store.profile.pet; if (!M || M.d !== today() || M.sp !== pet.species) return vPet();
-  const shown = ui.memoShow, i = shown ? M.a.length - 1 : M.a.length, end = !shown && M.a.length >= M.qs.length, C = carteState(M.sp), good = M.a.filter(v => v === 0).length;
-  const say = (o, txt) => `<div class="mesay"><span class="mpet">${petSVG(pet, { head: true, ...o })}</span><p role="status"><b>${esc(petName(pet))}</b>${txt}</p></div>`;
-  const top = `<div class="rowtop">${backBtn()}<span class="kicker">Vos souvenirs</span><span class="num mcount">${end ? "" : `${i + 1}/${M.qs.length}`}</span></div>`;
-  const map = `<div class="mcarte" role="img" aria-label="Sa carte : ${C.at} points retrouvés sur ${CARTE_N}">${carteSVG(M.sp, C.no, C.at)}</div>`;
-  if (end) {
-    const full = C.full && filOf(M.sp) > M.n0;
-    return `${top}${map}
-      ${say(good ? { mood: "joy" } : { fine: "malin" }, full ? "La carte est entière. On l'a redessinée tous les deux, trait par trait." : good === 3 ? "Trois souvenirs, et pas un trait de travers." : good ? "On s'est rappelé l'essentiel. Le reste reviendra un autre jour." : "Tout est encore là, un peu pâle. On y repassera ensemble.")}
-      <div class="mres"><b>${full ? `Carte n° ${C.done} terminée` : `+${good} point${good > 1 ? "s" : ""} sur sa carte`}</b><span>${full ? "Au prochain souvenir, vous en commencez une nouvelle." : `Encore ${CARTE_N - C.at} pour la terminer.`}</span></div>
-      ${full ? `<p class="mfrag">${fr(LATE_FRAGMENTS[(C.done - 1) % LATE_FRAGMENTS.length])}</p>` : ""}
-      <button class="btn" data-act="back">Terminer</button><p class="note center">Prochains souvenirs demain, après ton jeu.</p>`;
-  }
-  const q = M.qs[i], v = M.a[i];
-  return `${top}${map}
-    ${shown ? say(v === 0 ? { mood: "joy" } : { fine: "surprise" }, v === 0 ? "Oui ! Regarde, un point est revenu." : "Je l'avais oublié aussi. Maintenant, on le sait tous les deux.") : say({}, i === 0 ? "On a appris ça ensemble. Tu te souviens ?" : "Et celui-là ?")}
-    <div class="mq">${q.big ? `<p class="mbig ${q.big.length > 14 ? "long" : ""}">${fr(q.big)}</p>` : ""}<h1 class="qtitle">${fr(q.q)}</h1></div>
-    <div class="opts">${q.order.map((o, pos) => { const cls = shown ? (o === 0 ? "ok" : v === o ? "bad" : "") : "";
-      return `<button class="opt ${cls}" data-act="memorep" data-v="${o}" ${shown ? "disabled" : ""}><span class="k">${"ABC"[pos]}</span><span class="tx">${fr(o === 0 ? q.ok : q.bad[o - 1])}</span>${cls === "ok" ? `<span class="mk" aria-hidden="true">✓</span><span class="sr">Bonne réponse</span>` : cls === "bad" ? `<span class="mk" aria-hidden="true">✗</span><span class="sr">Ta réponse, fausse</span>` : ""}</button>`; }).join("")}</div>
-    ${shown ? `${q.f && q.f !== q.ok && q.f !== q.big ? `<p class="mfact">${fr(q.f)}</p>` : ""}<button class="btn" data-act="memonext">${M.a.length >= M.qs.length ? "Voir sa carte" : "Suivant"}</button>` : `<p class="note center">Sans chrono et sans points.</p>`}`;
-}
-// bloc de la fiche : la carte et le rendez-vous du jour
-function vCarteCard(pet) {
-  const C = carteState(pet.species), s = memoState();
-  const txt = { fait: "C'est fait pour aujourd'hui. La suite demain, après ton jeu.", ailleurs: "Tu as déjà partagé tes souvenirs du jour avec un autre familier.", jouer: "Joue ton jeu du jour avec lui : vous vous souviendrez ensemble de ce que tu as appris.", peu: "Il vous faut encore quelques souvenirs. Ils viennent des jeux où l'on apprend une réponse." }[s];
-  return `<section class="lien" aria-label="Votre carte"><div class="lhead"><h2>Votre carte</h2><small>${C.at} sur ${CARTE_N}${C.done ? ` · ${C.done} terminée${C.done > 1 ? "s" : ""}` : ""}</small></div>
-    <div class="mcarte" role="img" aria-label="${C.at} points retrouvés sur ${CARTE_N}">${carteSVG(pet.species, C.no, C.at)}</div>
-    ${txt ? `<p class="note">${txt}</p>` : `<p class="note">Un souvenir retrouvé, un point qui revient.</p><button class="btn" data-act="memo"><span class="stack">${s === "suite" ? "Reprendre vos souvenirs" : "Se souvenir ensemble"}<small>3 questions sur ce que tu as appris</small></span></button>`}</section>`;
-}
 // une seule invitation à la fois sous la phrase du familier : le chapitre à lire, sinon les souvenirs du jour
 function lienInvite(pet) {
   if (!(petProg(pet.species).games > 0)) return ""; // pas avant la première partie
   const c = chapNew(pet); if (c >= 0) return `<button class="smallbtn pinvite" data-act="chap" data-v="${c}">Lire son chapitre ${c + 1}</button>`;
   const s = memoState(); return s === "pret" || s === "suite" ? `<button class="smallbtn pinvite" data-act="memo">${s === "suite" ? "Reprendre vos souvenirs" : "Se souvenir ensemble"}</button>` : "";
-}
-// barre de la fiche : la prochaine chose que vous gagnez à jouer ensemble
-function lienNext(pet) {
-  const g = petProg(pet.species).games || 0, S = SPECIES[pet.species], m = stageMax(pet.species), step = [[m > 1 ? 0 : EVO_NEED[1].v, `Évolution en ${S.names[1]}`], [m > 2 ? 0 : EVO_NEED[2].v, `Évolution en ${S.names[2]}`], ...STORY_NEED.map((n, i) => [n.v, `Chapitre ${i + 4} : ${STORY_TITLES[i]}`]), ...LATE_NEED.map((n, i) => [n.v, `Chapitre ${i + 7} : ${LATE_TITLES[i]}`])].find(x => g < x[0]);
-  if (!step) return `<div class="lnext"><b>${g} parties ensemble</b></div>`;
-  const left = step[0] - g;
-  return `<div class="lnext"><span><b>${esc(step[1])}</b><small>encore ${left} partie${left > 1 ? "s" : ""}</small></span><div class="bar" role="progressbar" aria-label="${esc(step[1])}" aria-valuemin="0" aria-valuemax="${step[0]}" aria-valuenow="${g}"><i style="width:${Math.round(g / step[0] * 100)}%"></i></div><small>${g} partie${g > 1 ? "s" : ""} ensemble${filOf(pet.species) ? ` · ${filOf(pet.species)} souvenir${filOf(pet.species) > 1 ? "s" : ""} retrouvé${filOf(pet.species) > 1 ? "s" : ""}` : ""}</small></div>`;
 }
 // carte de fin de partie : un chapitre vient de s'ouvrir
 const chapUnlockCard = i => { const c = petChapters(store.profile.pet)[i]; return c ? `<button class="unlock chapun" data-g="tochap" data-v="${i}"><span class="medal">${I.book(30)}</span><div><span class="mono">Nouveau chapitre</span><b>${esc(c.title)}</b><span class="usub">Touche pour lire la suite de son histoire</span></div></button>` : ""; };

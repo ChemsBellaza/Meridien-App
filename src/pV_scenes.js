@@ -1,5 +1,5 @@
 /* =================== LES CINÉMATIQUES, À REVOIR ===================
-   Dans la fiche du familier : sa rencontre, ses deux évolutions, ses couleurs chromatiques. Ce qui n'est pas vécu reste une silhouette avec sa condition.
+   Dans « Son chemin » (famChemin, pO_moi.js) : sa rencontre, ses deux évolutions, ses couleurs chromatiques. Ce qui n'est pas vécu reste une silhouette avec sa condition.
    La fenêtre « Toutes mes cinématiques » fait de même pour chaque familier rencontré, sans avoir à le porter. Lecture seule : revoir ne donne et ne change rien.
    Placé après pV_rdv.js. */
 function sceneListe(sp) {
@@ -14,10 +14,6 @@ function vSceneTuiles(sp) {
     return `<li>${ouv ? `<button type="button" class="scn" data-act="scene" data-v="${sp}|${s.v}" aria-label="Revoir : ${esc(t)}">` : `<div class="scn lock">`}${petAv(s.pet, "lg", "", { sil: !ouv })}<b>${ouv ? fr(t) : "???"}</b><small>${ouv ? `<span class="scpl" aria-hidden="true">▶</span> ${d}` : s.due ? d : esc(s.need)}</small>${ouv ? "</button>" : "</div>"}</li>`; }).join("")}</ul>`;
 }
 const sceneFam = () => { const pr = progress(); return Object.keys(SPECIES).filter(k => speciesOpen(k, pr) && !rencAttend(k, pr)).sort((a, b) => SPECIES[a].num - SPECIES[b].num); };
-function vSceneFiche(sp) {
-  const n = sceneFam().length;
-  return `<section class="lien" aria-label="Ses cinématiques"><div class="lhead"><h2>Ses cinématiques</h2><small>${sceneListe(sp).filter(s => s.ok && !s.due).length} sur 4</small></div>${vSceneTuiles(sp)}${n > 1 ? `<button class="smallbtn" data-act="scenes">Toutes mes cinématiques</button>` : ""}</section>`;
-}
 function vScenesSheet() {
   const L = sceneFam();
   return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Mes cinématiques" data-stop>

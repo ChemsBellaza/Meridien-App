@@ -3,7 +3,7 @@
    un texte différent à chaque saison et une étincelle qui tombe à l'Accord. Le texte est composé de trois phrases choisies par le numéro de saison
    (7 × 8 × 9 = 504 combinaisons avant la première répétition : le jeu ne s'épuise pas). Aucun secret du lore : le dépôt est public.
    Lecture seule : ni points, ni boussoles, ni classement. L'animation ne tourne que si le téléphone n'a pas demandé de réduire les animations.
-   Placé après pH5_planches.js ; appelé par rcRealSlides (pX_recap.js). */
+   Placé après pH4_story_late.js ; appelé par rcRealSlides (pX_recap.js). */
 const FIL_A = [
   "Le fil a tenu toute la saison.",
   "Une saison de plus au bout du fil.",

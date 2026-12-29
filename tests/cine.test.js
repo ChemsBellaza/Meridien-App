@@ -20,11 +20,11 @@ const { chromium, URL: APP } = require("./lib");
       await p.click('[data-act="cinechap"]'); ok("chapitre ouvert, partie fermée", await p.evaluate(() => !game && ui.sheet === "histoire" && ui.chap === 1 && !ui.evo));
     })(),
     (async () => { // avancer, passer, revoir, réaffichage en cours
-      const p = await page(); await p.goto(url); await prof(p, "koala", "3", 31); await p.evaluate(() => { go("pet"); render(); });
-      await p.click('.scns li:nth-child(3) button'); await p.waitForFunction(() => ui.evo.ready); ok("sans souvenirs : nombre de parties", (await p.evaluate(() => ui.evo.mots.join("|"))) === "31 parties ensemble");
+      const p = await page(); await p.goto(url); await prof(p, "koala", "3", 31); await p.evaluate(() => { ui.ft = "che"; go("pet"); });
+      await p.click('.fch [data-v="koala|3"]'); await p.waitForFunction(() => ui.evo.ready); ok("sans souvenirs : nombre de parties", (await p.evaluate(() => ui.evo.mots.join("|"))) === "31 parties ensemble");
       let n = 0; while (!(await p.$(".cend:not([hidden])")) && n < 12) { await p.mouse.click(180, 300); await p.waitForTimeout(120); n++; } ok("quelques touchers mènent à la fin", n >= 3 && n <= 6, n);
       await p.click('[data-act="evoclose"]'); ok("retour à la fiche", await p.evaluate(() => !ui.evo && ui.view === "pet"));
-      await p.click('.scns li:nth-child(3) button'); await p.waitForFunction(() => ui.evo.t > .8); const a = await p.evaluate(() => { const t = ui.evo.t; render(); return t; }); await p.waitForTimeout(250); const c = await p.evaluate(() => ui.evo.t); ok("un réaffichage ne recommence pas", c > a && c < a + 1.5, [a, c]);
+      await p.click('.fch [data-v="koala|3"]'); await p.waitForFunction(() => ui.evo.t > .8); const a = await p.evaluate(() => { const t = ui.evo.t; render(); return t; }); await p.waitForTimeout(250); const c = await p.evaluate(() => ui.evo.t); ok("un réaffichage ne recommence pas", c > a && c < a + 1.5, [a, c]);
       await p.keyboard.press("Tab"); await p.click('[data-act="cineskip"]'); await p.waitForSelector(".cend:not([hidden])"); ok("passer mène au résultat", true); await p.keyboard.press("Escape"); ok("Échap ferme", await p.evaluate(() => !ui.evo));
       await prof(p, "renard", "2", 9, "shiny"); await p.evaluate(() => { openEvo(store.profile.pet, 1, 2); render(); }); await p.waitForFunction(() => ui.evo.ready); ok("chromatique : la même cinématique, dans ses couleurs", await p.evaluate(() => !!document.querySelector(".cine") && dCh === "renard" && /chroma\/renard-1/.test(dImg("renard-1").src) && /veilleurs\/lapin-1/.test(dImg("lapin-1").src)));
       const R = await p.evaluate(() => { const bad = []; let n = 0; for (const sp in SPECIES) for (const to of [2, 3]) { const D = (EVOS[sp] || {})[to]; if (!D ) { bad.push(sp + " " + to + " absente"); continue; } n++;
