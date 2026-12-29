@@ -519,7 +519,7 @@ document.addEventListener("click", e => {
     case "nav": navTo(v); break;
     case "gchip": if (v !== SRV.gid) { ui.homeMsg = ""; gpNeuf(); ui.rankAll = false; ui.seasonAll = false; ui.chartSel = null; ui.raceDay = null; announce("Groupe affiché : " + ((SRV.groups || []).find(g => g.id === v) || {}).name); revEntre(v); srvSwitchGroup(v); } break;
     case "gpface": case "gpgo": case "gptout": case "jeudet": gpAct(a, v); break;
-    case "rsub": ui.rsub = v; render(); break;
+    case "rsub": raceStop(); ui.raceDay = null; ui.rsub = v; render(); break;
     case "rday": { const k = today(), S = seasonOf(k), d = rdayOf(); ui.rday = v === "today" ? k : addDays(d, +v); if (ui.rday < S.start) ui.rday = S.start; if (ui.rday > k) ui.rday = k; ui.rankAll = false; render(); announce(ui.rday === k ? "Aujourd'hui" : longDate(ui.rday)); break; } // pilote navigation
     case "peekday": ui.tab = "scores"; ui.rsub = "day"; ui.rday = today(); window.scrollTo(0, 0); render(); break;
     case "gopen": gpNeuf(); ui.view = "group"; ui.tab = "today"; window.scrollTo(0, 0); revEntre(v); srvSwitchGroup(v); break;
@@ -535,7 +535,7 @@ document.addEventListener("click", e => {
     case "gifopen": ui.stickers = !(ui.stickers && ui.stkMode === "gif"); ui.stkMode = "gif"; render(); break;
     case "chartall": ui.chartAll = !ui.chartAll; ui.chartSel = null; render(); break;
     case "chartpick": { const sl = standings(today()).list, cur = sl.filter(r => chartOn(r, sl)).map(r => r.id); ui.chartSel = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v]; render(); break; }
-    case "raceday": { const nd = RACE_ST ? RACE_ST.days.length : 0, cur = ui.raceDay === undefined || ui.raceDay === null ? nd : ui.raceDay; raceStop(); ui.raceDay = Math.max(0, Math.min(nd, cur + (+v || 0))); raceDraw(); break; }
+    case "raceday": { const nd = RACE_ST ? RACE_ST.days.length : 0, cur = ui.raceDay === undefined || ui.raceDay === null ? nd : ui.raceDay; raceStop(); ui.raceDay = Math.max(0, Math.min(nd, cur + (+v || 0))); raceFixe(); raceDraw(); break; }
     case "raceplay": racePlay(); break;
     case "learnall": ui.learnAll = !ui.learnAll; render(); break;
     case "stkclose": gpFerme(); break;
@@ -551,7 +551,7 @@ document.addEventListener("click", e => {
     case "points": ui.sheet = "points"; render(); break;
     case "history": ui.sheet = false; if (!["history", "day"].includes(ui.view)) ui.histFrom = ui.view; go("history"); if (srvOn()) srvLoadHistory(); break;
     case "hmode": ui.hmode = v; render(); break;
-    case "season": ui.sheet = false; ui.tab = "scores"; ui.rsub = "season"; go("group"); break;
+    case "season": raceStop(); ui.raceDay = null; ui.sheet = false; ui.tab = "scores"; ui.rsub = "season"; go("group"); break;
     case "pet": ui.sheet = false; go("pet"); break;
     case "pettab": ui.petTab = v; render(); break;
     case "carnet": ui.sheet = false; go("carnet"); break;

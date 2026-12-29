@@ -5,7 +5,7 @@
    ui.gpF : "day" | "season", la compétition affichée (null = le jour, ou la saison tant que personne n'a joué) · ui.gpTout : tout le fil du jour. */
 const gpLa = () => ui.view === "group" && ui.tab === "today" && !(srvOn() && !SRV.group);
 const gpCls = () => !gpLa() ? "" : " gpage" + (ui.stickers ? " gp-p" : "");
-function gpNeuf(go) { ui.gpF = null; ui.gpTout = false; ui.stickers = false; ui.reactOpen = null; GPF.cle = ""; GPF.go = go || ""; } // on arrive sur la page ; go : la partie à montrer
+function gpNeuf(go) { raceStop(); ui.raceDay = null; ui.gpF = null; ui.gpTout = false; ui.stickers = false; ui.reactOpen = null; GPF.cle = ""; GPF.go = go || ""; } // on arrive sur la page ; go : la partie à montrer
 const gpRang = n => n + (n === 1 ? "er" : "e"), gpNom = p => (p.me ? "Toi" : esc(p.name));
 const gpEt = L => (L.length < 2 ? L.join("") : L.slice(0, -1).join(", ") + " et " + L[L.length - 1]);
 
@@ -44,22 +44,22 @@ function gpEcart(L, unite, vide) { // « 116 derrière Léa » : le plus proche 
 const gpMode = J => ui.gpF || (J.length ? "day" : "season");
 function gpCompet(k) {
   const st = standings(k), J = gpJour(k), S = gpSaison(st), sea = gpMode(J) === "season", L = sea ? S : J, me = L.find(x => x.p.me), n = J.length, reste = diffDays(k, st.S.end), ec = L.length > 1 ? gpEcart(L, "") : "";
-  const place = me ? `<span>${gpRang(me.r)} sur ${L.length}${ec ? ", " + ec : ""}</span>` : "";
-  const T = sea ? (me ? `Ta saison : <span class="gp-nb">${fmtNum(me.v)}${I.compass(20)}</span>` : "La saison commence") : !n ? "À qui l’or ?" : me ? `Ton score : <span class="gp-nb">${fmtNum(me.v)} pts</span>` : "Le podium du jour";
-  const D = sea ? `${place || "<span>Aucune boussole pour l’instant</span>"}<span>${reste ? `encore ${reste} jour${reste > 1 ? "s" : ""}` : "dernier jour"}</span>` : !n ? "<span>Personne n’a encore joué</span>" : me ? place + gpGain(me.p) : `<span>${n === 1 ? `${gpNom(J[0].p)} a déjà joué` : `${n} joueurs ont déjà joué`}</span>`;
+  const fin = reste ? `encore ${reste} jour${reste > 1 ? "s" : ""}` : "dernier jour", place = me ? `<span>${gpRang(me.r)}<span class="gp-lg"> sur ${L.length}</span>${ec ? ", " + ec : ""}</span>` : "";
+  const T = sea ? (me ? `<span class="gp-lg">Ta saison : </span><span class="gp-nb">${fmtNum(me.v)}${I.compass(20)}</span>` : "La saison commence") : !n ? "À qui l’or ?" : me ? `<span class="gp-lg">Ton score : </span><span class="gp-nb">${fmtNum(me.v)} pts</span>` : `Le podium<span class="gp-lg"> du jour</span>`;
+  const D = sea ? `${place || "<span>Aucune boussole pour l’instant</span>"}<span class="gp-lg">${fin}</span>` : !n ? "<span>Personne n’a encore joué</span>" : me ? place + (gpTop(L).includes(me) ? `<span class="gp-lg">${gpGain(me.p)}</span>` : gpGain(me.p)) : `<span>${n === 1 ? `${gpNom(J[0].p)} a déjà joué` : `${n} joueurs ont déjà joué`}</span>`;
   const b = (v, t) => `<button data-act="gpface" data-v="${v}" aria-pressed="${(v === "season") === sea}" aria-label="Score ${v === "day" ? "du jour" : "de la saison"}">${t}</button>`;
   return `<section class="gp-se gp-cp ${sea ? "sai" : ""}" id="gp-cp" aria-label="La compétition"><div class="gp-in"><div class="gp-tg" role="group" aria-label="Score du jour ou de la saison">${b("day", "Jour")}${b("season", "Saison")}</div></div>
-    <div class="gp-cx"><div class="gp-in"><h2 class="gp-t">${T}</h2><p class="gp-u">${D}</p>${gpPod(L, { det: sea || !n ? 0 : k, sea, t: gpArrive((SRV.gid || "local") + (sea ? "season" : "day"), L) })}</div>${sea ? gpCourse(st) : gpSuite(k, J)}</div></section>`;
+    <div class="gp-cx"><div class="gp-in"><h2 class="gp-t">${T}</h2><p class="gp-u">${D}</p>${gpPod(L, { det: sea || !n ? 0 : k, sea, t: sea ? undefined : gpArrive((SRV.gid || "local") + "day", L) })}</div>${sea ? gpCourse(st, fin) : gpSuite(k, J)}</div></section>`;
 }
 function gpSuite(k, J) { // sous le podium du jour : la 4e et la 5e place, et toi si tu es plus loin
   const li = J.slice(3).filter((x, i) => i < 2 || x.p.me).map(x => `<button class="gp-rg ${x.p.me ? "me" : ""}" data-act="detail" data-v="${esc(x.p.id)}|${k}" aria-label="Détail des points de ${esc(x.p.name)}, ${fmtNum(x.v)} points, ${gpRang(x.r)}${x.p.gems ? `, ${fmtNum(x.p.gems)} boussoles` : ""}"><i class="num">${x.r}</i>${avatar(x.p)}<span>${gpNom(x.p)}</span>${gpGain(x.p)}<b class="num">${fmtNum(x.v)}</b></button>`).join("");
   return `<div class="gp-sol"><div class="gp-in">${li}${J.length ? `<button class="linkbtn" data-act="peekday">Tout le classement du jour ›</button>` : `<p class="note center">Le premier score ouvre le classement.</p>`}</div></div>`;
 }
-function gpCourse(st) { return `<div class="gp-sol gp-ra"><div class="gp-in">${seasonChart(st)}<button class="linkbtn" data-act="season">Tout le classement de la saison ›</button></div></div>`; }
+function gpCourse(st, fin) { return `<div class="gp-sol gp-ra"><div class="gp-in">${seasonChart(st)}<button class="linkbtn" data-act="season"><span class="gp-ct2">${fin[0].toUpperCase() + fin.slice(1)} · </span>Tout le classement ›</button></div></div>`; }
 function gpBascule(v) { // seule la compétition change : ni requête, ni réaffichage du jeu ou du chat
   const e = document.getElementById("gp-cp"); if (gpMode(gpJour(today())) === v) return; raceStop(); ui.gpF = v; ui.raceDay = null;
   if (!e) return render(); const t = document.createElement("div"); t.innerHTML = gpCompet(today()); e.replaceWith(t.firstElementChild);
-  const n = document.getElementById("gp-cp"); n.classList.add("neuf"); n.querySelector(`[data-v="${v}"]`).focus({ preventScroll: true }); announce(v === "day" ? "Score du jour" : "Score de la saison"); gpEtat();
+  GPA.t0 = -1e9; const n = document.getElementById("gp-cp"); n.classList.add("neuf"); n.querySelectorAll(".arr").forEach(x => x.classList.remove("arr")); n.querySelector(`[data-v="${v}"]`).focus({ preventScroll: true }); announce(v === "day" ? "Score du jour" : "Score de la saison"); gpEtat();
 }
 
 /* ---------- le jeu du jour ---------- */
@@ -137,6 +137,7 @@ const GPF = { cle: "", bas: false, y: 0, geste: 0, go: "", la: false }; let gpRO
 const gpFil = () => document.getElementById("gpfl"), gpBas = f => f.scrollHeight - f.scrollTop - f.clientHeight;
 function gpAvant() { const f = gpFil(); if (f) { GPF.y = f.scrollTop; GPF.bas = gpBas(f) < 24; } } // avant un réaffichage
 function gpApres() {
+  if (RACE_PLAY) { raceStop(); if (document.getElementById("racebody")) racePlay(); else ui.raceDay = null; } // réaffichage pendant la course : elle reprend où elle en était ; page quittée : elle s'arrête
   const f = gpFil(); if (gpRO) { gpRO.disconnect(); gpRO = null; } if (!f) { GPF.cle = ""; return; }
   const cle = (SRV.gid || "local") + today(), neuf = cle !== GPF.cle; GPF.cle = cle; if (neuf) GPF.bas = false;
   if (GPF.go) { gpVa(GPF.go); GPF.go = ""; } else f.scrollTop = neuf ? 0 : GPF.bas ? f.scrollHeight : GPF.y;
@@ -144,7 +145,6 @@ function gpApres() {
   if (window.ResizeObserver) { gpRO = new ResizeObserver(() => { if (f.isConnected) gpColle(f); }); gpRO.observe(f); }
   if (!f.dataset.ok) { f.dataset.ok = 1; f.addEventListener("load", () => gpColle(f), true); f.addEventListener("scroll", () => { GPF.y = f.scrollTop; GPF.bas = gpBas(f) < 24; gpEtat(); }, { passive: true }); } // load : un GIF arrivé après coup
   const v = $app.querySelector(".gp-vc"); if (v) v.innerHTML = gpVers();
-  if (RACE_PLAY && document.getElementById("racebody")) { raceStop(); racePlay(); } // la page s'est réaffichée pendant la course : elle reprend où elle en était
   gpEtat();
 }
 ["wheel", "touchmove", "keydown"].forEach(t => document.addEventListener(t, e => { if (e.target.closest && e.target.closest(".gp-fl")) GPF.geste = performance.now(); }, { passive: true }));
@@ -154,11 +154,10 @@ function gpVa(id, doux) { // jeu, compétition (cp) ou chat (ct)
   const f = gpFil(), e = document.getElementById("gp-" + id); if (!e) return;
   f.scrollTo({ top: id === "ct" ? f.scrollHeight : id === "jeu" ? 0 : f.scrollTop + e.getBoundingClientRect().top - f.getBoundingClientRect().top - 58, behavior: doux && !reduceMotion() ? "smooth" : "instant" });
 }
-function gpEtat() { // où en est-on : le chat est-il à l'écran, le jeu est-il passé, la course est-elle en vue ?
+function gpEtat() { // où en est-on : le chat est-il à l'écran, le jeu est-il passé ?
   const f = gpFil(); if (!f) return; const c = f.getBoundingClientRect(), R = i => document.getElementById(i).getBoundingClientRect(), t = R("gp-ct").top, la = t < c.bottom - 210, dk = $app.querySelector(".gp-dk"), na = $app.querySelector(".gp-na");
   GPF.la = la; dk.classList.toggle("la", la); na.classList.toggle("la", R("gp-jeu").bottom - c.top < 40); if (la && !document.hidden) chatMarkSeen();
   na.querySelectorAll("[data-act=gpgo]").forEach(b => b.setAttribute("aria-current", (b.dataset.v === "ct") === (t - c.top < 200) && b.dataset.v !== "jeu" ? "true" : "false"));
-  const r = document.getElementById("racebody"); if (r && !RACE_PLAY && raceAuto() && r.getBoundingClientRect().top < c.bottom - 150) { raceVue(); ui.raceDay = 0; racePlay(); }
 }
 document.addEventListener("focusin", e => {
   if (e.target.id !== "msg" || !gpLa()) return;

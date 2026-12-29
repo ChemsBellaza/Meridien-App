@@ -4,6 +4,8 @@
   - une page à faire défiler : le jeu en grand, la compétition, puis le chat au bout ; un raccourci « Léa a écrit » y mène, et la barre d'écriture n'apparaît qu'au chat ;
   - une fois le jeu passé, des repères « Jeu, Scores, Chat » en haut (« Jouer » tant qu'on n'a pas joué) ;
   - compétition : un sélecteur « Jour | Saison » au-dessus du podium. Jour : podium, ta place, boussoles gagnées, 4e et 5e. Saison : podium de la saison et course. L'un remplace l'autre, sans requête ni réaffichage du reste ;
+  - sur téléphone, la compétition tient sur un écran de 390 × 844 (Saison 987 → 585 px, Jour 531 → 352 px) : score à gauche, sélecteur à droite, podium plus bas, une ligne par joueur dans la course ;
+  - la course s'ouvre toujours sur le dernier jour, sans lecture automatique ; « Revoir » la rejoue ;
   - les « Courbes » de la saison sont retirées (décision de Chems), dans le groupe et dans Classement ; seule la course reste, avec le gain du jour et une phrase tirée des vrais dépassements ;
   - chat : les douze derniers messages et scores, le reste du jour à la demande ; un seul panneau Mimiques | GIF, douze mimiques ; les anciens autocollants restent lisibles ; l'heure s'affiche au toucher ; un groupe n'est marqué lu que si on atteint le chat ;
   - « X lance le jeu » et le premier score ne font plus qu'une ligne ;

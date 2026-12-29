@@ -301,7 +301,6 @@ const chartOn = (r, list) => ui.chartSel ? ui.chartSel.includes(r.id) : !!(ui.ch
    Les lignes restent dans la page d'un jour à l'autre (repérées par data-rid) : seules leur position (translateY),
    la longueur des barres et les chiffres sont animés. L'échelle suit le leader du jour affiché.
    Lecture : ~450 ms par jour, ralentie sur les 3 derniers jours. État de base = état final (réduire les animations). ---------- */
-const RACE_H = 66;
 let RACE_PLAY = null; // minuterie de lecture en cours
 function raceState(st, d) {
   const val = r => r.series[Math.min(d, r.series.length - 1)] || 0, list = st.list;
@@ -321,19 +320,16 @@ const raceTics = (nd, d) => Array.from({ length: CONFIG.seasonDays }, (_, i) => 
 function raceRows(st, d) {
   const S = raceState(st, d);
   if (!S.length) return `<p class="note center light">Aucun joueur affiché. Touche un joueur dans la liste.</p>`;
-  return `<div class="rcwrap" style="height:${S.length * RACE_H}px">${S.map(o => `<div class="rc ${o.r.me ? "me" : ""}" data-rid="${esc(o.r.id)}" data-i="${o.i}" style="--c:${o.r.color};transform:translateY(${o.i * RACE_H}px)"><span class="rn num">${o.rk}</span><div class="rmain"><span class="rnm">${esc(o.r.name)}${o.r.me ? toi : ""}</span><div class="rtrack"><span class="rbar" style="width:${(o.w * 100).toFixed(1)}%"><i class="rgain" style="width:${o.v ? (100 * o.g / o.v).toFixed(1) : 0}%"></i><span class="rtip">${avatar(o.r, "md")}<i class="rup" aria-hidden="true">↑</i></span></span></div></div><span class="rv num"><span class="rvn" data-v="${o.v}">${fmtNum(o.v)}</span>${I.compass(16)}<small class="rvg">${raceGain(o, d)}</small></span></div>`).join("")}</div>`;
+  return `<div class="rcwrap" style="--n:${S.length}">${S.map(o => `<div class="rc ${o.r.me ? "me" : ""}" data-rid="${esc(o.r.id)}" data-i="${o.i}" style="--c:${o.r.color};--i:${o.i}"><span class="rn num">${o.rk}</span><div class="rmain"><span class="rnm">${esc(o.r.name)}${o.r.me ? toi : ""}</span><div class="rtrack"><span class="rbar" style="width:${(o.w * 100).toFixed(1)}%"><i class="rgain" style="width:${o.v ? (100 * o.g / o.v).toFixed(1) : 0}%"></i><span class="rtip">${avatar(o.r, "md")}<i class="rup" aria-hidden="true">↑</i></span></span></div></div><span class="rv num"><span class="rvn" data-v="${o.v}">${fmtNum(o.v)}</span>${I.compass(16)}<small class="rvg">${raceGain(o, d)}</small></span></div>`).join("")}</div>`;
 }
+const raceMot = () => (RACE_PLAY ? `${RACE_ICO.pause}<span>Pause</span>` : `${RACE_ICO.play}<span>Revoir</span>`);
 const RACE_ICO = { play: `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>`, pause: `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg>` };
-const raceAuto = () => { try { return !reduceMotion() && !!RACE_ST && RACE_ST.days.length > 1 && localStorage.getItem("meridien.raceauto") !== today(); } catch (e) { return false; } };
-const raceVue = () => { try { localStorage.setItem("meridien.raceauto", today()); } catch (e) {} };
 function seasonRace(st) {
   const nd = st.days.length;
-  // lecture automatique une seule fois par jour, à la première visite (jamais avec « réduire les animations »)
-  if (!RACE_PLAY && raceAuto()) { ui.raceDay = 0; if (!gpLa()) { raceVue(); later(racePlay, 500); } } // dans la page du groupe, elle part quand elle arrive à l'écran (gpEtat)
+  // elle s'ouvre toujours sur le dernier jour ; elle ne se rejoue que si on le demande (« Revoir »)
   const dd = Math.max(0, Math.min(nd, ui.raceDay === undefined || ui.raceDay === null ? nd : ui.raceDay));
   return `<div class="race">
-    <div id="racedate" class="rdate big" aria-live="polite">${raceDateLabel(st, dd)}</div>
-    <div class="rday"><button class="plain rplay" data-act="raceplay" aria-label="${RACE_PLAY ? "Mettre en pause" : "Rejouer la saison"}">${RACE_PLAY ? RACE_ICO.pause : RACE_ICO.play}</button><button class="plain" data-act="raceday" data-v="-1" aria-label="Jour précédent">‹</button><span class="rtics"><span id="rtics" aria-hidden="true">${raceTics(nd, dd)}</span><input id="raceDay" type="range" min="0" max="${CONFIG.seasonDays}" step="1" value="${dd}" aria-label="Jour de la saison" aria-valuetext="${raceDateLabel(st, dd)}"></span><button class="plain" data-act="raceday" data-v="1" aria-label="Jour suivant">›</button></div>
+    <div class="rday"><button class="plain rplay" data-act="raceplay" aria-label="${RACE_PLAY ? "Mettre en pause" : "Rejouer la saison"}">${raceMot()}</button><button class="plain" data-act="raceday" data-v="-1" aria-label="Jour précédent">‹</button><span class="rtics"><b id="racedate" class="rdate" aria-live="polite">${raceDateLabel(st, dd)}</b><span id="rtics" aria-hidden="true">${raceTics(nd, dd)}</span><input id="raceDay" type="range" min="0" max="${CONFIG.seasonDays}" step="1" value="${dd}" aria-label="Jour de la saison" aria-valuetext="${raceDateLabel(st, dd)}"></span><button class="plain" data-act="raceday" data-v="1" aria-label="Jour suivant">›</button></div>
     <p id="racephrase" class="racephrase">${racePhrase(st, dd)}</p>
     <div id="racebody" class="racebody">${raceRows(st, dd)}</div></div>`;
 }
@@ -352,14 +348,15 @@ function raceDraw() {
   if (!wrap || els.length !== S.length || S.some(o => !wrap.querySelector(`[data-rid="${CSS.escape(o.r.id)}"]`))) { b.innerHTML = raceRows(st, d); return; }
   S.forEach(o => {
     const el = wrap.querySelector(`[data-rid="${CSS.escape(o.r.id)}"]`), was = +el.dataset.i;
-    el.dataset.i = o.i; el.style.transform = `translateY(${o.i * RACE_H}px)`; el.style.zIndex = o.i < was ? 3 : o.i > was ? 1 : 2;
+    el.dataset.i = o.i; el.style.setProperty("--i", o.i); el.style.zIndex = o.i < was ? 3 : o.i > was ? 1 : 2;
     el.querySelector(".rbar").style.width = (o.w * 100).toFixed(1) + "%"; el.querySelector(".rn").textContent = o.rk;
     raceCount(el.querySelector(".rvn"), o.v); el.querySelector(".rvg").textContent = raceGain(o, d); el.querySelector(".rgain").style.width = (o.v ? 100 * o.g / o.v : 0).toFixed(1) + "%";
     if (o.i < was) { el.classList.remove("pass"); void el.offsetWidth; el.classList.add("pass"); } // dépassement : petit élan du familier
   });
 }
+function raceFixe() { if (RACE_ST && ui.raceDay >= RACE_ST.days.length) ui.raceDay = null; } // au bout : « le dernier jour », même quand un nouveau jour arrive
 function raceStop() { if (RACE_PLAY) clearTimeout(RACE_PLAY); RACE_PLAY = null; raceBtn(); }
-function raceBtn() { const b = document.querySelector("[data-act=raceplay]"); if (b) { b.innerHTML = RACE_PLAY ? RACE_ICO.pause : RACE_ICO.play; b.setAttribute("aria-label", RACE_PLAY ? "Mettre en pause" : "Rejouer la saison"); } }
+function raceBtn() { const b = document.querySelector("[data-act=raceplay]"); if (b) { b.innerHTML = raceMot(); b.setAttribute("aria-label", RACE_PLAY ? "Mettre en pause" : "Rejouer la saison"); } }
 function racePlay() { // lecture / pause ; repart du début si on était à la fin
   if (!RACE_ST) return; if (RACE_PLAY) { raceStop(); return; }
   const nd = RACE_ST.days.length; let d = ui.raceDay === undefined || ui.raceDay === null || ui.raceDay >= nd ? 0 : ui.raceDay;
@@ -371,7 +368,7 @@ function racePlay() { // lecture / pause ; repart du début si on était à la f
   };
   RACE_PLAY = -1; raceBtn(); step();
 }
-document.addEventListener("input", e => { if (e.target && e.target.id === "raceDay") { raceStop(); ui.raceDay = Math.min(RACE_ST ? RACE_ST.days.length : 0, +e.target.value); raceDraw(); } });
+document.addEventListener("input", e => { if (e.target && e.target.id === "raceDay") { raceStop(); ui.raceDay = +e.target.value; raceFixe(); raceDraw(); } });
 
 /* ---------- graphique « Voyage » : un trajet autour du globe, les familiers avancent d'étape en étape ---------- */
 function seasonChartVoyage(st) {

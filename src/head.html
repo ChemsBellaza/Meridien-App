@@ -810,7 +810,7 @@ div.hcard.sq{cursor:default}
 .learnlist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
 .learnlist li{display:flex;flex-direction:column;gap:2px;padding-left:12px;border-left:3px solid #FFC24A}
 .learnlist b{font-weight:900;font-size:14.5px}.learnlist span{font-weight:700;font-size:14px;color:var(--ink-2)}.learnlist small{font-weight:800;font-size:12px;color:var(--ink-2);opacity:.8}
-.race .rday{margin:0 0 2px}.race .rdate{margin-bottom:6px}
+.race .rday{margin:0}
 /* v59 : « Jeux à rattraper » en couleur, même place */
 .catchup{background:color-mix(in srgb,#FF7A1A 20%,var(--card));border:2px solid #FF8A33;border-radius:24px;padding:14px 14px 16px;gap:10px;box-shadow:0 4px 0 #C2570A}
 .cuhead{display:flex;align-items:center;gap:12px}
@@ -847,15 +847,14 @@ button.srow{border:0;width:100%;text-align:left;font:inherit;cursor:pointer;min-
 .rdate{text-align:center;font-weight:800;font-size:14px;color:#D9D6D0}
 @media (prefers-reduced-motion:reduce){.rbar{transition:none}}
 /* pilote Course : lignes conservées, positions animées */
-.rcwrap{position:relative}
-.rcwrap .rc{position:absolute;left:0;right:0;top:0;height:62px;transition:transform .48s cubic-bezier(.34,1.3,.5,1);will-change:transform}
+.rcwrap{position:relative;--rh:66px;height:calc(var(--n)*var(--rh))}
+.rcwrap .rc{position:absolute;left:0;right:0;top:0;height:var(--rh);transform:translateY(calc(var(--i)*var(--rh)));transition:transform .48s cubic-bezier(.34,1.3,.5,1);will-change:transform}
 .rc .rup{position:absolute;top:-14px;right:2px;font-style:normal;font-weight:900;font-size:14px;color:#8DE0C0;opacity:0}
 .rc.pass .rtip .av{animation:racePass .32s ease-out}.rc.pass .rup{animation:raceUp .7s ease-out}
 .rc.me.fin .rtrack{animation:raceFin .9s ease-out}
 @keyframes racePass{50%{transform:scale(1.12)}}
 @keyframes raceUp{0%{opacity:0;transform:translateY(4px)}30%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
 @keyframes raceFin{0%{box-shadow:0 0 0 0 rgba(255,194,74,.7)}100%{box-shadow:0 0 0 12px rgba(255,194,74,0)}}
-.rdate.big{font-family:var(--fd);font-size:18px;color:#fff;margin:2px 0 0}
 .rplay{color:#FFC24A!important}
 .rv svg{width:16px;height:16px;flex:none}
 /* pilote Souvenirs : rareté, souvenirs masqués sur les petits avatars */
@@ -1659,12 +1658,22 @@ html.typing .gp-na,html.kbopen .gp-na,.gp-p .gp-na{display:none}html.typing .gp-
 .gp-gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px;overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}.gp-gr .stkbtn{padding:0}.gp-gr .gp-mi b{font-size:10.5px;padding:5px 6px}
 .composer .gifidea{color:var(--ink);background:var(--card-2);box-shadow:none}.composer .gifidea.on{background:var(--purple);color:#fff}.composer .gifbtn{box-shadow:none;background:var(--card-2)}
 /* la course */
-.rtics{position:relative;flex:1;height:44px}.rtics>span{position:absolute;inset:0;display:flex;align-items:center;gap:2px}.rtics i{flex:1;height:14px;border-radius:3px;background:#ffffff38}.rtics i.on{background:#FFC24A}.rtics i.fu{height:6px;background:#ffffff20}.rday .rtics input[type=range]{position:absolute;inset:0;width:100%;height:44px;margin:0;opacity:0;cursor:pointer}.rtics:focus-within{outline:3px solid #FFC24A;outline-offset:2px;border-radius:8px}
+.rtics{position:relative;flex:1;min-width:0;height:48px}.rtics .rdate{position:absolute;inset:3px 0 auto;font:800 15px/1.2 var(--fd);color:#fff;white-space:nowrap}.rday .rplay{flex:none;width:auto;display:flex;align-items:center;gap:5px;padding:0 12px 0 8px;white-space:nowrap;border-radius:13px;background:#ffffff1f;font-size:14px!important;font-weight:900}.rplay svg{flex:none;width:18px;height:18px}.rtics>span{position:absolute;inset:24px 0 4px;display:flex;align-items:center;gap:2px}.rtics i{flex:1;height:14px;border-radius:3px;background:#ffffff38}.rtics i.on{background:#FFC24A}.rtics i.fu{height:6px;background:#ffffff20}.rday .rtics input[type=range]{position:absolute;inset:0;width:100%;height:48px;margin:0;opacity:0;cursor:pointer}.rtics:focus-within{outline:3px solid #FFC24A;outline-offset:2px;border-radius:8px}
 .racephrase{margin:2px 0;min-height:42px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:15px;line-height:1.3;color:#FFE1A6}.racephrase b{display:contents;color:#fff}.rgain{position:absolute;right:0;top:0;bottom:0;border-radius:0 999px 999px 0;background:#ffffff70;transition:width .52s cubic-bezier(.25,.8,.25,1)}.rc{grid-template-columns:22px minmax(0,1fr) 80px}.rc .rv{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 4px;padding-bottom:0;align-self:end}.rvg{flex:0 0 100%;font:800 13px var(--ft);color:#CFC9EA;text-align:right}
 .gp-sh .sheethead{justify-content:space-between}
 @media (min-width:640px){.gp-j .cover{aspect-ratio:auto;height:clamp(200px,40vh,380px)}}
 @media (min-width:640px) and (min-height:640px){.gp-cp .gp-sn{height:260px}.gp-cp .k1{--h:124px;--p:104px}.gp-cp .k2{--h:100px;--p:86px}.gp-cp .k3{--h:84px;--p:80px}}
-@media (max-width:359px){.gp-t{font-size:20px}.gp-u{font-size:14.5px}.gp-cp .gp-ma b{font-size:16px}.gp-cp .k1 .gp-ma b{font-size:20px}}
+.gp-ct2{display:none}
+/* téléphone : le score à gauche, Jour | Saison à droite, un podium plus bas, une ligne par joueur dans la course */
+@media (max-width:639px){.gp-cp{margin-top:20px;padding-top:10px}.gp-cp::before{top:140px}.gp-cp .gp-lg{display:none}.gp-ct2{display:inline}
+.gp-tg{position:absolute;z-index:3;right:max(14px,env(safe-area-inset-right,0px));top:0;width:164px;margin:0;padding:2px;border-radius:15px;box-shadow:0 0 0 2px #29212F}.gp-tg button{padding:0 4px;font-size:15px}
+.gp-cp .gp-t,.gp-cp .gp-u{text-align:left;justify-content:flex-start;padding-right:174px}.gp-cp .gp-t{font-size:20px}.gp-cp .gp-u{font-size:14px;line-height:1.25;margin-top:3px;min-height:20px;gap:0 8px}.gp-cp .gp-u .gp-gn{font-size:14px}
+.gp-cp .gp-sn{height:154px}.gp-cp .k1{--h:78px;--p:62px}.gp-cp .k2{--h:69px;--p:54px}.gp-cp .k3{--h:62px;--p:50px}.gp-cp .gp-ma{padding-top:8px}.gp-cp .gp-ma b{font-size:17px}.gp-cp .k1 .gp-ma b{font-size:19px}.gp-cp .gp-ma u{font-size:15px;line-height:1.2}.gp-cp .gp-ma .gp-gn{margin-top:1px;font-size:13.5px}.gp-cp .gp-cw{width:34px;margin-left:-17px;top:-16px}.gp-cp .gp-rk{width:24px;height:24px;font-size:13px}
+.gp-cp.sai .gp-sn{height:140px}.gp-cp.sai .k1{--h:64px}.gp-cp.sai .k2{--h:55px}.gp-cp.sai .k3{--h:48px}
+.gp-sol{padding:3px 0 4px}.gp-rg{min-height:44px;padding-block:3px}.gp-rg .av{--s:36px}.gp-sol .linkbtn{margin-top:0}.gp-ra{padding:6px 0 4px}.gp-ra .chartbox{margin:0}
+.race{gap:2px}.chartbox .race{padding-block:8px 6px}.gp-ra .race{padding-block:0}.rday{gap:2px;margin:0}.racephrase{min-height:24px;margin:0;font-size:14.5px;line-height:1.25}.racebody{padding:2px 0}
+.rcwrap{--rh:42px}.rc{grid-template-columns:18px minmax(0,1fr) 74px;align-items:center;gap:6px}.rc .rn{padding:0;font-size:15px}.rmain{display:grid;grid-template-columns:clamp(84px,25vw,120px) minmax(0,1fr);align-items:center;gap:8px}.rnm{margin:0;font-size:14.5px;color:#fff;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rnm .toi{display:none}.rc.me .rnm{color:#FFC24A}.rtrack{height:20px}.rtip .av{--s:32px}.rtip .av .in{box-shadow:0 0 0 2px #1B1546,0 0 0 4px var(--c)}.rc.me .rtip .av .in{box-shadow:0 0 0 2px #1B1546,0 0 0 4px #FFC24A}.rc .rv{align-self:center;min-width:0;font-size:14.5px;line-height:1.15}.rvg{line-height:1.1}}
+@media (max-width:359px){.gp-cp .gp-t{font-size:18px}.gp-tg{width:140px}.gp-cp .gp-t,.gp-cp .gp-u{padding-right:148px}.gp-cp .gp-ma b{font-size:16px}.rmain{grid-template-columns:62px minmax(0,1fr)}.rplay span{display:none}.rday .rplay{padding:0 13px}}
 @media (prefers-reduced-motion:reduce){.gp-co .stkpanel,.arr .gp-ma,.arr .gp-ro,.gp-mi i,.neuf .gp-cx{animation:none!important}.gp-na,.gp-dk .composer.gp-co,.gp-tg button,.rgain{transition:none!important}}
 </style>
 </head>
