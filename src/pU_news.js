@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v164", date: "29 déc.", title: "Le monde s’ouvre sur ton jeu", text: "Entre dans un groupe : le globe tourne, les familiers de tes amis arrivent, et le méridien ouvre le monde sur le jeu du jour. Un toucher passe la scène. Les entrées suivantes sont presque immédiates." },
   { id: "v162", date: "28 déc.", title: "Un nouveau chapitre avec tes familiers", text: "Les familiers recommencent au stade 1. Tes points, tes succès et ton historique restent. Pour te remercier du chemin déjà fait, tu choisis un compagnon parmi cinq, puis deux familiers en cadeau, n’importe lesquels. Les autres se rencontrent en jouant. Tu peux aussi revoir toutes tes cinématiques depuis la fiche de ton familier." },
   { id: "v158", date: "28 déc.", title: "Tes familiers, entièrement redessinés", text: "Les 24 familiers ont un nouveau dessin, dans l’esprit d’un carnet de voyage, du stade 1 au stade 3. Ils ont chacun plusieurs expressions : touche le tien sur sa fiche, il réagit." },
   { id: "v157", date: "28 déc.", title: "Les couleurs chromatiques, redessinées", text: "Cinq jours de suite, et ton familier change d’identité. Le renard devient une aurore boréale, l’ours une pierre réparée à l’or, la loutre une rivière de Colombie. Chacun des 24 a ses couleurs, toutes ses expressions et ses évolutions. Sa fiche te dit de quel phénomène réel elles viennent." },
