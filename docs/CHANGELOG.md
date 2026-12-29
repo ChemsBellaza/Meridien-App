@@ -1,5 +1,11 @@
 # Journal des versions
 
+- **v167 (29 déc. 2026, maquette validée par Chems, branche `claude/emotions`, posée sur la PR 43) — Les émotions des familiers** (`src/pK_stickers.js`, `src/pR_retention.js`, `src/pS_server.js`, `src/head.html`, `src/pU_news.js`, `tests/groupe.test.js`) :
+  - chacune des douze mimiques est une petite scène : le familier passe d'un visage à un autre, puis un accessoire dessiné arrive (couronne, nuage, cible…). Aucune image nouvelle : ce sont les dessins existants, cadrés sur la tête, à la même taille pour les 24 familiers et leurs trois stades ;
+  - la scène se joue une fois chez l'auteur, et une fois chez ceux qui ont la page du groupe ouverte quand elle arrive ; ensuite, elle garde sa dernière image (c'est aussi ce que voient ceux qui limitent les animations) ;
+  - le panneau est rangé par moment : « Quand ça gagne », « Quand ça perd », « Pour les autres » ; la ligne qui va avec la place du jour passe devant ;
+  - les cinq réactions montrent le visage du familier avec l'emoji ; la donnée enregistrée reste l'emoji ;
+  - les identifiants des messages n'ont pas changé : anciens messages et anciens autocollants restent lisibles. Rien à débloquer, pas de SQL.
 - **v166 (29 déc. 2026, maquette validée par Chems, branche `claude/page-resultats`, posée sur la PR 42) — La page de résultats** (`src/pY_ligne.js`, `src/pO_groupe.js`, `src/pG_gameviews.js`, `src/pB_logic.js`, `src/p5_ui.js`, `src/pO_nav.js`, `src/head.html`, `src/pU_news.js`, `tests/ligne.test.js`, `tests/bareme.test.js`) :
   - le podium à marches de la page du groupe (`gpPod`, partagé) ; pendant la montée, les marches restent en place et les familiers sautent de l'une à l'autre ;
   - sous le score : la place, puis l'écart avec le voisin ; après un essai moins bon, « Tu restes 3e » et le score qui compte, au lieu de la place d'un autre essai ;

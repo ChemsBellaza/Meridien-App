@@ -610,7 +610,10 @@ function srvRepaintFeed() { // met à jour le fil sans toucher au champ de saisi
 }
 setInterval(async () => {
   if (!chatOpen()) return;
-  if (await srvLoadChat()) { const a = document.activeElement; if (a && a.id === "msg") srvRepaintFeed(); else render(); }
+  const gid = SRV.gid, vus = new Set(SRV.msgs.map(m => m.id));
+  if (await srvLoadChat()) {
+    const n = SRV.gid === gid && vus.size && GPF.la ? SRV.msgs.filter(m => !vus.has(m.id) && m.user_id !== myUid() && !SRV.blocks.has(m.user_id) && stickerOf(m.body)).pop() : null; if (n) { await emoPret(stickerOf(n.body), (n.profiles && n.profiles.pet) || store.profile.pet); emoJoue(n.id); if (!chatOpen()) return; } // une émotion qui arrive sous tes yeux se joue une fois
+    const a = document.activeElement; if (a && a.id === "msg") srvRepaintFeed(); else render(); }
 }, 8000);
 function srvChatInfo(m) { ui.chatMsg = m; clearTimeout(srvChatInfo._t); srvChatInfo._t = setTimeout(() => { ui.chatMsg = ""; const e = document.getElementById("chatmsg"); if (e) e.remove(); }, 5000); const e = document.getElementById("chatmsg"); if (e) e.textContent = m; else if (!game) render(); }
 async function srvSendMessage(text, inp) {
@@ -619,10 +622,10 @@ async function srvSendMessage(text, inp) {
   if (!gid || !tok) return srvChatInfo(!tok ? srvMsg(SRV.why || "offline") : "Ton groupe n'est pas chargé. Réessaie dans un instant.");
   const r = await srvFetch("/rest/v1/messages", { method: "POST", token: tok, prefer: "return=representation", body: { group_id: gid, user_id: myUid(), body: text } });
   if (!r.ok) return srvChatInfo(r.offline ? srvMsg("offline") : JSON.stringify(r.data || "").includes("rate_limited") ? "Doucement : trop de messages à la suite. Attends un instant." : "Message non envoyé. Réessaie.");
-  const m = Array.isArray(r.data) ? r.data[0] : r.data;
+  const m = Array.isArray(r.data) ? r.data[0] : r.data; if (stickerOf(text)) await emoPret(stickerOf(text), store.profile.pet); if (SRV.gid !== gid) return;
   if (m) { m.profiles = { pseudo: store.profile.name, pet: store.profile.pet }; SRV.msgs.push(m); }
   if (inp) inp.value = "";
-  ui.chatMsg = ""; if (m && stickerOf(text)) { ui.gpGo = m.id; setTimeout(() => { ui.gpGo = null; }, 2000); } srvRepaintFeed(); chatToEnd();
+  ui.chatMsg = ""; if (m && stickerOf(text)) { emoJoue(m.id); } srvRepaintFeed(); chatToEnd();
 }
 const rxTarget = evId => onlineFeed(today()).find(e => e.id === evId);
 function onlineReactions(ev) {

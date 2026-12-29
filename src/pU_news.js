@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v167", date: "29 déc.", title: "Ton familier joue ses émotions", text: "Dans le chat, chaque mimique devient une petite scène : il est surpris, puis il saute de joie, et une couronne lui tombe sur la tête. Tes réactions montrent aussi son visage." },
   { id: "v166", date: "29 déc.", title: "Ton score grimpe sur le podium", text: "À la fin d’une partie, ton familier saute de marche en marche jusqu’à ta place. Une barre par manche montre où tu peux gagner des points, et la saison s’ouvre d’un toucher." },
   { id: "v165", date: "29 déc.", title: "Le podium entre dans ton groupe", text: "Le jeu en grand, le podium juste dessous, le chat au bout de la page. Au-dessus du podium, passe du jour à la saison : la course dit qui a doublé qui. Ton familier a douze mimiques, un toucher suffit." },
   { id: "v164", date: "29 déc.", title: "Le monde s’ouvre sur ton jeu", text: "Entre dans un groupe : le globe tourne, les familiers de tes amis arrivent, et le méridien ouvre le monde sur le jeu du jour. Un toucher passe la scène. Les entrées suivantes sont presque immédiates." },

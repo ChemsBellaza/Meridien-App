@@ -3,6 +3,7 @@
 > Mis à jour le 19 novembre 2026 (après la v43). Cocher (✅) ou déplacer dans « Fait » à chaque lot. Remplace progressivement `ROADMAP.md` (ancien plan par lots).
 
 ## 1. À faire par Chems (je ne peux pas le faire à sa place)
+- [ ] **v167, émotions des familiers (branche `claude/emotions`, à fusionner après la PR 43)** : maquette validée, codée. Reste à ouvrir la PR, à fusionner, puis à vérifier sur téléphone à deux joueurs.
 - [ ] **v166, page de résultats (branche `claude/page-resultats`, à fusionner après la PR 42)** : maquette validée, codée, PR ouverte ; reste à fusionner puis à vérifier sur téléphone.
 - [ ] **v165, page du groupe à la verticale (PR 42, contient la PR 41)** : validée par Chems le 29 déc., scores compacts compris. Reste à fusionner quand Chems le décide, puis à vérifier sur téléphone (clavier, défilement).
 - [ ] **v164, Le monde s'ouvre (PR 41)** : fusionner quand tu veux la mettre en ligne.
