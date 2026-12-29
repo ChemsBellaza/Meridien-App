@@ -70,7 +70,6 @@ function vGroupHead(screen, sub) {
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { const b = document.querySelector(`[data-act=rday][data-v="${dx > 0 ? -1 : 1}"]`); if (b && !b.disabled) b.click(); } }, { passive: true });
 })();
 /* ---------- Aujourd'hui : la page du groupe est dans pO_groupe.js ---------- */
-const chatShown = () => ui.view === "group" && ui.tab === "today" && ui.seg !== "scores";
 
 /* ---------- Classement : la saison ou le jour ---------- */
 function vRankTab() {

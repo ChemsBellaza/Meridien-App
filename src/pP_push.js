@@ -93,10 +93,10 @@ function pushNotice() {
 /* ---------- un toucher sur une notification de message ouvre le groupe, la discussion et le message ---------- */
 async function pushOpenChat(gid, mid) {
   if (!srvOn() || srvLost() || game) return;
-  ui.sheet = false; ui.view = "group"; ui.tab = "today"; gpNeuf(); ui.focusMsg = mid || "";
+  ui.sheet = false; ui.view = "group"; ui.tab = "today"; gpNeuf("ct"); ui.gpTout = true; ui.focusMsg = mid || "";
   if (gid && gid !== SRV.gid && SRV.groups.some(g => g.id === gid)) await srvSwitchGroup(gid); else { render(); await srvSync(true); }
   try { await srvLoadChat(); } catch (e) {}
-  render(); pushFocusMsg();
+  GPF.go = "ct"; ui.gpTout = true; render(); pushFocusMsg();
 }
 function pushFocusMsg() {
   setTimeout(() => {

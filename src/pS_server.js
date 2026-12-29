@@ -603,7 +603,7 @@ async function srvLoadChat() {
   const sig = SRV.msgs.map(x => x.id).join() + "|" + SRV.reacts.map(x => x.target_id + x.emoji + x.user_id).join();
   const changed = sig !== SRV.chatSig; SRV.chatSig = sig; return changed;
 }
-const chatOpen = () => srvOn() && !srvLost() && !document.hidden && typeof game !== "undefined" && !game && ui.view === "group" && ui.tab === "today" && ui.seg !== "scores" && !ui.sheet && !ui.confirm && !ui.evo;
+const chatOpen = () => srvOn() && !srvLost() && !document.hidden && typeof game !== "undefined" && !game && ui.view === "group" && ui.tab === "today" && !ui.sheet && !ui.confirm && !ui.evo;
 function srvRepaintFeed() { // met à jour le fil sans toucher au champ de saisie
   const f = document.querySelector(".feed"); if (!f) return render(); gpAvant();
   const t = document.createElement("div"); t.innerHTML = vFeed(today()); f.replaceWith(t.firstElementChild); gpApres();

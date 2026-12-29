@@ -58,7 +58,7 @@ window.addEventListener("popstate", () => {
   else if (ui.sheet) { ui.sheet = false; render(); }
   else if (onbDeep()) onbBackStep();
   else if (ui.view === "recover") { ui.rec = null; ui.view = store.profile ? "group" : "onboard"; render(); }
-  else if (store.profile && !isRootView()) { const b = document.querySelector('[data-act="back"]'); if (b) b.click(); else if (gpLa() && ui.stickers) gpFerme(); else if (gpLa() && ui.seg === "scores") { ui.seg = "chat"; render(); } else if (ui.view === "group" && ui.tab === "today" && srvOn()) go("hub"); else { ui.tab = "today"; go("group"); } }
+  else if (store.profile && !isRootView()) { const b = document.querySelector('[data-act="back"]'); if (b) b.click(); else if (gpLa() && ui.stickers) gpFerme(); else if (ui.view === "group" && ui.tab === "today" && srvOn()) go("hub"); else { ui.tab = "today"; go("group"); } }
   syncBack();
 });
 
