@@ -90,7 +90,7 @@ function vDayRank() {
     <button class="dnb" data-act="rday" data-v="1" ${last ? "disabled" : ""} aria-label="Jour suivant">›</button></div>
   ${!last ? `<button class="linkbtn plainlink dntoday" data-act="rday" data-v="today">Revenir à aujourd'hui</button>` : ""}
   <div class="dgame">${hidden ? `<span class="dgart mystery">${artMystery(revKey())}</span><span><b>Jeu surprise</b><small>Joue pour le découvrir</small></span>` : `<span class="dgart">${art(f, d)}</span><span><b>${esc(F.name)}</b><small>${manchesAffichees(d, f).map(m => esc(m.name || m.label || "")).filter(Boolean).join(" · ")}</small></span>`}</div>
-  <div class="dswipe" data-swipe="rday">${vRanking(d, null, { pod: 1 })}</div>${pointsLink()}`;
+  <div class="dswipe" data-swipe="rday">${vRanking(d, { pod: 1 })}</div>${pointsLink()}`;
 }
 
 // l'écran du groupe affiché : selon l'onglet

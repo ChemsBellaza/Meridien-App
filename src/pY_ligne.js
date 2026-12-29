@@ -1,6 +1,6 @@
 /* ============ LA LIGNE (validée par Chems le 28 déc. 2026) ============
    Un seul fil de la réponse au classement : pendant la partie, tes points avancent vers le prochain joueur ;
-   à la fin, ton score monte dans le VRAI classement du jour (vRanking, podium compris) jusqu'à ta vraie place.
+   à la fin, ton score monte dans le VRAI classement du jour (lgRang, sur le podium de la page du groupe) jusqu'à ta vraie place.
    Présentation seule : aucun calcul de points, de rang ou de boussoles n'est fait ici, sauf ta ligne provisoire
    tant que le serveur n'a pas répondu (ton score du jour comparé à ceux déjà chargés). */
 // nature des réponses, par moteur : « qcm » se compte en bonnes réponses, « proche » peut être presque juste, « part » rapporte une partie des points ; les autres sont justes dès qu'ils rapportent
@@ -90,37 +90,46 @@ function lgEcart(res) {
   const O = res.played.filter(r => !r.me), h = O.filter(r => r.best > me.best).sort((a, b) => a.best - b.best)[0], b = O.filter(r => r.best < me.best).sort((a, b) => b.best - a.best)[0], e = O.find(r => r.best === me.best);
   return `<p class="ecart">${[e ? `À égalité avec ${esc(e.name)}` : "", h ? `<b class="num">${lgS(h.best - me.best, "pt")}</b> derrière ${esc(h.name)}` : "", b ? `<b class="num">${lgS(me.best - b.best, "pt")}</b> devant ${esc(b.name)}` : ""].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>`;
 }
-function lgSaison(g) {
-  const res = dayResults(g.k), me = res.played.find(r => r.me); if (String(g.submit || "").startsWith("fail:")) return "";
-  if (lgAttente(g) || !me) return `<div class="lgsais"><span><small>Saison</small><b>${g.submit === "queued" ? "En attente du réseau" : "Calcul en cours…"}</b></span></div>`;
+/* le classement de la page de résultats : le même podium que la page du groupe, puis la 4e, la 5e place et la tienne */
+function lgRang(g, res, prov) { // prov : boussoles pas encore connues
+  const L = res.played.map(p => ({ p: prov ? { ...p, gems: null } : p, v: p.best, r: p.pos })), S = L.slice(3), li = ui.rankAll ? S : S.filter((x, i) => i < 2 || x.p.me), n = S.length - li.length, W = res.waiting.map(w => esc(w.name));
+  return `<div class="rs-s">${gpPod(L, { det: g.k, rid: 1 })}</div><div class="rs-l">${li.map(x => gpLigne(x, g.k, 1)).join("")}${n || (ui.rankAll && S.length > 3) ? `<button class="linkbtn" data-act="rankall">${n ? `Voir ${n > 1 ? `les ${n} autres` : "l’autre joueur"}` : "Voir le top 5"}</button>` : ""}${W.length ? `<p class="rs-w">${W.length < 4 ? gpEt(W) : W.length + " joueurs"} ${W.length > 1 ? "n’ont" : "n’a"} pas ${g.catchup ? "" : "encore "}joué</p>` : ""}</div>`;
+}
+function lgSaison(g, w) { // le bandeau de la saison ; un toucher ouvre la course du groupe
+  const me = dayResults(g.k).played.find(r => r.me); if (String(g.submit || "").startsWith("fail:")) return "";
+  if (lgAttente(g) || !me) return `<div class="rs-sa${w}"><span><small>Saison</small><b>${g.submit === "queued" ? "En attente du réseau" : "Calcul en cours…"}</b></span></div>`;
   const st = standings(today()), my = st.list.find(r => r.me); if (!my) return "";
-  const av = lgAvant(g).saison, h = st.list.filter(r => r.total > my.total).pop(), b = st.list.find(r => r.total < my.total);
-  const voisin = res.N < 2 ? "Les boussoles arrivent dès qu’un 2e joueur a joué." : h ? `${esc(h.name)} est à ${lgS(h.total - my.total, "boussole")}.` : b ? `Tu devances ${esc(b.name)} de ${lgS(my.total - b.total, "boussole")}.` : "";
-  return `<div class="lgsais"><span><small>Saison ${st.S.n}</small><b class="num">${av && av !== my.rank ? `<i aria-label="avant : ${lgPlace(av)}">${lgPlace(av)} <span aria-hidden="true">→</span> </i>` : ""}${lgPlace(my.rank)}<em> sur ${st.list.length}</em></b></span><span class="lgb"><b class="num">+${fmtNum(me.gems)} ${I.compass(18)}</b><small>${g.catchup ? "rattrapage" : "provisoires"}</small></span>${voisin ? `<small class="lgv">${voisin}</small>` : ""}</div>`;
+  const av = lgAvant(g).saison, S = gpSaison(st);
+  return `<button class="rs-sa${w}" data-g="saison"><span><small>Saison</small><b class="num">${av && av !== my.rank ? `<i>${gpRang(av)} <span aria-hidden="true">→</span> </i>` : ""}${gpRang(my.rank)}</b></span><span class="rs-se">${S.length > 1 ? gpEcart(S, " boussoles") : ""}</span><span><b class="num rs-g">+${fmtNum(me.gems)}${I.compass(18)}</b><small>${g.catchup ? "rattrapage" : "provisoires"}</small></span><span class="rs-x" aria-hidden="true">›</span></button>`;
+}
+function lgDit(g, res) { // ta place, puis ce qui te sépare du voisin ; un essai moins bon ne prête pas sa place au score affiché
+  const me = res.played.find(r => r.me); if (!me) return ["", ""];
+  const av = lgAvant(g), bis = g.tryIdx > 0, mieux = bis && lgPts(g, g.score) > av.best, ec = res.N < 2 ? "tu ouvres le classement du jour" : gpEcart(res.played.map(p => ({ p, v: p.best, r: p.pos })), " pts");
+  if (bis && !mieux) return [`Tu restes ${gpRang(me.pos)}`, `Ton meilleur score compte : ${fmtNum(av.best)} pts`];
+  return [mieux && av.pos && av.pos !== me.pos ? `Tu passes ${gpRang(av.pos)} <span aria-hidden="true">→</span> ${gpRang(me.pos)}` : `${gpRang(me.pos)} sur ${res.N}${g.catchup ? " ce jour-là" : ""}`, mieux ? `Record du jour, ${ec}` : ec[0].toUpperCase() + ec.slice(1)];
 }
 function lgEnd(g, o) {
   if (!g.lgFin && reduceMotion()) g.lgFin = true; // animations réduites : l'état final, tout de suite
-  const fin = g.lgFin, av = lgAvant(g), res = fin ? lgFinal(g) : lgRes(g, av.best), me = res.played.find(r => r.me), w = fin ? (g.lgNeuf ? " neuf" : "") : " att";
-  const mieux = g.tryIdx > 0 && lgPts(g, g.score) > av.best, dit = fin && me ? (av.pos && mieux && av.pos !== me.pos ? `Record du jour, ${lgPlace(av.pos)} → ${lgPlace(me.pos)} place` : `${mieux ? "Record du jour, " : ""}${lgPlace(me.pos)} place sur ${res.N}${mieux ? "" : g.catchup ? " ce jour-là" : " aujourd’hui"}`) : "";
+  const fin = g.lgFin, F = FORMATS[g.fmt], res = fin ? lgFinal(g) : lgRes(g, lgAvant(g).best), w = fin ? (g.lgNeuf ? " neuf" : "") : " att", [P, D] = fin ? lgDit(g, res) : ["&nbsp;", "&nbsp;"];
+  const part = i => Math.min(100, Math.round(100 * g.roundPts[i] / Math.ceil(F.max * CONFIG.mult[g.diffs[i] ?? 0]))); // même maximum que « Détail par manche »
   return `${o.haut}
-    <section class="lghero" aria-label="Ton score"><div class="v num" id="lgn">${fmtNum(fin ? g.score : 0)}</div><p class="u">points<span class="lgdit${w}">${dit ? ` · ${dit}` : ""}</span></p>${fin && g.newBest ? `<span class="recordtag">${I.trophy(14)}Nouveau record à ce jeu</span>` : ""}
-      <ol class="lgman" aria-label="Points par manche">${g.manches.map((m, i) => `<li class="${fin ? "on" : ""}"><small>Manche ${i + 1}</small><b class="num">+${fmtNum(g.roundPts[i])}</b></li>`).join("")}</ol></section>
-    <section class="lgrank${fin ? "" : " monte"}" aria-label="Classement du jour"><div id="lgr">${vRanking(g.k, res, { prov: !fin || lgAttente(g) })}</div></section>
-    <div class="lgsuite${w}">${lgSaison(g)}</div>
-    ${fin && lgFois(g) > 1 && me ? `<p class="boostnote on"><span aria-hidden="true">⚡</span> Boost ×1,5 : ton score compte ${fmtNum(lgPts(g, g.score))} pts dans le classement.</p>` : ""}${o.notes}${g.tryIdx > 0 && !mieux && fin ? `<p class="note center">Ton meilleur score du jour reste ${fmtNum(av.best)} pts.</p>` : ""}${o.debloque}${o.pet}${o.volets}
+    <section class="rs-h" aria-label="Ton score"><div class="v num"><span id="lgn">${fmtNum(fin ? g.score : 0)}</span><small>pts</small></div>${P ? `<p class="rs-p${w}">${P}</p><p class="rs-e${w}">${D}</p>` : ""}${fin && g.newBest ? `<span class="recordtag">${I.trophy(14)}Nouveau record à ce jeu</span>` : ""}
+      <ol class="lgman" aria-label="Points par manche">${g.manches.map((m, i) => `<li class="${fin ? "on" : ""}"><span>Manche ${i + 1} <b class="num">${fmtNum(g.roundPts[i])}</b></span><em aria-hidden="true"><i style="width:${part(i)}%"></i></em></li>`).join("")}</ol></section>
+    <section aria-label="Classement du jour"><div id="lgr">${lgRang(g, res, !fin || lgAttente(g))}</div></section>${lgSaison(g, w)}
+    <div class="rs-f">${fin && lgFois(g) > 1 && res.played.some(r => r.me) ? `<p class="boostnote on"><span aria-hidden="true">⚡</span> Boost ×1,5 : ton score compte ${fmtNum(lgPts(g, g.score))} pts dans le classement.</p>` : ""}${o.notes}${o.debloque}${o.pet}${o.volets}</div>
     <div class="endactions lgact">${o.actions}</div>`;
 }
-/* passage d'un rang : le vrai classement est redessiné, puis chacun glisse de son ancienne place à la nouvelle */
+/* passage d'un rang : le vrai classement est redessiné ; les marches ne bougent pas, chaque familier saute à sa nouvelle place */
 function lgGlisse(box, html) {
-  const av = {}, L = () => [...box.querySelectorAll("[data-rid]")]; L().forEach(e => { av[e.dataset.rid] = [e.querySelector(".av").getBoundingClientRect(), e.classList.contains("pdc")]; });
+  const av = {}, L = () => [...box.querySelectorAll("[data-rid]")]; L().forEach(e => { av[e.dataset.rid] = [e.querySelector(".av").getBoundingClientRect(), e.className]; });
   box.innerHTML = html;
   L().forEach(e => {
-    const o = av[e.dataset.rid], a = e.querySelector(".av"), n = a.getBoundingClientRect(), T = { duration: 440, easing: "cubic-bezier(.3,1.2,.45,1)" };
-    if (!o) { e.animate([{ opacity: 0 }, { opacity: 1 }], 260); return; }
-    const dx = o[0].left + o[0].width / 2 - n.left - n.width / 2, dy = o[0].top + o[0].height / 2 - n.top - n.height / 2, z = o[0].width / n.width, pd = e.classList.contains("pdc");
-    if (!dx && !dy && Math.abs(z - 1) < .01) return;
-    if (pd === o[1]) { e.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], T); if (Math.abs(z - 1) > .01) a.animate([{ transform: `scale(${z})` }, { transform: "none" }], T); }
-    else { a.animate([{ transform: `translate(${dx}px,${dy}px) scale(${z})` }, { transform: "none" }], T); [...e.children].forEach(c => c !== a && c.animate([{ opacity: 0 }, { opacity: 0, offset: .4 }, { opacity: 1 }], { duration: 440 })); } // de la liste au podium : le portrait saute sur sa marche
+    const o = av[e.dataset.rid], a = e.querySelector(".av"); if (!o) { e.animate([{ opacity: 0 }, { opacity: 1 }], 260); return; }
+    const n = a.getBoundingClientRect(), dx = o[0].left + o[0].width / 2 - n.left - n.width / 2, dy = o[0].top + o[0].height / 2 - n.top - n.height / 2, z = o[0].width / n.width;
+    if (o[1] === e.className && Math.abs(dx) + Math.abs(dy) < 1) return;
+    a.style.position = "relative"; a.style.zIndex = 5;
+    a.animate([{ transform: `translate(${dx}px,${dy}px) scale(${z})` }, { transform: `translate(${dx * .4}px,${Math.min(dy, 0) - 22}px) scale(${(1 + z) / 2})`, offset: .55 }, { transform: "none" }], { duration: 480, easing: "cubic-bezier(.3,.9,.4,1)" });
+    (e.classList.contains("gp-k") ? [...e.querySelectorAll(".gp-ma>*")] : [...e.children].filter(c => c !== a)).forEach(c => c.animate([{ opacity: 0 }, { opacity: 0, offset: .35 }, { opacity: 1 }], { duration: 440 }));
   });
 }
 function lgMonte(g) {
@@ -132,8 +141,8 @@ function lgMonte(g) {
     if (!vif()) return; const u = now - run.t0, box = document.getElementById("lgr"), n = document.getElementById("lgn"); if (!box || !n) return;
     let s = 0; R.forEach((p, i) => { const q = Math.min(1, Math.max(0, (u - D - i * M) / P)); s += p * (1 - (1 - q) ** 3); if (q > 0) { const li = document.querySelectorAll(".lgman li")[i]; if (li) li.classList.add("on"); } });
     s = Math.round(s); n.textContent = fmtNum(s); const c = Math.max(X, Math.round(s * x)), or = ordre(c);
-    if (or !== run.ordre) { run.ordre = or; lgGlisse(box, vRanking(g.k, lgRes(g, c), { prov: true })); buzz(8); }
-    const b = box.querySelector("[data-rid].me b.num"); if (b && b.firstChild) b.firstChild.nodeValue = fmtNum(c) + (b.children.length ? "" : " pts");
+    if (or !== run.ordre) { run.ordre = or; lgGlisse(box, lgRang(g, lgRes(g, c), true)); buzz(8); }
+    const b = box.querySelector(".moi[data-rid] b.num,.me[data-rid] b.num"); if (b) b.textContent = fmtNum(c);
     if (u < fin + 460) run.raf = requestAnimationFrame(pas); else lgFini(g);
   };
   run.raf = requestAnimationFrame(pas); setTimeout(() => { if (vif()) lgFini(g); }, fin + 1500); // secours : jamais bloqué

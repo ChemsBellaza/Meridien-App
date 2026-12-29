@@ -20,11 +20,11 @@ const GP_COUR = `<svg class="gp-cw" viewBox="0 0 48 30" aria-hidden="true"><path
 const gpGain = p => (p.gems ? `<small class="gp-gn num">+${fmtNum(p.gems)}${I.compass(14)}</small>` : ""); // boussoles du jour, telles que dayResults() les donne
 const gpTop = L => L.slice(0, 3);
 const gpJour = k => dayResults(k).played.map(p => ({ p, v: p.best, r: p.pos })), gpSaison = st => (st.list.some(r => r.total > 0) ? st.list.map(p => ({ p, v: p.total, r: p.rank })) : []);
-function gpPod(L, o = {}) { // o.det : jour, chaque marche ouvre le détail des points ; o.t : animation d'arrivée commencée il y a t ms
+function gpPod(L, o = {}) { // o.det : jour, chaque marche ouvre le détail des points ; o.rid : marches suivies une à une (page de résultats) ; o.t : animation d'arrivée commencée il y a t ms
   return `<span class="gp-sn${o.t === undefined ? "" : " arr"}"${o.t ? ` style="--t:${-Math.round(o.t)}ms"` : ""}>${[1, 0, 2].map(i => {
     const x = L[i]; if (!x) return `<span class="gp-k k${i + 1} vide"><span class="gp-ma"></span></span>`;
     const h = `<span class="gp-ro">${x.r === 1 ? GP_COUR : ""}${avatar(x.p)}<i class="gp-rk num">${x.r}</i></span><span class="gp-ma"><b class="num">${fmtNum(x.v)}${o.sea ? I.compass(15) : ""}</b><u>${gpNom(x.p)}</u>${o.sea ? "" : gpGain(x.p)}</span>`, c = `gp-k k${i + 1}${x.p.me ? " moi" : ""}`;
-    return o.det ? `<button class="${c}" data-act="detail" data-v="${esc(x.p.id)}|${o.det}" aria-label="Détail des points de ${esc(x.p.name)}, ${fmtNum(x.v)} points, ${gpRang(x.r)}${x.p.gems ? `, ${fmtNum(x.p.gems)} boussoles` : ""}">${h}</button>` : `<span class="${c}">${h}</span>`;
+    return o.det ? `<button class="${c}"${o.rid ? ` data-rid="${esc(x.p.id)}"` : ""} data-act="detail" data-v="${esc(x.p.id)}|${o.det}" aria-label="Détail des points de ${esc(x.p.name)}, ${fmtNum(x.v)} points, ${gpRang(x.r)}${x.p.gems ? `, ${fmtNum(x.p.gems)} boussoles` : ""}">${h}</button>` : `<span class="${c}">${h}</span>`;
   }).join("")}</span>`;
 }
 // l'arrivée ne se joue que si le classement a changé depuis la dernière fois sur ce téléphone
@@ -51,8 +51,9 @@ function gpCompet(k) {
   return `<section class="gp-se gp-cp ${sea ? "sai" : ""}" id="gp-cp" aria-label="La compétition"><div class="gp-in"><div class="gp-tg" role="group" aria-label="Score du jour ou de la saison">${b("day", "Jour")}${b("season", "Saison")}</div></div>
     <div class="gp-cx"><div class="gp-in"><h2 class="gp-t">${T}</h2><p class="gp-u">${D}</p>${gpPod(L, { det: sea || !n ? 0 : k, sea, t: sea ? undefined : gpArrive((SRV.gid || "local") + "day", L) })}</div>${sea ? gpCourse(st, fin) : gpSuite(k, J)}</div></section>`;
 }
+const gpLigne = (x, k, rid) => `<button class="gp-rg ${x.p.me ? "me" : ""}"${rid ? ` data-rid="${esc(x.p.id)}"` : ""} data-act="detail" data-v="${esc(x.p.id)}|${k}" aria-label="Détail des points de ${esc(x.p.name)}, ${fmtNum(x.v)} points, ${gpRang(x.r)}${x.p.gems ? `, ${fmtNum(x.p.gems)} boussoles` : ""}"><i class="num">${x.r}</i>${avatar(x.p)}<span>${gpNom(x.p)}</span>${gpGain(x.p)}<b class="num">${fmtNum(x.v)}</b></button>`; // une place hors du podium
 function gpSuite(k, J) { // sous le podium du jour : la 4e et la 5e place, et toi si tu es plus loin
-  const li = J.slice(3).filter((x, i) => i < 2 || x.p.me).map(x => `<button class="gp-rg ${x.p.me ? "me" : ""}" data-act="detail" data-v="${esc(x.p.id)}|${k}" aria-label="Détail des points de ${esc(x.p.name)}, ${fmtNum(x.v)} points, ${gpRang(x.r)}${x.p.gems ? `, ${fmtNum(x.p.gems)} boussoles` : ""}"><i class="num">${x.r}</i>${avatar(x.p)}<span>${gpNom(x.p)}</span>${gpGain(x.p)}<b class="num">${fmtNum(x.v)}</b></button>`).join("");
+  const li = J.slice(3).filter((x, i) => i < 2 || x.p.me).map(x => gpLigne(x, k)).join("");
   return `<div class="gp-sol"><div class="gp-in">${li}${J.length ? `<button class="linkbtn" data-act="peekday">Tout le classement du jour ›</button>` : `<p class="note center">Le premier score ouvre le classement.</p>`}</div></div>`;
 }
 function gpCourse(st, fin) { return `<div class="gp-sol gp-ra"><div class="gp-in">${seasonChart(st)}<button class="linkbtn" data-act="season"><span class="gp-ct2">${fin[0].toUpperCase() + fin.slice(1)} · </span>Tout le classement ›</button></div></div>`; }

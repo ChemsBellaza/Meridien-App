@@ -139,8 +139,8 @@ function myToday() {
   return { used: mine.length, best: mine.length ? Math.max(...mine.map(p => p.score)) : null };
 }
 
-function vRanking(k, res0, o = {}) { // res0 : classement fourni (montée du score, pY_ligne.js) ; o.prov : boussoles pas encore connues
-  const res = res0 || dayResults(k), gm = r => o.prov || r.gems == null ? `<span class="gmv">${I.compass(12)}</span>` : `${r.boost ? "⚡ " : ""}+${r.gems} ${I.compass(12)}`;
+function vRanking(k, o = {}) {
+  const res = dayResults(k), gm = r => r.gems == null ? `<span class="gmv">${I.compass(12)}</span>` : `${r.boost ? "⚡ " : ""}+${r.gems} ${I.compass(12)}`;
   if (!res.played.length) return `<p class="note center">Aucun score pour l'instant.</p>`;
   // podium : 3 premiers (2, 1, 3 comme sur un vrai podium), puis des lignes simples
   const P = res.played, top = P.slice(0, 3), rest = P.slice(3);
