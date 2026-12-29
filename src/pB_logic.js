@@ -23,7 +23,8 @@ document.addEventListener("click", e => {
   if (a === "diff") { chooseDiff(+v); return; }
   if (a === "next") { nextStep(); return; }
   if (a.startsWith("rp")) { rpAct(g, a, v); return; }
-  if (a === "exit") { exitGame(!g.practice && !g.tuto && g.phase === "end" ? g.k : ""); return; } // une scène qui attendait part toute seule après (pV_rdv.js)
+  if (a === "exit") { exitGame(!g.practice && !g.tuto && g.phase === "end" && g.k !== today() ? g.k : ""); return; } // jeu du jour : le podium du groupe ; rattrapage : le classement de ce jour-là. Et // une scène qui attendait part toute seule après (pV_rdv.js)
+  if (a === "saison") { exitGame(); ui.gpF = "season"; GPF.go = "cp"; render(); return; }
   if (a === "replay") { lgStop(g); exitGame(); playToday(); return; }
   if (a === "tochap") { exitGame(); ui.prevView = "group"; ui.view = "pet"; openChap(+v); window.scrollTo(0, 0); render(); return; }
   if (a === "topet") { exitGame(); go("pet", { prevView: "group" }); return; }
@@ -73,7 +74,7 @@ function useJoker() {
   store.spent = (store.spent || 0) + CONFIG.jokerCost; save();
   apply();
 }
-function exitGame(jour) { // jour : « Voir le classement » ouvre le classement de ce jour
+function exitGame(jour) { // jour : après un rattrapage, ouvre le classement de ce jour
   const wasPractice = game.practice; entFin(); entDepFin();
   if (game.tuto) tutoDone();
   stopTimer();

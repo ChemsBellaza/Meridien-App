@@ -1,5 +1,12 @@
 # Journal des versions
 
+- **v166 (29 déc. 2026, maquette validée par Chems, branche `claude/page-resultats`, posée sur la PR 42) — La page de résultats** (`src/pY_ligne.js`, `src/pO_groupe.js`, `src/pG_gameviews.js`, `src/pB_logic.js`, `src/p5_ui.js`, `src/pO_nav.js`, `src/head.html`, `src/pU_news.js`, `tests/ligne.test.js`, `tests/bareme.test.js`) :
+  - le podium à marches de la page du groupe (`gpPod`, partagé) ; pendant la montée, les marches restent en place et les familiers sautent de l'une à l'autre ;
+  - sous le score : la place, puis l'écart avec le voisin ; après un essai moins bon, « Tu restes 3e » et le score qui compte, au lieu de la place d'un autre essai ;
+  - une barre par manche : points pris sur le maximum possible à cette difficulté ;
+  - la saison est un bandeau qui ouvre la course du groupe ;
+  - « Le groupe » ramène sur le podium de la page du groupe ; après un rattrapage, on va toujours au classement de ce jour-là ;
+  - la montée du score, les volets, le familier, le partage et tous les calculs sont inchangés. L'entraînement et le tutoriel gardent leur écran.
 - **v165 (29 déc. 2026, page validée par Chems, branche `claude/page-groupe`, rien en ligne) — La page du groupe à la verticale** (`src/pO_groupe.js` et `tests/groupe.test.js` nouveaux, `src/pO_nav.js`, `src/p5_ui.js`, `src/pZ_season.js`, `src/pK_stickers.js`, `src/pS_server.js`, `src/pR_retention.js`, `src/pM_mobile.js`, `src/pP_push.js`, `src/pB_logic.js`, `src/head.html`, `src/pU_news.js`, `public/sw.js` v53) :
   - une page à faire défiler : le jeu en grand, la compétition, puis le chat au bout ; un raccourci « Léa a écrit » y mène, et la barre d'écriture n'apparaît qu'au chat ;
   - une fois le jeu passé, des repères « Jeu, Scores, Chat » en haut (« Jouer » tant qu'on n'a pas joué) ;
@@ -10,7 +17,7 @@
   - chat : les douze derniers messages et scores, le reste du jour à la demande ; un seul panneau Mimiques | GIF, douze mimiques ; les anciens autocollants restent lisibles ; l'heure s'affiche au toucher ; un groupe n'est marqué lu que si on atteint le chat ;
   - « X lance le jeu » et le premier score ne font plus qu'une ligne ;
   - manches, compte à rebours, série, familier et annonces sont dans le détail du jeu (toucher la couverture) ;
-  - après une partie, retour sur le podium. Ni points, ni rangs, ni saisons, ni données ne changent.
+  - ni points, ni rangs, ni saisons, ni données ne changent.
 - **v164 (29 déc. 2026, direction et pilote validés par Chems, branche `claude/le-monde-s-ouvre`) — Le monde s'ouvre** (`src/pY_reveal.js` réécrit, `src/p5_ui.js`, `src/pS_server.js`, `src/pO_nav.js`, `src/pP_push.js`, `src/head.html`, `src/pU_news.js`, `tests/ouverture.test.js` nouveau, `tests/entree.test.js`, `tests/run.js`, `public/sw.js` v52) : l'entrée dans un groupe quitte le ciel étoilé, les rideaux et les confettis pour le style des couvertures (aplats, encre, or). Nom du groupe en grand, globe du logo aux vrais contours, familiers du groupe derrière l'horizon ; le méridien ouvre le monde sur la couleur et le dessin du jeu, puis la couverture se replie à sa vraie place dans la page. 3,2 s, sans bouton final ; un toucher ou Échap passe. Elle part au toucher du groupe, sans attendre le serveur (4 s au plus). Entrées suivantes du jour : 0,4 s, page utilisable. Animations réduites : une image fixe, puis la page. Accueil : chaque groupe montre son coin du monde. Ni points, ni essais, ni page du groupe ne changent.
 - **v163 (28 déc. 2026)** : à la première entrée dans un groupe, la révélation du jeu du jour revient comme avant et laisse sur la page du groupe ; le jeu ne s'ouvre que par « Jouer » (`pY_reveal.js`, `p5_ui.js`, `head.html`).
 - **v162 (28 déc. 2026, branche `claude/lancement`) — Tout réuni pour le lancement** : familiers, éveil, entrée en jeu, La ligne, annonce vocale. Défauts trouvés entre les lots et corrigés (`pY_reveal.js`, `pS_server.js`, `pV_rdv.js`, `pV_retro.js`, `pV_depart.js`, `pY_ligne.js`, `pG_gameviews.js`). Audit et déroulé : `docs/LANCEMENT-28-DECEMBRE.md`.
