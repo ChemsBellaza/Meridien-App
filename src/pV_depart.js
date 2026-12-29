@@ -124,8 +124,8 @@ function nvOffert(sp) {
 }
 function nvRencontrer() {
   if (!nvOn()) return ""; const pr = progress(), L = nvFile().filter(k => !speciesOpen(k, pr)); if (!L.length) return "";
-  return `<section class="lien" aria-label="À rencontrer"><div class="lhead"><h2>À rencontrer</h2><small>en jouant</small></div><div class="rtgr nvr">${L.map(k => { const n = SPECIES[k].need, h = Math.min(n.v, pr[n.k] || 0);
-    return `<div class="rtg"><span class="rti">${retroImg(k)}</span><b>${esc(SPECIES[k].names[0])}</b><small>${esc(reqText(n))}</small><small class="num">${h} sur ${n.v}</small></div>`; }).join("")}</div></section>`;
+  return `<section aria-label="Bientôt là"><h2>Bientôt là</h2><div class="frr">${L.map(k => { const n = SPECIES[k].need, h = Math.min(n.v, pr[n.k] || 0);
+    return `<div>${retroImg(k)}<span><b>${esc(SPECIES[k].names[0])}</b><small>${esc(reqText(n))}</small><u aria-hidden="true"><i style="width:${Math.round(100 * h / n.v)}%"></i></u></span><b class="num">${h}/${n.v}</b></div>`; }).join("")}</div></section>`;
 }
 // la cérémonie d'une saison d'avant le départ montre les familiers de l'époque
 const nvAvant = (d, p) => { const e = SRV.fam; return e && e.actif && e.anciens && d.d2 < e.depart ? e.anciens[p.id] : null; };

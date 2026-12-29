@@ -1,5 +1,12 @@
 # Journal des versions
 
+- **v168 (29 déc. 2026, maquette validée par Chems, branche `claude/moi`) — Moi et mon familier** (`src/pO_moi.js` nouveau, `src/pO_nav.js`, `src/p5_ui.js`, `src/pH7_lien.js`, `src/pV_scenes.js`, `src/pV_depart.js`, `src/pP7_chroma.js`, `src/pZ_season.js`, `src/head.html`, `tests/moi.test.js` nouveau).
+  - Moi : le familier en grand, quatre chiffres, la carte du monde, les succès, les podiums, puis des lignes simples. « Ce que j'ai appris » devient un écran (`ui.view "appris"`).
+  - Mon familier : le dessin en scène, puis trois onglets (`ui.ft`) : Ensemble (évolution, souvenirs, histoire, couleurs), Son chemin (scènes et chapitres sur une seule ligne), Collection (les 24, puis les chromatiques).
+  - Vos souvenirs : la question se pose sur la page, la carte reste sous les yeux, les cartes terminées et leur récit se relisent.
+  - Le pinceau ouvre « Son style » (décor, apparence, accessoires), qui reste ouvert pendant les essais.
+  - Aucune règle, aucun point, aucune donnée changés ; pas de migration. `src/pH5_planches.js` supprimé (la Collection le remplace).
+
 - **v167 (29 déc. 2026, maquette validée par Chems, branche `claude/emotions`, posée sur la PR 43) — Les émotions des familiers** (`src/pK_stickers.js`, `src/pR_retention.js`, `src/pS_server.js`, `src/head.html`, `src/pU_news.js`, `tests/groupe.test.js`) :
   - chacune des douze mimiques est une petite scène : le familier passe d'un visage à un autre, puis un accessoire dessiné arrive (couronne, nuage, cible…). Aucune image nouvelle : ce sont les dessins existants, cadrés sur la tête, à la même taille pour les 24 familiers et leurs trois stades ;
   - la scène se joue une fois chez l'auteur, et une fois chez ceux qui ont la page du groupe ouverte quand elle arrive ; ensuite, elle garde sa dernière image (c'est aussi ce que voient ceux qui limitent les animations) ;

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lance les tests et vérifie leurs résultats. Usage : node tests/run.js [smoke|a11y|maps|formats|evolution|lien|bareme|chroma|deblocage|scenes|rdv|rencontre|cine|clarte|mise-semaine|rotation|pilotes|pilotes2|ouverture|entree|ligne|groupe]...
+// Lance les tests et vérifie leurs résultats. Usage : node tests/run.js [smoke|a11y|maps|formats|evolution|lien|bareme|chroma|deblocage|scenes|rdv|rencontre|cine|clarte|mise-semaine|rotation|pilotes|pilotes2|ouverture|entree|ligne|groupe|moi]...
 const { spawn, spawnSync } = require("child_process"), path = require("path");
 const run = (file, args = []) => { const r = spawnSync(process.execPath, [path.join(__dirname, file), ...args], { encoding: "utf8", timeout: 12 * 60 * 1000 }); return (r.stdout || "") + (r.stderr || ""); };
 const json = s => { const m = s.match(/\{[\s\S]*\}\s*$/); return m ? JSON.parse(m[0]) : null; };
@@ -12,7 +12,7 @@ const SUITES = {
   maps: () => { const o = run("maps.test.js"), j = json(o); return [!!j && j.ready[0] === true && !j.ready[1] && !j.errors.length && !j.hosts.some(h => /cdnjs/.test(h)), o.slice(-400)]; },
   evolution: () => { const o = run("evolution.test.js"); return [/light no errors/.test(o) && /dark no errors/.test(o) && !/EVOLUTION ATTENDUE|Error/.test(o), o.slice(-500)]; },
   lien: () => { const o = run("lien.test.js"), j = json(o); return [!!j && j.ok === true, o.slice(-900)]; },
-  ...Object.fromEntries(["deblocage", "scenes", "rdv", "rencontre", "cine", "clarte", "mise-semaine", "rotation", "pilotes", "pilotes2", "ouverture", "entree", "ligne", "groupe"].map(t => [t, () => { const r = spawnSync(process.execPath, [path.join(__dirname, t + ".test.js")], { encoding: "utf8", timeout: 12 * 60 * 1000 }); return [r.status === 0, ((r.stdout || "") + (r.stderr || "")).slice(-900)]; }])),
+  ...Object.fromEntries(["deblocage", "scenes", "rdv", "rencontre", "cine", "clarte", "mise-semaine", "rotation", "pilotes", "pilotes2", "ouverture", "entree", "ligne", "groupe", "moi"].map(t => [t, () => { const r = spawnSync(process.execPath, [path.join(__dirname, t + ".test.js")], { encoding: "utf8", timeout: 12 * 60 * 1000 }); return [r.status === 0, ((r.stdout || "") + (r.stderr || "")).slice(-900)]; }])),
   // images lues par fetch : la page doit être servie en http
   chroma: () => { const srv = spawn(process.execPath, ["-e", `const fs=require("fs"),p=require("path");require("http").createServer((q,r)=>{const f=p.join(process.argv[1],q.url.split("?")[0]==="/"?"index.html":q.url.split("?")[0]);fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{"content-type":({".html":"text/html",".webp":"image/webp",".js":"text/javascript",".svg":"image/svg+xml"})[p.extname(f)]||"application/octet-stream"});r.end(b)})}).listen(8931,"127.0.0.1")`, path.join(__dirname, "../dist")]);
     spawnSync(process.execPath, ["-e", "setTimeout(()=>{},700)"]); const o = run("chroma.test.js", ["http://localhost:8931/"]), j = json(o); srv.kill(); return [!!j && j.ok === true, o.slice(-900)]; },

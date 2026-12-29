@@ -1,5 +1,5 @@
 /* ---------- état de l'interface ---------- */
-const ui = { view: store.profile ? (store.profile.srv ? "hub" : "group") : "onboard", tab: "today", rsub: "season", sheet: false, onbTab: "create", onbStep: "welcome", petTab: "species", dayKey: null, confirm: null, toast: "", draftPet: "renard", draftName: "", draftGroup: "Les Cartographes", draftCode: "", draftPhoto: null, prevView: "group" };
+const ui = { view: store.profile ? (store.profile.srv ? "hub" : "group") : "onboard", tab: "today", rsub: "season", sheet: false, onbTab: "create", onbStep: "welcome", ft: "ens", dayKey: null, confirm: null, toast: "", draftPet: "renard", draftName: "", draftGroup: "Les Cartographes", draftCode: "", draftPhoto: null, prevView: "group" };
 let game = null;
 // lien d'invitation (…/?code=ABC123) : le code est prérempli (inscription) ou proposé dans « Rejoindre un groupe » (profil existant)
 try { const c = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); if (c.length >= 4) { ui.draftCode = c; ui.onbTab = "join"; ui.joinLink = c; history.replaceState(null, "", location.pathname); } } catch (e) {}
@@ -45,6 +45,7 @@ function render() {
   else if (ui.view === "me") html = vMe();
   else if (ui.view === "day") html = vDay(ui.dayKey);
   else if (ui.view === "profile") html = vProfile();
+  else if (ui.view === "appris") html = vLearned();
   else if (ui.view === "pet") html = vPet();
   else if (ui.view === "memo") html = vMemo();
   else if (ui.view === "carnet") html = vCarnet();
@@ -267,88 +268,12 @@ function equipSpecies(id) {
   P.pet = { ...petStateOf(id), species: id }; if (cur.acc) P.pet.acc = cur.acc; // le souvenir porté suit le joueur
   P.seen = [...new Set([...(P.seen || []), `species:${id}`, ...unlockedIds(progress()).filter(x => x.includes("@"))])]; // pas de faux « nouveau déblocage » au changement ; un nouveau familier, lui, reste à annoncer (v153)
 }
-function vPet() {
-  const pet = store.profile.pet, S = SPECIES[pet.species], prog = progress(), pp = petProg(pet.species), cat = ["species", "shiny", "bg", "acc"].includes(ui.petTab) ? ui.petTab : "species";
-  const me = meP(), st = stageOf(pet), T = TYPES[S.type];
-  const evo = [1, 2, 3].map(n => {
-    const it = ITEMS.stage.list[n - 1], open = n <= stageMax(pet.species), on = st === n, p2 = { ...pet, stage: String(n) };
-    return `${n > 1 ? `<span class="evoarr" aria-hidden="true">›</span>` : ""}<${open ? "button" : "div"} class="evo ${on ? "on" : ""} ${open ? "" : "locked"}" ${open ? `data-act="equip" data-v="stage|${n}" aria-pressed="${on}"` : ""}>
-      ${petAv(p2, "lg", S.names[n - 1], { sil: !open })}<b>${open ? esc(S.names[n - 1]) : "???"}</b><span>${open ? `Stade ${n}` : reqText(it.need)}</span></${open ? "button" : "div"}>`;
-  }).join("");
-  return `
-  <div class="rowtop">${backBtn()}<span class="kicker">Fiche n°${String(S.num).padStart(3, "0")}</span><span></span></div>
-  ${petSwitch("pet")}
-  <div class="dexcard" style="--c:${T.color}">
-    <button class="stage" data-act="caresse" aria-label="${esc(petDesc(pet))}. Toucher pour le faire réagir">${petSVG(pet)}</button>
-    <p class="petsay" id="petsay" aria-live="polite"><span>« ${fr(S.quote)} »${(tutoState().seen || {}).caresse ? "" : `<small>Touche-le, il réagit.</small>`}</span></p>
-    <div class="dexhead"><h1 class="display">${esc(petName(pet))}</h1><div class="dexmeta">${typeBadge(S.type)}<span class="tchip">Stade ${st}</span>${pet.shiny === "shiny" ? `<span class="tchip shiny">✦ Chromatique</span>` : ""}${nvOffert(pet.species)}</div></div>
-    <p class="dextext">${fr(chDit(pet, S.dex[st - 1]))}</p>
-    ${chFiche(pet)}
-    <div class="traits">${S.traits.map(t => `<span>${t}</span>`).join("")}</div>
-    ${lienNext(pet)}
-  </div>
-  ${petStory(pet)}
-  ${vCarteCard(pet)}
-  <section class="lien" aria-label="Ses évolutions"><div class="lhead"><h2>Ses évolutions</h2><small>stade ${st} sur 3</small></div><div class="evos">${evo}</div></section>
-  ${vSceneFiche(pet.species)}
-  ${nvRencontrer()}
-  ${nvChange() ? `<button class="smallbtn ghost" data-act="nv" data-v="change">Changer de compagnon</button>` : ""}
-  <div class="fold plus"><button type="button" class="foldhead" data-act="perso" aria-expanded="${!!ui.perso}" aria-controls="persobody"><span>Changer de familier ou de style</span><span class="fchev" aria-hidden="true">›</span></button><div id="persobody" class="foldbody" ${ui.perso ? "" : "hidden"}>
-  <div class="chips" role="group" aria-label="Catégorie">${["species", "shiny", "bg", "acc"].map(c => `<button data-act="pettab" data-v="${c}" aria-pressed="${cat === c}">${ITEMS[c].label}</button>`).join("")}</div>
-  ${(() => {
-    const all = cat === "species" ? SPECIES_ORDER().map(id => ITEMS.species.list.find(i => i.id === id)) : ITEMS[cat].list;
-    const card = it => {
-      const acct = cat === "species" || cat === "acc", open = isOpen(cat, it, acct ? prog : pp), on = cat === "species" ? pet.species === it.id : cat === "acc" ? (pet.acc || "none") === it.id : pet[cat] === it.id, att = cat === "species" && open && rencAttend(it.id, prog), sil = cat === "species" && (!open || att);
-      const shown = cat === "species" ? petStateOf(it.id) : { ...pet, [cat]: it.id }; // chaque familier s'affiche avec SON évolution et SES couleurs
-      const lbl = cat === "species" ? SPECIES[it.id].names[stageOf(shown) - 1] : it.label;
-      return `<${open ? "button" : "div"} class="item ${open ? "" : "locked"}" ${open ? `data-act="equip" data-v="${cat}|${it.id}" aria-pressed="${on}"` : ""}>
-      ${petAv(shown, "", lbl, { sil })}<span class="lbl">${esc(att ? "Nouveau" : sil ? "???" : lbl)}</span>${it.rar ? `<span class="rar ${it.rar}">${RAR_LABEL[it.rar]}</span>` : ""}${cat === "species" && !sil ? `<span class="req">${esc(TYPES[SPECIES[it.id].type].label)}</span>` : ""}${open ? (on ? `<span class="req on">Choisi</span>` : "") : `<span class="req">${reqText(it.need)}</span><span class="lock">${I.lock}</span>`}</${open ? "button" : "div"}>`;
-    };
-    const pr = cat === "species" || cat === "acc" ? prog : pp, opened = all.filter(it => isOpen(cat, it, pr)), locked = all.filter(it => !isOpen(cat, it, pr));
-    // les familiers et options à débloquer sont repliés : la fiche reste courte
-    return `<div class="items">${opened.map(card).join("")}</div>${locked.length ? `<details class="fold"><summary>À débloquer (${locked.length})</summary><div class="foldbody"><div class="items">${locked.map(card).join("")}</div></div></details>` : ""}`;
-  })()}
-  </div></div>
-  ${(() => { // sécurité : expérience rattachée à un autre familier que celui qu'on joue
-    const mine = petXPOf(pet.species).games || 0, d = Object.entries(store.profile.petBook || {}).filter(([sp, x]) => sp !== pet.species && sp in SPECIES && (x.games || 0) > mine);
-    return d.length && !nvOn() ? `<details class="fold"><summary>Expérience au mauvais endroit ?</summary><div class="foldbody"><p class="note">Si l'expérience gagnée avec ${esc(petName(pet))} s'est retrouvée sur un autre familier, déplace-la ici. L'autre repart de zéro.</p>${d.map(([sp, x]) => `<button class="smallbtn" data-act="petmove" data-v="${sp}">Reprendre l'expérience de ${esc(SPECIES[sp].names[0])} (${x.games} parties)</button>`).join("")}</div></details>` : "";
-  })()}
-`;
-}
-
-// « Ce que tu as appris » : les « Le saviez-vous ? » des jeux terminés, les plus récents d'abord (gardés sur l'appareil, 120 au plus)
-function vLearned() {
-  const all = store.learned || [], shown = ui.learnAll ? all : all.slice(0, 8);
-  const body = all.length ? `<ul class="learnlist">${shown.map(l => `<li><b>${fr(l.t)}</b>${l.f ? `<span>${fr(l.f)}</span>` : ""}<small>${l.d ? esc(shortDate(l.d)) : ""}</small></li>`).join("")}</ul>${all.length > 8 ? `<button class="smallbtn ghost rkall" data-act="learnall">${ui.learnAll ? "Voir moins" : `Voir tout (${all.length})`}</button>` : ""}`
-    : `<p class="note">Joue un jeu : ce que tu apprends s'affichera ici.</p>`;
-  return `<section class="learnsec" aria-label="Ce que tu as appris"><div class="kicker">Ce que tu as appris</div>${body}</section>`;
-}
-const petSwitch = v => `<div class="seg light petswitch" role="group" aria-label="Familier ou profil"><button data-act="gopet" aria-pressed="${v === "pet"}">Mon familier</button><button data-act="goprofile" aria-pressed="${v === "profile"}">Mon profil</button></div>`;
-function vProfile() {
-  const pet = store.profile.pet, S = SPECIES[pet.species], prog = progress(), nx = nextUnlock(prog), me = meP();
-  return `
-  <div class="rowtop">${backBtn()}<span class="kicker">Mon profil</span><span></span></div>
-  ${petSwitch("profile")}
-  <div class="avprev">${avatar(me, "xl")}<div class="grow"><b>${esc(store.profile.name)}</b><p class="note">${me.photo ? `Ta photo, avec ${esc(petName(pet))} en médaillon.` : `Ajoute ta photo : ${esc(petName(pet))} se posera en médaillon.`}</p><div class="btnline"><button class="smallbtn" data-act="rename">Changer de pseudo</button>${photoBtn(me.photo ? "Changer" : "Ajouter ma photo")}${me.photo ? `<button class="smallbtn ghost" data-act="photo-rm">Retirer</button>` : ""}</div></div></div>
-  <div class="pills four">
-    ${pill(I.compass(22), fmtNum(prog.gems), "", `${fmtNum(prog.gems)} boussoles gagnées`)}
-    ${pill(I.fire(22), prog.streak, "", `Série de ${prog.streak} jours`)}
-    ${pill(I.trophy(22), prog.wins, "", `${prog.wins} victoires`)}
-    ${pill(`<span class="pl">partie${prog.games > 1 ? "s" : ""}</span>`, prog.games, "", `${prog.games} parties terminées`)}
-  </div>
-  ${trophyBlock()}
-  <div class="homerow"><button class="hrow" data-act="trophees">${I.medal(24)}<span class="grow"><b>Succès</b></span><b class="num">${Object.keys(store.ach).length}<small>/${ACH.length}</small></b></button><button class="hrow" data-act="carnet">${I.book(24)}<span class="grow"><b>Carnet</b></span><b class="num">${prog.carnet}</b></button></div>
-  <div class="homerow one"><button class="hrow" data-act="planches">${I.book(24)}<span class="grow"><b>Planches</b><small>Les Veilleurs du Méridien</small></span><span class="nchev" aria-hidden="true">›</span></button></div>
-  ${vLearned()}
-  ${nx ? `<div class="nextup"><span class="kicker">Prochain déblocage</span><b>${esc(nx.cat === "species" ? "Quelqu’un approche" : nx.cat === "stage" ? `Évolution en ${S.names[+nx.it.id - 1]}` : `${nx.it.label} · ${ITEMS[nx.cat].label.toLowerCase()}`)}</b><span class="note">${reqText(nx.it.need)} : encore ${fmtNum(nx.left)}.</span><div class="bar" aria-hidden="true"><i style="width:${Math.min(100, Math.round(100 * nx.have / nx.it.need.v))}%"></i></div></div>` : `<div class="nextup"><b>Tout est débloqué. Bravo !</b></div>`}
-`;
-}
-
 function vSheet() {
   if (ui.sheet === "jeu") return vJeuSheet();
   if (ui.sheet === "news") return vNewsSheet();
   if (ui.sheet === "histoire") return vHistoireSheet();
-  if (ui.sheet === "planches") return vPlanchesSheet();
+  if (ui.sheet === "style") return vStyleSheet();
+  if (ui.sheet === "cartes") return vCartesSheet();
   if (ui.sheet === "scenes") return vScenesSheet();
   if (ui.sheet === "must") return vMustSheet();
   if (ui.sheet === "acct") return vAcctSheet();
@@ -490,14 +415,18 @@ document.addEventListener("click", e => {
     case "detail": { const [pid, dk] = String(v).split("|"); ui.detail = { pid, k: dk }; ui.sheet = "detail"; render(); break; }
     case "pseudoidea": { captureDrafts(); const A = ["Guerrier", "Capitaine", "Ninja", "Pirate", "Sorcier", "Explorateur", "Chevalier", "Dragon", "Renard", "Astronaute"], B = ["astral", "cosmique", "des étoiles", "électrique", "mystère", "turbo", "lunaire", "sauvage", "zen", "solaire"]; let s = ""; for (let i = 0; i < 20; i++) { s = A[Math.floor(Math.random() * A.length)] + " " + B[Math.floor(Math.random() * B.length)]; if (s.length <= 16) break; } ui.draftName = s.slice(0, 16); render(); break; }
     case "catchup": playCatchup(v); break;
-    case "gopet": ui.sheet = false; go("pet"); break;
+    case "gopet": ui.sheet = false; ui.ft = "ens"; go("pet"); break;
+    case "ftab": famOnglet(v); break;
+    case "fcoll": ui.fchro = !!v; render(); break;
+    case "style": ui.sheet = "style"; window.scrollTo(0, 0); render(); break;
+    case "cartes": ui.sheet = "cartes"; render(); break;
+    case "appris": go("appris"); break;
     case "goprofile": ui.sheet = false; go("profile"); break;
     case "ginfo": ui.sheet = "ginfo"; ui.toast = ""; render(); srvRefreshGroup(); break;
     case "gshare": inviteShare(); break;
     case "boostask": ui.confirm = { title: "Activer ton boost ?", text: `Une seule fois par saison dans ce groupe. Ton score de ce jeu dans « ${(SRV.group && SRV.group.name) || "ce groupe"} » comptera ×1,5 dans le classement. Impossible de l'annuler, et à faire avant ton premier essai.`, yes: "Activer le boost", no: "Plus tard", run: () => srvUseBoost() }; render(); break;
     case "recap": ui.sheet = "recap"; render(); break;
     case "news": openNews(); break;
-    case "planches": ui.sheet = "planches"; render(); break;
     case "must": ui.sheet = "must"; render(); break;
     case "acct": ui.sheet = "acct"; render(); break;
     case "plustoggle": { const sh = document.querySelector(".sheet"), top = sh ? sh.scrollTop : 0; ui.plusOpen = !ui.plusOpen; render(); const sh2 = document.querySelector(".sheet"); if (sh2) sh2.scrollTop = top; break; }
@@ -552,8 +481,7 @@ document.addEventListener("click", e => {
     case "history": ui.sheet = false; if (!["history", "day"].includes(ui.view)) ui.histFrom = ui.view; go("history"); if (srvOn()) srvLoadHistory(); break;
     case "hmode": ui.hmode = v; render(); break;
     case "season": raceStop(); ui.raceDay = null; ui.sheet = false; ui.tab = "scores"; ui.rsub = "season"; go("group"); break;
-    case "pet": ui.sheet = false; go("pet"); break;
-    case "pettab": ui.petTab = v; render(); break;
+    case "pet": ui.sheet = false; ui.ft = "ens"; go("pet"); break;
     case "carnet": ui.sheet = false; go("carnet"); break;
     case "trophees": ui.sheet = false; go("trophees"); break;
     case "reactopen": ui.reactOpen = ui.reactOpen === v ? null : v; render(); break;
@@ -566,7 +494,11 @@ document.addEventListener("click", e => {
       const [c, id] = v.split("|"), P = store.profile;
       if (c === "species" && rencAttend(id)) { openRenc(id); render(); break; } // il l’attend : la rencontre d’abord
       if (c === "species") equipSpecies(id); else P.pet[c] = id;
-      save(); if (srvOn()) srvPushPet(); render(); break;
+      save(); if (srvOn()) srvPushPet(); if (c === "species" && ui.view === "pet") famOnglet("ens"); else rendreSurPlace(); break;
+    }
+    case "chroma": { // depuis la collection : partir avec ce familier, dans ses couleurs chromatiques déjà gagnées
+      if (!(v in SPECIES) || !speciesOpen(v, progress()) || !chromaDe(v)) break; if (store.profile.pet.species !== v) equipSpecies(v);
+      store.profile.pet.shiny = "shiny"; save(); if (srvOn()) srvPushPet(); famOnglet("ens"); break;
     }
     case "petmove": if (nvOn()) break; { // l'expérience a été rattachée au mauvais familier : on la déplace sur celui qui est équipé
       const P = store.profile, from = (P.petBook || {})[v], to = petXPOf(P.pet.species); if (!from) break;
@@ -582,10 +514,9 @@ document.addEventListener("click", e => {
     case "caresse": caresse(); break;
     case "chap": openChap(Math.max(0, +v || 0)); render(); break;
     case "memo": memoStart(); break;
-    case "memorep": memoAnswer(+v); break;
+    case "memorep": if (ui.view !== "memo") memoStart(); if (ui.view === "memo") { memoAnswer(+v); window.scrollTo(0, 0); memoSaut(); } break; // la première question est déjà sur la page du familier
     case "memonext": ui.memoShow = false; window.scrollTo(0, 0); render(); break;
-    case "perso": ui.perso = !ui.perso; render(); break;
-    case "back": { const sub = ["pet", "profile", "carnet", "trophees"];
+    case "back": { const sub = ["pet", "profile", "carnet", "trophees", "appris"];
       if (ui.view === "memo") { ui.memoShow = false; if (ui.memoFrom === "group") go("group"); else go("pet"); }
       else if (sub.includes(ui.view)) go(ui.prevView && ui.prevView !== ui.view && !sub.includes(ui.prevView) ? ui.prevView : "me");
       else go(ui.view === "history" && ["me", "hub"].includes(ui.histFrom) ? ui.histFrom : "group");

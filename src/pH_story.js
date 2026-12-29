@@ -24,7 +24,7 @@ const STORY = {
   colibri: { c: ["Colibrin ne se pose jamais : s'arrêter lui fait peur. Pourtant il sait rester immobile en plein vol.", "Colibrillant butine tous les savoirs, un par un, pour goûter le meilleur nectar.", "Les ailes de Vibracolibri battent si vite qu'on ne les voit plus. Il fait du sur-place pour mieux observer : l'attention est une forme de mouvement."], s: "être attentif, c'est rester immobile à l'intérieur pendant qu'on avance." }
 };
 
-// la section « Histoire » de la fiche et le lecteur de chapitres sont dans pH7_lien.js (petChapters, petStory, vHistoireSheet)
+// la section « Histoire » de la fiche et le lecteur de chapitres sont dans pH7_lien.js (petChapters, vHistoireSheet) et dans pO_moi.js (famChemin)
 
 /* ---------- bestiaire (adresse ?bestiaire) : tous les familiers, leurs 3 évolutions, la variante chromatique et leur histoire ---------- */
 function vBestiaire() {

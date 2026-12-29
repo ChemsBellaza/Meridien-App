@@ -212,11 +212,6 @@ function vHall() {
     <button class="btn ghost" data-act="closesheet">Fermer</button></div></div>`;
 }
 // trophées du profil : mes places sur un podium, tous groupes confondus
-function trophyBlock() {
-  const t = SRV.trophies || []; if (!srvOn()) return "";
-  const body = t.length ? `<ul class="trlist">${t.map(x => `<li><button class="hrow" data-act="ceropen" data-v="${esc(x.group_id)}|${x.season}"><span class="medal" aria-hidden="true">${CER_MEDAL[x.rank - 1]}</span><span class="grow"><b>Saison ${x.season}</b><small>${esc(x.group)}</small></span><b class="num">${fmtNum(x.total)}<small> 🧭</small></b></button></li>`).join("")}</ul>` : `<p class="note">Termine sur le podium d'une saison pour décrocher ton premier trophée. Chaque saison dure ${CONFIG.seasonDays} jours.</p>`;
-  return `<section class="trophies" aria-label="Trophées de saison"><div class="kicker">Trophées de saison</div>${body}</section>`;
-}
 
 /* ---------- bandeaux de saison (dernier jour, nouvelle saison) ---------- */
 function seasonLeft(k) { return CONFIG.seasonDays - dayInSeason(k); }
