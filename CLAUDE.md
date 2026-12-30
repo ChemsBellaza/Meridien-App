@@ -81,6 +81,7 @@ Fichiers statiques dans `public/` (manifeste, `sw.js`, `icons/`), copiés dans `
 ## Accessibilité : acquis à ne pas casser
 - Texte violet : `var(--purple-t)` (≥ 4,5:1 clair et sombre), jamais `var(--purple)` pour du texte.
 - Une carte avec toucher (`E().onTap`) est focusable (`#mapwrap`) et pilotable au clavier via `bindMapKeys` : tout nouveau jeu à carte doit passer par `bindMap(svg)`.
+- L'en-tête de jeu est unique : `vEntete(g)` (`src/pG_entete.js`), alimenté par `FORMATS` et `ART2`. Un nouveau jeu n'écrit jamais le sien ; un libellé de manche long se vérifie avec `node tests/run.js entete`.
 - Les chronos passent par `startTimer` ; tout bonus de rapidité se calcule sur `g.T.ms + g.T.bonus`, jamais sur `FORMATS[..].secs`. **Chaque jeu a un chrono** : un jeu sans minuteur propre reçoit celui de `CHRONO` (pJ_game.js) avec sa fin de chrono dans `chronoTimeout` ; tout nouveau jeu doit y figurer. Le réglage « temps de réflexion » est **annulé** (décision du propriétaire) : ne pas le rétablir.
 - Un état ne se signale jamais par la couleur seule : ajouter symbole ou mot (✓/✗, « Brûlant »…).
 - Le familier se décrit avec `petDesc(pet)` dans les `aria-label`.
