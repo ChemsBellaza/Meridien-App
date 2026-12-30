@@ -55,7 +55,7 @@ window.addEventListener("popstate", () => {
   backPushed = false; // l'entrée vient d'être consommée par le joueur
   if (ui.confirm) { ui.confirm = null; game ? renderGame() : render(); }
   else if (game) { const q = document.querySelector('[data-g="quit"]'); if (q) q.click(); else exitGame(); }
-  else if (ui.sheet) { ui.sheet = false; render(); }
+  else if (ui.sheet) { shRetour(); render(); } // un pas à la fois, comme la flèche
   else if (onbDeep()) onbBackStep();
   else if (ui.view === "recover") { ui.rec = null; ui.view = store.profile ? "group" : "onboard"; render(); }
   else if (store.profile && !isRootView()) { const b = document.querySelector('[data-act="back"]'); if (b) b.click(); else if (gpLa() && ui.stickers) gpFerme(); else if (ui.view === "group" && ui.tab === "today" && srvOn()) go("hub"); else { ui.tab = "today"; go("group"); } }

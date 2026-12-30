@@ -52,32 +52,21 @@ function vGroupBar() {
     return `<button data-act="gchip" data-v="${esc(g.id)}" aria-pressed="${on}">${esc(g.name)}${due ? `<i class="gdot" aria-hidden="true"></i><span class="sr">, à jouer</span>` : ""}</button>`; }).join("")}</div>`;
 }
 
-/* ---------- PILOTE navigation : en-tête de groupe unique (le nom du groupe est le titre, les autres groupes à côté) ---------- */
-function vGroupHead(screen, sub) {
-  const on = srvOn(), groups = SRV.groups && SRV.groups.length ? SRV.groups : null;
-  const cur = groups ? (groups.find(g => g.id === SRV.gid) || groups[0]) : { id: "local", name: store.profile.group || "Mon groupe" };
-  const pl = players(), faces = pl.slice(0, 4).map(p => avatar(p, "sm")).join("") + (pl.length > 4 ? `<span class="ghmore num">+${pl.length - 4}</span>` : "");
-  const others = groups ? groups.filter(g => g.id !== cur.id) : [];
-  const tabs = others.map(g => `<button class="ghtab" data-act="gchip" data-v="${esc(g.id)}" aria-label="Afficher le groupe ${esc(g.name)}${groupToPlay(g) ? ", à jouer" : ""}">${esc(g.name)}${groupToPlay(g) ? `<i class="gdot" aria-hidden="true"></i>` : ""}</button>`).join("");
-  const facesEl = on && SRV.group ? `<button class="ghfaces" data-act="ginfo" aria-label="Membres et invitation du groupe ${esc(cur.name)}, ${pl.length} joueurs">${faces}</button>` : `<span class="ghfaces" aria-hidden="true">${faces}</span>`;
-  return `<header class="ghead"><div class="ghline" role="group" aria-label="Groupe affiché"><h1 class="ghname">${esc(cur.name)}</h1>${tabs}</div>
-    <div class="ghsub"><small>${screen}${sub ? ` · ${sub}` : ""}</small>${facesEl}</div></header>`;
-}
 // glisser sur le classement du jour : jour précédent / suivant (en plus des boutons ‹ ›)
 (() => { let x0 = null, y0 = 0;
-  document.addEventListener("touchstart", e => { const z = e.target.closest && e.target.closest("[data-swipe=rday]"); x0 = z ? e.touches[0].clientX : null; y0 = z ? e.touches[0].clientY : 0; }, { passive: true });
+  document.addEventListener("touchstart", e => { const z = e.target.closest && e.target.closest("[data-swipe]"); x0 = z ? e.touches[0].clientX : null; y0 = z ? e.touches[0].clientY : 0; }, { passive: true });
   document.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { const b = document.querySelector(`[data-act=rday][data-v="${dx > 0 ? -1 : 1}"]`); if (b && !b.disabled) b.click(); } }, { passive: true });
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { const b = document.querySelector(`.dnav .dnb[data-v="${dx > 0 ? -1 : 1}"]`); if (b && !b.disabled) b.click(); } }, { passive: true });
 })();
 /* ---------- Aujourd'hui : la page du groupe est dans pO_groupe.js ---------- */
 
 /* ---------- Classement : la saison ou le jour ---------- */
 function vRankTab() {
   const k = today(), season = ui.rsub !== "day", S = seasonOf(k);
-  return `${vGroupHead("Classement", season ? `saison ${S.n}` : "jour par jour")}
+  return `${gHead(season ? `Saison ${S.n}` : "Jour par jour")}
   <div class="seg light" role="group" aria-label="Période du classement"><button data-act="rsub" data-v="season" aria-pressed="${season}">Saison</button><button data-act="rsub" data-v="day" aria-pressed="${!season}">Jour</button></div>
   ${season ? vSeasonBody() : vDayRank()}
-  ${srvOn() && SRV.group ? `<div class="melist">${meRow(`<span aria-hidden="true">🏆</span>`, "Palmarès du groupe", "hall")}</div>` : ""}`;
+  ${vHallCarte()}`;
 }
 // pilote : le classement d'un jour, avec ‹ date › pour remonter la saison (remplace « Jeux précédents » pour le groupe)
 function rdayOf() { const k = today(), S = seasonOf(k); return ui.rday && ui.rday >= S.start && ui.rday <= k ? ui.rday : k; }
@@ -85,10 +74,7 @@ function vDayRank() {
   const k = today(), S = seasonOf(k), d = rdayOf(), f = fmtOf(d), F = FORMATS[f], first = d <= S.start, last = d >= k;
   const hidden = d === k && !myToday().used; // le jeu du jour reste une surprise tant que tu n'as pas joué
   const lab = d === k ? "Aujourd'hui" : d === addDays(k, -1) ? "Hier" : longDate(d);
-  return `<div class="dnav" role="group" aria-label="Choisir le jour"><button class="dnb" data-act="rday" data-v="-1" ${first ? "disabled" : ""} aria-label="Jour précédent">‹</button>
-    <span class="dnl" aria-live="polite"><b>${lab}</b><small>${d === k || d === addDays(k, -1) ? longDate(d) + " · " : ""}jeu n°${issueNo(d)}</small></span>
-    <button class="dnb" data-act="rday" data-v="1" ${last ? "disabled" : ""} aria-label="Jour suivant">›</button></div>
-  ${!last ? `<button class="linkbtn plainlink dntoday" data-act="rday" data-v="today">Revenir à aujourd'hui</button>` : ""}
+  return `${dNav("rday", lab, `${d === k || d === addDays(k, -1) ? longDate(d) + " · " : ""}jeu n°${issueNo(d)}`, first, last, "Le jeu du jour")}
   <div class="dgame">${hidden ? `<span class="dgart mystery">${artMystery(revKey())}</span><span><b>Jeu surprise</b><small>Joue pour le découvrir</small></span>` : `<span class="dgart">${art(f, d)}</span><span><b>${esc(F.name)}</b><small>${manchesAffichees(d, f).map(m => esc(m.name || m.label || "")).filter(Boolean).join(" · ")}</small></span>`}</div>
   <div class="dswipe" data-swipe="rday">${vRanking(d, { pod: 1 })}</div>${pointsLink()}`;
 }
@@ -107,7 +93,7 @@ function meRow(icon, label, act, extra = "") {
 
 /* ---------- changement d'onglet ---------- */
 function navTo(v) {
-  ui.sheet = false; gpNeuf();
+  ui.sheet = false; gpNeuf(); if (v === "scores") halCharge();
   if (v === "me") go("me");
   else if (v === "hub") { go("hub"); srvLoadHub(); }
   else { ui.tab = v; go("group"); }

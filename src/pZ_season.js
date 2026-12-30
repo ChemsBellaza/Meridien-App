@@ -12,7 +12,7 @@ async function srvLoadTrophies() {
 async function srvLoadHall(gid) {
   const r = await srvRpc("season_hall", { p_group: gid });
   if (Array.isArray(r)) SRV.hall[gid] = r;
-  if (ui.sheet === "hall" && !game) render();
+  if (!game && (["hall", "ginfo"].includes(ui.sheet) || (!ui.sheet && ui.view === "group" && ui.tab === "scores"))) render();
 }
 const cerSeen = () => (store.profile && store.profile.seasonSeen) || {};
 function cerMarkSeen(gid, n) { if (!store.profile) return; store.profile.seasonSeen = { ...cerSeen(), [gid]: n }; save(); }
@@ -171,7 +171,7 @@ function vPointsSheet() {
   const coef = m => `Facile ${fmtMult(m[0])}, Moyen ${fmtMult(m[1])}, Difficile ${fmtMult(m[2])}`;
   const sec = (t, items) => `<section class="ptsec"><h4>${t}</h4><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul></section>`;
   return `<div class="scrim" data-act="closesheet"><div class="sheet points" role="dialog" aria-label="Comment sont comptés les points" data-stop>
-    <div class="sheethead"><div><h3>Comment sont comptés les points ?</h3><div class="muted">Des points à chaque jeu, puis des boussoles pour le classement.</div></div></div>
+    ${shTop("Comment sont comptés les points ?", "Des points à chaque jeu, puis des boussoles pour le classement.")}
     ${sec("1. Ton score du jour", [
       "Un jeu compte 3 manches. Tu choisis la difficulté avant chacune.",
       `Chaque manche est multipliée selon la difficulté : <b>${coef(now)}</b>.${k < MULT_FROM ? ` À partir du ${shortDate(MULT_FROM)} : ${coef(MULT_NEW)}.` : ""}`,
@@ -197,19 +197,7 @@ function vPointsSheet() {
       "En fin de saison : +150, +100 et +60 boussoles pour le podium, et +20 à partir de 14 jours joués (pour ton portefeuille).",
       "Pour les succès et les familiers, une victoire ne compte qu'une fois le jour terminé."
     ])}
-    <button class="btn ghost" data-act="closesheet">Fermer</button>
   </div></div>`;
-}
-/* ---------- palmarès du groupe ---------- */
-function vHall() {
-  const g = SRV.group, hall = g && SRV.hall[g.id], uid = myUid();
-  const items = !hall ? `<p class="note">Chargement du palmarès…</p>` : !hall.length ? `<p class="note">Pas encore de saison terminée dans ce groupe : le premier podium arrive à la fin de la saison ${seasonOf(today()).n}.</p>`
-    : hall.map(h => `<li class="hallrow"><div class="hh"><b>Saison ${h.season}</b><button class="smallbtn ghost" data-act="ceropen" data-v="${esc(g.id)}|${h.season}">Revoir la cérémonie</button></div><ol class="hpod">${h.top.map(p => `<li class="${p.id === uid ? "me" : ""}"><span aria-hidden="true">${CER_MEDAL[p.rank - 1] || ""}</span>${cerPerson(p, "sm")}<b>${esc(p.name)}${p.id === uid ? toi : ""}</b><span class="num">${fmtNum(p.total)}</span></li>`).join("")}</ol></li>`).join("");
-  return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Palmarès" data-stop>
-    <div class="sheethead"><div><h3>Palmarès</h3><div class="muted">${esc(g ? g.name : "")} · les champions de chaque saison</div></div></div>
-    ${ui.hallMsg ? `<p class="err" role="alert">${esc(ui.hallMsg)}</p>` : ""}
-    <ul class="halllist">${items}</ul>
-    <button class="btn ghost" data-act="closesheet">Fermer</button></div></div>`;
 }
 // trophées du profil : mes places sur un podium, tous groupes confondus
 

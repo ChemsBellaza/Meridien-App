@@ -48,24 +48,23 @@ function recapCard() { // carte de l'accueil : le lundi, tant qu'elle n'est pas 
 }
 function vRecapSheet() {
   const r = weekRecapData(), k = today(), a = addDays(k, -7), b = addDays(k, -1);
-  if (!r) return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Récap de la semaine" data-stop><div class="sheethead"><div><h3>Récap de la semaine</h3><div class="muted">Pas encore de jeux terminés cette semaine.</div></div></div><button class="btn ghost" data-act="closesheet">Fermer</button></div></div>`;
+  if (!r) return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Récap de la semaine" data-stop>${shTop("Récap de la semaine", `Pas encore de jeux terminés cette semaine.`)}</div></div>`;
   const row = (rank, x) => `<li class="grow3"><span class="num">#${rank}</span>${avatar(x.p, "sm")}<b>${esc(x.p.name)}${x.p.me ? toi : ""}</b><span class="num">${x.gems} ${I.compass(14)}</span></li>`;
   return `<div class="scrim" data-act="closesheet"><div class="sheet detail" role="dialog" aria-label="Récap de la semaine" data-stop>
-    <div class="sheethead"><div><h3>Récap de la semaine</h3><div class="muted">${shortDate(a)} – ${shortDate(b)} · ${r.days} jeu${r.days > 1 ? "x" : ""} joué${r.days > 1 ? "s" : ""}</div></div></div>
+    ${shTop("Récap de la semaine", `${shortDate(a)} – ${shortDate(b)} · ${r.days} jeu${r.days > 1 ? "x" : ""} joué${r.days > 1 ? "s" : ""}`)}
     <div class="rhero">${avatar(r.star.p, "lg")}<div><span class="kicker">Joueur de la semaine</span><b>${esc(r.star.p.name)}</b><span>${r.star.gems} boussoles · ${r.star.wins} victoire${r.star.wins > 1 ? "s" : ""}</span></div></div>
     <ul class="hl">
       <li><span aria-hidden="true">📅</span><span>Le plus régulier : <b>${esc(r.regular.p.name)}</b>, ${r.regular.days} jour${r.regular.days > 1 ? "s" : ""} sur ${r.days}</span></li>
       ${r.top ? `<li><span aria-hidden="true">⭐</span><span>Meilleur score : <b>${esc(r.top.name)}</b>, ${fmtNum(r.top.best)} pts (${esc(FORMATS[r.top.fmt] ? FORMATS[r.top.fmt].name : "")})</span></li>` : ""}
       ${r.me ? `<li><span aria-hidden="true">🧭</span><span>Ton bilan : <b>${r.me.gems} boussoles</b>, ${r.me.wins} victoire${r.me.wins > 1 ? "s" : ""}, ${r.me.days} jour${r.me.days > 1 ? "s" : ""} joué${r.me.days > 1 ? "s" : ""}</span></li>` : ""}
     </ul>
-    <ol class="glist3">${r.list.slice(0, 6).map((x, i) => row(i + 1, x)).join("")}</ol>
-    <button class="btn ghost" data-act="closesheet">Fermer</button></div></div>`;
+    <ol class="glist3">${r.list.slice(0, 6).map((x, i) => row(i + 1, x)).join("")}</ol></div></div>`;
 }
 
 /* ---------- rappel quotidien : événement récurrent avec alarme dans le calendrier du téléphone ---------- */
 function reminderBlock() {
   const t = (store.profile && store.profile.remindAt) || "08:00";
-  return `<div><div class="kicker" style="margin-bottom:6px">Rappel quotidien</div><p class="note">Ajoute un rappel chaque jour dans le calendrier de ton téléphone : une alarme te prévient que le défi t'attend.</p><div class="btnline"><label class="timelab"><span class="sr">Heure du rappel</span><input type="time" id="remindTime" value="${esc(t)}" aria-label="Heure du rappel"></label><button class="smallbtn" data-act="remindics">Ajouter au calendrier</button></div>${ui.remindMsg ? `<p class="note" role="status">${esc(ui.remindMsg)}</p>` : ""}</div>`;
+  return `<div><p class="note">Ajoute un rappel chaque jour dans le calendrier de ton téléphone : une alarme te prévient que le défi t'attend.</p><div class="btnline"><label class="timelab"><span class="sr">Heure du rappel</span><input type="time" id="remindTime" value="${esc(t)}" aria-label="Heure du rappel"></label><button class="smallbtn" data-act="remindics">Ajouter au calendrier</button></div>${ui.remindMsg ? `<p class="note" role="status">${esc(ui.remindMsg)}</p>` : ""}</div>`;
 }
 function remindICS(hhmm) {
   const m = /^(\d{2}):(\d{2})$/.exec(hhmm || "") ? hhmm : "08:00", [h, mi] = m.split(":"), d = new Date(), p = n => String(n).padStart(2, "0");
@@ -108,22 +107,6 @@ function endRecap(g, res, me, record) {
   return `<section class="recap" aria-label="Bilan de la partie"><div class="kicker">Temps forts</div><ul class="hl">${items.map(([ic, t]) => `<li><span aria-hidden="true">${ic}</span><span>${t}</span></li>`).join("")}</ul>${general}${rival}</section>`;
 }
 
-/* ---------- fiche du groupe : code d'invitation, partage, membres, quitter ---------- */
-function vGroupInfo() {
-  const g = SRV.group, code = (g && g.code) || store.profile.code, me = SRV.sess && SRV.sess.user && SRV.sess.user.id, members = SRV.members;
-  const list = members
-    ? members.map(m => `<li class="mrow">${m.profiles ? petAv(m.profiles.pet, "sm", m.profiles.pseudo) : ""}<span><b>${esc(m.profiles ? m.profiles.pseudo : "Joueur")}</b>${m.user_id === me ? " (toi)" : ""}${m.role === "owner" ? ` <small class="muted">propriétaire</small>` : ""}</span></li>`).join("")
-    : `<li class="note">Chargement des membres…</li>`;
-  return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Membres et invitation" data-stop>
-    <div class="sheethead"><div><h3>${esc(g ? g.name : store.profile.group)}</h3><div class="muted">Invite tes amis dans ce groupe</div></div></div>
-    <div><div class="kicker" style="margin-bottom:6px">Code d'invitation</div><div class="codebox"><code id="gcodeTxt">${esc(fmtCode(code))}</code><button class="smallbtn" data-act="copy">${ui.toast === "copied" ? "Copié" : "Copier"}</button></div></div>
-    <button class="btn" data-act="gshare">Inviter des amis</button>
-    <button class="btn ghost" data-act="hall">🏆 Palmarès du groupe</button>
-    <div><div class="kicker" style="margin-bottom:6px">Membres${members ? ` (${members.length})` : ""}</div><ul class="mlist">${list}</ul></div>
-    ${g && srvOn() ? `<button class="linkbtn" data-act="gleave" data-v="${esc(g.id)}">Quitter ce groupe</button>` : ""}
-    <button class="btn ghost" data-act="closesheet">Fermer</button>
-  </div></div>`;
-}
 function inviteShare() {
   const g = typeof SRV !== "undefined" ? SRV.group : null, code = String((g && g.code) || store.profile.code || "").toUpperCase();
   const url = location.origin + location.pathname + "?code=" + encodeURIComponent(code);

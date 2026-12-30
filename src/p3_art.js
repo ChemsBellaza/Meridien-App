@@ -54,6 +54,7 @@ const I = {
   back: sv(`<path d="M15 5l-7 7 7 7"/>`, 24, `stroke-width="2.8"`),
   down: sv(`<path d="M6 9l6 6 6-6"/>`, 20, `stroke-width="2.8"`),
   close: sv(`<path d="M6 6l12 12M18 6L6 18"/>`, 22, `stroke-width="2.8"`),
+  croix: sv(`<path d="M6 6l12 12M18 6L6 18"/>`, 22, `stroke-width="2.8"`),
   chev: sv(`<path d="M9 5l7 7-7 7"/>`, 20),
   lock: `<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="3" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>`,
   camera: sv(`<path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10H4z"/><circle cx="12" cy="13.3" r="3.4"/>`, 20),

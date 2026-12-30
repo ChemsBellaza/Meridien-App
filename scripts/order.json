@@ -65,6 +65,7 @@
   "pO_nav.js",
   "pO_moi.js",
   "pO_groupe.js",
+  "pO_interface.js",
   "p5_ui.js",
   "pC_events.js",
   "pR_retention.js",

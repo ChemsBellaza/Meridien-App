@@ -139,7 +139,6 @@ function vRxWho() {
   const rows = Object.entries(by).map(([emo, ids]) => `<li class="rwrow"><span class="remo" aria-hidden="true">${emo}</span><span class="rwho">${ids.map(id => { const p = who(id); return `<span class="rwp">${avatar(p, "sm")}<b>${esc(p.name)}${id === myUid() ? toi : ""}</b></span>`; }).join("")}</span></li>`).join("");
   const about = ev ? (ev.type === "score" ? `Score de ${esc(ev.p ? ev.p.name : "?")}` : esc(String(ev.text || "").slice(0, 60))) : "";
   return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Qui a réagi" data-stop>
-    <div class="sheethead"><div><h3>Qui a réagi ?</h3><div class="muted">${about}</div></div></div>
-    ${rows ? `<ul class="rwlist">${rows}</ul>` : `<p class="note">Personne n'a encore réagi.</p>`}
-    <button class="btn ghost" data-act="closesheet">Fermer</button></div></div>`;
+    ${shTop("Qui a réagi ?", `${about}`)}
+    ${rows ? `<ul class="rwlist">${rows}</ul>` : `<p class="note">Personne n'a encore réagi.</p>`}</div></div>`;
 }

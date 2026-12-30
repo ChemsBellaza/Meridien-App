@@ -160,7 +160,7 @@ function revDraw(t) {
   }
   // les vraies places dans la page, mesurées à chaque image : elle a pu se réafficher
   const cov = $app.querySelector(".today .cover"), hn = $app.querySelector(".ghname"), lab = cov && cov.querySelector(".labels .lab:last-child"), B = cov ? cov.getBoundingClientRect() : null, ici = B && B.width > 0 && B.bottom > 0 && B.top < H, F = ici ? B : { left: 0, top: 0, width: W, height: H, right: W, bottom: H };
-  const N = hn ? hn.getBoundingClientRect() : { left: 16, top: 20 }, kn = 26 / A.tn.px, ne = enIO3(enSeg(t, REV_T.ouvre + .02, .5)), kk = enMix(1, kn, ne), gx = enMix(A.marge, N.left, ne), gy = enMix(H * .075, N.top + 1, ne), [a, b] = A.n;
+  const N = hn ? hn.getBoundingClientRect() : { left: 16, top: 20 }, kn = (hn ? parseFloat(getComputedStyle(hn).fontSize) : 22) / A.tn.px, ne = enIO3(enSeg(t, REV_T.ouvre + .02, .5)), kk = enMix(1, kn, ne), gx = enMix(A.marge, N.left, ne), gy = enMix(H * .075, N.top + 1, ne), [a, b] = A.n;
   A.n.forEach(q => { revLigne(q, A.xn, ne); q.style.transform = `translate(${gx.toFixed(1)}px,${gy.toFixed(1)}px) scale(${kk.toFixed(4)})`; });
   el.style.opacity = t > REV_T.fond ? 1 - enSeg(t, REV_T.fond, REV_T.fin - REV_T.fond) : ""; el.style.background = d < 1 ? "" : "none";
   if (d <= 0 || !A.pan) { b.style.visibility = "hidden"; a.style.clipPath = "none"; return; }

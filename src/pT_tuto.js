@@ -66,9 +66,8 @@ function vInstallPage() { // étape de l'accueil, avant la création du compte
 }
 function vInstallSheet() {
   return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Ajouter à l'écran d'accueil" data-stop>
-    <div class="sheethead"><div><h3>Encore mieux sur ton écran d'accueil</h3><div class="muted">3 gestes, 20 secondes</div></div></div>
-    ${installBody()}
-    <button class="btn ghost" data-act="closesheet">Fermer</button></div></div>`;
+    ${shTop("Encore mieux sur ton écran d'accueil", `3 gestes, 20 secondes`)}
+    ${installBody()}</div></div>`;
 }
 function installNotice() { // bandeau discret, une fois le tutoriel terminé ; « Plus tard » le masque 7 jours
   if (!store.profile || !store.profile.pet || !tutoState().done || !installWanted()) return "";
