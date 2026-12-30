@@ -21,5 +21,6 @@ Règle : **rien n'entre dans le jeu sans être passé par les quatre étapes ci-
 - La file est par groupe : une personne qui joue dans deux groupes peut y croiser la même question.
 
 ## Limites connues
+- Lot 1 : sept réponses ne figurent pas noir sur blanc dans leur page et restent à confirmer (chromosomes du chien et du chat, dents du chat, fusion de l'aluminium, vitesse de la Station spatiale, phalanges des deux mains, communautés autonomes d'Espagne).
 - La difficulté est estimée à l'écriture ; seuls les scores des joueurs diront si elle est juste.
 - À revoir quand l'actualité bouge : membres des BRICS, de la Ligue arabe, du Commonwealth, `src/pN_blocs.js` (listes vérifiées le 30 déc. 2026).
