@@ -171,7 +171,7 @@ const isSunday = k => new Date(k + "T12:00:00").getDay() === 0;
 const triesOf = k => (isSunday(k) ? 1 : CONFIG.tries); // le dimanche : jeu spécial, un seul essai
 // v149c : rotations datées. Le serveur est seul maître de l'ordre des jeux (table rotations, copiée dans store.rots par srvLoadRots) : appli et serveur
 // changent donc ensemble, et sans la migration rien ne bouge. Les jours d'avant une rotation gardent l'ordre qu'ils avaient.
-const rotAt = k => (store.rots || []).filter(r => r.from <= k).sort((a, b) => (a.from < b.from ? 1 : -1))[0] || null; // { from, order } ou null
+const rotAt = (() => { let R0, L; return k => { const R = store.rots || []; if (R !== R0) { R0 = R; L = [...R].sort((a, b) => (a.from < b.from ? 1 : -1)); } return L.find(r => r.from <= k) || null; }; })(); // { from, order } ou null ; trié une seule fois
 const fmtCountOn = k => (k < CONFIG.rotFrom ? CONFIG.rotOld : (rotAt(k) || { order: CONFIG.formatOrder }).order.length); // nombre de jeux en rotation ce jour-là
 const pgcd = (a, b) => (b ? pgcd(b, a % b) : a);
 const rotFmt = (k, g) => { // place dans la rotation, sans tenir compte du dimanche

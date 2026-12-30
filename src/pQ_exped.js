@@ -23,9 +23,10 @@ const EXPED2_SLOTS = [
 // Le Douanier et Le Standard entrent tout de suite, en cours de saison (décision de Chems, 26 déc. 2026) : deux dimanches fixés à la main.
 const EXP_DAYS = { "2026-12-27": ["piste", "standard", "lamise"], "2027-01-03": ["douanier", "convoi", "lecap"] };
 // À partir du 7 février 2027 (saison du 1er février), ils rejoignent la réserve : Le Douanier revient le 7, Le Standard le 14. Mêmes garanties.
+// Dézoom, réservé au dimanche (décision de Chems, 30 déc. 2026), entre dans la même réserve : première fois le 21 février.
 const EXPED3_FROM = "2027-02-07";
 const EXPED3_SLOTS = [
-  { slot: "Départ", pool: ["douanier", "sprint", "paysmystere", "derive", "carte", "echelle"] },
+  { slot: "Départ", pool: ["douanier", "sprint", "dezoom", "paysmystere", "derive", "carte", "echelle"] },
   { slot: "Traversée", pool: ["itineraire", "distance", "standard", "convoi", "boussole", "capitales", "fleuve", "grandtour"] },
   { slot: "Sommet", pool: ["classement", "lamise", "lecap", "frisev", "interro"] }
 ];
