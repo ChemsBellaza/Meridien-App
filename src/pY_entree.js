@@ -2,7 +2,7 @@
    Trois moments, une seule ligne dorée :
    - l'Appel (première ouverture après 14 h 30) : le globe tourne, s'arrête, la ligne s'ouvre sur le jeu du jour ;
    - l'Entrée (« Jouer ») : la ligne naît sous le doigt et s'ouvre ; version courte pour un 2e essai, un rattrapage ou un entraînement ;
-   - le Départ (« C'est parti ») : la couleur du jeu se replie dans le bandeau de la manche, la ligne des étapes devient la barre de progression.
+   - le Départ (« C'est parti ») : l'écran se relève jusqu'à l'horizon de l'en-tête, l'illustration s'y pose, la ligne des étapes devient celle des trois manches.
    L'écran de lancement (vEntree) est complet et utilisable SANS animation : ce fichier ne fait que le dévoiler. En cas d'erreur, il reste en place.
    Un seul temps t (secondes réelles) commande tout : entDraw(t) dessine l'image exacte de cet instant, même après un réaffichage de la page.
    Animations réduites : rien ne bouge. Aucune règle de jeu ici, aucun essai consommé. Placé après pY_reveal.js. */
@@ -23,12 +23,12 @@ function entCouleur(hex) { // les jeux dorés gardent leur couleur, texte sombre
 }
 const entMots = nom => nom.replace(/ ([?!:»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").split(" ");
 let entCvs = null;
-function entTitre(nom, larg, haut, maxi) { // coupe le nom en lignes pour l'écrire le plus grand possible
+function entTitre(nom, larg, haut, maxi, pen = .35) { // coupe le nom en lignes pour l'écrire le plus grand possible
   const W = entMots(nom), c = entCvs = entCvs || document.createElement("canvas").getContext("2d"); c.font = '800 100px Unbounded, "Arial Black", sans-serif';
   const l = s => c.measureText(s).width * .97; let best = null;
   for (let m = 0; m < 1 << (W.length - 1); m++) {
     const L = [W[0]]; W.slice(1).forEach((w, i) => { if (m >> i & 1) L.push(w); else L[L.length - 1] += " " + w; }); if (L.length > 4) continue;
-    const px = Math.min(maxi, larg / Math.max(...L.map(l)) * 100, haut / L.length / 1.08); const note = px / (1 + .35 * (L.length - 1)); if (!best || note > best.note) best = { note, px: Math.floor(px), L }; // une ligne de plus seulement si le nom y gagne vraiment
+    const px = Math.min(maxi, larg / Math.max(...L.map(l)) * 100, haut / L.length / 1.08); const note = px / (1 + pen * (L.length - 1)); if (!best || note > best.note) best = { note, px: Math.floor(px), L }; // une ligne de plus seulement si le nom y gagne vraiment
   }
   return best;
 }
@@ -112,12 +112,12 @@ const entGeste = (r, f, u) => { const G = ENT_GESTE[f] || entPose1; r.querySelec
   if (o.l !== undefined && o.l < 1 && x.getTotalLength) { const n = x.dataset.n || (x.dataset.n = x.getTotalLength() + 1); x.style.strokeDasharray = `${n} ${n}`; x.style.strokeDashoffset = n * (1 - o.l); e.style.opacity = o.l > 0 ? e.style.opacity : 0; } else if (x.style.strokeDasharray) x.style.strokeDasharray = x.style.strokeDashoffset = "";
 }); };
 const entCadre = s => { const b = s.firstElementChild.getBBox(); if (b.width) s.setAttribute("viewBox", [b.x - 4, b.y - 4, b.width + 8, b.height + 8].map(v => v.toFixed(1)).join(" ")); };
-/* le dimanche, chaque manche a son mini-jeu : son illustration remplace l'icône du bandeau et joue son geste une fois à l'arrivée */
-const entMini = g => `<span class="entmini" aria-hidden="true"><svg preserveAspectRatio="xMidYMid meet" viewBox="180 30 216 200"><g>${entArt(g.exp.fmts[g.round], g.k)}</g></svg></span>`;
+/* l'illustration de l'en-tête (pG_entete.js) joue son geste une fois à l'arrivée d'une manche */
 let entMn = null;
 function entBandeau(g) {
-  const s = document.querySelector("#app .entmini svg"); if (!s) return; const f = g.exp.fmts[g.round], cle = [g.k, g.tryIdx, g.round].join("|");
+  const s = document.querySelector("#app .entmini svg"); if (!s) return; const f = g.exp ? g.exp.fmts[g.round] : g.fmt, cle = [g.k, g.tryIdx, g.round].join("|");
   try { entCadre(s); } catch (e) { return; }
+  if (!g.exp && !g.round) return; // en semaine, le dessin arrive tout droit de l'écran de lancement : il ne se rejoue pas
   if (reduceMotion() || document.hidden || entBandeau.vu === cle && !entMn) return;
   if (entBandeau.vu !== cle) { entBandeau.vu = cle; if (entMn) cancelAnimationFrame(entMn.raf); entMn = { t0: performance.now() + (g.round ? 120 : 480), raf: 0 }; } else cancelAnimationFrame(entMn.raf); // 1re manche : le départ vient s'y poser d'abord
   const A = entMn, pas = () => { if (entMn !== A) return; const e = document.querySelector("#app .entmini"), u = (performance.now() - A.t0) / 1000; if (!e || u > 1.35) { entMn = null; if (e) entGeste(e, f, null); return; } try { entGeste(e, f, Math.max(0, u)); } catch (x) { entMn = null; entGeste(e, f, null); return; } A.raf = requestAnimationFrame(pas); }; pas();
@@ -219,20 +219,20 @@ function entFin() { // fin, passage ou secours : tout reprend sa place, sans tra
 function entPhoto() {
   entFin(); entDepFin(); const r = document.querySelector("#app .ent"); if (!r || reduceMotion() || document.hidden) return null;
   const R = e => e.getBoundingClientRect(), c = r.cloneNode(true); c.className = "entdep" + (r.classList.contains("clair") ? " clair" : ""); c.setAttribute("aria-hidden", "true"); c.inert = true;
-  return { c, ob: R(r.querySelector(".entob svg")), l: [...r.querySelectorAll(".entl")].map(R), w: getComputedStyle(r).getPropertyValue("--w").trim(), i: getComputedStyle(r).getPropertyValue("--i").trim() };
+  return { c, ob: R(r.querySelector(".entob svg g")), l: [...r.querySelectorAll(".entl")].map(R), w: getComputedStyle(r).getPropertyValue("--w").trim(), i: getComputedStyle(r).getPropertyValue("--i").trim() };
 }
 function entDepart(P) {
-  if (!P) return; const ban = document.querySelector("#app .theme-banner"), pr = [...document.querySelectorAll("#app .gtop .prog i")]; if (!ban || pr.length !== 3) return;
+  if (!P) return; const ban = document.querySelector("#app .hz.scene"), pr = [...document.querySelectorAll("#app .hze i")], des = document.querySelector("#app .hz .entmini svg g"); if (!ban || !des || pr.length !== 3) return;
   try {
-    const B = ban.getBoundingClientRect(), T = pr.map(e => e.getBoundingClientRect()), tc = pr.map(e => getComputedStyle(e).backgroundColor), bc = getComputedStyle(ban).backgroundColor, W = innerWidth, H = innerHeight, c = P.c, seg = P.l.map(() => { const e = document.createElement("i"); e.className = "entseg"; e.setAttribute("aria-hidden", "true"); return e; });
+    const T = pr.map(e => e.getBoundingClientRect()), tc = pr.map(e => getComputedStyle(e).backgroundColor), bc = getComputedStyle(ban).getPropertyValue("--w").trim(), O = des.getBoundingClientRect(), sol = document.querySelector("#app .hzg").getBoundingClientRect().top + 6, W = innerWidth, H = innerHeight, c = P.c, seg = P.l.map(() => { const e = document.createElement("i"); e.className = "entseg"; e.setAttribute("aria-hidden", "true"); return e; });
     c.querySelectorAll("[id]").forEach(n => n.removeAttribute("id")); document.body.append(c, ...seg); c.scrollTop = 0;
-    const tx = c.querySelector(".enttx"), top = c.querySelector(".entop"), ob = c.querySelector(".entob svg"), gr = c.querySelector(".entgr"), t0 = performance.now(), k = Math.min(1, 52 / P.ob.height), dx = B.right - 50 - (P.ob.left + P.ob.width / 2), dy = B.top + B.height / 2 - (P.ob.top + P.ob.height / 2);
+    const tx = c.querySelector(".enttx"), top = c.querySelector(".entop"), ob = c.querySelector(".entob svg"), gr = c.querySelector(".entgr"), t0 = performance.now(), k = Math.min(1, O.height / P.ob.height), dx = O.left + O.width / 2 - (P.ob.left + P.ob.width / 2), dy = O.bottom - P.ob.height * k / 2 - (P.ob.top + P.ob.height / 2);
     const A = entAv = { els: [c, ...seg], raf: 0, sur: setTimeout(() => entDepFin(), 1500) }; buzz(12);
     const pas = () => {
       if (entAv !== A) return; const t = (performance.now() - t0) / 1000, z = enIO(enSeg(t, .04, .56)), y = enIO(enSeg(t, 0, .6)), s = 1 - enSeg(t, .02, .2);
-      c.style.clipPath = `inset(${B.top * z}px ${(W - B.right) * z}px ${(H - B.bottom) * z}px ${B.left * z}px round ${26 * z}px)`; c.style.backgroundColor = `color-mix(in srgb, ${bc} ${z * 100}%, ${P.w})`; c.style.opacity = 1 - enSeg(t, .62, .16);
+      c.style.clipPath = `inset(0 0 ${(H - sol) * z}px 0)`; c.style.backgroundColor = `color-mix(in srgb, ${bc} ${z * 100}%, ${P.w})`; c.style.opacity = 1 - enSeg(t, .62, .16);
       tx.style.opacity = top.style.opacity = s; gr.style.opacity = .15 * (1 - z); ob.style.transform = `translate(${dx * z}px,${dy * z}px) scale(${enMix(1, k, z)})`;
-      seg.forEach((e, i) => { const a = P.l[i], b = T[i]; Object.assign(e.style, { left: enMix(a.left, b.left, y) + "px", top: enMix(a.top, b.top, y) + "px", width: enMix(a.width, b.width, y) + "px", height: enMix(a.height, b.height, y) + "px", background: `color-mix(in srgb, ${tc[i]} ${y * 100}%, ${P.i === "#1C1C1E" ? P.i : "#FFC24A"})`, opacity: 1 - enSeg(t, .68, .12) }); });
+      seg.forEach((e, i) => { const a = P.l[i], b = T[i]; Object.assign(e.style, { left: enMix(a.left, b.left, y) + "px", top: enMix(a.top, b.top, y) + "px", width: enMix(a.width, b.width, y) + "px", height: enMix(a.height, b.height, y) + "px", background: `color-mix(in srgb, ${tc[i]} ${y * 100}%, ${P.i === "#1C1C1E" ? P.i : "#FFC24A"})`, borderRadius: "99px", opacity: 1 - enSeg(t, .6, .14) }); });
       if (t >= .8) entDepFin(); else A.raf = requestAnimationFrame(pas);
     }; pas();
   } catch (e) { entDepFin(); }

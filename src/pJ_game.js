@@ -118,7 +118,7 @@ function chronoEnsure() {
   const g = game, secs = g && CHRONO[g.fmt]; if (!g || !secs || g.phase !== "q" || g.tuto) return;
   const key = g.round + ":" + g.qi;
   if (g.chronoKey !== key && !g.T && (!E().needsMap || MAP.ready) && !(g.st && g.st.wait)) { g.chronoKey = key; startTimer(secs, () => { if (game === g && g.phase === "q") chronoTimeout(g); }); }
-  if (g.T && !document.getElementById("timer")) { const anchor = document.querySelector(".jokerline") || document.querySelector(".roundtag"); if (anchor) { anchor.insertAdjacentHTML("afterend", timerHTML(true)); tickTimer(); } }
+  if (g.T && !document.getElementById("timer")) { const anchor = document.querySelector("#app .lgbar") || document.querySelector("#app .hzq"); if (anchor) { anchor.insertAdjacentHTML("afterend", timerHTML(true)); tickTimer(); } }
 }
 
 /* ---------- chrono (barre animée, fin automatique) ---------- */

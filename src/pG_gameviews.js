@@ -4,10 +4,6 @@ const pips = d => `<span class="pips" aria-hidden="true">${[0, 1, 2].map(i => `<
 const howList = F => `<ol class="ghow" aria-label="Comment jouer">${F.how.map((t, i) => `<li><i class="num" aria-hidden="true">${i + 1}</i><span>${fr(t)}</span></li>`).join("")}</ol>`; // mode d'emploi en trois étapes
 const diffChip = d => `<span class="chip d" style="--c:${DIFFS[d].color}">${DIFFS[d].label} ${fmtMult(CONFIG.mult[d])}</span>`;
 
-function gameTop() {
-  const g = game;
-  return `<div class="gtop"><button class="roundbtn" data-g="quit" aria-label="Quitter">${I.close}</button><div class="prog" aria-label="Manche ${g.round + 1} sur 3">${lgSegs(g)}</div><span class="scorepill num">${fmtNum(g.score)}<small>PTS</small></span></div>${lgOn(g) ? lgBar(g) : ""}`;
-}
 function jokerBtn() {
   return ""; // v122 : les jokers sont retirés du jeu (décision du propriétaire, 6 déc. 2026) ; le code reste pour mémoire
   const g = game, J = E().joker; if (!J || g.tuto || !featureOn("joker") || g.phase !== "q" || (J.can && !J.can(g))) return "";
@@ -15,18 +11,6 @@ function jokerBtn() {
   const ok = g.practice || wallet() >= CONFIG.jokerCost;
   return `<button class="joker" data-g="joker" ${ok ? "" : "disabled"} aria-label="Joker ${esc(J.label)}, ${CONFIG.jokerCost} boussoles">${I.joker(15)}${esc(J.label)}<span class="cost num">${g.practice ? "offert" : CONFIG.jokerCost}${g.practice ? "" : I.compass(13)}</span></button>`;
 }
-function roundTag() {
-  const g = game, m = g.manches[g.round], d = g.diffs[g.round], E0 = E();
-  const count = E0.board ? "" : `<span class="mono muted">${E0.stepWord || "Question"} ${g.qi + 1}/${g.qs.length}</span>`;
-  return `<div class="roundtag">${mancheChip({ ...m, label: g.mlabel[g.round] || m.label })}${diffChip(d)}${count}</div>${jokerBtn() ? `<div class="jokerline">${jokerBtn()}</div>` : ""}`;
-}
-
-/* v132 : le dimanche se reconnaît au premier coup d'œil (bandeau doré, halo, frise des trois étapes). Aucune règle de points touchée : ×2 et un seul essai existaient déjà. */
-function sunRoute(round) {
-  const names = ["Départ", "Traversée", "Sommet"];
-  return `<ol class="sunroute" aria-label="Étape ${round + 1} sur 3">${names.map((n, i) => `<li class="${i < round ? "done" : i === round ? "now" : ""}"${i === round ? ' aria-current="step"' : ""}><i aria-hidden="true">${i < round ? "✓" : i + 1}</i><span>${n}</span></li>`).join("")}</ol>`;
-}
-
 let GSEQ = 0; // v127 : identifiant de partie, pour le fondu d'entrée
 function renderGame() {
   const g = game; if (g.lgRun) lgStop(g);
@@ -42,20 +26,19 @@ function renderGame() {
     lance = vEntree(g); // l'entrée en jeu : pY_entree.js
   } else if (g.phase === "diff") {
     const m = g.manches[g.round], X = g.exp ? FORMATS[g.exp.fmts[g.round]] : F, hint = (ENG[X.eng] || {}).diffHint; // le dimanche, g.fmt reste « megaquiz » jusqu'au choix : règles et aides viennent du mini-jeu
-    body = `${gameTop()}${sun ? sunRoute(g.round) : ""}${lgBilan(g)}
-      <div class="theme-banner" style="--c:${bgOn(m.color)};--onc:${inkOn(m.color)}"><div><div class="kicker">Manche ${g.round + 1} sur 3</div><h2 class="display"${m.label.split(" ").some(w => w.length > 14) ? ` style="font-size:23px"` : ""}>${esc(m.label)}</h2></div>${g.exp ? entMini(g) : `<span class="bico">${mIcon(m, 58)}</span>`}</div>
+    body = `${vEntete(g)}${lgBilan(g)}
       ${tutoCoach(g)}
       ${g.exp && X.how ? howList(X) : g.exp && X !== F ? `<p class="qsub">${fr(X.sub)}</p>` : ""}
       <p class="qsub">Choisis ta difficulté pour cette manche.</p>
       <div class="diffs">${DIFFS.map((d, i) => `<button class="diff ${g.tuto && i === 1 ? "pulse" : ""}" data-g="diff" data-v="${i}"><span class="mult num" style="--c:${bgOn(d.color)};--onc:${inkOn(d.color)}">${fmtMult(CONFIG.mult[i])}</span><span><span class="lbl">${d.label}</span><br><span class="s"><b>Jusqu'à ${fmtNum(Math.ceil(F.max * CONFIG.mult[i]))} pts</b>${g.exp && X.how ? "" : `<br>${esc((hint && hint[i]) || d.sub)}`}</span></span>${pips(i)}</button>`).join("")}</div>`;
   } else if (g.phase === "q" || g.phase === "reveal") {
-    body = gameTop() + roundTag() + (g.phase === "q" ? tutoCoach(g) : "") + E().view(g) + (g.phase === "reveal" ? tutoCoach(g) + revealBox() : "");
+    body = vEntete(g) + (g.phase === "q" ? tutoCoach(g) : "") + E().view(g) + (g.phase === "reveal" ? tutoCoach(g) + revealBox() : "");
   } else if (g.phase === "end") {
     body = vEnd();
   }
   $app.className = "";
   setAppHTML(`${lance || `<div class="game"><div class="gwrap${enter ? " enter" : ""}${sun ? " sunday" : ""}">${body}</div></div>`}${ui.confirm ? vConfirm() : ""}${ui.evo ? vEvo() : ""}${ui.toast && ui.toast !== "copied" ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : ""}`);
-  if (lance) entApres(); else if (g.phase !== "diff") entDepFin(); else if (g.exp) entBandeau(g);
+  if (lance) entApres(); else if (g.phase !== "diff") entDepFin(); else { hzApres(); entBandeau(g); }
   afterGameRender();
   syncBack();
   if (g.phase === "end" && (!lgOn(g) || (g.lgFin && !g.lgDit && (g.lgDit = true)))) announce(`Partie terminée : ${fmtNum(g.score)} points.${lgOn(g) ? lgAnnonce(g) : ""}`);

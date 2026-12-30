@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v173", date: "30 déc.", title: "Chaque manche a son horizon", text: "En haut de l’écran, le dessin du jeu se pose sur la courbe du globe et une ligne dorée relie les trois manches. Pendant la partie, tout se resserre pour laisser la place au jeu." },
   { id: "v172", date: "30 déc.", title: "Trois nouveaux jeux arrivent", text: "Le Damier le lundi 25 janvier, Le Dîner des ambassadeurs le lundi 1er février, et Dézoom dans l’expédition du dimanche 21 février. Le même jour pour tous les groupes." },
   { id: "v170", date: "30 déc.", title: "Treize jeux de culture deux fois plus riches", text: "À partir du lundi 18 janvier : 1 872 nouvelles questions, de Monuments à Sports, de Chanson à Expressions. Autant en Facile, en Moyen et en Difficile." },
   { id: "v169", date: "30 déc.", title: "Beaucoup plus de questions", text: "À partir du lundi 11 janvier, Le Cap et La Mise passent de 72 à 576 questions. Dans tous les jeux de questions, celles que ton groupe vient de voir passent en dernier." },
