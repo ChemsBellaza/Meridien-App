@@ -1,5 +1,12 @@
 # Journal des versions
 
+- **v169 (30 déc. 2026, branche `claude/reserves`) — Les réserves, lot 1** (`src/pJ_tirage.js`, `src/pN_blocs.js`, `src/pQ_lot1.js` nouveaux, `src/pJ_game.js`, `src/pE_engines.js`, `src/pA_core.js`, `contenu/`, `scripts/contenu.py`, `tests/tirage.test.js`, `docs/CONTENU.md`). **Prend effet le 11 janvier 2027** ; avant, aucune question ne change.
+  - Tirage : chaque groupe a sa file, les questions neuves d'abord, puis les plus anciennes. Le Cap et La Mise partagent la même.
+  - Le Cap et La Mise : 504 nouvelles questions, 192 par difficulté au lieu de 24.
+  - Quiz et citations : 163 doublons ne sont plus posés, 133 nouvelles questions les remplacent.
+  - Drapeaux et Silhouettes : les pays tournent au lieu d'être tirés au hasard.
+  - Blocs : trois catégories de plus (Commonwealth, Ligue arabe, G7 ou BRICS).
+  - Aucun point, aucune règle, aucune donnée changés ; pas de migration.
 - **v168 (29 déc. 2026, maquette validée par Chems, branche `claude/moi`) — Moi et mon familier** (`src/pO_moi.js` nouveau, `src/pO_nav.js`, `src/p5_ui.js`, `src/pH7_lien.js`, `src/pV_scenes.js`, `src/pV_depart.js`, `src/pP7_chroma.js`, `src/pZ_season.js`, `src/head.html`, `tests/moi.test.js` nouveau).
   - Moi : le familier en grand, quatre chiffres, la carte du monde, les succès, les podiums, puis des lignes simples. « Ce que j'ai appris » devient un écran (`ui.view "appris"`).
   - Mon familier : le dessin en scène, puis trois onglets (`ui.ft`) : Ensemble (évolution, souvenirs, histoire, couleurs), Son chemin (scènes et chapitres sur une seule ligne), Collection (les 24, puis les chromatiques).

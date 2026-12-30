@@ -34,13 +34,13 @@ ENG.mcq = {
     if (NEWQ[g.fmt]) return fromPool(g, NEWQ[g.fmt][m.key][d], per, `${g.fmt}|${m.key}|${d}`).map(q => ({ kind: "text", prompt: q[0], opts: q[1], fact: q[2], learn: { t: q[1][0], f: q[2] } }));
     if (g.fmt === "drapeaux") {
       const pool = COUNTRIES.filter(c => contGroup(c) === m.key);
-      return countryQueue(m.key, d, r).slice(0, per).map(c => ({ kind: "flag", flag: flagOf(c), id: c.id, opts: [c.name, ...distractors(c, 3, r, pool).map(o => o.name)], stamp: c.id,
+      return (g.practice || g.k < TIRAGE_FROM ? countryQueue(m.key, d, r).slice(0, per) : filePays(g, m.key, d, per, pool)).map(c => ({ kind: "flag", flag: flagOf(c), id: c.id, opts: [c.name, ...distractors(c, 3, r, pool).map(o => o.name)], stamp: c.id,
         fact: c.cap ? `Capitale : ${c.cap}. ${fmtPop(c.pop)}.` : `${fmtPop(c.pop)}.`, learn: { t: `${flagOf(c)} ${c.name}`, f: c.cap ? `capitale ${c.cap}` : "" } }));
     }
     if (g.fmt === "silhouettes") {
       const ok = c => c.area >= [60, 20, 5][d] && !["RUS", "FJI", "KIR"].includes(c.id) && (!MAP.ready || (MAP.shapes[c.id] && MAP.shapes[c.id].mb && MAP.shapes[c.id].mb[2] - MAP.shapes[c.id].mb[0] < 90));
       const pool = COUNTRIES.filter(c => contGroup(c) === m.key && ok(c));
-      return countryQueue(m.key, d, r, ok).slice(0, per).map(c => ({ kind: "shape", id: c.id, opts: [c.name, ...distractors(c, 3, r, pool).map(o => o.name)], stamp: c.id,
+      return (g.practice || g.k < TIRAGE_FROM ? countryQueue(m.key, d, r, ok).slice(0, per) : filePays(g, m.key, d, per, pool)).map(c => ({ kind: "shape", id: c.id, opts: [c.name, ...distractors(c, 3, r, pool).map(o => o.name)], stamp: c.id,
         fact: `${LeN(c)} : ${fmtArea(c.area)}${c.cap ? `, capitale ${c.cap}` : ""}.`, learn: { t: c.name, f: fmtArea(c.area) } }));
     }
     return [];

@@ -1,0 +1,172 @@
+# question | réponse | unité | largeur de l'échelle | anecdote | page Wikipédia (français) qui confirme
+## sciences 0
+Le nombre de vertèbres cervicales d'une girafe | 7 | vertèbres | 20 | Autant que chez l'être humain, mais bien plus longues. | Girafe
+Le nombre de pattes d'un crabe, pinces comprises | 10 | pattes | 22 | Comme les crevettes et les homards, c'est un décapode. | Crabe
+Le nombre de haies d'un 110 mètres haies | 10 | haies | 20 | En renverser une n'est pas éliminatoire. | 110 mètres haies
+La part de l'eau dans le corps d'un adulte, environ | 65 | % | 80 | Elle est plus élevée chez le bébé. | Eau
+La température normale du corps humain | 37 | °C | 30 | Elle varie d'environ un degré dans la journée. | Température corporelle humaine
+Le nombre de phalanges dans les deux mains | 28 | phalanges | 50 | Trois par doigt, sauf le pouce qui n'en a que deux. | Main
+La durée d'une grossesse, depuis la conception | 39 | semaines | 50 | On compte 41 semaines depuis les dernières règles. | Grossesse
+Le nombre de dents d'un chien adulte | 42 | dents | 60 | Dix de plus que l'être humain. | Denture
+Le nombre de dents d'un chat adulte | 30 | dents | 50 | Ses canines servent à saisir ses proies. | Denture
+Le nombre de bras d'un calmar, tentacules compris | 10 | bras | 20 | Huit bras et deux longs tentacules. | Calmar
+Le nombre de points noirs de la coccinelle la plus courante en Europe | 7 | points | 20 | Ce nombre n'indique pas son âge. | Coccinelle à sept points
+Le nombre de jours d'une année bissextile | 366 | jours | 60 | Le jour ajouté est le 29 février. | Année bissextile
+La durée d'incubation d'un œuf de poule | 21 | jours | 40 | La poule retourne ses œufs plusieurs fois par jour. | Incubation
+La longueur d'une grande baleine bleue | 30 | m | 50 | C'est le plus grand animal connu. | Baleine bleue
+La hauteur d'une grande girafe mâle | 6 | m | 16 | À la naissance, le petit mesure déjà près de deux mètres. | Girafe
+Le nombre de zéros dans l'écriture d'un milliard | 9 | zéros | 18 | Un million en a six. | Milliard
+Le numéro atomique du carbone | 6 | protons | 16 | Il est à la base de tous les êtres vivants connus. | Carbone
+Le numéro atomique de l'oxygène | 8 | protons | 20 | Il forme près de la moitié de la masse de la croûte terrestre. | Oxygène
+La part de l'oxygène dans l'air sec | 21 | % | 50 | L'azote occupe presque tout le reste. | Atmosphère terrestre
+Le nombre de couleurs que Newton a choisies pour l'arc-en-ciel | 7 | couleurs | 16 | Il voulait autant de couleurs que de notes de musique. | Arc-en-ciel
+La vitesse à laquelle l'équateur tourne avec la Terre | 1670 | km/h | 2800 | On ne la sent pas, car tout tourne avec nous. | Équateur terrestre
+L'inclinaison de l'axe de la Terre | 23 | ° | 45 | C'est elle qui donne les saisons. | Inclinaison de l'axe
+Le nombre d'humains qui ont marché sur la Lune | 12 | personnes | 24 | Tous entre 1969 et 1972. | Programme Apollo
+Le nombre de pions de chaque joueur au départ d'une partie de dames internationales | 20 | pions | 36 | Ils occupent les quatre premières rangées de chaque camp. | Dames
+La distance à vélo d'un triathlon Ironman | 180 | km | 300 | Elle suit 3,8 kilomètres de nage et précède un marathon. | Ironman
+Le nombre de cases d'un échiquier | 64 | cases | 110 | Huit rangées de huit cases. | Échiquier
+Le nombre de pièces au départ d'une partie d'échecs | 32 | pièces | 56 | Seize par joueur, dont huit pions. | Échecs
+Le nombre de cartes d'un jeu de tarot | 78 | cartes | 130 | Il y a 21 atouts, l'Excuse et 56 cartes ordinaires. | Tarot français
+Le nombre de lettres dans une boîte de Scrabble en français, jokers compris | 102 | jetons | 170 | Le « E » est la lettre la plus fréquente. | Scrabble
+La mesure d'un angle droit | 90 | ° | 160 | Un carré en a quatre. | Angle droit
+Le nombre de cases d'un plateau de Monopoly | 40 | cases | 70 | La case Prison est l'une des plus visitées. | Monopoly
+Le nombre de dominos d'un jeu classique | 28 | dominos | 50 | Du double blanc au double six. | Domino (jeu)
+Le nombre de faces d'un ballon de football classique à hexagones et pentagones | 32 | faces | 56 | Douze pentagones et vingt hexagones. | Ballon de football
+Le nombre de joueurs d'une équipe de rugby à XV sur le terrain | 15 | joueurs | 28 | Huit avants et sept arrières. | Rugby à XV
+Le diamètre d'un cercle de panier de basket | 45 | cm | 80 | Le ballon en mesure environ vingt-quatre. | Basket-ball
+Le poids maximal d'une balle de tennis | 59 | g | 80 | Elles sont jaunes pour mieux se voir à la télévision. | Balle de tennis
+La longueur d'une piscine olympique | 50 | m | 80 | Un aller-retour fait donc cent mètres. | Piscine olympique
+Le nombre de secondes dans une heure | 3600 | s | 6000 | Soixante fois soixante. | Heure
+Le nombre d'heures dans une semaine | 168 | heures | 280 | Sept fois vingt-quatre. | Semaine
+Le nombre de mois de 31 jours dans une année | 7 | mois | 16 | On les retrouve en comptant sur ses phalanges. | Mois
+La longueur d'un mètre en pouces, arrondie | 39 | pouces | 60 | Un pouce mesure 2,54 centimètres. | Pouce (unité)
+La longueur d'un mile terrestre | 1609 | m | 2700 | Le mile marin, lui, mesure 1 852 mètres. | Mille (unité)
+La longueur d'un mille marin | 1852 | m | 2900 | Il correspond à une minute d'arc de la Terre. | Mille marin
+Le nombre d'octets dans un kilooctet, au sens officiel | 1000 | octets | 1600 | 1 024 octets forment un kibioctet. | Octet
+Le numéro d'urgence commun à toute l'Union européenne | 112 | - | 180 | Il est gratuit et fonctionne aussi depuis un mobile. | 112 (numéro d'urgence européen)
+Le nombre de consonnes de l'alphabet français | 20 | consonnes | 36 | Les six autres lettres sont des voyelles. | Alphabet français
+Le nombre de signes du zodiaque | 12 | signes | 24 | Le Soleil passe aussi devant une treizième constellation, Ophiuchus. | Zodiaque
+Le nombre d'œufs dans une « grosse », ancienne mesure des marchands | 144 | œufs | 240 | Une grosse vaut douze douzaines. | Douzaine
+La largeur d'une feuille A4 | 210 | mm | 300 | Pliée en deux, elle donne une feuille A5. | Format A4
+La hauteur d'une feuille A4 | 297 | mm | 420 | La surface d'une feuille A0 est d'un mètre carré. | Format A4
+La température à laquelle il fait 0 °C sur l'échelle Fahrenheit | 32 | °F | 90 | L'eau bout à 212 °F. | Degré Fahrenheit
+Le nombre de lobes des deux poumons réunis | 5 | lobes | 16 | Trois à droite, deux à gauche, où le cœur prend de la place. | Poumon
+Le nombre de carats de l'or pur | 24 | carats | 44 | Un bijou de 18 carats contient 75 % d'or. | Carat
+Le nombre de grammes dans une livre anglo-saxonne | 454 | g | 760 | La livre de nos marchés, elle, vaut 500 grammes. | Livre (unité de masse)
+La vitesse maximale sur autoroute en France, par temps sec | 130 | km/h | 120 | Elle passe à 110 km/h sous la pluie. | en:Speed limits in France
+Le nombre de clubs qu'un golfeur peut emporter dans son sac | 14 | clubs | 28 | En emporter un de plus coûte des points de pénalité. | Club de golf
+## sciences 1
+Le nombre de chromosomes d'un chien | 78 | chromosomes | 130 | L'être humain en a 46. | Caryotype
+Le nombre d'os dans une main humaine | 27 | os | 48 | Les deux mains réunissent un quart des os du corps. | Main
+Le nombre d'os dans un pied humain | 26 | os | 46 | Il compte aussi plus de trente articulations. | Pied (anatomie)
+Le nombre de vertèbres mobiles de la colonne humaine | 24 | vertèbres | 44 | Le sacrum et le coccyx sont formés de vertèbres soudées. | Colonne vertébrale
+La longueur de l'intestin grêle d'un adulte | 6 | m | 16 | Il est replié dans l'abdomen. | Intestin grêle
+La durée de vie d'un globule rouge | 120 | jours | 200 | Il est ensuite recyclé, surtout dans la rate et le foie. | Érythrocyte
+Le poids maximal d'une balle de golf, arrondi | 46 | g | 80 | Elle est couverte de petites alvéoles qui l'aident à voler plus loin. | Balle de golf
+La durée de gestation d'une chienne | 63 | jours | 110 | Une portée compte souvent de quatre à huit chiots. | Gestation
+La durée de gestation d'une jument | 11 | mois | 22 | Le poulain se lève dans l'heure qui suit sa naissance. | Cheval
+La durée de gestation d'une chatte | 65 | jours | 110 | Elle peut avoir des petits de plusieurs pères en une portée. | Chat
+La durée de gestation d'une lapine | 31 | jours | 56 | Elle peut être de nouveau gestante juste après la mise bas. | Gestation
+Le nombre d'yeux de la plupart des araignées | 8 | yeux | 18 | Certaines n'en ont que six, d'autres aucun. | Araignée
+La durée de gestation d'une vache | 9 | mois | 20 | C'est à peu près la même que chez l'être humain. | Gestation
+La distance moyenne entre la Terre et le Soleil, en millions de kilomètres | 150 | millions de km | 260 | La lumière la parcourt en un peu plus de huit minutes. | Unité astronomique
+Le diamètre de la Lune | 3474 | km | 6000 | Un peu plus du quart du diamètre de la Terre. | Lune
+Le diamètre de Mars | 6780 | km | 11000 | C'est environ la moitié de celui de la Terre. | Mars (planète)
+Le diamètre de Jupiter à l'équateur | 143000 | km | 240000 | On pourrait y aligner onze Terres. | Jupiter (planète)
+La durée d'une année sur Vénus, en jours terrestres | 225 | jours | 380 | Elle est plus courte qu'une rotation de la planète sur elle-même. | Vénus (planète)
+La durée d'une année sur Jupiter, en années terrestres | 12 | ans | 26 | Jupiter change à peu près de signe du zodiaque chaque année. | Jupiter (planète)
+La durée d'une année sur Saturne, en années terrestres | 29 | ans | 52 | Ses anneaux semblent disparaître tous les quinze ans environ. | Saturne (planète)
+La température moyenne à la surface de Vénus | 460 | °C | 800 | Il y fait plus chaud que sur Mercure, à cause de l'effet de serre. | Vénus (planète)
+L'altitude de la Station spatiale internationale, environ | 400 | km | 700 | Elle fait le tour de la Terre en une heure et demie. | Station spatiale internationale
+La vitesse de la Station spatiale internationale | 27600 | km/h | 44000 | Ses occupants voient seize levers de soleil par jour. | Orbite terrestre basse
+La hauteur de la fusée Saturn V, qui a emmené les humains vers la Lune | 111 | m | 190 | C'est plus haut que la statue de la Liberté avec son socle. | Saturn V
+Le numéro atomique du fer | 26 | protons | 56 | Le noyau de la Terre en est surtout fait. | Fer
+Le numéro atomique de l'argent | 47 | protons | 80 | C'est le métal qui conduit le mieux l'électricité. | Argent
+Le numéro atomique du cuivre | 29 | protons | 60 | Son nom vient de l'île de Chypre. | Cuivre
+Le numéro atomique du sodium | 11 | protons | 26 | Associé au chlore, il donne le sel de table. | Sodium
+La température de fusion du plomb | 327 | °C | 560 | On peut le faire fondre sur un simple réchaud. | Plomb
+La température de fusion de l'aluminium | 660 | °C | 1100 | Le recycler demande vingt fois moins d'énergie que le produire. | Aluminium
+La température de fusion de l'argent | 962 | °C | 1600 | L'or fond environ cent degrés plus haut. | Argent
+La température de fusion du cuivre | 1085 | °C | 1800 | Mêlé à l'étain, il devient du bronze. | Cuivre
+La température d'ébullition de l'alcool pur (éthanol) | 78 | °C | 130 | C'est pourquoi on peut le séparer de l'eau par distillation. | Éthanol
+La température d'ébullition du mercure | 357 | °C | 600 | C'est le seul métal liquide à température ambiante courante. | Mercure (chimie)
+La vitesse du son dans l'eau, environ | 1500 | m/s | 2600 | C'est plus de quatre fois sa vitesse dans l'air. | Vitesse du son
+La fréquence du « la » donné par un diapason | 440 | Hz | 700 | Les orchestres s'accordent dessus, parfois un peu plus haut. | La 440
+La somme des angles d'un triangle | 180 | ° | 300 | Cela ne marche que sur une surface plate. | Triangle
+La somme des nombres de 1 à 10 | 55 | - | 90 | Il suffit de faire 10 fois 11, divisé par 2. | Nombre triangulaire
+La somme des angles d'un pentagone | 540 | ° | 900 | On peut le découper en trois triangles. | Pentagone
+Le nombre d'arêtes d'un cube | 12 | arêtes | 26 | Il a aussi six faces et huit sommets. | Cube
+Le nombre total de points sur un dé à six faces | 21 | points | 40 | Deux faces opposées font toujours sept. | Dé
+Le produit des nombres de 1 à 5 | 120 | - | 200 | Les mathématiciens l'écrivent « 5 ! ». | Factorielle
+Le nombre de boules au billard américain, blanche comprise | 16 | boules | 30 | Sept pleines, sept rayées, la noire et la blanche. | Billard américain
+Le nombre de cartes blanches et colorées d'un jeu de Uno classique | 108 | cartes | 180 | Il a été inventé par un coiffeur américain. | Uno
+Le nombre de cases d'une grille de Sudoku | 81 | cases | 140 | Il faut au moins 17 chiffres de départ pour une solution unique. | Sudoku
+Le poids du ballon de rugby, au maximum | 460 | g | 500 | Sa forme ovale vient des vessies de porc d'autrefois. | Ballon de rugby à XV
+La longueur d'un court de tennis | 24 | m | 44 | Précisément 23,77 mètres. | Tennis
+La hauteur de la barre d'un but de football | 244 | cm | 300 | Soit huit pieds, la mesure anglaise d'origine. | Terrain de football
+La largeur d'un but de football | 732 | cm | 900 | Soit huit yards. | Terrain de football
+Le nombre de joueurs sur la glace pour une équipe de hockey, gardien compris | 6 | joueurs | 16 | Ils se relaient toutes les minutes environ. | Hockey sur glace
+Le diamètre d'une balle de tennis de table | 40 | mm | 70 | Elle mesurait 38 millimètres jusqu'en 2000. | Tennis de table
+La distance d'une course de Formule 1, au minimum, sauf à Monaco | 305 | km | 520 | À Monaco, elle est de 260 kilomètres. | Formule 1
+Le nombre de cases d'un damier de dames internationales | 100 | cases | 170 | On ne joue que sur la moitié : les cases foncées. | Dames
+Le nombre de touches blanches d'un piano standard | 52 | touches | 90 | Les noires sont au nombre de 36. | Piano
+La température de fusion du zinc | 420 | °C | 700 | Avec le cuivre, il forme le laiton. | Zinc
+La température de pasteurisation haute du lait, environ | 72 | °C | 100 | On la maintient quinze secondes environ. | Pasteurisation
+## sciences 2
+Le nombre de chromosomes d'un chat | 38 | chromosomes | 70 | Le gène de la couleur rousse se trouve sur le chromosome X. | Caryotype
+Le nombre de chromosomes d'un cheval | 64 | chromosomes | 110 | L'âne en a 62 et le mulet 63. | Cheval
+Le nombre de chromosomes d'une mouche du vinaigre | 8 | chromosomes | 20 | Les généticiens l'étudient depuis plus d'un siècle. | Caryotype
+Le nombre de paires de nerfs crâniens chez l'être humain | 12 | paires | 26 | Le plus long, le nerf vague, descend jusqu'à l'abdomen. | Nerf crânien
+Le nombre d'acides aminés codés par le code génétique standard | 20 | acides aminés | 38 | Neuf d'entre eux doivent venir de l'alimentation. | Acide aminé
+Le nombre de codons du code génétique | 64 | codons | 110 | Trois lettres prises parmi quatre. | Code génétique
+Le nombre de vertèbres soudées qui forment le sacrum | 5 | vertèbres | 16 | Elles se soudent entre l'adolescence et l'âge adulte. | Sacrum
+La durée de gestation d'une girafe | 15 | mois | 28 | Le petit tombe de près de deux mètres en naissant. | Girafe
+La durée d'incubation d'un œuf d'autruche | 42 | jours | 72 | Le mâle couve la nuit, la femelle le jour. | Incubation
+L'âge de la disparition des dinosaures non aviens | 66 | millions d'années | 110 | Un astéroïde a frappé le Mexique. | Extinction Crétacé-Paléogène
+L'âge de Lucy, la célèbre australopithèque | 3180 | milliers d'années | 5400 | Elle a été découverte en Éthiopie en 1974. | Lucy (australopithèque)
+L'âge des plus anciennes roches connues sur Terre | 4030 | millions d'années | 6000 | Ce sont les gneiss d'Acasta, au Canada. | Gneiss d'Acasta
+Le début du Cambrien | 539 | millions d'années | 900 | Les grands groupes d'animaux apparaissent alors en nombre. | Cambrien
+La durée d'une année sur Uranus, en années terrestres | 84 | ans | 140 | La planète roule presque couchée sur son orbite. | Uranus (planète)
+La durée d'une année sur Neptune, en années terrestres | 165 | ans | 280 | Elle a bouclé son premier tour depuis sa découverte en 2011. | Neptune (planète)
+La durée d'une année sur Pluton, en années terrestres | 248 | ans | 420 | Pluton est une planète naine depuis 2006. | (134340) Pluton
+La durée d'une rotation de Jupiter sur elle-même | 10 | heures | 24 | C'est la planète qui tourne le plus vite. | Jupiter (planète)
+Le diamètre du Soleil | 1392000 | km | 2300000 | On pourrait y loger plus d'un million de Terres. | Soleil
+Le diamètre de Pluton | 2377 | km | 4000 | Elle est plus petite que notre Lune. | (134340) Pluton
+Le diamètre de Vénus | 12104 | km | 9000 | C'est presque la jumelle de la Terre. | Vénus (planète)
+Le diamètre de Titan, la plus grande lune de Saturne | 5150 | km | 8700 | Il y pleut du méthane liquide. | Titan (lune)
+L'altitude du mont Olympe, sur Mars, au-dessus du niveau de référence | 21200 | m | 34000 | C'est le plus haut volcan connu du Système solaire. | Olympus Mons
+L'altitude des satellites géostationnaires | 35786 | km | 58000 | Ils semblent immobiles dans le ciel. | Orbite géostationnaire
+La vitesse à atteindre pour échapper à l'attraction de la Terre | 11 | km/s | 24 | Soit environ 40 000 kilomètres par heure. | Vitesse de libération
+La distance de l'étoile Véga | 25 | années-lumière | 46 | Elle brille presque au-dessus de nos têtes les soirs d'été. | Véga
+La vitesse de la Terre autour du Soleil | 30 | km/s | 60 | Soit plus de 100 000 kilomètres par heure. | Terre
+Le numéro atomique de l'uranium | 92 | protons | 130 | Il doit son nom à la planète Uranus. | Uranium
+Le numéro atomique du plomb | 82 | protons | 130 | Son symbole, Pb, vient du latin « plumbum ». | Plomb
+Le numéro atomique du platine | 78 | protons | 120 | Il est plus dense que l'or. | Platine
+Le numéro atomique du zinc | 30 | protons | 60 | Il recouvre une grande partie des toits de Paris. | Zinc
+Le numéro atomique du titane | 22 | protons | 50 | Solide et léger, il sert dans les avions et les prothèses. | Titane
+Le numéro atomique du radon | 86 | protons | 130 | Ce gaz radioactif sort naturellement des sols granitiques. | Radon
+La température de fusion de l'étain | 232 | °C | 400 | On l'utilise depuis longtemps pour souder. | Étain
+La température de fusion du platine | 1768 | °C | 3000 | Il résiste très bien à la corrosion. | Platine
+La température de fusion du titane | 1668 | °C | 2800 | Il est plus léger que l'acier. | Titane
+La température de fusion du nickel | 1455 | °C | 2400 | La pièce de 5 cents américaine porte son nom. | Nickel
+La température d'ébullition de l'azote liquide | -196 | °C | 300 | On s'en sert pour congeler très vite. | Azote liquide
+La température d'ébullition de l'oxygène | -183 | °C | 300 | Liquide, il est bleu pâle. | Oxygène
+La température de fusion du mercure | -39 | °C | 100 | En dessous, ce métal devient solide. | Mercure (chimie)
+La température à laquelle les échelles Celsius et Fahrenheit se rejoignent | -40 | °C | 100 | C'est le seul point où les deux donnent le même nombre. | Degré Fahrenheit
+La température la plus basse mesurée sur Terre, à Vostok | -89 | °C | 140 | Le relevé date de juillet 1983, en Antarctique. | en:Vostok Station
+La masse d'un litre de mercure | 13500 | g | 22000 | Une boule de pétanque flotterait dessus. | Mercure (chimie)
+La masse d'un litre d'or pur | 19300 | g | 31000 | C'est presque vingt fois la masse d'un litre d'eau. | Or
+La vitesse du son dans l'acier, environ | 5600 | m/s | 9000 | On entend le train arriver par le rail bien avant l'air. | Vitesse du son
+L'accélération de la pesanteur sur Terre, en centimètres par seconde au carré | 981 | cm/s² | 1600 | Sur la Lune, elle est six fois plus faible. | Pesanteur
+Le nombre de minutes dans une semaine | 10080 | minutes | 17000 | Sept jours de 1 440 minutes. | Semaine
+Le vingt-cinquième nombre premier | 97 | - | 160 | Il y a vingt-cinq nombres premiers plus petits que cent. | Nombre premier
+Le dixième nombre de la suite de Fibonacci, qui commence par 1 et 1 | 55 | - | 100 | Chaque nombre est la somme des deux précédents. | Suite de Fibonacci
+Deux à la puissance dix | 1024 | - | 1700 | C'est de là que vient le vieux « kilo » des informaticiens. | Puissance de deux
+La somme des angles d'un hexagone | 720 | ° | 1200 | Les abeilles en ont fait la forme de leurs alvéoles. | Hexagone
+Le nombre d'arêtes d'un icosaèdre | 30 | arêtes | 56 | Vingt faces triangulaires et douze sommets. | Icosaèdre
+Le nombre de chiffres du numéro de Sécurité sociale en France, clé comprise | 15 | chiffres | 28 | Treize chiffres et une clé de deux chiffres. | Numéro de sécurité sociale en France
+Le nombre de sonates pour piano numérotées de Beethoven | 32 | sonates | 58 | La « Clair de lune » est la quatorzième. | Sonates pour piano de Beethoven
+Le nombre de symphonies numérotées de Joseph Haydn | 104 | symphonies | 170 | On le surnomme le père de la symphonie. | Joseph Haydn
+Le nombre de Köchel du Requiem de Mozart | 626 | - | 900 | C'est le dernier numéro du catalogue d'origine. | Requiem (Mozart)
+Le nombre de signes de base de l'écriture braille, sans compter l'espace | 63 | signes | 110 | Six points, chacun en relief ou non. | Braille
