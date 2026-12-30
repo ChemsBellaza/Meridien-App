@@ -20,6 +20,7 @@ const ITIN_FALSE = [["CMR", "NER"]];                  // trait commun des tracé
 const ITIN_STEPS = [[3], [4], [5, 6]];              // nombre de frontières à franchir au plus court : Facile, Moyen, Difficile
 const ITIN_ERRORS = 5;                              // propositions refusées avant la fin du trajet
 let itinCache = null;
+const itinFlou = new Set(); // pays qui touchent aussi un territoire absent de la liste COUNTRIES : ne pas compter ni énumérer « tous » leurs voisins
 function itinGraph() {
   if (itinCache) return itinCache;
   const topo = WORLD_TOPO, obj = topo.objects.world || Object.values(topo.objects)[0], use = new Map(), keys = [], G = {};
@@ -30,7 +31,7 @@ function itinGraph() {
     })));
   });
   const link = (a, b) => { if (a !== b && CBY[a] && CBY[b]) { (G[a] = G[a] || new Set()).add(b); (G[b] = G[b] || new Set()).add(a); } };
-  use.forEach(set => { const l = [...set]; l.forEach(i => l.forEach(j => link(keys[i], keys[j]))); });
+  use.forEach(set => { const l = [...set]; if (l.some(i => !CBY[keys[i]])) l.forEach(i => CBY[keys[i]] && itinFlou.add(keys[i])); l.forEach(i => l.forEach(j => link(keys[i], keys[j]))); });
   ITIN_EXTRA.forEach(([a, b]) => link(a, b));
   ITIN_FALSE.forEach(([a, b]) => { if (G[a]) G[a].delete(b); if (G[b]) G[b].delete(a); });
   return (itinCache = G);

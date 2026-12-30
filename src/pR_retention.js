@@ -107,13 +107,13 @@ function reactRow(k, ev) {
 
 /* ---------- vue Carnet de voyage ---------- */
 function vCarnet() {
-  const n = Object.keys(store.carnet).length, tot = COUNTRIES.length, pet = store.profile.pet, Sp = SPECIES[pet.species];
+  const vus = Object.entries(store.carnet).filter(([id]) => CBY[id]), n = vus.length, tot = COUNTRIES.length, pet = store.profile.pet, Sp = SPECIES[pet.species];
   const byCont = Object.keys(CNAME).map(k => { const all = COUNTRIES.filter(c => c.cont === k), got = all.filter(c => store.carnet[c.id]); return { k, all: all.length, got: got.length }; });
-  const recent = Object.entries(store.carnet).sort((a, b) => a[1] < b[1] ? 1 : -1).slice(0, 40);
+  const recent = vus.sort((a, b) => a[1] < b[1] ? 1 : -1).slice(0, 40);
   const line = n === 0 ? "Notre carnet est vide. Joue à Sprint Carte, Drapeaux ou Capitales pour le remplir !" : n < 20 ? `${n} pays déjà ! On continue ?` : n < 80 ? `${n} pays : on commence à avoir de beaux souvenirs.` : `${n} pays. On est de vrais globe-trotteurs.`;
   return `<div class="rowtop">${backBtn()}<span class="kicker">Carnet de voyage</span><span></span></div>
     <div class="carnethead"><div class="big num">${n}<small>/${tot}</small></div><div><b>pays tamponnés</b><span class="note">Chaque pays trouvé dans Sprint Carte, Capitales, Drapeaux, Silhouettes ou Voisins rejoint ton carnet.</span></div></div>
-    ${MAP.ready ? `<div class="mapwrap carnet">${countriesSVG([-170, 180, -56, 78], "", null, id => store.carnet[id] ? "ok" : "", "Carte de tes pays tamponnés")}</div>` : ""}
+    ${MAP.ready ? `<div class="mapwrap carnet">${countriesSVG([-170, 180, -56, 78], "", null, id => CBY[id] && store.carnet[id] ? "ok" : "", "Carte de tes pays tamponnés")}</div>` : ""}
     <div class="contbars">${byCont.map(b => `<div class="cb"><span>${CNAME[b.k]}</span><div class="bar"><i style="width:${Math.round(100 * b.got / b.all)}%;background:${CONTS[b.k].color}"></i></div><b class="num">${b.got}/${b.all}</b></div>`).join("")}</div>
     <div class="petsay static">${petAv(pet, "lg", petName(pet))}<span class="say2"><b>${esc(petName(pet))}</b><span>${fr(line)}</span></span></div>
     ${recent.length ? `<div class="stampgrid">${recent.map(([id, d]) => `<span class="stampbig"><span class="fl">${flagOf(CBY[id])}</span><b>${esc(CBY[id].name)}</b><small>${shortDate(d)}</small></span>`).join("")}</div>` : ""}`;

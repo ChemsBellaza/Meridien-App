@@ -66,7 +66,7 @@ const CARTE_MORE = {
       ["Le palais de l’Élysée", "La résidence du président français", 48.87, 2.32, "france", "Il se trouve à Paris, près des Champs-Élysées."],
       ["Le Capitole de Washington", "Le siège du Congrès américain", 38.89, -77.01, "americas", "La Chambre des représentants et le Sénat y siègent."],
       ["Le Vatican", "L’État du pape", 41.9, 12.45, "europe", "C’est le plus petit État du monde."],
-      ["Jérusalem", "Ville sainte pour trois religions", 31.78, 35.22, "africa", "Juifs, chrétiens et musulmans y ont des lieux saints."],
+      ["Alger", "Capitale de l’Algérie", 36.75, 3.06, "africa", "On la surnomme « Alger la Blanche »."],
       ["Ottawa", "Capitale du Canada", 45.42, -75.7, "americas", "Le Parlement canadien y siège."],
       ["Brasília", "Capitale du Brésil", -15.79, -47.88, "americas", "La ville a été inaugurée en 1960."],
       ["Canberra", "Capitale de l’Australie", -35.28, 149.13, "oceania", "Elle a été créée pour départager Sydney et Melbourne."],

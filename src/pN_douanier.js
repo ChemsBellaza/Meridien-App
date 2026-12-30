@@ -32,7 +32,7 @@ const DOU_SAY = {
   "Es-tu privé d’accès à la mer ?": "Mon pays n’a pas d’accès à la mer.", "Es-tu une monarchie ?": "Mon pays est une monarchie.", "Es-tu membre de l’Union européenne ?": "Mon pays est dans l’Union européenne.",
   "Es-tu membre de l’OTAN ?": "Mon pays est membre de l’OTAN.", "Paie-t-on en euros chez toi ?": "Chez moi, on paie en euros."
 };
-const DOU_SKIP = ["ISR", "PSE", "TWN", "CYP"]; // capitale, statut ou drapeau contestés : pas de passeport à juger
+const DOU_SKIP = ["TWN", "CYP"]; // capitale, statut ou drapeau contestés : pas de passeport à juger
 const DOU_SAME = ["ROU TCD", "IDN MCO", "LUX NLD"]; // drapeaux impossibles à distinguer en petit
 const DOU_NEARF = ["MLI GIN SEN", "IRL CIV", "SVN SVK RUS", "NOR ISL DNK FIN SWE", "ECU COL VEN", "HND SLV NIC GTM", "EGY SYR IRQ YEM", "LVA AUT", "HUN ITA BGR", "AUS NZL", "NLD HRV", "BEL DEU", "CMR SEN GHA", "BOL GHA ETH", "ARE KWT JOR SDN", "LTU GAB", "ARG URY", "PRY HRV", "CRI THA", "IND NER"]; // drapeaux proches, pour Difficile
 const DOU_CITY = { TUR: "Istanbul", BRA: "Rio de Janeiro", CAN: "Toronto", USA: "New York", CHE: "Zurich", MAR: "Casablanca", NGA: "Lagos", KAZ: "Almaty", VNM: "Hô Chi Minh-Ville", PAK: "Karachi", IND: "Bombay", CHN: "Shanghai", ECU: "Guayaquil", DEU: "Munich", ITA: "Milan", ESP: "Barcelone", SYR: "Alep", ARE: "Dubaï", SAU: "Djeddah", LBY: "Benghazi", CMR: "Douala", JPN: "Osaka", POL: "Cracovie", AUT: "Salzbourg", PRT: "Porto", GBR: "Manchester", RUS: "Saint-Pétersbourg", SWE: "Göteborg", GRC: "Thessalonique", EGY: "Alexandrie", KEN: "Mombasa", GHA: "Kumasi", COL: "Medellín", MEX: "Guadalajara", FRA: "Marseille" }; // grande ville qu'on prend pour la capitale
@@ -48,7 +48,7 @@ function douSay(c, kind, d, pool, ok, r) { // affirmations vraies (ok) ou fausse
     if (ok ? v === true : v === false && (d === 0 || q.f === "mer" || q.f === "roi" || q.f === "club" || G.some(x => q.fn(CBY[x]) === true))) L.push([q.f, DOU_SAY[q.t], ""]);
   });
   const near = ok ? G : d === 0 ? pool.map(x => x.id).filter(x => x !== c.id && douTouch(c.id, x) === false) : [...new Set(G.flatMap(douAdj))].filter(x => x !== c.id && douTouch(c.id, x) === false);
-  if (G.length) shuffle(near, r).slice(0, 2).forEach(x => L.push(["vois", `J’ai une frontière avec ${leN(CBY[x])}.`, `Ses voisins : ${[...itinGraph()[c.id]].filter(y => CBY[y]).map(y => CBY[y].name).sort((a, b) => a.localeCompare(b, "fr")).join(", ")}.`]));
+  if (G.length) shuffle(near, r).slice(0, 2).forEach(x => L.push(["vois", `J’ai une frontière avec ${leN(CBY[x])}.`, `${itinFlou.has(c.id) ? "Il touche notamment" : "Ses voisins"} : ${[...itinGraph()[c.id]].filter(y => CBY[y]).map(y => CBY[y].name).sort((a, b) => a.localeCompare(b, "fr")).join(", ")}.`]));
   shuffle(big.filter(x => (ok ? c.area > x.area * 1.4 : x.area > c.area * (d === 0 ? 3 : 1.7))), r).slice(0, 2).forEach(x => L.push(["taille", `Mon pays est plus grand que ${leN(x)}.`, `${fmtNum(Math.round(c.area) * 1000)} km² contre ${fmtNum(Math.round(x.area) * 1000)}.`]));
   return shuffle(L, r);
 }
