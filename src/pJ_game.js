@@ -21,7 +21,8 @@ const E = () => ENG[FORMATS[game.fmt].eng];
 // générateur pseudo-aléatoire propre à la manche (différent à chaque essai)
 const roundRng = (g, extra = "") => g.practice ? Math.random : rng(`${g.k}|${g.fmt}|${g.manches[g.round].key}|${g.diffs[g.round]}|${g.tryIdx}|${g.round}|${extra}`);
 // tire « per » éléments d'une réserve : ordre fixe du jour, tranche différente à chaque essai
-function fromPool(g, pool, per, poolKey, shared) {
+// v169 : tirage utilisé jusqu'à TIRAGE_FROM (pJ_tirage.js) ; gardé tel quel pour les jours d'avant et pour savoir ce qui a déjà été posé
+function poolAncien(g, pool, per, poolKey, shared) {
   if (!pool || !pool.length) return [];
   if (g.practice) return shuffle(pool).slice(0, per);
   // ordre fixe pour ce jeu et cette réserve (indépendant du jour) ; chaque passage du jeu (tous les 28 jours) avance de tout un bloc :

@@ -1,0 +1,172 @@
+# question | année | an | largeur de l'échelle | anecdote | page Wikipédia (français) qui confirme
+## hist 0
+Le naufrage du Titanic | 1912 | an | 120 | Il coule en avril, pendant son premier voyage. | Titanic
+L'arrivée des pièces et billets en euros | 2002 | an | 90 | La monnaie existait déjà dans les comptes depuis 1999. | Euro
+La loi qui ouvre le mariage aux couples de même sexe en France | 2013 | an | 50 | Le premier mariage est célébré à Montpellier. | Mariage homosexuel en France
+La destruction des tours jumelles de New York | 2001 | an | 90 | Ils ont lieu le 11 septembre. | Attentats du 11 septembre 2001
+Le premier Tour de France cycliste | 1903 | an | 120 | Maurice Garin remporte cette première édition. | Tour de France 1903
+La mort de Michael Jackson | 2009 | an | 60 | Il préparait une série de concerts à Londres. | Michael Jackson
+La première élection d'Emmanuel Macron à la présidence | 2017 | an | 45 | À 39 ans, il devient le plus jeune président français. | Emmanuel Macron
+La grande canicule de l'été en France, qui fait environ 15 000 morts | 2003 | an | 60 | Le plan canicule est créé l'année suivante. | Canicule européenne d'août 2003
+La première Fête de la musique en France | 1982 | an | 70 | Elle a lieu le 21 juin, jour du solstice cette année-là. | Fête de la musique
+La sortie du premier film « Star Wars » | 1977 | an | 100 | Il est arrivé en France quelques mois plus tard. | Star Wars, épisode IV : Un nouvel espoir
+La première aventure de Tintin | 1929 | an | 120 | Elle l'emmène au pays des Soviets. | Les Aventures de Tintin
+La première apparition d'Astérix | 1959 | an | 100 | Il naît dans le journal « Pilote ». | Astérix
+La sortie de « Steamboat Willie », avec Mickey | 1928 | an | 120 | C'est l'un des premiers dessins animés sonores. | Steamboat Willie
+La mise en vente de la poupée Barbie | 1959 | an | 100 | Elle est présentée dans un salon du jouet à New York. | Barbie (poupée)
+La catastrophe nucléaire de Tchernobyl | 1986 | an | 100 | L'accident a lieu une nuit d'avril. | Catastrophe nucléaire de Tchernobyl
+L'assassinat de John F. Kennedy | 1963 | an | 120 | Il est abattu à Dallas, en novembre. | Assassinat de John F. Kennedy
+La libération de Nelson Mandela | 1990 | an | 100 | Il a passé vingt-sept ans en prison. | Nelson Mandela
+La construction du mur de Berlin | 1961 | an | 120 | Il est monté en une nuit d'août, d'abord avec des barbelés. | Mur de Berlin
+La mise en service du TGV entre Paris et Lyon | 1981 | an | 100 | Les premières rames sont orange. | TGV
+L'ouverture du tunnel sous la Manche | 1994 | an | 100 | La reine Élisabeth II et François Mitterrand l'inaugurent. | Tunnel sous la Manche
+La sortie du premier « Toy Story » au cinéma | 1995 | an | 60 | C'est le premier long métrage entièrement en images de synthèse. | Toy Story
+Le premier confinement en France contre le Covid-19 | 2020 | an | 40 | Il commence le 17 mars à midi. | Confinements liés à la pandémie de Covid-19 en France
+La fin de la Première Guerre mondiale | 1918 | an | 120 | L'armistice est signé dans un wagon, en forêt de Compiègne. | Première Guerre mondiale
+Le bombardement atomique d'Hiroshima | 1945 | an | 120 | Nagasaki est frappée trois jours plus tard. | Bombardements atomiques d'Hiroshima et de Nagasaki
+Le premier vol d'un humain dans l'espace | 1961 | an | 120 | Le voyage de Youri Gagarine dure moins de deux heures. | Vostok 1
+La mort de la reine Élisabeth II | 2022 | an | 40 | Elle a régné soixante-dix ans. | Élisabeth II
+L'abaissement de la majorité à 18 ans en France | 1974 | an | 120 | Elle était auparavant fixée à 21 ans. | Majorité civile
+La loi Veil sur l'interruption volontaire de grossesse | 1975 | an | 120 | Simone Veil l'a défendue devant une Assemblée houleuse. | Loi Veil
+Les premiers congés payés pour tous en France | 1936 | an | 120 | Les salariés obtiennent alors deux semaines. | Congés payés
+La loi de séparation des Églises et de l'État | 1905 | an | 150 | Elle est votée en décembre. | Loi de séparation des Églises et de l'État
+Le début de la Ve République | 1958 | an | 120 | Sa Constitution est approuvée par référendum. | Cinquième République (France)
+La première élection de François Mitterrand à la présidence | 1981 | an | 100 | Il est élu le 10 mai. | François Mitterrand
+La dissolution de l'Union soviétique | 1991 | an | 100 | Mikhaïl Gorbatchev démissionne le jour de Noël. | Dislocation de l'URSS
+La signature du traité de Maastricht | 1992 | an | 90 | Il crée l'Union européenne. | Traité de Maastricht
+L'incendie de la cathédrale Notre-Dame de Paris | 2019 | an | 60 | La flèche s'effondre dans la soirée du 15 avril. | Incendie de Notre-Dame de Paris
+L'ouverture de Disneyland Paris | 1992 | an | 90 | Le parc s'appelait alors Euro Disney. | Disneyland Paris
+La mort de Louis XIV | 1715 | an | 400 | Il a régné soixante-douze ans. | Louis XIV
+L'exécution de Louis XVI | 1793 | an | 300 | Il est guillotiné sur l'actuelle place de la Concorde. | Exécution de Louis XVI
+Le sacre de Napoléon | 1804 | an | 300 | La cérémonie a lieu à Notre-Dame de Paris. | Sacre de Napoléon Ier
+La mort de Napoléon à Sainte-Hélène | 1821 | an | 300 | Ses cendres sont ramenées à Paris dix-neuf ans plus tard. | Napoléon Ier
+La Déclaration d'indépendance des États-Unis | 1776 | an | 400 | Elle est adoptée le 4 juillet. | Déclaration d'indépendance des États-Unis
+La mort de Jeanne d'Arc | 1431 | an | 500 | Elle est brûlée à Rouen, à 19 ans environ. | Jeanne d'Arc
+La mort de Molière | 1673 | an | 400 | Il fait un malaise en jouant « Le Malade imaginaire ». | Molière
+L'attaque de Pearl Harbor | 1941 | an | 120 | Elle fait entrer les États-Unis dans la guerre. | Attaque de Pearl Harbor
+Les premiers Jeux olympiques modernes, à Athènes | 1896 | an | 160 | Seuls des hommes y participent. | Jeux olympiques de 1896
+La sortie du film « Avatar » de James Cameron | 2009 | an | 60 | C'est l'un des plus gros succès de l'histoire du cinéma. | Avatar (film, 2009)
+La publication de « Harry Potter à l'école des sorciers » en anglais | 1997 | an | 70 | Plusieurs éditeurs avaient refusé le manuscrit. | Harry Potter à l'école des sorciers
+La mise en vente de la première console Nintendo Switch | 2017 | an | 50 | Un nouveau « Zelda » sort le même jour. | Nintendo Switch
+La mise en ligne de ChatGPT | 2022 | an | 50 | Il a gagné un million d'utilisateurs en quelques jours. | ChatGPT
+L'élection de Barack Obama à la présidence des États-Unis | 2008 | an | 80 | Il prend ses fonctions en janvier suivant. | Barack Obama
+La sortie du film « Titanic » de James Cameron | 1997 | an | 70 | Il remporte onze Oscars. | Titanic (film, 1997)
+La création du premier McDonald's de France, à Strasbourg | 1979 | an | 90 | Les premiers restaurants de la région parisienne avaient quitté l'enseigne. | McDonald's France
+L'entrée du Royaume-Uni dans la Communauté européenne | 1973 | an | 100 | Il en est sorti quarante-sept ans plus tard. | Royaume-Uni
+La mort de la princesse Diana | 1997 | an | 80 | L'accident a lieu à Paris, sous le pont de l'Alma. | Diana Spencer
+Le début de la guerre de Cent Ans | 1337 | an | 600 | Elle a duré, avec des trêves, cent seize ans. | Guerre de Cent Ans
+Le lancement du télescope spatial James-Webb | 2021 | an | 60 | Une fusée Ariane 5 l'emporte le jour de Noël. | James-Webb (télescope spatial)
+## hist 1
+La révocation de l'édit de Nantes | 1685 | an | 450 | De nombreux protestants quittent alors la France. | Édit de Fontainebleau (1685)
+Le grand incendie de Londres | 1666 | an | 450 | Il est parti d'une boulangerie. | Grand incendie de Londres
+Le massacre de la Saint-Barthélemy | 1572 | an | 450 | Il commence à Paris, une nuit d'août. | Massacre de la Saint-Barthélemy
+L'assassinat d'Henri IV | 1610 | an | 450 | Ravaillac le poignarde rue de la Ferronnerie. | Henri IV (roi de France)
+La mort de Léonard de Vinci | 1519 | an | 450 | Il meurt à Amboise, invité par François Ier. | Léonard de Vinci
+La mort de Mozart | 1791 | an | 350 | Il a 35 ans et laisse son Requiem inachevé. | Wolfgang Amadeus Mozart
+La première ascension du mont Blanc | 1786 | an | 350 | Jacques Balmat et Michel Paccard atteignent le sommet en août. | Mont Blanc
+Le premier numéro du journal « Le Monde » | 1944 | an | 110 | Il est fondé par Hubert Beuve-Méry. | Le Monde
+L'indépendance de l'Algérie | 1962 | an | 120 | Elle suit les accords d'Évian. | Guerre d'Algérie
+La bataille de Verdun | 1916 | an | 120 | Elle dure près de dix mois. | Bataille de Verdun
+Le krach de Wall Street | 1929 | an | 150 | Il commence par un « jeudi noir », en octobre. | Krach de 1929
+La découverte du tombeau de Toutânkhamon | 1922 | an | 150 | Howard Carter y entre après des années de fouilles. | Toutânkhamon
+La découverte de la grotte de Lascaux | 1940 | an | 150 | Quatre adolescents la trouvent en septembre. | Grotte de Lascaux
+Le vol de La Joconde au Louvre | 1911 | an | 150 | Le tableau est retrouvé en Italie deux ans plus tard. | Vol de La Joconde
+La première traversée de la Manche en avion | 1909 | an | 150 | Louis Blériot met environ trente-sept minutes. | Louis Blériot
+La traversée de l'Atlantique par Charles Lindbergh | 1927 | an | 150 | Il se pose au Bourget après plus de trente-trois heures de vol. | Charles Lindbergh
+La première ascension de l'Everest | 1953 | an | 130 | Edmund Hillary et Tensing Norgay y arrivent en mai. | Everest
+Le premier prix Nobel de Marie Curie | 1903 | an | 150 | Elle en reçoit un second huit ans plus tard, en chimie. | Marie Curie
+La publication de « Vingt Mille Lieues sous les mers » en volume | 1870 | an | 250 | Le Nautilus doit son nom à un vrai sous-marin. | Vingt Mille Lieues sous les mers
+La publication des « Misérables » | 1862 | an | 250 | Victor Hugo est alors en exil à Guernesey. | Les Misérables
+La publication de « L'Origine des espèces » de Darwin | 1859 | an | 250 | Le premier tirage part très vite. | L'Origine des espèces
+La publication du « Petit Prince » | 1943 | an | 130 | Le livre paraît d'abord à New York. | Le Petit Prince
+La mort de Victor Hugo | 1885 | an | 250 | Une foule immense suit ses funérailles. | Victor Hugo
+La présentation du premier bikini à Paris | 1946 | an | 110 | Louis Réard lui donne le nom d'un atoll du Pacifique. | Bikini
+L'ouverture du canal de Suez | 1869 | an | 250 | L'impératrice Eugénie assiste à la fête. | Canal de Suez
+L'ouverture du canal de Panama | 1914 | an | 150 | Des ingénieurs français avaient commencé, sans réussir. | Canal de Panama
+L'assassinat de Jean Jaurès | 1914 | an | 130 | Il est tué au Café du Croissant, à Paris, trois jours avant la guerre. | Jean Jaurès
+L'inauguration de la statue de la Liberté à New York | 1886 | an | 250 | Elle a voyagé en pièces détachées. | Statue de la Liberté
+L'inauguration de l'opéra Garnier | 1875 | an | 250 | Il a fallu quinze ans pour le construire. | Opéra Garnier
+L'inauguration du Centre Pompidou | 1977 | an | 100 | Ses tuyaux de couleur ont fait scandale. | Centre Pompidou
+L'inauguration de la pyramide du Louvre | 1989 | an | 90 | Elle est l'œuvre de Ieoh Ming Pei. | Pyramide du Louvre
+L'inauguration de l'Opéra de Sydney | 1973 | an | 100 | Le chantier a duré quatorze ans. | Opéra de Sydney
+La première Coupe du monde de football | 1930 | an | 130 | L'Uruguay l'organise et la gagne. | Coupe du monde de football
+La première cérémonie des Oscars | 1929 | an | 130 | Elle dure environ quinze minutes. | Oscars du cinéma
+Le premier Festival de Cannes | 1946 | an | 120 | Une première édition avait été annulée par la guerre. | Festival de Cannes
+Le premier concours Eurovision de la chanson | 1956 | an | 110 | Il se tient à Lugano, en Suisse. | Concours Eurovision de la chanson
+La création de la Sécurité sociale en France | 1945 | an | 100 | Ambroise Croizat et Pierre Laroque en sont les grands artisans. | Sécurité sociale en France
+La mort d'Édith Piaf | 1963 | an | 90 | Elle avait 47 ans. | Édith Piaf
+La mort de Charles de Gaulle | 1970 | an | 90 | Il meurt chez lui, à Colombey-les-Deux-Églises. | Charles de Gaulle
+Le traité de Rome, qui crée le Marché commun | 1957 | an | 110 | Six pays le signent. | Traités de Rome
+La création de l'ONU | 1945 | an | 120 | Sa charte est signée à San Francisco. | Organisation des Nations unies
+L'indépendance de l'Inde | 1947 | an | 130 | Le Pakistan naît au même moment. | Partition des Indes
+L'assassinat de Martin Luther King | 1968 | an | 110 | Il est tué à Memphis, en avril. | Martin Luther King
+Le premier choc pétrolier | 1973 | an | 100 | Le prix du baril quadruple en quelques mois. | Premier choc pétrolier
+Le naufrage du paquebot Lusitania, torpillé par un sous-marin allemand | 1915 | an | 130 | Près de 1 200 personnes y perdent la vie. | Lusitania
+Le tremblement de terre de San Francisco | 1906 | an | 150 | Les incendies font plus de dégâts que les secousses. | Séisme de 1906 à San Francisco
+La publication de « Madame Bovary » en volume | 1857 | an | 200 | Flaubert est jugé la même année pour outrage à la morale, puis acquitté. | Madame Bovary
+Le coup d'État de Louis-Napoléon Bonaparte | 1851 | an | 250 | Il devient empereur un an plus tard. | Coup d'État du 2 décembre 1851
+Les Trois Glorieuses, qui renversent Charles X | 1830 | an | 250 | La colonne de la Bastille leur rend hommage. | Trois Glorieuses
+La mort de Marie-Antoinette | 1793 | an | 300 | Elle est guillotinée neuf mois après le roi. | Marie-Antoinette d'Autriche
+La bataille d'Austerlitz | 1805 | an | 300 | Napoléon l'emporte un an jour pour jour après son sacre. | Bataille d'Austerlitz
+La création du franc comme monnaie de la République | 1795 | an | 350 | Il remplace la livre. | Franc français
+L'arrivée du Mayflower en Amérique | 1620 | an | 450 | Une centaine de passagers sont à bord. | Mayflower
+La fin de la guerre de Cent Ans, à la bataille de Castillon | 1453 | an | 500 | Les canons français y jouent un rôle décisif. | Bataille de Castillon
+La victoire de Charles Martel à Poitiers | 732 | an | 900 | Son petit-fils sera Charlemagne. | Bataille de Poitiers (732)
+La fondation de la Légion d'honneur | 1802 | an | 300 | Bonaparte est alors Premier consul. | Ordre national de la Légion d'honneur
+## hist 2
+La bataille de Bouvines | 1214 | an | 700 | Philippe Auguste y affronte trois ennemis coalisés. | Bataille de Bouvines
+La bataille d'Azincourt | 1415 | an | 600 | Les archers anglais déciment la chevalerie française. | Bataille d'Azincourt
+La bataille de Crécy | 1346 | an | 600 | Le roi de France Philippe VI est blessé et s'enfuit. | Bataille de Crécy
+L'élection d'Hugues Capet comme roi | 987 | an | 800 | Ses descendants directs règnent plus de trois siècles. | Hugues Capet
+La mort de Saint Louis devant Tunis | 1270 | an | 700 | Il participait à la huitième croisade. | Louis IX
+L'arrestation des Templiers | 1307 | an | 700 | Elle a lieu un vendredi 13. | Ordre du Temple
+Le départ de Marco Polo pour la Chine | 1271 | an | 700 | Il a 17 ans et revient au bout de vingt-quatre ans. | Marco Polo
+Le début de la construction de Notre-Dame de Paris | 1163 | an | 800 | L'évêque Maurice de Sully lance le chantier. | Cathédrale Notre-Dame de Paris
+Le début de la construction de la tour de Pise | 1173 | an | 800 | Elle a commencé à pencher dès le troisième étage. | Tour de Pise
+La consécration de la Sainte-Chapelle de Paris | 1248 | an | 700 | Elle abritait la couronne d'épines. | Sainte-Chapelle
+La mort de Gengis Khan | 1227 | an | 700 | On n'a jamais retrouvé sa tombe. | Gengis Khan
+La prise de Bagdad par les Mongols | 1258 | an | 700 | La ville perd ses bibliothèques. | Bataille de Bagdad (1258)
+La reprise de Jérusalem par Saladin | 1187 | an | 800 | Elle provoque la troisième croisade. | Saladin
+Le grand schisme entre Rome et Constantinople | 1054 | an | 900 | Il sépare catholiques et orthodoxes. | Séparation des Églises d'Orient et d'Occident
+La fondation de l'abbaye de Cluny | 910 | an | 900 | Son église a longtemps été la plus grande de la chrétienté. | Abbaye de Cluny
+L'Hégire, le départ de Mahomet pour Médine | 622 | an | 900 | C'est le point de départ du calendrier musulman. | Hégire
+L'éruption du Vésuve qui détruit Pompéi | 79 | an | 700 | Pline le Jeune en a laissé un récit. | Éruption du Vésuve en 79
+L'inauguration du Colisée | 80 | an | 700 | Titus offre cent jours de jeux. | Colisée
+L'édit de Milan, qui autorise le christianisme | 313 | an | 800 | L'empereur Constantin en est l'un des auteurs. | Édit de Milan
+Le sac de Rome par les Wisigoths d'Alaric | 410 | an | 900 | La ville n'avait pas été prise depuis huit siècles. | Sac de Rome (410)
+La bataille des champs Catalauniques, contre Attila | 451 | an | 900 | Romains et Wisigoths y combattent ensemble. | Bataille des champs Catalauniques
+La fin du chantier de Sainte-Sophie, à Constantinople | 537 | an | 900 | Il a duré moins de six ans. | en:Hagia Sophia
+La première circumnavigation achevée par l'équipage de Magellan | 1522 | an | 500 | Magellan, tué en route, n'en a pas vu la fin. | Fernand de Magellan
+L'arrivée de Vasco de Gama en Inde | 1498 | an | 500 | Il a contourné l'Afrique par le sud. | Vasco de Gama
+La chute de Grenade, dernier royaume musulman d'Espagne | 1492 | an | 500 | Boabdil remet les clés aux Rois catholiques. | Guerre de Grenade
+La prise de Tenochtitlan par Cortés | 1521 | an | 500 | Mexico est bâtie sur ses ruines. | Siège de Tenochtitlan
+Les 95 thèses de Martin Luther | 1517 | an | 500 | Elles lancent la Réforme protestante. | 95 thèses
+La publication du système de Copernic, qui place le Soleil au centre | 1543 | an | 500 | Il serait mort peu après avoir vu son livre imprimé. | Nicolas Copernic
+La défaite de l'Invincible Armada | 1588 | an | 450 | Les tempêtes achèvent la flotte espagnole. | Invincible Armada
+L'entrée en vigueur du calendrier grégorien à Rome | 1582 | an | 450 | On saute dix jours en une nuit. | Calendrier grégorien
+La bataille de Pavie, où François Ier est capturé | 1525 | an | 500 | Il est ensuite emmené en Espagne. | Bataille de Pavie (1525)
+La bataille de Rocroi | 1643 | an | 450 | Le futur Grand Condé a 21 ans. | Bataille de Rocroi
+La création de l'Académie française | 1635 | an | 450 | Richelieu en est le fondateur. | Académie française
+La mort de Descartes | 1650 | an | 450 | Il meurt en Suède, chez la reine Christine. | René Descartes
+La fondation de Saint-Pétersbourg | 1703 | an | 400 | Pierre le Grand veut une ouverture sur la Baltique. | Saint-Pétersbourg
+Le tremblement de terre de Lisbonne | 1755 | an | 400 | Un raz-de-marée et des incendies suivent la secousse. | Séisme de 1755 à Lisbonne
+Le début de la publication de l'Encyclopédie de Diderot | 1751 | an | 400 | Elle compte finalement vingt-huit volumes. | Encyclopédie ou Dictionnaire raisonné des sciences, des arts et des métiers
+Le rattachement de la Corse au royaume, cédé par Gênes | 1768 | an | 400 | Napoléon naît l'année suivante, à Ajaccio. | Traité de Versailles (1768)
+La mort du capitaine Cook à Hawaï | 1779 | an | 400 | C'était son troisième grand voyage. | James Cook
+La bataille de Poltava, victoire de Pierre le Grand sur la Suède | 1709 | an | 350 | Elle fait de la Russie une grande puissance d'Europe. | Bataille de Poltava
+Le déchiffrement des hiéroglyphes par Champollion | 1822 | an | 300 | La pierre de Rosette l'a aidé. | Jean-François Champollion
+La première photographie conservée de Niépce, au Gras | 1827 | an | 300 | La pose a duré des heures, peut-être des jours. | Point de vue du Gras
+La fin de la conférence de Berlin sur le partage de l'Afrique | 1885 | an | 250 | Aucun Africain n'y est invité. | Conférence de Berlin
+L'éruption du Krakatoa | 1883 | an | 250 | On l'a entendue à des milliers de kilomètres. | Éruption du Krakatoa en 1883
+L'éruption de la montagne Pelée qui détruit Saint-Pierre | 1902 | an | 200 | La ville est rasée en quelques minutes. | Éruption de la montagne Pelée en 1902
+L'abolition du servage en Russie | 1861 | an | 250 | Alexandre II est surnommé « le tsar libérateur ». | Alexandre II (empereur de Russie)
+Le début de l'ère Meiji au Japon | 1868 | an | 250 | L'empereur s'installe à Edo, qui devient Tokyo. | Ère Meiji
+L'achat de l'Alaska par les États-Unis | 1867 | an | 250 | La Russie le vend pour 7,2 millions de dollars. | Achat de l'Alaska
+La vente de la Louisiane par la France | 1803 | an | 300 | Elle double la taille des États-Unis d'alors. | Vente de la Louisiane
+La création de l'État du Vatican par les accords du Latran | 1929 | an | 150 | Mussolini les signe pour l'Italie. | Accords du Latran
+La proclamation de la République turque | 1923 | an | 150 | Mustafa Kemal en est le premier président. | Turquie
+La victoire de l'Éthiopie sur l'Italie à Adoua | 1896 | an | 200 | L'Éthiopie reste alors indépendante. | Bataille d'Adoua
+L'arrivée d'Amundsen au pôle Sud | 1911 | an | 150 | Il devance Scott d'environ cinq semaines. | Roald Amundsen
+La bataille de Diên Biên Phu | 1954 | an | 120 | Elle met fin à la guerre d'Indochine. | Bataille de Diên Biên Phu
+L'indépendance du Ghana | 1957 | an | 120 | Le pays s'appelait la Côte-de-l'Or. | Ghana
+La révolution des Œillets au Portugal | 1974 | an | 110 | Des fleurs sont glissées dans les fusils. | Révolution des Œillets

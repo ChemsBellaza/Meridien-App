@@ -3,7 +3,9 @@
 > Mis à jour le 19 novembre 2026 (après la v43). Cocher (✅) ou déplacer dans « Fait » à chaque lot. Remplace progressivement `ROADMAP.md` (ancien plan par lots).
 
 ## 1. À faire par Chems (je ne peux pas le faire à sa place)
-- [ ] **v168, Moi et mon familier (branche `claude/moi`)** : maquette validée, codée, testée. Reste à ouvrir et fusionner la PR, puis à vérifier sur téléphone.
+- [ ] **v169, Les réserves, lot 1 (branche `claude/reserves`)** : codé et testé. Relecture d'un échantillon par Chems, puis PR à fusionner **avant le 4 janvier 2027** : les nouvelles questions entrent le 11, il faut une semaine pour que les téléphones se mettent à jour.
+- [ ] Listes d'alliances de Blocs (BRICS, Ligue arabe, Commonwealth) à revérifier une fois par an.
+- [x] v168, Moi et mon familier : en ligne (PR 45). Reste à vérifier sur téléphone.
 - [ ] **v164 à v167 (PR 41 à 44)** : fusionnées et en ligne le 29 déc. 2026. Reste l'essai sur téléphone à deux joueurs.
 - [x] **v167, émotions des familiers (branche `claude/emotions`, à fusionner après la PR 43)** : maquette validée, codée, PR ouverte. Reste à fusionner, puis à vérifier sur téléphone à deux joueurs.
 - [x] **v166, page de résultats (branche `claude/page-resultats`, à fusionner après la PR 42)** : maquette validée, codée, PR ouverte ; reste à fusionner puis à vérifier sur téléphone.

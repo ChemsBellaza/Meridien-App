@@ -1,0 +1,172 @@
+# question | réponse | unité | largeur de l'échelle | anecdote | page Wikipédia (français) qui confirme
+## geo 0
+Le nombre de départements français, outre-mer compris | 101 | départements | 120 | Il y en a 96 en métropole et 5 outre-mer. | Département français
+Le nombre de régions françaises, outre-mer compris | 18 | régions | 32 | Treize en métropole et cinq outre-mer, depuis 2016. | Région française
+La hauteur de la Grande Arche de la Défense | 110 | m | 200 | Elle est inaugurée en 1989, pour le bicentenaire de la Révolution. | Grande Arche
+Le nombre de bandes du drapeau des États-Unis | 13 | bandes | 24 | Une par colonie d'origine. | Drapeau des États-Unis
+La longueur de la Loire | 1006 | km | 1600 | C'est le plus long fleuve de France. | Loire
+L'altitude du mont Ventoux | 1910 | m | 3000 | Le « géant de Provence » est une étape redoutée du Tour de France. | Mont Ventoux
+La hauteur de la statue de la Liberté, socle compris | 93 | m | 150 | La statue seule mesure 46 mètres. | Statue de la Liberté
+La hauteur d'origine de la Grande Pyramide de Gizeh | 147 | m | 240 | L'érosion et les carriers lui ont fait perdre une dizaine de mètres. | Pyramide de Khéops
+La hauteur du Burj Khalifa, à Dubaï | 828 | m | 1200 | La tour a été inaugurée en 2010. | Burj Khalifa
+La longueur du Rhin | 1230 | km | 2000 | Il naît dans les Alpes suisses et finit aux Pays-Bas. | Rhin
+La longueur du Mississippi | 3766 | km | 6000 | Il se jette dans le golfe du Mexique, en Louisiane. | Mississippi (fleuve)
+La longueur du Rhône | 812 | km | 1400 | Il traverse le lac Léman avant d'entrer en France. | Rhône
+La superficie de la Corse | 8722 | km² | 14000 | C'est la quatrième île de la Méditerranée. | Corse
+Le nombre de pays voisins de l'Allemagne | 9 | pays | 18 | Du Danemark à la Suisse, en passant par la Pologne. | Allemagne
+Le nombre de cantons suisses | 26 | cantons | 44 | Le Jura, né en 1979, est le plus récent. | Canton suisse
+Le nombre de Länder allemands | 16 | Länder | 30 | Berlin, Brême et Hambourg sont à la fois des villes et des Länder. | Land (Allemagne)
+Le nombre de provinces du Canada, sans les territoires | 10 | provinces | 20 | Il faut y ajouter trois territoires, dans le Grand Nord. | Provinces et territoires du Canada
+Le nombre de communautés autonomes d'Espagne | 17 | communautés | 32 | Ceuta et Melilla sont, elles, des villes autonomes. | Communautés autonomes d'Espagne
+Le nombre de régions d'Italie | 20 | régions | 36 | Cinq d'entre elles ont un statut spécial, dont la Sicile. | Région d'Italie
+Le nombre d'arrondissements de Paris | 20 | arrondissements | 36 | Ils s'enroulent en escargot depuis le Louvre. | Arrondissements de Paris
+Le nombre d'arrondissements de Lyon | 9 | arrondissements | 18 | Le neuvième a été créé en 1964. | Arrondissements de Lyon
+Le nombre d'arrondissements de Marseille | 16 | arrondissements | 30 | Ils sont regroupés deux par deux en huit secteurs. | Arrondissements de Marseille
+La superficie du Vatican | 44 | hectares | 90 | C'est le plus petit État du monde. | Vatican
+Le nombre de fuseaux horaires de la Russie | 11 | fuseaux | 20 | Quand il est midi à Moscou, il est 21 heures au Kamtchatka. | Heure en Russie
+La part de la surface de la Terre couverte par les océans | 71 | % | 90 | D'où son surnom de planète bleue. | Océan
+La longueur du canal de Suez | 193 | km | 340 | Il relie la Méditerranée à la mer Rouge, sans écluse. | Canal de Suez
+La longueur du canal de Panama | 80 | km | 160 | Des écluses font monter les navires à 26 mètres au-dessus de la mer. | Canal de Panama
+L'altitude du K2 | 8611 | m | 7000 | C'est le deuxième sommet du monde. | K2
+L'altitude du Cervin | 4478 | m | 5000 | Sa silhouette de pyramide domine Zermatt, en Suisse. | Cervin
+L'altitude du puy de Dôme | 1465 | m | 2400 | Un train à crémaillère monte jusqu'au sommet. | Puy de Dôme
+La hauteur de l'Empire State Building, sans l'antenne | 381 | m | 600 | Il est resté le plus haut gratte-ciel du monde pendant quarante ans. | Empire State Building
+La hauteur de la tour de l'horloge de Big Ben | 96 | m | 160 | Big Ben est en fait le surnom de la grosse cloche. | Big Ben
+La hauteur de l'Arc de triomphe de Paris | 50 | m | 90 | Napoléon l'a commandé en 1806, il a été achevé trente ans plus tard. | Arc de triomphe de l'Étoile
+La hauteur des deux tours de Notre-Dame de Paris | 69 | m | 120 | Il faut gravir près de 400 marches pour arriver en haut. | Cathédrale Notre-Dame de Paris
+La longueur du viaduc de Millau | 2460 | m | 4000 | Il enjambe la vallée du Tarn. | Viaduc de Millau
+La hauteur totale du viaduc de Millau | 343 | m | 560 | Il dépasse la tour Eiffel. | Viaduc de Millau
+La longueur du pont du Golden Gate, à San Francisco | 2737 | m | 4400 | Sa couleur s'appelle « orange international ». | Golden Gate Bridge
+Le nombre de pays indépendants d'Amérique du Sud | 12 | pays | 22 | La Guyane, elle, est un territoire français. | Amérique du Sud
+Le nombre d'émirats des Émirats arabes unis | 7 | émirats | 16 | Dubaï et Abou Dabi sont les plus connus. | Émirats arabes unis
+Le nombre de Grands Lacs d'Amérique du Nord | 5 | lacs | 16 | Supérieur, Michigan, Huron, Érié et Ontario. | Grands Lacs (Amérique du Nord)
+Le nombre de sommets de plus de 8 000 mètres | 14 | sommets | 26 | Ils sont tous dans l'Himalaya et le Karakoram. | Sommets de plus de huit mille mètres
+La superficie de la Suisse | 41300 | km² | 70000 | C'est environ treize fois moins que la France métropolitaine. | Suisse
+La superficie de la Belgique | 30690 | km² | 50000 | La Wallonie en occupe un peu plus de la moitié. | Belgique
+La superficie de l'Espagne | 506000 | km² | 800000 | C'est le deuxième pays de l'Union européenne par la taille. | Espagne
+La superficie de l'Italie | 302000 | km² | 500000 | Le pays entoure deux États : Saint-Marin et le Vatican. | Italie
+La superficie de l'Allemagne | 357000 | km² | 600000 | Elle est plus petite que la France, mais bien plus peuplée. | Allemagne
+La longueur de la route 66, aux États-Unis | 3940 | km | 6500 | Elle reliait Chicago à Santa Monica, près de Los Angeles. | U.S. Route 66
+La hauteur de la tour CN, à Toronto | 553 | m | 900 | Par temps clair, on y voit jusqu'aux chutes du Niagara. | Tour CN
+La latitude du cercle polaire arctique | 66 | ° nord | 90 | Au-delà, le Soleil ne se couche pas au moins un jour par an. | Cercle polaire arctique
+La distance entre l'équateur et le pôle Nord | 10000 | km | 16000 | C'est ainsi que le mètre a été défini à la Révolution. | Mètre
+La hauteur du Christ rédempteur de Rio, socle compris | 38 | m | 70 | Il a été inauguré en 1931. | Christ Rédempteur
+Le nombre de communes de la métropole du Grand Paris | 130 | communes | 220 | Elle réunit Paris et ses voisines depuis 2016. | Métropole du Grand Paris
+Le nombre de départements de la région Bretagne | 4 | départements | 16 | Côtes-d'Armor, Finistère, Ille-et-Vilaine et Morbihan. | Bretagne (région administrative)
+La longueur de l'avenue des Champs-Élysées | 1910 | m | 3000 | Elle va de la Concorde à l'Arc de triomphe. | Avenue des Champs-Élysées
+Le nombre de ponts de Paris sur la Seine | 37 | ponts | 60 | Le Pont-Neuf est, malgré son nom, le plus ancien. | Liste des ponts de Paris
+Le nombre de marches de la tour Eiffel, du pilier Est jusqu'au sommet | 1665 | marches | 2600 | Le public ne peut monter à pied que jusqu'au deuxième étage. | Tour Eiffel
+## geo 1
+La longueur de la Marne | 514 | km | 850 | C'est la plus longue rivière de France. | Marne (rivière)
+La hauteur du viaduc du pont du Gard | 49 | m | 90 | Les Romains l'ont bâti pour amener l'eau à Nîmes. | Pont du Gard
+La hauteur de la cathédrale de Strasbourg | 142 | m | 240 | Elle a longtemps été l'édifice le plus haut du monde. | Cathédrale Notre-Dame de Strasbourg
+L'altitude du puy de Sancy | 1885 | m | 3000 | C'est le point culminant du Massif central. | Puy de Sancy
+L'altitude du piton des Neiges, à La Réunion | 3070 | m | 5000 | C'est le plus haut sommet de l'océan Indien. | Piton des Neiges
+L'altitude du monte Cinto, en Corse | 2706 | m | 4500 | On peut voir la mer depuis le sommet. | Monte Cinto
+L'altitude de l'Aneto | 3404 | m | 5500 | Le plus haut sommet des Pyrénées est en Espagne. | Aneto
+L'altitude du mont Olympe | 2918 | m | 4800 | Les Grecs en avaient fait la demeure des dieux. | Mont Olympe
+L'altitude du Vésuve | 1281 | m | 2200 | Sa dernière éruption date de 1944. | Vésuve
+L'altitude du Ben Nevis | 1345 | m | 2300 | En Écosse, c'est le point culminant du Royaume-Uni. | Ben Nevis
+L'altitude du Denali, en Alaska | 6190 | m | 6000 | C'est le plus haut sommet d'Amérique du Nord. | Denali
+L'altitude du Teide, aux Canaries | 3715 | m | 6000 | C'est le point culminant de l'Espagne. | Teide
+L'altitude du mont Kenya | 5199 | m | 6000 | C'est le deuxième sommet d'Afrique. | Mont Kenya
+L'altitude de La Paz, en Bolivie | 3640 | m | 5000 | On s'y déplace en téléphérique urbain. | La Paz
+L'altitude de Mexico | 2240 | m | 4000 | La ville est bâtie sur un ancien lac. | Mexico
+La hauteur du Salto Ángel, au Venezuela | 979 | m | 1600 | C'est la plus haute chute d'eau du monde. | Salto Ángel
+La profondeur maximale du lac Léman | 310 | m | 520 | C'est le plus grand lac d'Europe occidentale. | Léman
+La profondeur maximale du lac d'Annecy | 82 | m | 150 | Un trou au fond du lac, le Boubioz, apporte de l'eau souterraine. | Lac d'Annecy
+La longueur du lac Léman, d'est en ouest | 73 | km | 130 | Il est partagé entre la Suisse et la France. | Léman
+La superficie du Japon | 378000 | km² | 640000 | L'archipel compte des milliers d'îles. | Japon
+La superficie de l'Égypte | 1000000 | km² | 1700000 | La population se serre sur les rives du Nil. | Égypte
+La superficie de Madagascar | 587000 | km² | 1000000 | L'île est un peu plus grande que la France métropolitaine. | Madagascar
+La superficie du Portugal | 92000 | km² | 160000 | Les Açores et Madère en font partie. | Portugal
+La superficie de la Sicile | 25700 | km² | 44000 | Seuls trois kilomètres la séparent du continent. | Sicile
+La superficie de La Réunion | 2512 | km² | 4300 | Le piton de la Fournaise y entre souvent en éruption. | La Réunion
+La superficie de la Martinique | 1128 | km² | 2000 | La montagne Pelée en occupe le nord. | Martinique
+La superficie du Groenland | 2166000 | km² | 3600000 | La glace en recouvre environ 80 %. | Groenland
+La superficie de la mer Caspienne | 371000 | km² | 640000 | C'est la plus grande étendue d'eau fermée du monde. | Mer Caspienne
+La longueur de la Grande Barrière de corail | 2300 | km | 4000 | Elle longe la côte nord-est de l'Australie. | Grande Barrière de corail
+La longueur de la Grande Muraille de Chine, toutes époques confondues | 21196 | km | 34000 | C'est le chiffre annoncé par la Chine en 2012. | Grande Muraille
+La longueur du Transsibérien, de Moscou à Vladivostok | 9288 | km | 15000 | Il faut environ une semaine pour tout parcourir. | Transsibérien
+La longueur de la frontière entre la France et l'Espagne | 623 | km | 1050 | L'Andorre s'intercale au milieu des Pyrénées. | Frontière entre l'Espagne et la France
+La longueur de la Tamise | 346 | km | 600 | La marée s'y fait sentir jusqu'à l'ouest de Londres. | Tamise
+La longueur du Pô | 652 | km | 1100 | C'est le plus long fleuve d'Italie. | Pô
+La longueur du Congo | 4700 | km | 7500 | C'est le deuxième fleuve du monde par le débit. | Congo (fleuve)
+La longueur du Yangtsé | 6300 | km | 9500 | C'est le plus long fleuve d'Asie. | Yangtsé
+La longueur du Colorado, qui creuse le Grand Canyon | 2330 | km | 4000 | Trop pompé, il n'atteint presque plus la mer. | Colorado (fleuve)
+La longueur du Grand Canyon | 446 | km | 760 | En moyenne, il est profond d'environ 1 300 mètres. | Grand Canyon
+Le nombre d'États du Mexique, Mexico comprise | 32 | États | 54 | La capitale a obtenu un statut proche des autres États en 2016. | États du Mexique
+Le nombre d'États de l'Inde | 28 | États | 48 | S'y ajoutent huit territoires. | États et territoires de l'Inde
+Le nombre d'États du Brésil, sans le district fédéral | 26 | États | 46 | Brasilia est dans un district à part. | États du Brésil
+Le nombre de provinces belges | 10 | provinces | 20 | Cinq en Flandre et cinq en Wallonie. | Provinces de Belgique
+Le nombre de comtés de la République d'Irlande | 26 | comtés | 46 | L'île entière en compte 32. | Comtés d'Irlande
+Le nombre d'îles principales de l'archipel d'Hawaï | 8 | îles | 16 | La plus grande s'appelle aussi Hawaï. | Hawaï
+Le nombre de pays et territoires qui ont une frontière terrestre avec le Brésil | 10 | pays | 20 | La Guyane, donc la France, en fait partie. | Brésil
+Le nombre d'États souverains en Océanie | 14 | États | 26 | L'Australie et la Nouvelle-Zélande en font partie. | Océanie
+Le nombre d'îles des Philippines | 7641 | îles | 12000 | Le compte officiel a été relevé en 2016. | Philippines
+La longueur du pont de Normandie | 2141 | m | 3600 | Il franchit l'estuaire de la Seine, près de Honfleur. | Pont de Normandie
+La hauteur de l'Atomium, à Bruxelles | 102 | m | 180 | Il représente un cristal de fer agrandi 165 milliards de fois. | Atomium
+La hauteur de la tour Skytree, à Tokyo | 634 | m | 1000 | En japonais, ces chiffres peuvent se lire « Musashi », l'ancien nom de la région. | Tokyo Skytree
+La hauteur des tours Petronas, à Kuala Lumpur | 452 | m | 760 | Une passerelle les relie aux 41e et 42e étages. | Tours Petronas
+La hauteur de l'Uluru, au-dessus de la plaine australienne | 348 | m | 600 | Ce rocher est sacré pour les Aborigènes. | Uluru
+La latitude du Caire | 30 | ° nord | 60 | C'est presque celle de La Nouvelle-Orléans. | Le Caire
+La latitude de Reykjavik | 64 | ° nord | 80 | C'est la capitale la plus au nord d'un État souverain. | Reykjavik
+La latitude du tropique du Cancer | 23 | ° nord | 50 | Il traverse le Sahara, l'Inde et le Mexique. | Tropique du Cancer
+La hauteur de la tour de Pise | 56 | m | 100 | Son chantier a duré près de deux siècles. | Tour de Pise
+## geo 2
+La longueur du pont de l'Øresund, entre le Danemark et la Suède | 7845 | m | 13000 | Il se prolonge par une île artificielle et un tunnel. | Pont de l'Øresund
+La longueur de l'Èbre | 930 | km | 1600 | C'est le fleuve le plus long à couler entièrement en Espagne. | Èbre
+La longueur de la Vistule | 1047 | km | 1800 | Elle arrose Cracovie et Varsovie. | Vistule
+La longueur du Dniepr | 2290 | km | 3900 | Il traverse Kiev avant de rejoindre la mer Noire. | Dniepr
+La longueur du Niger | 4180 | km | 7000 | Il dessine une grande boucle aux portes du Sahara. | Niger (fleuve)
+La longueur du Saint-Laurent | 1200 | km | 2000 | Il relie les Grands Lacs à l'océan Atlantique. | Fleuve Saint-Laurent
+La longueur du Rio Grande | 3060 | km | 5000 | Il forme une bonne partie de la frontière entre le Mexique et les États-Unis. | Rio Grande (fleuve)
+La longueur de la Dordogne | 483 | km | 820 | Elle naît au pied du puy de Sancy. | Dordogne (rivière)
+La longueur de la Meuse | 950 | km | 1600 | Elle passe par la France, la Belgique et les Pays-Bas. | Meuse (fleuve)
+L'altitude du Toubkal | 4167 | m | 5000 | Ce sommet du Haut Atlas domine tout le Maghreb. | Toubkal
+L'altitude de l'Aoraki, ou mont Cook | 3724 | m | 6000 | C'est le point culminant de la Nouvelle-Zélande. | Mont Cook
+L'altitude du mont Vinson | 4892 | m | 6000 | C'est le plus haut sommet de l'Antarctique. | Mont Vinson
+L'altitude du Puncak Jaya | 4884 | m | 6000 | Cette montagne indonésienne garde de petits glaciers près de l'équateur. | Puncak Jaya
+L'altitude de l'Ojos del Salado | 6879 | m | 6000 | C'est le plus haut volcan du monde. | Ojos del Salado
+L'altitude de la Zugspitze | 2962 | m | 4900 | C'est le point culminant de l'Allemagne. | Zugspitze
+L'altitude du Grossglockner | 3798 | m | 6000 | C'est le point culminant de l'Autriche. | Grossglockner
+L'altitude du Musala | 2925 | m | 4800 | Ce sommet bulgare est le plus haut des Balkans. | Musala
+L'altitude du mont Kosciuszko | 2228 | m | 3700 | L'Australie continentale n'a pas de sommet plus haut. | Mont Kosciuszko
+L'altitude du mont Sinaï | 2285 | m | 3800 | Un monastère du VIe siècle se trouve à son pied. | Mont Sinaï
+L'altitude de l'Annapurna | 8091 | m | 7000 | Premier « 8 000 » gravi, par une expédition française, en 1950. | Annapurna
+L'altitude du Lhotse | 8516 | m | 7000 | C'est le voisin immédiat de l'Everest. | Lhotse
+L'altitude du Galdhøpiggen | 2469 | m | 4100 | C'est le point culminant de la Norvège. | Galdhøpiggen
+L'altitude de La Rinconada, au Pérou | 5100 | m | 6000 | C'est la ville la plus haute du monde. | La Rinconada (Pérou)
+L'altitude de Lhassa, au Tibet | 3650 | m | 5500 | Le palais du Potala domine la ville. | Lhassa
+L'altitude de Quito, en Équateur | 2850 | m | 4700 | La ville est à quelques kilomètres de l'équateur. | Quito
+La profondeur maximale de la Méditerranée | 5267 | m | 8500 | Ce point se trouve au large de la Grèce. | Mer Méditerranée
+La profondeur maximale du lac Tanganyika | 1470 | m | 2500 | C'est le deuxième lac le plus profond du monde. | Lac Tanganyika
+La superficie de l'île d'Irlande | 84421 | km² | 140000 | Elle est partagée entre la République d'Irlande et l'Irlande du Nord. | Irlande (île)
+La superficie du lac Supérieur | 82100 | km² | 140000 | C'est presque la superficie de l'Autriche. | Lac Supérieur
+La superficie de la Mongolie | 1564000 | km² | 2600000 | On y compte environ deux habitants au kilomètre carré. | Mongolie
+La superficie de l'Algérie | 2382000 | km² | 4000000 | C'est le plus grand pays d'Afrique. | Algérie
+La superficie de l'Arabie saoudite | 2150000 | km² | 3600000 | Aucun fleuve permanent ne la traverse. | Arabie saoudite
+La superficie de la Crète | 8336 | km² | 14000 | C'est la plus grande île de Grèce. | Crète
+La superficie de la Sardaigne | 24090 | km² | 40000 | On y trouve des milliers de tours préhistoriques, les nuraghes. | Sardaigne
+La superficie de Chypre | 9251 | km² | 16000 | L'île est coupée en deux depuis 1974. | Chypre (pays)
+La superficie du Luxembourg | 2586 | km² | 4400 | C'est le dernier grand-duché du monde. | Luxembourg
+La superficie de Malte | 316 | km² | 540 | C'est le plus petit pays de l'Union européenne. | Malte
+La superficie de l'Andorre | 468 | km² | 800 | Elle a deux coprinces, dont le président français. | Andorre
+La superficie de Saint-Marin | 61 | km² | 110 | C'est l'une des plus anciennes républiques du monde. | Saint-Marin
+La superficie du Liechtenstein | 160 | km² | 280 | On peut le traverser à pied en une journée. | Liechtenstein
+La superficie de la Jamaïque | 10991 | km² | 19000 | C'est la troisième plus grande île des Antilles. | Jamaïque
+La superficie de la Tasmanie | 68400 | km² | 115000 | Un détroit la sépare de l'Australie continentale. | Tasmanie
+La distance entre le point Nemo et la terre la plus proche | 2688 | km | 4500 | C'est le point de l'océan le plus éloigné de toute terre. | Pôle maritime d'inaccessibilité
+La profondeur de la vallée de la Mort sous le niveau de la mer, en Californie | 86 | m | 220 | Le bassin de Badwater est sous le niveau de la mer. | Vallée de la Mort
+Le nombre de préfectures du Japon | 47 | préfectures | 80 | Hokkaido est la plus vaste. | Préfecture du Japon
+Le nombre de provinces d'Argentine | 23 | provinces | 42 | Buenos Aires, la capitale, a son propre statut. | en:Provinces of Argentina
+Le nombre de voïvodies de Pologne | 16 | voïvodies | 30 | Ce sont les régions polonaises, redessinées en 1999. | Voïvodie
+Le nombre de comtés de Suède | 21 | comtés | 38 | Le plus au nord, Norrbotten, couvre près d'un quart du pays. | Comté de Suède
+Le nombre d'États du Nigeria | 36 | États | 60 | La capitale, Abuja, est dans un territoire à part. | États du Nigeria
+Le nombre de pays membres de la Ligue arabe | 22 | pays | 40 | Son siège est au Caire. | Ligue arabe
+La hauteur de la cathédrale de Cologne | 157 | m | 260 | Son chantier s'est étalé sur plus de six siècles. | Cathédrale de Cologne
+La hauteur de la flèche de la cathédrale de Rouen | 151 | m | 250 | C'est la plus haute église de France. | Cathédrale Notre-Dame de Rouen
+La hauteur de la Gateway Arch, à Saint-Louis | 192 | m | 320 | Elle est exactement aussi large que haute. | Gateway Arch
+La hauteur du barrage des Trois-Gorges, en Chine | 185 | m | 310 | C'est la plus puissante centrale hydroélectrique du monde. | Barrage des Trois-Gorges
+La longueur de la frontière entre la France et la Belgique | 620 | km | 1050 | Elle est ouverte depuis les accords de Schengen. | Frontière entre la Belgique et la France
+La profondeur maximale de la mer Noire | 2206 | m | 3800 | Au-delà de 200 mètres environ, son eau ne contient plus d'oxygène. | Mer Noire
