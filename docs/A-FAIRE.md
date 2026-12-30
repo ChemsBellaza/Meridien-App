@@ -3,7 +3,7 @@
 > Mis à jour le 19 novembre 2026 (après la v43). Cocher (✅) ou déplacer dans « Fait » à chaque lot. Remplace progressivement `ROADMAP.md` (ancien plan par lots).
 
 ## 1. À faire par Chems (je ne peux pas le faire à sa place)
-- [ ] **v173, nouvel en-tête des jeux (branche `claude/entetes`)** : codé et testé, à valider sur la page d'essai. À fusionner après la v172. Pas de SQL.
+- [ ] **v173, nouvel en-tête des jeux (branche `claude/entetes`)** : validé par Chems le 30 déc. 2026. À fusionner après la v172. Pas de SQL.
 - [ ] **v172, trois nouveaux jeux (branche `claude/pilotes-3`)** : validés par Chems le 30 déc. 2026. 1) fusionner la PR après la PR 48, **avant le 18 janvier 2027** ; 2) coller `supabase/migrations/20270125000000_damier_diner_semaine.sql` dans le SQL Editor **avant le lundi 25 janvier 2027, 14 h 30** ; le contrôle doit rendre 20 lignes ; 3) demander aux groupes de fermer et rouvrir l'appli deux fois (un téléphone pas à jour afficherait un autre jeu, et y perdrait un essai).
 - [ ] Le Damier et Le Dîner ont des dates jusqu'au 25 septembre 2027 : en prévoir d'autres avant.
 - [ ] **v171, retrait d'Israël (PR 48)** : codé et testé. À fusionner après les PR 46 et 47.

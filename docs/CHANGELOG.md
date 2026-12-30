@@ -1,6 +1,6 @@
 # Journal des versions
 
-- **v173 (30 déc. 2026, branche `claude/entetes`, à valider par Chems, posée sur `claude/pilotes-3`) — L'en-tête de jeu, « L'horizon »** (`src/pG_entete.js` et `tests/entete.test.js` nouveaux, `src/pG_gameviews.js`, `src/pY_entree.js`, `src/pJ_game.js`, `src/head.html`, `scripts/order.json`, `tests/entree.test.js`) :
+- **v173 (30 déc. 2026, branche `claude/entetes`, validé par Chems, posée sur `claude/pilotes-3`) — L'en-tête de jeu, « L'horizon »** (`src/pG_entete.js` et `tests/entete.test.js` nouveaux, `src/pG_gameviews.js`, `src/pY_entree.js`, `src/pJ_game.js`, `src/head.html`, `scripts/order.json`, `tests/entree.test.js`) :
   - le grand rectangle de couleur et son bouclier disparaissent. Le ciel prend la couleur du jeu, son illustration se tient sur la courbe du globe devant un soleil à la couleur de la manche, la ligne dorée relie les trois manches ;
   - pendant la partie, l'en-tête se resserre en un bandeau : jeu, manche, score, puis difficulté et progression ;
   - départ : l'écran de lancement se relève jusqu'à l'horizon. Manche suivante : la ligne avance et l'illustration rejoue son geste ;
