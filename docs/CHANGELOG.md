@@ -1,9 +1,10 @@
 # Journal des versions
 
-- **v170 (30 déc. 2026, branche `claude/reserves-2`, à fusionner après la PR 46) — Les réserves, lot 2, première partie** (`contenu/lot2-*.txt`, `src/pQ_lot2.js` nouveaux, `scripts/contenu.py`, `tests/tirage.test.js`). **Prend effet le 18 janvier 2027.**
-  - Histoire de France, Inventions, Nature, Gastronomie : 576 nouvelles questions, 32 par case au lieu de 16.
+- **v170 (30 déc. 2026, branche `claude/reserves-2`, à fusionner après la PR 46) — Les réserves, lot 2** (`contenu/lot2-*.txt`, `src/pQ_lot2.js` nouveaux, `scripts/contenu.py`, `tests/tirage.test.js`). **Prend effet le 18 janvier 2027.**
+  - Treize jeux de culture (Histoire de France, Inventions, Nature, Gastronomie, Monuments, Corps humain, Pop culture, Chanson, Mythes, Histoire du monde, Sports, Langues, Expressions) : 1 872 nouvelles questions, 32 par case au lieu de 16.
   - Le Méga-quiz y puise aussi à partir de la même date.
-  - Restent neuf jeux de culture : Monuments, Corps humain, Pop culture, Chanson, Mythes, Histoire du monde, Sports, Langues, et Quiz éclair pour ses cases à 16.
+  - Sources : Wikipédia pour vérifier, Wiktionnaire pour Langues et Expressions. Toutes les anecdotes ne sont pas vérifiées une par une.
+  - Quiz éclair n'est pas dans ce lot : il a été élargi dans le lot 1.
 
 - **v169 (30 déc. 2026, branche `claude/reserves`) — Les réserves, lot 1** (`src/pJ_tirage.js`, `src/pN_blocs.js`, `src/pQ_lot1.js` nouveaux, `src/pJ_game.js`, `src/pE_engines.js`, `src/pA_core.js`, `contenu/`, `scripts/contenu.py`, `tests/tirage.test.js`, `docs/CONTENU.md`). **Prend effet le 11 janvier 2027** ; avant, aucune question ne change.
   - Tirage : chaque groupe a sa file, les questions neuves d'abord, puis les plus anciennes. Le Cap et La Mise partagent la même.

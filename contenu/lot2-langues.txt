@@ -1,0 +1,154 @@
+# question | bonne réponse | faux | faux | faux | anecdote | page qui confirme (« = » : la page de la bonne réponse ; « wikt: » : page du Wiktionnaire)
+## emprunts 0
+De quelle langue vient le mot « sandwich » ? | L'anglais | L'allemand | Le danois | L'espagnol | C'était le titre d'un comte qui mangeait en jouant aux cartes. | wikt:sandwich
+De quelle langue vient le mot « sushi » ? | Le japonais | Le chinois | Le coréen | Le vietnamien | Le mot désigne d'abord le riz vinaigré. | wikt:sushi
+De quelle langue vient le mot « judo » ? | Le japonais | Le coréen | Le chinois | Le thaï | Il veut dire « voie de la souplesse ». | wikt:judo
+De quelle langue vient le mot « football » ? | L'anglais | Le néerlandais | L'allemand | Le suédois | « Foot » veut dire pied et « ball », balle. | wikt:football
+De quelle langue vient le mot « tortilla » ? | L'espagnol | L'italien | Le portugais | Le catalan | En Espagne, c'est une omelette. Au Mexique, une galette. | wikt:tortilla
+De quelle langue vient le mot « macaroni » ? | L'italien | L'espagnol | Le grec | Le portugais | Le mot « macaron » a la même origine. | wikt:macaroni
+De quelle langue vient le mot « piano » ? | L'italien | L'allemand | L'espagnol | Le latin | Il vient de « pianoforte », doux et fort. | wikt:piano
+De quelle langue vient le mot « corrida » ? | L'espagnol | Le portugais | L'italien | Le basque | Le mot veut dire « course ». | wikt:corrida
+De quelle langue vient le mot « babouchka », la grand-mère ? | Le russe | Le polonais | Le tchèque | Le grec | On surnomme parfois ainsi les poupées gigognes. | wikt:babouchka
+De quelle langue vient le mot « couscous » ? | Le berbère ou l'arabe | Le turc | L'hébreu | Le wolof | Le plat est au patrimoine de l'Unesco. | wikt:couscous
+De quelle langue vient le mot « manga » ? | Le japonais | Le coréen | Le chinois | L'indonésien | Le peintre Hokusai l'employait déjà. | wikt:manga
+De quelle langue vient le mot « tennis », lui-même tiré du français « tenez » ? | L'anglais | L'italien | L'allemand | Le néerlandais | On criait « tenez ! » avant de servir au jeu de paume. | wikt:tennis
+De quelle langue vient le mot « sieste » ? | L'espagnol | L'italien | Le portugais | Le grec | C'était la sixième heure du jour, chez les Romains. | wikt:sieste
+De quelle langue vient le mot « mozzarella » ? | L'italien | Le grec | L'espagnol | Le latin | Il vient d'un verbe qui veut dire « couper ». | wikt:mozzarella
+De quelle langue vient le mot « yoga » ? | Le sanskrit | Le chinois | Le japonais | L'arabe | Il évoque l'idée d'union. | wikt:yoga
+De quelle langue vient le mot « kebab » ? | Le turc | Le grec | L'hébreu | Le russe | Il désigne une viande grillée. | wikt:kebab
+## emprunts 1
+De quelle langue vient le mot « amiral » ? | L'arabe | Le latin | L'anglais | L'italien | On y reconnaît « émir », le chef. | wikt:amiral
+De quelle langue vient le mot « coton » ? | L'arabe | Le grec | Le turc | L'espagnol | L'anglais « cotton » a la même origine. | wikt:coton
+De quelle langue vient le mot « zéro » ? | L'arabe, par l'italien | Le grec, par le latin | L'anglais | Le persan | Le mot « chiffre » vient de la même racine. | wikt:zéro
+De quelle langue vient le mot « abricot » en français ? | Le catalan ou l'espagnol | Le turc | L'allemand | Le russe | Le mot avait voyagé du latin à l'arabe. | wikt:abricot
+De quelle langue vient le mot « café » ? | L'arabe, par le turc et l'italien | L'éthiopien, par le grec | L'espagnol | Le portugais | On l'appelait « kahve » à Istanbul. | wikt:café
+De quelle langue vient le mot « divan » ? | Le persan, par le turc | L'anglais | L'italien | L'allemand | Il a d'abord désigné un conseil de ministres. | wikt:divan
+De quelle langue vient l'expression « échec et mat » ? | Le persan, par l'arabe | Le latin | Le russe | Le grec | On y entend le roi, « shah ». | wikt:échec et mat
+De quelle langue vient le mot « choucroute » ? | L'alémanique | Le néerlandais | Le polonais | Le hongrois | Il ne vient pas du mot « chou », malgré les apparences. | wikt:choucroute
+De quelle langue vient la fin du mot « cauchemar » ? | Le néerlandais | L'italien | Le latin | L'arabe | Le « mare » était un fantôme qui oppresse le dormeur. | wikt:cauchemar
+De quelle langue vient le mot « mannequin » ? | Le néerlandais | L'italien | L'anglais | L'allemand | Il veut dire « petit homme ». | wikt:mannequin
+De quelle langue vient le mot « boulevard » ? | Le néerlandais | L'anglais | L'italien | L'espagnol | C'était d'abord le dessus d'un rempart. | wikt:boulevard
+De quelle langue vient le mot « geyser » ? | L'islandais | L'anglais | Le norvégien | L'allemand | C'est le nom d'une source chaude d'Islande. | wikt:geyser
+De quelle langue vient le mot « fjord » ? | Le norvégien | L'islandais | Le finnois | L'anglais | L'Unesco en a classé deux. | wikt:fjord
+De quelle langue vient le mot « mammouth » ? | Le russe | L'allemand | Le mongol | L'anglais | On en a trouvé gelés en Sibérie. | wikt:mammouth
+De quelle langue vient le mot « steppe » ? | Le russe | Le hongrois | Le turc | Le mongol | Elle s'étend de l'Ukraine à la Mongolie. | wikt:steppe
+De quelle langue vient le mot « goulasch » ? | Le hongrois | Le polonais | L'allemand | Le roumain | C'était le plat des gardiens de troupeaux. | wikt:goulasch
+## emprunts 2
+De quelle langue vient le mot « sabre » ? | L'allemand | Le turc | L'espagnol | Le persan | L'allemand l'avait lui-même pris au hongrois. | wikt:sabre
+De quelle langue vient le mot « paprika » ? | Le hongrois | L'espagnol | Le turc | Le roumain | C'est une poudre de piment doux. | wikt:paprika
+De quel peuple vient le mot « cravate » ? | Les Croates | Les Hongrois | Les Écossais | Les Cosaques | Des cavaliers étrangers nouaient un foulard autour du cou. | wikt:cravate
+De quelle langue vient le mot « tomahawk », la hache ? | L'algonquin | L'apache | Le navajo | Le sioux | Il nous est arrivé par l'anglais. | wikt:tomahawk
+De quelle langue vient le mot « baragouiner » selon l'étymologie la plus citée ? | Le breton | L'occitan | Le basque | L'alsacien | On y entendrait le pain et le vin. | wikt:baragouiner
+De quelle langue vient le mot « goéland » ? | Le breton | Le norrois | L'anglais | Le portugais | Son nom évoquerait un cri de pleurs. | wikt:goéland
+De quelle langue vient le mot « mascotte » ? | Le provençal | L'italien | L'espagnol | Le catalan | Une opérette de 1880 l'a rendu célèbre. | wikt:mascotte
+De quelle langue vient le mot « bijou » ? | Le breton | Le latin | L'arabe | Le gaulois | C'était d'abord un anneau pour le doigt. | wikt:bijou
+De quelle langue vient le mot « vasistas » ? | L'allemand | Le néerlandais | Le latin | Le russe | On y entend « Was ist das ? », qu'est-ce que c'est ? | wikt:vasistas
+De quelle langue vient le mot « hamac » ? | Le taïno des Antilles | Le malais | Le portugais | Le wolof | Les marins l'ont adopté pour dormir à bord. | wikt:hamac
+De quelle langue vient le mot « iguane » ? | L'arawak | Le quechua | Le maori | Le malais | Il est passé par l'espagnol. | wikt:iguane
+De quelle langue vient le mot « condor » ? | Le quechua | Le guarani | Le nahuatl | Le mapuche | L'oiseau plane au-dessus des Andes. | wikt:condor
+De quelle langue vient le mot « caoutchouc » ? | Une langue d'Amérique du Sud | Le malais | L'hindi | Une langue d'Afrique | L'explorateur La Condamine l'a rapporté. | wikt:caoutchouc
+De quelle langue vient le mot « avatar » ? | Le sanskrit | Le grec | L'hébreu | Le tibétain | C'est la descente d'un dieu sur Terre. | wikt:avatar
+De quelle langue vient le mot « ketchup », passé par l'anglais ? | Le chinois ou le malais | Le japonais | L'allemand | Le portugais | C'était d'abord une sauce de poisson. | wikt:ketchup
+De quelle langue vient le mot « clown » ? | L'anglais | L'italien | Le russe | Le néerlandais | Il aurait d'abord désigné un paysan maladroit. | wikt:clown
+## bonjour 0
+Comment dit-on « au revoir » en anglais ? | Goodbye | Please | Welcome | Sorry | Le mot vient de « God be with you ». | wikt:goodbye
+Comment dit-on « au revoir » en espagnol ? | Adiós | Hola | Gracias | Buenos días | On dit aussi « hasta luego ». | wikt:adiós
+Comment dit-on « au revoir » en allemand ? | Auf Wiedersehen | Guten Morgen | Bitte | Entschuldigung | Entre amis, on dit plutôt « Tschüss ». | wikt:auf Wiedersehen
+Comment dit-on « pardon » en anglais ? | Sorry | Hello | Thanks | Goodbye | Les Britanniques le disent souvent, même quand on les bouscule. | wikt:sorry
+Comment dit-on « bienvenue » en anglais ? | Welcome | Farewell | Cheers | Please | On le lit sur beaucoup de paillassons. | wikt:welcome
+Comment dit-on « oui » en italien ? | Sì | Ja | Yes | Da | Il porte un accent, sinon il veut dire « on ». | wikt:sì
+Comment dit-on « bonsoir » en italien ? | Buonasera | Buongiorno | Prego | Arrivederci | On le dit dès l'après-midi dans certaines régions. | wikt:buonasera
+Comment dit-on « bonne nuit » en espagnol ? | Buenas noches | Buenos días | Buenas tardes | Hasta mañana | Il sert aussi à dire bonsoir. | wikt:buenas noches
+Comment dit-on « bonne nuit » en allemand ? | Gute Nacht | Guten Abend | Guten Tag | Gute Reise | « Nacht » ressemble à l'anglais « night ». | wikt:gute Nacht
+Comment dit-on « s'il te plaît » en espagnol ? | Por favor | De nada | Gracias | Perdón | On l'entend pareil en portugais. | wikt:por favor
+Comment dit-on « s'il vous plaît » en allemand ? | Bitte | Danke | Nein | Prost | Le même mot veut dire « de rien ». | wikt:bitte
+Comment dit-on « ami » en espagnol ? | Amigo | Hermano | Señor | Chico | Son pluriel est « amigos ». | wikt:amigo
+Comment dit-on « je t'aime » en anglais ? | I love you | I miss you | I thank you | I see you | Trois mots, et des milliers de chansons. | wikt:I love you
+Comment dit-on « je t'aime » en italien ? | Ti amo | Te quiero | Ich liebe dich | Ti voglio | Umberto Tozzi en a fait un tube. | wikt:ti amo
+Comment dit-on « bon appétit » en italien ? | Buon appetito | Buon viaggio | Buona notte | Buona fortuna | Certains Italiens chics préfèrent ne pas le dire. | wikt:buon appetito
+Que répond-on à quelqu'un qui dit « gracias » en Espagne ? | De nada | Por favor | Hola | Adiós | Mot à mot : « de rien ». | wikt:de nada
+## bonjour 1
+Que signifie « danke schön » en allemand ? | Merci beaucoup | Bonne journée | Très joli | Au revoir | « Schön » tout seul veut dire « beau ». | wikt:danke schön
+Que signifie « prego » en italien ? | De rien, je vous en prie | Bonjour | Pardon | Santé | On le dit aussi pour laisser passer quelqu'un. | wikt:prego
+Que signifie « prost » en allemand ? | Santé ! | Bon appétit ! | Bravo ! | Silence ! | On se regarde dans les yeux en trinquant. | wikt:prost
+Que signifie « scusi » en italien ? | Excusez-moi | Merci | Bonsoir | Avec plaisir | Entre amis, on dit « scusa ». | wikt:scusi
+Que signifie « hasta la vista » en espagnol ? | À la prochaine | Belle vue | À votre santé | Bonne nuit | Arnold Schwarzenegger l'a dit dans « Terminator 2 ». | wikt:hasta la vista
+Que signifie « buenos días » en espagnol ? | Bonjour | Bonsoir | Bon voyage | Bonnes vacances | L'après-midi, on passe à « buenas tardes ». | wikt:buenos días
+Que signifie « boa noite » en portugais ? | Bonsoir ou bonne nuit | Bonjour | Bon appétit | Bonne chance | On le dit en arrivant et en partant. | wikt:boa noite
+Que signifie « doei » aux Pays-Bas ? | Salut, au revoir | Merci | Oui | Pardon | On l'allonge souvent en chantant. | wikt:doei
+Que signifie « dank je » en néerlandais ? | Merci | Bonjour | S'il te plaît | De rien | Aux inconnus, on dit « dank u ». | wikt:dank je
+Que signifie « habibi » en arabe ? | Mon chéri | Mon frère | Bonjour | Bienvenue | On l'entend dans d'innombrables chansons. | wikt:habibi
+Que signifie « inch'Allah » ? | Si Dieu le veut | Dieu est grand | Que la paix soit avec toi | Bonne route | Le mot espagnol « ojalá » a une origine proche. | wikt:inch'Allah
+Que signifie « moshi moshi » au Japon ? | Allô | Bonne nuit | Bon appétit | Félicitations | On le dit en décrochant le téléphone. | wikt:もしもし
+Que signifie « itadakimasu », dit au Japon avant de manger ? | Je reçois ce repas | J'ai faim | C'est chaud | À votre santé | On le dit les mains jointes. | wikt:いただきます
+Que signifie « ohayō » en japonais ? | Bonjour, le matin | Bonsoir | Merci | Pardon | On ajoute « gozaimasu » pour être poli. | wikt:おはよう
+Que signifie « dobry den » en tchèque ? | Bonjour | Merci | Au revoir | Santé | Beaucoup de langues slaves ont un salut proche. | wikt:dobrý den
+Que signifie « takk » en norvégien ? | Merci | Salut | Oui | Pardon | L'islandais emploie le même mot. | wikt:takk
+## bonjour 2
+Comment dit-on « au revoir » en russe ? | Do svidania | Spasibo | Pojalouïsta | Zdravstvouïte | Mot à mot : « jusqu'à la rencontre ». | wikt:до свидания
+Comment dit-on « bonjour » en finnois ? | Hyvää päivää | Kiitos | Anteeksi | Näkemiin | Entre amis, on dit plutôt « moi ». | wikt:hyvää päivää
+Comment dit-on « merci » en finnois ? | Kiitos | Moi | Ole hyvä | Hei | Le mot ne ressemble à aucun de ses voisins scandinaves. | wikt:kiitos
+Comment dit-on « merci » en hongrois ? | Köszönöm | Szia | Jó napot | Viszlát | La version courte est « köszi ». | wikt:köszönöm
+Comment dit-on « merci » en tchèque ? | Děkuji | Ahoj | Prosím | Dobrý den | Son voisin polonais en a une forme proche. | wikt:děkuji
+Comment dit-on « salut » en tchèque, comme un marin ? | Ahoj | Děkuji | Ano | Prosím | Le pays n'a pourtant pas de mer. | wikt:ahoj
+Comment dit-on « merci » en roumain ? | Mulțumesc | Bună ziua | Da | Noroc | Entre amis, on dit aussi « mersi ». | wikt:mulțumesc
+Comment dit-on « bonjour » en breton ? | Demat | Kenavo | Trugarez | Yec'hed mat | Mot à mot, c'est bien « jour bon ». | wikt:demat
+Comment dit-on « au revoir » en breton ? | Kenavo | Demat | Trugarez | Degemer mat | Des chansons l'ont fait connaître partout. | wikt:kenavo
+Comment dit-on « merci » en basque ? | Eskerrik asko | Kaixo | Agur | Egun on | « Milesker » se dit aussi. | wikt:eskerrik asko
+Comment dit-on « au revoir » en basque ? | Agur | Kaixo | Bai | Egun on | Une danse d'honneur, l'aurresku, sert aussi à saluer. | wikt:agur
+Comment dit-on « merci » en gallois ? | Diolch | Bore da | Croeso | Iechyd da | On le lit sur les panneaux à la sortie des villes. | wikt:diolch
+Comment dit-on « merci » en danois ? | Tak | Hej | Skål | Ja | On peut ajouter « mange », beaucoup : mange tak. | wikt:tak
+Comment dit-on « merci » en vietnamien ? | Cảm ơn | Xin chào | Tạm biệt | Phở | Le mot vient du chinois. | wikt:cảm ơn
+Comment dit-on « bonjour » en vietnamien ? | Xin chào | Cảm ơn | Tạm biệt | Không | On adapte ensuite selon l'âge de la personne. | wikt:xin chào
+Comment dit-on « merci » en indonésien ? | Terima kasih | Selamat pagi | Selamat tinggal | Apa kabar | Mot à mot : « recevoir » et « affection ». | wikt:terima kasih
+## monde 0
+Quelle langue parle-t-on en Espagne ? | L'espagnol | Le portugais | L'italien | Le grec | On l'appelle aussi le castillan. | Espagnol
+Quelle langue parle-t-on en Australie ? | L'anglais | Le français | L'espagnol | Le néerlandais | Des centaines de langues aborigènes y existaient aussi. | Australie
+Quelle langue parle-t-on surtout au Québec ? | Le français | L'anglais | L'espagnol | L'allemand | On y dit « char » pour une voiture. | Québec
+Quelle langue parle-t-on au Chili ? | L'espagnol | Le portugais | L'italien | L'anglais | L'accent change beaucoup d'un pays à l'autre. | Chili
+Quelle langue parle-t-on en Irlande tous les jours, à côté du gaélique ? | L'anglais | Le breton | Le français | Le gallois | Les panneaux y sont écrits en deux langues. | Langues en Irlande
+Quelle langue morte apprend-on encore au collège ? | Le latin | Le gaulois | Le sumérien | Le francique | Les Romains la parlaient. | Latin
+Quelle langue la plupart des pilotes de ligne utilisent-ils à la radio ? | L'anglais | Le français | L'allemand | Le mandarin | Un test vérifie leur niveau. | Anglais
+Combien de lettres compte l'alphabet français ? | 26 | 24 | 28 | 30 | Le W y est entré officiellement très tard. | Alphabet français
+Dans quel sens écrit-on l'arabe ? | De droite à gauche | De gauche à droite | De haut en bas | De bas en haut | Mais les nombres se lisent de gauche à droite. | Alphabet arabe
+Comment s'appellent les signes de l'écriture chinoise ? | Les sinogrammes | Les runes | Les hiéroglyphes | Les cunéiformes | Il faut en connaître quelques milliers pour lire un journal. | Caractères chinois
+Quelle écriture en relief se lit avec les doigts ? | Le braille | Le morse | Les runes | La sténo | Son inventeur avait perdu la vue enfant. | Braille
+Quel code utilise des points et des traits ? | Le morse | Le braille | Le latin | L'espéranto | SOS s'y écrit trois points, trois traits, trois points. | Code Morse international
+Quelle langue inventée devait permettre à tous de se comprendre ? | L'espéranto | Le latin | L'elfique | Le créole | Son nom veut dire « celui qui espère ». | Espéranto
+Quelle langue celtique parle-t-on en Bretagne ? | Le breton | Le basque | L'occitan | Le corse | Elle est cousine du gallois. | Breton
+Quelle langue régionale parle-t-on à Ajaccio ? | Le corse | Le catalan | L'occitan | Le franc-comtois | Elle est proche de l'italien toscan. | Corse (langue)
+Quelle langue régionale est proche de l'allemand et parlée à Strasbourg ? | L'alsacien | Le flamand | Le breton | Le picard | Les noms de rues y sont souvent en deux langues. | Alsacien
+## monde 1
+Quelle est la langue maternelle la plus répandue en Belgique ? | Le néerlandais | Le français | L'allemand | L'anglais | On la parle en Flandre. | Langues en Belgique
+Quelle langue parle-t-on surtout à Barcelone, avec l'espagnol ? | Le catalan | Le basque | Le galicien | L'occitan | C'est aussi la langue officielle d'Andorre. | Catalan
+Quelle langue parle-t-on en Serbie ? | Le serbe | Le bulgare | Le hongrois | L'albanais | On l'écrit aussi bien en cyrillique qu'en alphabet latin. | Serbe
+Quelle langue parle-t-on en Norvège ? | Le norvégien | Le suédois | Le finnois | L'islandais | Il s'écrit de deux façons officielles. | Norvégien
+Quelle langue parle-t-on en Bulgarie ? | Le bulgare | Le roumain | Le serbe | Le grec | On l'écrit en cyrillique. | Bulgare
+Quelle langue parle-t-on en Croatie ? | Le croate | L'italien | Le hongrois | Le slovaque | Elle est très proche du serbe. | Croate
+Quelle langue parle-t-on en Corée du Sud ? | Le coréen | Le japonais | Le mandarin | Le mongol | Un roi a fait créer son alphabet au XVe siècle. | Coréen
+Quelle langue est officielle au Pakistan, avec l'anglais ? | L'ourdou | L'arabe | Le persan | Le pachto | À l'oral, elle ressemble beaucoup au hindi. | Ourdou
+Quelle langue parle-t-on au Bangladesh ? | Le bengali | Le hindi | Le tamoul | Le birman | Des étudiants sont morts pour la défendre en 1952. | Bengali
+Quelle langue parle-t-on au Cap-Vert dans l'administration ? | Le portugais | Le français | L'espagnol | L'anglais | Chaque jour, on y parle surtout un créole. | Cap-Vert
+Quelle langue officielle parle-t-on au Nigeria ? | L'anglais | Le français | Le portugais | L'arabe | Le pays compte plus de 500 langues. | Nigeria
+Quelle langue est la plus parlée au Sénégal ? | Le wolof | Le peul | Le bambara | Le swahili | Le chanteur Youssou N'Dour chante dans cette langue. | Wolof (langue)
+Quelle langue est officielle à Haïti avec le français ? | Le créole haïtien | L'espagnol | L'anglais | Le taïno | Presque tous les habitants la parlent. | Créole haïtien
+Quelle langue parle-t-on au Suriname, en Amérique du Sud ? | Le néerlandais | L'anglais | Le portugais | L'espagnol | Le pays fut une colonie jusqu'en 1975. | Suriname
+Quelle langue officielle parle-t-on au Guyana, unique cas en Amérique du Sud ? | L'anglais | Le français | L'espagnol | Le néerlandais | Son voisin du sud parle portugais. | Guyana
+Combien de langues officielles l'ONU compte-t-elle ? | 6 | 2 | 4 | 12 | Le français en fait partie. | Langues officielles de l'Organisation des Nations unies
+## monde 2
+Quelle langue parle-t-on en Lettonie ? | Le letton | L'estonien | Le lituanien | Le finnois | C'est l'une des deux langues baltes encore vivantes. | Letton
+Quelle langue d'Europe est cousine du finnois ? | L'estonien | Le letton | Le lituanien | Le suédois | On la parle à Tallinn. | Estonien
+Quelle langue parle-t-on à Malte, seule langue sémitique officielle de l'Union européenne ? | Le maltais | Le chypriote | L'hébreu | Le sicilien | Elle s'écrit en alphabet latin. | Maltais
+Quelle langue parle-t-on en Arménie, avec son propre alphabet ? | L'arménien | Le géorgien | L'azéri | Le kurde | Un moine a inventé ses lettres vers l'an 405. | Arménien
+Quelle langue romane parle-t-on dans le canton des Grisons, en Suisse ? | Le romanche | Le ladin | Le frioulan | L'occitan | Moins de 100 000 personnes l'utilisent. | Romanche
+Quelle langue parle-t-on au Cambodge ? | Le khmer | Le lao | Le thaï | Le birman | Son alphabet est l'un des plus longs du monde. | Khmer
+Quelle langue parle-t-on en Birmanie ? | Le birman | Le thaï | Le khmer | Le malais | Ses lettres sont pleines de rondeurs. | Birman
+Quelle langue parle-t-on au Sri Lanka, avec le tamoul ? | Le cingalais | Le bengali | Le divehi | Le télougou | Son écriture est faite de courbes. | Cingalais
+Quelle langue parle-t-on aux Maldives ? | Le divehi | Le cingalais | Le tamoul | Le swahili | Elle s'écrit de droite à gauche. | Maldivien
+Quelle langue d'Afrique du Sud vient du néerlandais ? | L'afrikaans | Le zoulou | Le xhosa | Le sotho | C'est aussi une langue courante en Namibie. | Afrikaans
+Quelle langue d'Afrique du Sud, connue pour ses clics, était celle de Mandela ? | Le xhosa | Le zoulou | Le tswana | Le swazi | La chanteuse Miriam Makeba les a fait entendre au monde. | Xhosa (langue)
+Quelle langue autochtone est officielle au Paraguay ? | Le guarani | Le quechua | L'aymara | Le nahuatl | Même les non-Amérindiens la parlent beaucoup. | Guarani (langue)
+Quelle langue parle-t-on au Groenland ? | Le groenlandais | Le danois | L'islandais | Le féroïen | Ses mots peuvent être immenses. | Groenlandais
+Quelle langue amérindienne servit de code secret aux Américains contre le Japon ? | Le navajo | L'apache | Le sioux | Le hopi | Les Japonais ne l'ont jamais percée. | Code talker
+Quel linguiste polonais a créé l'espéranto ? | Zamenhof | Saussure | Jakobson | Schleyer | Il était ophtalmologue. | Louis-Lazare Zamenhof
+Quel savant suisse a donné le « Cours de linguistique générale » ? | Ferdinand de Saussure | Émile Benveniste | Noam Chomsky | André Martinet | Le livre a été écrit par ses étudiants, d'après leurs notes. | Ferdinand de Saussure

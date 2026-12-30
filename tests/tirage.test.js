@@ -31,7 +31,7 @@ const fs = require("fs"), path = require("path"), { spawnSync } = require("child
     const tous = new Set(Object.values(L2).flat()), vu2 = new Set(); let tropTot = 0; groupe(3);
     for (const k of dates) for (let t = 0; t < triesOf(k); t++) for (let r = 0; r < 3; r++) partie(k, t, r, 1).s.forEach(s => s.q.forEach(q => { if (tous.has(q)) { if (k < LOT2_FROM) tropTot++; else vu2.add(q); } }));
     for (const k of ["2027-01-03", "2027-01-10", "2027-01-17"]) for (const th in MEGA_SRC) fromPool({ fmt: "megaquiz", k, tryIdx: 0, round: 0 }, megaPool(th, 1, k), 4, "quiz|" + th + "|1").forEach(q => { if (tous.has(cleQ(q))) tropTot++; });
-    ok("lot 2 : rien avant la date, puis il sort", Object.keys(L2).length === 36 && tropTot === 0 && vu2.size > 60, [Object.keys(L2).length, tropTot, vu2.size]);
+    ok("lot 2 : rien avant la date, puis il sort", Object.keys(L2).length === 117 && tropTot === 0 && vu2.size > 60, [Object.keys(L2).length, tropTot, vu2.size]);
     // ajouter un lot plus tard ne fait pas revenir ce qui vient d'être posé
     groupe(1); const pool = Array.from({ length: 16 }, (_, i) => ["q" + i]), lot = lotNeuf("2027-05-01", Array.from({ length: 6 }, (_, i) => ["neuf" + i])); let pb = 0, avant = [];
     dates.filter(k => k >= TIRAGE_FROM && !isSunday(k) && fmtOf(k) === "nature").forEach(k => { const m = [{ key: "terre" }]; const q = [0, 1].flatMap(t => brut({ fmt: "nature", k, tryIdx: t, round: 0, manches: m }, pool.concat(lot), 3, "nature|" + m[0].key + "|0")).map(x => x[0]); if (q.some(x => avant.includes(x)) || (k < "2027-05-01" && q.some(x => x.startsWith("neuf")))) pb++; avant = q; });

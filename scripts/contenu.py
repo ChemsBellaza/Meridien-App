@@ -46,7 +46,7 @@ def quiz():  # réserve | catégorie | niveau, puis : question | bonne | faux | 
         if len(c) != 7: err.append(f"{ou} : {len(c)} colonnes au lieu de 7"); continue
         q, *o, fact, src = c
         if len({nu(x) for x in o}) != 4: err.append(f"{ou} : réponses en double")
-        if not src or not fact.endswith((".", "!", "?")): err.append(f"{ou} : source ou point manquant")
+        if not src or not fact.endswith((".", "!", "?", "! »", ". »", "? »", "! »")): err.append(f"{ou} : source ou point manquant")
         if len(nu(o[0])) > 3 and nu(o[0]) in nu(q): err.append(f"{ou} : la réponse est dans la question")
         out.append((th, d, [typo(q), [typo(x) for x in o], typo(fact)]))
     return out
@@ -60,9 +60,9 @@ def lot2():  # lot2-<jeu>.txt : même format que le quiz ; « = » en source : l
             if nu(q) in vus: err.append(f"{ou} : déjà écrite en {vus[nu(q)]}")
             vus[nu(q)] = ou
             if len({x.lower() for x in o}) != 4: err.append(f"{ou} : réponses en double")
-            if not src or not fact.endswith((".", "!", "?")): err.append(f"{ou} : source ou point manquant")
+            if not src or not fact.endswith((".", "!", "?", "! »", ". »", "? »", "! »")): err.append(f"{ou} : source ou point manquant")
             if len(q) > 110 or len(fact) > 110 or max(map(len, o)) > 66: err.append(f"{ou} : trop long ({len(q)}, {len(fact)}, {max(map(len, o))})")
-            if not q.endswith("?") or re.search("[—…]", q + fact): err.append(f"{ou} : ponctuation")
+            if not q.endswith(("?", "»") if jeu == "expressions" else "?") or re.search("[—…]", (q.replace("…", "", 1) if jeu == "expressions" else q) + fact): err.append(f"{ou} : ponctuation")
             bonne = re.sub(r"^(les|le|la|l|un|une|des|du|de la) ", "", nu(o[0]))
             if len(bonne) > 3 and re.search(rf"\b{bonne}\b", nu(q)): err.append(f"{ou} : la réponse est dans la question")
             out.setdefault((jeu, th, d), []).append([typo(q), [typo(x) for x in o], typo(fact)])
