@@ -5,7 +5,7 @@
 FORMATS.damier = { name: "Le Damier", color: "#1F6F5C", eng: "damier", per: 1, max: 300, man: "kinds", special: true, map: true,
   kinds: { conts: { label: "Les continents", color: "#C2562F" }, mers: { label: "Mers et océans", color: "#24608A" }, clubs: { label: "Clubs et couronnes", color: "#8A4FA8" }, noms: { label: "Jeux de lettres", color: "#1F7A6B" } },
   sub: "Chaque case attend un pays qui respecte deux règles à la fois.",
-  how: ["Touche une case : elle croise la règle de sa colonne et celle de sa ligne.", "Écris un pays qui respecte les deux. Europe + sans accès à la mer : la Suisse.", "Un pays ne sert qu'une fois. Une erreur bloque la case."] };
+  how: ["Touche une case. Il faut un pays qui respecte la règle du haut ET celle de gauche. Europe + Sans accès à la mer : la Suisse.", "Une seule réponse par case. Si elle est fausse, la case se bloque et ne rapporte rien.", "Un pays ne sert qu'une fois. Chaque case juste rapporte un neuvième des points."] };
 CHRONO.damier = 180;
 ART2.damier = (r, rot) => bgr("#1F6F5C", "#2C8570", rot) + `
   <g transform="translate(-20 0)">
@@ -101,25 +101,30 @@ const payBox = ph => `${typeBox(ph)}<div class="pchips" id="paysug"></div>`;
 
 ENG.damier = {
   board: true, focus: "typein",
-  diffHint: ["Règles larges, beaucoup de réponses", "Avec des règles de lettres", "Des cases à deux ou trois réponses"],
+  diffHint: ["Règles larges, beaucoup de réponses", "Avec des règles de lettres", "Règles précises, peu de réponses par case"],
   build(g, m, d) { return [damMake(m.key, d, roundRng(g, "dam")) || { d, kind: m.key }]; },
   start(g) { g.st = { put: Array(9).fill(null), bad: Array(9).fill(null), cur: 0 }; },
   view(g) {
     const q = g.qs[0], st = g.st, rev = g.phase === "reveal"; if (!q.C) return `<p class="note center">La grille n’a pas pu se préparer.</p><button class="btn" data-g="damend">Passer</button>`;
+    const cur = !rev && damCell(q, st.cur), lock = `<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4.5" y="10.5" width="15" height="11" rx="3" fill="currentColor"/></svg>`;
     const cell = i => {
       const [a, b] = damCell(q, i), id = st.put[i], ko = st.bad[i], lab = `${a.s} et ${b.s}`.replace(/­/g, "");
       if (rev) { const ex = id ? [] : damEx(q, st, i); return `<div class="dmc${id ? " ok" : ko ? " ko" : ""}">${id ? `<span aria-hidden="true">${flagOf(CBY[id])}</span><b>${damNm(id)}</b><span class="sr"> : juste</span>` : `<b class="ex">${ex.map(damNm).join(",<br>")}</b>`}</div>`; }
-      return `<button class="dmc${id ? " ok" : ko ? " ko" : ""}${st.cur === i ? " cur" : ""}" data-g="damsel" data-v="${i}" aria-pressed="${st.cur === i}"${ko ? " disabled" : ""} aria-label="${esc(lab)} : ${id ? esc(CBY[id].name) : ko ? `case bloquée par ${esc(CBY[ko].name)}` : "vide"}">${id ? `<span aria-hidden="true">${flagOf(CBY[id])}</span><b>${damNm(id)}</b>` : ko ? `<span class="x" aria-hidden="true">✕</span><b>${damNm(ko)}</b>` : `<span class="q" aria-hidden="true">?</span>`}</button>`;
+      return `<button class="dmc${id ? " ok" : ko ? " ko" : ""}${st.cur === i ? " cur" : ""}" data-g="damsel" data-v="${i}" aria-pressed="${st.cur === i}" aria-label="${esc(lab)} : ${id ? esc(CBY[id].name) : ko ? `case bloquée par ${esc(CBY[ko].name)}` : "vide"}">${id ? `<span aria-hidden="true">${flagOf(CBY[id])}</span><b>${damNm(id)}</b>` : ko ? `${lock}<b>Bloquée</b>` : `<span class="q" aria-hidden="true">?</span>`}</button>`;
     };
-    const grid = `<div class="dmg" role="group" aria-label="Grille"><i></i>${q.C.map(k => `<div class="dmh col">${DAM_BY[k].s}</div>`).join("")}${q.L.map((k, y) => `<div class="dmh">${DAM_BY[k].s}</div>${[0, 1, 2].map(x => cell(y * 3 + x)).join("")}`).join("")}</div>`;
+    const grid = `<div class="dmg" role="group" aria-label="Grille"><i></i>${q.C.map(k => `<div class="dmh col${cur && DAM_BY[k] === cur[0] ? " on" : ""}">${DAM_BY[k].s}</div>`).join("")}${q.L.map((k, y) => `<div class="dmh${cur && DAM_BY[k] === cur[1] ? " on" : ""}">${DAM_BY[k].s}</div>${[0, 1, 2].map(x => cell(y * 3 + x)).join("")}`).join("")}</div>`;
     if (rev) return grid;
     const i = st.cur, [a, b] = damCell(q, i), n = damAns(q, i).length, id = st.put[i], ok = st.put.filter(Boolean).length, pt = Math.round(unitOf(g) / 9 * (g.exp ? g.exp.scale[g.round] : 1) * CONFIG.mult[g.diffs[g.round]]);
-    return `${grid}<div class="dmq" role="status"><span>Un pays qui coche les deux :</span><b>${a.s}</b><i aria-hidden="true">+</i><b>${b.s}</b><small>${id ? `Ta réponse : ${esc(CBY[id].name)}.` : `${n} réponses possibles · ${pt} pts la case`}</small></div>
-      ${id ? `<button class="btn ghost" data-g="damfree">Reprendre ${esc(leN(CBY[id]))} pour une autre case</button>` : payBox("Un pays…")}
-      <button class="smallbtn dmend" data-g="damend">J’ai fini (${ok} sur 9)</button>`;
+    const bad = st.bad[i] && CBY[st.bad[i]], no = bad && [a, b].find(R => damVal(R, bad) === false), left = st.put.filter((x, j) => !x && !st.bad[j]).length, nb = st.bad.filter(Boolean).length;
+    const fin = `<button class="smallbtn dmend" data-g="damend">J’ai fini (${ok} juste${ok > 1 ? "s" : ""}${nb ? `, ${nb} bloquée${nb > 1 ? "s" : ""}` : ""}, ${left} à remplir)</button>`;
+    if (bad) return `${grid}<div class="dmq ko" role="status"><strong>${lock}Case bloquée</strong><p>${flagOf(bad)} <b>${esc(LeN(bad).replace("'", "’"))}</b> ne va pas avec</p><b class="r">${no.s}</b><small>0 point pour cette case. Les autres restent ouvertes.</small></div>
+      <button class="btn" data-g="damnext">Case suivante</button>${fin}`;
+    if (id) return `${grid}<div class="dmq ok" role="status"><strong>${flagOf(CBY[id])} ${esc(CBY[id].name)} : juste</strong><small>${a.s} + ${b.s}</small></div><button class="btn ghost" data-g="damfree">Reprendre ${esc(leN(CBY[id]))} pour une autre case</button><button class="btn" data-g="damnext">Case suivante</button>${fin}`;
+    return `${grid}<div class="dmq" role="status"><strong>Trouve un pays pour cette case</strong><b class="r">${a.s}</b><i>et</i><b class="r">${b.s}</b><small>${n} réponses possibles · ${pt} pts</small></div>
+      <p class="dmw">${lock}<span><b>Une seule réponse par case.</b> Si elle est fausse, la case se bloque.</span></p>${payBox("Un pays…")}${fin}`;
   },
   type(g, val, submit) {
-    const st = g.st; if (g.phase !== "q" || st.put[st.cur]) return;
+    const st = g.st; if (g.phase !== "q" || st.put[st.cur] || st.bad[st.cur]) return;
     if (!submit) { paySuggest(val, st.put.filter(Boolean)); return false; }
     const c = myFind(val); if (!c) { flashMsg("typemsg", "Pays inconnu : rien n’est perdu.", "", 2600); return false; }
     return damPut(g, c);
@@ -128,11 +133,13 @@ ENG.damier = {
     if (g.phase !== "q") return; const st = g.st;
     if (a === "damend") { damEnd(g); return true; }
     if (a === "damsel") { st.cur = +v; damRedo(g); return true; }
+    if (a === "damnext") { const nx = damNext(st); if (nx === undefined) damEnd(g); else { st.cur = nx; damRedo(g); } return true; }
     if (a === "damfree") { st.put[st.cur] = null; damRedo(g); return true; }
     if (a === "paysug" && CBY[v]) { damPut(g, CBY[v]); return true; }
   },
   timeout(g) { damEnd(g, true); }
 };
+const damNext = st => [...Array(9)].map((_, j) => (st.cur + 1 + j) % 9).find(j => !st.put[j] && !st.bad[j]); // la prochaine case libre
 function damRedo(g) { g._keepScroll = true; renderGame(); g._keepScroll = false; const t = document.getElementById("typein"); if (t) { t.value = ""; t.focus({ preventScroll: true }); } const s = document.getElementById("paysug"); if (s) s.innerHTML = ""; }
 const damQ = R => `«\u00a0${R.s.replace(/­/g, "").replace(/«\u00a0ie\u00a0»/, "ie")}\u00a0»`;
 function damPut(g, c) {
@@ -142,10 +149,10 @@ function damPut(g, c) {
   const R = damCell(q, i), no = R.find(x => damVal(x, c) === false), dis = R.find(x => damVal(x, c) === null);
   if (!no && dis) { say(`${esc(LeN(c))} : ${dis.near ? "trop près de la limite" : "le cas se discute"} pour ${damQ(dis)}. Essaie un autre pays.`, "", 4200); return true; }
   if (no) { st.bad[i] = c.id; buzz([30, 40, 30]); } else { st.put[i] = c.id; buzz(12); }
-  const nx = [...Array(9)].map((_, j) => (i + 1 + j) % 9).find(j => !st.put[j] && !st.bad[j]);
+  const nx = damNext(st);
   if (nx === undefined) { damEnd(g); return true; }
-  st.cur = nx; damRedo(g);
-  say(no ? `Case bloquée. ${esc(LeN(c))} ne va pas avec ${damQ(no)}.` : `${esc(LeN(c))} : juste !`, no ? "bad" : "ok", no ? 4200 : 1600);
+  if (no) { damRedo(g); const z = document.querySelector("[data-g=damnext]"); if (z) z.focus({ preventScroll: true }); return true; } // on reste sur la case bloquée, le temps de voir pourquoi
+  st.cur = nx; damRedo(g); say(`${esc(LeN(c))} : juste ! Case suivante.`, "ok", 1800);
   return true;
 }
 function damEx(q, st, i) { // jusqu'à deux exemples, connus d'abord, sans reprendre un pays déjà posé

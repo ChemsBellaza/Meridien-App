@@ -6,7 +6,7 @@
 FORMATS.diner = { name: "Le Dîner des ambassadeurs", color: "#6B2F5C", eng: "diner", per: 1, max: 300, man: "kinds", special: true, map: true,
   kinds: { monde: { label: "Table du monde", color: "#24608A" }, eu: { label: "Table d’Europe", color: "#3B4A8C" }, af: { label: "Table d’Afrique", color: "#C2562F" }, as: { label: "Table d’Asie", color: "#8A4FA8" }, am: { label: "Table d’Amérique", color: "#1F7A6B" } },
   sub: "Des invités, des places, des indices. Qui s'assoit où ?",
-  how: ["Chaque indice désigne un invité par son pays. « Le pays le plus peuplé » : le plus peuplé des invités, à toi de savoir lequel.", "Touche une place, puis l'invité à y asseoir.", "Tout le monde est assis ? Valide. Tu n'as qu'un essai."] };
+  how: ["Lis les indices : chacun parle d'un invité sans dire son nom. « Le pays le plus peuplé » : le plus peuplé des invités.", "Touche une chaise, puis l'invité à y asseoir. Les places vont de gauche à droite.", "Tout le monde est assis ? Valide. Tu n'as qu'un essai."] };
 CHRONO.diner = 180;
 ART2.diner = (r, rot) => bgr("#6B2F5C", "#7E3E6D", rot) + `
   <g transform="translate(-20 0)">${[[236, "#FFD45C"], [286, "#9CCBE8"], [336, "#F2A07B"], [386, "#BFE3D6"]].map(([x, c]) => `<path d="M${x - 20} 128v-16a20 20 0 0 1 40 0v16z" fill="${c}" stroke="#2A2333" stroke-width="4"/><circle cx="${x}" cy="78" r="15" fill="#FFF6EC" stroke="#2A2333" stroke-width="4"/>`).join("")}
@@ -78,6 +78,29 @@ function dinMake(kind, d, r) {
 const dinGot = (q, at) => at.filter((x, p) => x >= 0 && q.sit[x] === p).length;
 const dinShare = (ok, n) => (1 - DIN_BONUS) * ok / n + (ok === n ? DIN_BONUS : 0);
 
+/* les convives : six silhouettes, sans rapport avec le pays (le drapeau est leur badge) */
+const DIN_COL = ["#FFD45C", "#9CCBE8", "#F2A07B", "#BFE3D6", "#D9B8EC", "#F5B5C8"];
+const DIN_HAT = [
+  `<path d="M20 19q12-13 24 0" fill="none" stroke="#2A2333" stroke-width="6" stroke-linecap="round"/>`,
+  `<path d="M22 14V4h20v10M16 15h32" fill="#2A2333" stroke="#2A2333" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`,
+  `<circle cx="32" cy="7" r="6" fill="#8A4B2A" stroke="#2A2333" stroke-width="3"/><path d="M18 22q2-13 14-13t14 13q-14-8-28 0z" fill="#8A4B2A" stroke="#2A2333" stroke-width="3" stroke-linejoin="round"/>`,
+  `<path d="M17 18q15-20 30 0l4 3H13z" fill="#E8483B" stroke="#2A2333" stroke-width="3" stroke-linejoin="round"/>`,
+  `<path d="M17 30q-5-22 15-22t15 22q-3-12-15-12T17 30z" fill="#E9A23B" stroke="#2A2333" stroke-width="3" stroke-linejoin="round"/>`,
+  `<path d="M21 15l3-10 8 7 8-7 3 10z" fill="#FFD45C" stroke="#2A2333" stroke-width="3" stroke-linejoin="round"/>`];
+const dinWho = (i, mood) => `<svg class="dnw" viewBox="0 0 64 72" aria-hidden="true"><path d="M8 74V62q0-18 24-18t24 18v12z" fill="${DIN_COL[i]}" stroke="#2A2333" stroke-width="3.5"/><circle cx="32" cy="27" r="16" fill="#FFF6EC" stroke="#2A2333" stroke-width="3.5"/>${DIN_HAT[i]}<circle cx="26" cy="28" r="2.4" fill="#2A2333"/><circle cx="38" cy="28" r="2.4" fill="#2A2333"/><path d="${mood === "ko" ? "M27 37q5-4 10 0" : "M26 34q6 6 12 0"}" fill="none" stroke="#2A2333" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+const DIN_CHAIR = `<svg class="dnw" viewBox="0 0 64 72" aria-hidden="true"><path d="M14 74V26q0-12 18-12t18 12v48" fill="#8E5A7E" stroke="#2A2333" stroke-width="3.5"/><path d="M25 30v44M39 30v44" stroke="#2A2333" stroke-width="3" opacity=".5"/></svg>`;
+/* le petit dessin de chaque indice : A en violet, B en orange, les places vides en pointillés ; barré quand l'indice dit « n'est pas » */
+const DIN_PIC = { at: (c, n) => [...Array(n)].map((_, i) => (i === c.k ? "a" : "-")).join(""), nat: (c, n) => DIN_PIC.at(c, n), end: (c, n) => "a" + "-".repeat(n - 2) + "a", nend: (c, n) => DIN_PIC.end(c, n), next: () => "ba", prev: () => "ab", adj: () => "ab|ba", nadj: () => "ab|ba", aft: () => "b…a", bef: () => "a…b", gap: () => "a-b|b-a" };
+const dinPic = (c, n) => `<span class="dnp${DIN_CLUE[c.g].neg ? " no" : ""}" aria-hidden="true">${DIN_PIC[c.g](c, n).split("|").map(R => `<span>${[...R].map(x => (x === "…" ? "<u></u>" : `<i class="${x === "a" ? "a" : x === "b" ? "b" : ""}"></i>`)).join("")}</span>`).join("<em>ou</em>")}</span>`;
+function dinMark(c) { // la phrase, avec les deux invités dans la couleur du dessin
+  const t = c.s, two = DIN_CLUE[c.g].two; let m;
+  if (c.g === "gap" && (m = t.match(/^(.* entre )(.*?)( et )(.*)\.$/))) return `${m[1]}\u0001${m[2]}\u0003${m[3]}\u0002${m[4]}\u0003.`;
+  const A = dinCap(c.A.t), R = t.slice(A.length); if (!t.startsWith(A)) return t;
+  if (two && (m = R.match(/^( (?:est|n’est pas) (?:à côté|juste après|juste avant|quelque part après|quelque part avant) )(.*)\.$/))) return `\u0001${A}\u0003${m[1]}\u0002${m[2]}\u0003.`;
+  return `\u0001${A}\u0003${R}`;
+}
+const dinSay = c => fr(dinMark(c)).replace(/\u0001/g, `<b class="a">`).replace(/\u0002/g, `<b class="b">`).replace(/\u0003/g, "</b>"); // les balises après fr(), qui protège le texte
+
 ENG.diner = {
   board: true, nextWord: "Table suivante",
   diffHint: ["4 invités", "5 invités", "6 invités, avec des indices « n’est pas »"],
@@ -86,14 +109,14 @@ ENG.diner = {
   view(g) {
     const q = g.qs[0], st = g.st, rev = g.phase === "reveal"; if (!q.ids) return `<p class="note center">La table n’est pas prête.</p><button class="btn" data-g="dinok">Passer</button>`;
     const n = q.ids.length, full = st.at.every(x => x >= 0), at = rev ? st.at.map((_, p) => q.sit.indexOf(p)) : st.at, nm = i => esc(CBY[q.ids[i]].name);
-    const seat = (x, p) => { const good = rev && st.at[p] === x, body = `<i class="num" aria-hidden="true">${p + 1}</i>${x >= 0 ? `<span aria-hidden="true">${flagOf(CBY[q.ids[x]])}</span><b>${nm(x)}</b>` : `<span class="v" aria-hidden="true"></span><b>libre</b>`}`;
-      return rev ? `<div class="dns ${good ? "ok" : "ko"}">${body}<span class="sr">${good ? ", bien placé" : ", à revoir"}</span></div>` : `<button class="dns${p === st.cur ? " cur" : ""}${x >= 0 ? " on" : ""}" data-g="dinseat" data-v="${p}" aria-pressed="${p === st.cur}" aria-label="Place ${p + 1}${x >= 0 ? `, ${nm(x)}` : ", libre"}">${body}</button>`; };
-    const table = `<div class="dnt" style="--n:${n}" role="group" aria-label="La table, de la place 1 à la place ${n}">${at.map(seat).join("")}</div>`;
-    if (rev) return `<p class="slab">La bonne table <small>${dinGot(q, st.at) === n ? "" : "En rouge : ce qui n’était pas à sa place."}</small></p>${table}`;
-    return `<p class="slab">Les indices <small>Touche-les pour les barrer.</small></p><div class="dnc" role="group" aria-label="Indices">${q.clues.map((c, i) => `<button data-g="dinclue" data-v="${i}" aria-pressed="${st.off[i]}"${st.off[i] ? ` class="off"` : ""}>${fr(c.s)}</button>`).join("")}</div>
-      ${table}<p class="slab" role="status">${full ? "Tout le monde est assis." : `Qui s’assoit en place ${st.cur + 1} ?`}</p>
-      <div class="dng">${q.ids.map((id, i) => { const p = st.at.indexOf(i); return `<button class="${p >= 0 ? "on" : ""}" data-g="dinwho" data-v="${i}" aria-pressed="${p >= 0}"><span aria-hidden="true">${flagOf(CBY[id])}</span><b>${nm(i)}</b>${p >= 0 ? `<em class="num"><span class="sr">, place </span>${p + 1}</em>` : ""}</button>`; }).join("")}</div>
-      <div class="ibar"><button class="btn ghost" data-g="dinclear"${st.at.some(x => x >= 0) ? "" : " disabled"}>Effacer</button><button class="btn" data-g="dinok"${full ? "" : " disabled"}>Valider</button></div>`;
+    const seat = (x, p) => { const good = rev && st.at[p] === x, body = `${x >= 0 ? `${dinWho(x, rev && !good ? "ko" : "")}<span class="dnf" aria-hidden="true">${flagOf(CBY[q.ids[x]])}</span>` : DIN_CHAIR}<span class="dnm"><i class="num" aria-hidden="true">${p + 1}</i><b>${x >= 0 ? nm(x) : "libre"}</b></span>`;
+      return rev ? `<div class="dns on ${good ? "ok" : "ko"}">${body}<em aria-hidden="true">${good ? "✓" : "✕"}</em><span class="sr">${good ? ", bien placé" : ", à revoir"}</span></div>` : `<button class="dns${p === st.cur && !full ? " cur" : ""}${x >= 0 ? " on" : ""}" data-g="dinseat" data-v="${p}" aria-pressed="${p === st.cur}" aria-label="Place ${p + 1}${x >= 0 ? `, ${nm(x)}` : ", libre"}">${body}</button>`; };
+    const table = `<div class="dnt" style="--n:${n}" role="group" aria-label="La table, de la place 1 à la place ${n}, de gauche à droite">${at.map(seat).join("")}</div>`;
+    if (rev) return `<p class="slab">La bonne table <small>${dinGot(q, st.at) === n ? "" : "✕ : quelqu’un d’autre ici."}</small></p>${table}`;
+    return `${table}<p class="slab dnh" role="status">${full ? "Tout le monde est assis. Relis les indices, puis valide." : `Qui s’assoit en place ${st.cur + 1} ?`}</p>
+      <div class="dng">${q.ids.map((id, i) => { const p = st.at.indexOf(i); return `<button class="${p >= 0 ? "on" : ""}" data-g="dinwho" data-v="${i}" aria-pressed="${p >= 0}">${dinWho(i)}<span class="dnf" aria-hidden="true">${flagOf(CBY[id])}</span><b>${nm(i)}</b>${p >= 0 ? `<em class="num"><span class="sr">, place </span>${p + 1}</em>` : ""}</button>`; }).join("")}</div>
+      <p class="slab">Les indices <small>Touche-les pour les barrer.</small></p><div class="dnc" role="group" aria-label="Indices">${q.clues.map((c, i) => `<button data-g="dinclue" data-v="${i}" aria-pressed="${st.off[i]}"${st.off[i] ? ` class="off"` : ""}>${dinPic(c, n)}<span class="t">${dinSay(c)}</span></button>`).join("")}</div>
+      <div class="ibar${full ? "" : " dnwait"}"><button class="btn ghost" data-g="dinclear"${st.at.some(x => x >= 0) ? "" : " disabled"}>Effacer</button><button class="btn" data-g="dinok"${full ? "" : " disabled"}>Valider</button></div>`;
   },
   act(g, a, v) {
     if (g.phase !== "q") return; const q = g.qs[0], st = g.st, redo = () => { g._keepScroll = true; renderGame(); g._keepScroll = false; return true; };
@@ -113,7 +136,7 @@ function dinEnd(g, time) {
   const q = g.qs[0], st = g.st, n = q.ids.length, ok = dinGot(q, st.at), who = X => `${dinCap(X.t)} : ${esc(leN(CBY[X.id]))}${X.w ? ` (${X.w})` : ""}.`;
   award(Math.round(unitOf(g) * dinShare(ok, n)), {
     ans: `${time ? "Temps écoulé. " : ""}${ok === n ? "Toute la table est juste, bonus compris !" : `${ok} invité${ok > 1 ? "s" : ""} bien placé${ok > 1 ? "s" : ""} sur ${n}.`}`,
-    extra: `<ol class="intsteps">${q.clues.map(c => `<li>${fr(c.s)}<small>${who(c.A)}${c.B ? ` ${who(c.B)}` : ""}</small></li>`).join("")}</ol>`,
+    extra: `<ol class="intsteps">${q.clues.map(c => `<li>${dinSay(c)}<small>${who(c.A)}${c.B ? ` ${who(c.B)}` : ""}</small></li>`).join("")}</ol>`,
     learn: q.clues.filter(c => c.A.t.indexOf("capitale") < 0).slice(0, 2).map(c => ({ t: `${flagOf(CBY[c.A.id])} ${CBY[c.A.id].name}`, f: `${c.A.t}${c.A.w ? ` (${c.A.w})` : ""}, ce jour-là à table` }))
   });
 }

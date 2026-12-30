@@ -1,13 +1,13 @@
 /* =================== DÉZOOM (pilote, lot 3) ===================
-   Un morceau de frontière ou de côte en très gros plan, le pays à trouver en orange. La carte recule peu à peu, et les points fondent. « Je sais ! » arrête l'image et les
-   points, le temps d'écrire le pays. Une erreur : la carte repart, second essai pour la moitié des points. Le point de départ change à chaque partie.
-   Facile : pays connus, départ assez large ; Moyen : départ serré ; Difficile : départ sur une frontière terrestre, sans la mer quand c'est possible.
+   Un morceau de carte en gros plan, le pays à trouver en orange. La carte recule peu à peu, les points baissent, et des indices écrits arrivent. Une erreur : la carte
+   continue, second essai pour la moitié des points. Le point de départ change à chaque partie. Réservé à la Grande Expédition du dimanche (pQ_exped.js).
+   Facile : pays connus, six choix, départ large ; Moyen : six choix pris parmi les voisins, départ plus serré ; Difficile : sans choix, « Je sais ! » arrête l'image pour écrire.
    Le tracé embarqué est simplifié : le gros plan de départ montre toujours plusieurs angles du tracé (dzStart), et les pays trop petits ne sortent pas.
-   Lecteurs d'écran : des indices écrits arrivent au même rythme (dzHints). Hors calendrier : essai par ?essai=dezoom. Placé après pN_damier.js (paySuggest). */
+   Les indices (dzHints) sont aussi annoncés aux lecteurs d'écran. Essai par ?essai=dezoom. Placé après pN_damier.js (paySuggest). */
 FORMATS.dezoom = { name: "Dézoom", color: "#C2562F", eng: "dezoom", per: 3, max: 300, man: "kinds", special: true, map: true,
   kinds: { eu: { label: "En Europe", color: "#3B4A8C" }, af: { label: "En Afrique", color: "#C2562F" }, as: { label: "En Asie", color: "#8A4FA8" }, am: { label: "En Amérique", color: "#1F7A6B" } },
   sub: "Un pays vu de tout près. La carte recule : reconnais-le avant les autres.",
-  how: ["Le pays à trouver est en orange. La carte recule petit à petit.", "Tu l'as reconnu ? Touche « Je sais ! » : l'image s'arrête, écris son nom.", "Plus tu réponds tôt, plus tu gagnes. Tu as deux essais."] };
+  how: ["Le pays à trouver est en orange. La carte recule petit à petit.", "Tu l'as reconnu ? Touche son nom parmi les six pays. En Difficile, tu l'écris.", "Des indices arrivent en route. Plus tu réponds tôt, plus tu gagnes. Tu as deux essais."] };
 CHRONO.dezoom = 50;
 ART2.dezoom = (r, rot) => bgr("#C2562F", "#CF6640", rot) + `
   <g transform="translate(-20 0)"><rect x="210" y="34" width="180" height="156" rx="16" fill="#9CCBE8" stroke="#2A2333" stroke-width="5"/>
@@ -16,8 +16,8 @@ ART2.dezoom = (r, rot) => bgr("#C2562F", "#CF6640", rot) + `
   <path d="M238 84l-14-14m0 12V70h12M298 138l14 14m0-12v12h-12" fill="none" stroke="#FFF6EC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   ${spark(400, 40, 9, "#FFD45C")}</g>`;
 
-const DZ_T = 30, DZ_HOLD = 4, DZ_MIN = .4, DZ_SECOND = .5, DZ_RATIO = .86; // secondes de recul, secondes à plein tarif, part des points à la fin, second essai, hauteur / largeur du cadre
-const DZ_START = [.2, .12, .11]; // part du pays montrée au départ
+const DZ_T = 30, DZ_HOLD = 6, DZ_MIN = .5, DZ_SECOND = .5, DZ_RATIO = .86; // secondes de recul, secondes à plein tarif, part des points à la fin, second essai, hauteur / largeur du cadre
+const DZ_START = [.36, .26, .15]; // part du pays montrée au départ
 const dzPts = d => (d.match(/-?[\d.]+ -?[\d.]+/g) || []).map(p => p.split(" ").map(Number)); // x = longitude, y = −latitude
 let dzCache = null;
 function dzShared() { // sommets communs à deux pays : c'est là que passe une frontière terrestre
@@ -60,18 +60,23 @@ function dzSVG(q, t, rev) {
 const dzRings = s => s.rg || (s.rg = s.d.split("M").filter(Boolean).map(z => { const P = dzPts("M" + z), X = P.map(p => p[0]), Y = P.map(p => p[1]); return { d: "M" + z, x0: Math.min(...X), x1: Math.max(...X), y0: Math.min(...Y), y1: Math.max(...Y) }; }));
 function dzHints(id) { // la même enquête, sans la carte : du plus vague au plus précis
   const c = CBY[id], G = [...(itinGraph()[id] || [])].filter(x => CBY[x]), n = G.length;
-  return [n ? `Le pays a ${n} voisin${n > 1 ? "s" : ""} sur la carte.` : "Le pays n’a aucun voisin terrestre.", `Superficie : environ ${fmtNum(Math.round(c.area) * 1000)} kilomètres carrés.`, `Population : ${intNum(c).pop}.`,
-    n ? `Il touche ${leN(CBY[shuffle(G, rng(id))[0]])}.` : `Sa capitale commence par ${c.cap[0]}.`, n > 1 ? `Il touche aussi ${leN(CBY[shuffle(G, rng(id))[1]])}.` : `Son nom commence par ${c.name[0]}.`, `Sa capitale est ${c.cap}.`];
+  return [n ? `Le pays a ${n} voisin${n > 1 ? "s" : ""} sur la carte.` : "Le pays n’a aucun voisin terrestre.", `Population : ${intNum(c).pop}.`, n ? `Il touche ${leN(CBY[shuffle(G, rng(id))[0]])}.` : `Superficie : ${intNum(c).area}.`,
+    `Sa capitale commence par la lettre ${c.cap[0]}.`, n > 1 ? `Il touche aussi ${leN(CBY[shuffle(G, rng(id))[1]])}.` : `Son nom commence par la lettre ${c.name[0]}.`, `Sa capitale est ${c.cap}.`];
 }
 const dzNow = (g, st) => Math.round(unitOf(g) * dzLeft(st.t) * (st.tries ? DZ_SECOND : 1) * (g.exp ? g.exp.scale[g.round] : 1) * CONFIG.mult[g.diffs[g.round]]);
 
+function dzOpts(id, kind, d, r) { // six pays du même continent : connus en Facile, surtout des voisins en Moyen ; rangés par ordre alphabétique
+  if (d === 2) return null; const G = [...(itinGraph()[id] || [])].filter(x => CBY[x] && CBY[x].cont === kind), L = shuffle(COUNTRIES.filter(c => c.cont === kind && c.id !== id && c.tier <= d + 1 && c.area >= 28).map(c => c.id), r);
+  return [id, ...new Set([...(d ? shuffle(G, r).slice(0, 3) : []), ...L])].slice(0, 6).sort((a, b) => CBY[a].name.localeCompare(CBY[b].name, "fr"));
+}
+
 ENG.dezoom = {
   needsMap: true, stepWord: "Pays", nextWord: "Pays suivant",
-  diffHint: ["Pays connus, départ assez large", "Départ de tout près", "Pays moins connus, le long d’une frontière"],
+  diffHint: ["Six choix, pays connus, départ large", "Six choix qui se ressemblent, départ plus serré", "Sans choix : tu écris le pays"],
   build(g, m, d) { return [0, 1, 2].map(i => ({ kind: m.key, d, i })); },
   start(g) {
     const q = g.qs[g.qi]; if (!MAP.ready) { g.st = { wait: !MAP.failed }; return; }
-    if (!q.id) { const r = roundRng(g, "dz" + q.i), used = g.qs.slice(0, g.qi).map(x => x.id); q.id = shuffle(dzPool(q.kind, q.d).filter(c => !used.includes(c.id)), r)[0].id; q.F = dzFrame(q.id); q.S = dzStart(q.id, q.d, r); }
+    if (!q.id) { const r = roundRng(g, "dz" + q.i), used = g.qs.slice(0, g.qi).map(x => x.id); q.id = shuffle(dzPool(q.kind, q.d).filter(c => !used.includes(c.id)), r)[0].id; q.F = dzFrame(q.id); q.S = dzStart(q.id, q.d, r); q.opts = dzOpts(q.id, q.kind, q.d, r); }
     g.st = { t: 0, run: true, tries: 0, bad: null, said: 0, last: 0 };
   },
   view(g) {
@@ -79,9 +84,9 @@ ENG.dezoom = {
     if (!MAP.ready || st.t === undefined) return `<div class="mapwrap"><div class="mapfail">${MAP.failed ? `La carte n'a pas pu se charger.<br><br><button class="smallbtn" data-g="dzfail">Passer (0 pt)</button>` : "La carte arrive…"}</div></div>`;
     const map = `<div class="mapwrap dzw${rev ? " rev" : ""}">${dzSVG(q, rev ? DZ_T : st.t, rev)}</div>`;
     if (rev) return `${map}<p class="note center colegend"><span class="dzl">Le morceau de départ</span></p>`;
-    const head = `<h2 class="qtitle dzq">Quel est ce pays <span>en orange</span> ?</h2>`, bad = st.bad ? `<p class="note center" role="status"><b>Ce n’est pas ${esc(leN(CBY[st.bad]))}.</b> Dernier essai, pour la moitié des points.</p>` : "";
-    return `${head}${map}${bad}<div class="sr" id="dzsr">${dzHints(q.id).slice(0, st.said).join(" ")}</div>
-      ${st.run ? `<button class="btn stickybtn dzgo" data-g="dzstop">Je sais ! <span class="num" id="dzp" aria-hidden="true">${dzNow(g, st)} pts</span></button>`
+    const head = `<h2 class="qtitle dzq">Quel est ce pays <span>en orange</span> ?${q.opts ? ` <em class="num" id="dzp" aria-hidden="true">${dzNow(g, st)} pts</em>` : ""}</h2>`, bad = st.bad ? `<p class="note center" role="status"><b>Pas ${esc(leN(CBY[st.bad]))}.</b> Dernier essai, moitié des points.</p>` : "";
+    return `${head}${map}${bad}${st.run || q.opts ? `<p class="dzi"><b>Indice</b><span id="dzsr">${st.said ? dzHints(q.id)[st.said - 1] : "Le premier arrive…"}</span></p>` : ""}
+      ${q.opts ? `<div class="dzo" role="group" aria-label="Quel est ce pays ?">${q.opts.map(id => `<button data-g="dzpick" data-v="${id}"${st.bad === id ? " disabled" : ""}><span aria-hidden="true">${flagOf(CBY[id])}</span><b>${esc(CBY[id].name)}</b></button>`).join("")}</div>` : st.run ? `<button class="btn stickybtn dzgo" data-g="dzstop">Je sais ! <span class="num" id="dzp" aria-hidden="true">${dzNow(g, st)} pts</span></button>`
       : `<p class="note center dzst">Image arrêtée. Réponse juste : <b class="num">${dzNow(g, st)} pts</b></p>${payBox("Écris le pays…")}<button class="smallbtn dmend" data-g="dzgo">Je ne sais plus, reprendre</button>`}`;
   },
   type(g, val, submit) {
@@ -92,6 +97,7 @@ ENG.dezoom = {
   act(g, a, v) {
     if (g.phase !== "q") return; const st = g.st, redo = () => { g._keepScroll = true; renderGame(); g._keepScroll = false; };
     if (a === "dzfail") { award(0, { ans: "Pays passé." }); return true; }
+    if (a === "dzpick" && CBY[v]) { dzTry(g, v); return true; }
     if (a === "dzstop" && st.run) { st.run = false; redo(); const t = document.getElementById("typein"); if (t) t.focus({ preventScroll: true }); return true; }
     if (a === "dzgo") { st.run = true; st.last = 0; redo(); return true; }
     if (a === "paysug" && CBY[v] && !st.run) { dzTry(g, v); return true; }
@@ -108,7 +114,7 @@ function dzTick(g, st, now) { // une image du recul ; mouvement réduit : la car
   const q = g.qs[g.qi], svg = document.getElementById("dzsvg"), p = document.getElementById("dzp"), v = dzBox(dzView(q, reduceMotion() ? Math.floor(st.t / 3) * 3 : st.t));
   if (svg && svg.getAttribute("viewBox") !== v) svg.setAttribute("viewBox", v);
   if (p) { const t = `${dzNow(g, st)} pts`; if (p.textContent !== t) p.textContent = t; }
-  const H = Math.min(6, Math.floor(st.t / 4.5)); if (H > st.said) { st.said = H; const s = document.getElementById("dzsr"), L = dzHints(q.id); if (s) s.textContent = L.slice(0, H).join(" "); announce(L[H - 1]); }
+  const H = Math.min(6, Math.floor(st.t / 4.5)); if (H > st.said) { st.said = H; const s = document.getElementById("dzsr"), L = dzHints(q.id); if (s) s.textContent = L[H - 1]; announce(L[H - 1]); }
   if (st.t < DZ_T) st.raf = requestAnimationFrame(n => dzTick(g, st, n));
 }
 function dzTry(g, id) {
