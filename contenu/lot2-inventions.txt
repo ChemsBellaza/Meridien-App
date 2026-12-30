@@ -1,0 +1,154 @@
+# question | bonne réponse | faux | faux | faux | anecdote | page qui confirme (« = » : la page de la bonne réponse)
+## qui 0
+Quel peuple a inventé le papier ? | Les Chinois | Les Romains | Les Grecs | Les Vikings | Il était fait d'écorce, de chiffons et de vieux filets de pêche. | Papier
+Quel entrepreneur a rendu la voiture populaire avec la Ford T ? | Henry Ford | Louis Renault | André Citroën | Enzo Ferrari | Il la proposait en toutes les couleurs, « pourvu que ce soit le noir ». | Ford T
+Quelle entreprise danoise fabrique les célèbres briques à emboîter ? | Lego | Playmobil | Mattel | Hasbro | Son nom vient de « leg godt », « joue bien » en danois. | Lego
+Quel créateur de dessins animés a fondé le premier parc à son nom ? | Walt Disney | Tex Avery | Jim Henson | George Lucas | Le parc ouvre en Californie en 1955. | Walt Disney
+Quel ingénieur a donné son nom à la tour de fer de Paris ? | Gustave Eiffel | Ferdinand de Lesseps | Charles Garnier | Gustave Trouvé | Il s'était réservé un petit appartement au sommet. | Gustave Eiffel
+Quel préfet a imposé la poubelle aux Parisiens en 1884 ? | Eugène Poubelle | Georges Haussmann | Claude Rambuteau | Louis Lépine | Il demandait déjà de trier les déchets. | Eugène Poubelle
+Quel pays a inventé les feux d'artifice ? | La Chine | L'Italie | L'Inde | Le Mexique | La poudre noire y fut découverte par des alchimistes. | Feu d'artifice
+Qui a dessiné, à la Renaissance, des machines volantes et un char d'assaut ? | Léonard de Vinci | Michel-Ange | Galilée | Raphaël | Ses carnets sont écrits à l'envers, de droite à gauche. | Léonard de Vinci
+Quelle entreprise a inventé le Post-it ? | 3M | Bic | Xerox | Kodak | Tout part d'une colle ratée, qui ne collait pas assez. | Post-it
+Quel baron français a vendu des milliards de stylos à bille bon marché ? | Marcel Bich | Louis Waterman | Armand Peugeot | Édouard Michelin | Il a retiré le « h » de son nom pour créer sa marque. | Marcel Bich
+Quel fondateur d'Amazon a d'abord vendu des livres en ligne ? | Jeff Bezos | Elon Musk | Larry Page | Jack Dorsey | Le site a démarré dans un garage, près de Seattle. | Jeff Bezos
+Qui a cofondé Google avec Sergueï Brine ? | Larry Page | Mark Zuckerberg | Steve Ballmer | Jack Ma | Le nom vient de « googol », un 1 suivi de cent zéros. | Larry Page
+Quel étudiant de Harvard a créé Facebook ? | Mark Zuckerberg | Bill Gates | Evan Spiegel | Kevin Systrom | Le film « The Social Network » raconte ses débuts. | Mark Zuckerberg
+Quelle marque japonaise a lancé le Walkman ? | Sony | Panasonic | Toshiba | Casio | Un dirigeant voulait écouter de l'opéra en avion. | Walkman
+Quel peuple a inventé les chiffres qu'on appelle « arabes » ? | Les Indiens | Les Égyptiens | Les Romains | Les Mayas | Les savants arabes les ont transmis à l'Europe. | Chiffres arabes
+Quel pharmacien américain a créé le Coca-Cola en 1886 ? | John Pemberton | Caleb Bradham | Henri Nestlé | Will Kellogg | La boisson était d'abord vendue comme un remède. | John Pemberton
+## qui 1
+Qui a inventé l'alternateur et défendu le courant alternatif face à Edison ? | Nikola Tesla | Michael Faraday | Alessandro Volta | Werner von Siemens | L'unité de champ magnétique porte son nom. | Nikola Tesla
+Quel médecin allemand, rival de Pasteur, a fondé la bactériologie ? | Robert Koch | Rudolf Virchow | Paul Ehrlich | Emil von Behring | Il a reçu le prix Nobel de médecine en 1905. | Robert Koch
+Quel mathématicien anglais a déchiffré Enigma et pensé l'ordinateur ? | Alan Turing | George Boole | Charles Babbage | John von Neumann | Un test sur l'intelligence des machines porte son nom. | Alan Turing
+Quelle actrice de Hollywood a breveté un système utile aux futures radios sans fil ? | Hedy Lamarr | Greta Garbo | Marlene Dietrich | Ingrid Bergman | L'idée reposait sur des sauts de fréquence. | Hedy Lamarr
+Qui a inventé l'autocuiseur au XVIIe siècle, sous le nom de « digesteur » ? | Denis Papin | Christiaan Huygens | Robert Boyle | Otto von Guericke | Il devinait déjà la force de la vapeur. | Denis Papin
+Qui a inventé le baromètre à mercure en 1643 ? | Evangelista Torricelli | Galilée | Blaise Pascal | Daniel Bernoulli | Il avait été l'élève et le secrétaire de Galilée. | Evangelista Torricelli
+Qui a inventé l'horloge à pendule en 1656 ? | Christiaan Huygens | Isaac Newton | Abraham Breguet | John Harrison | Il a aussi compris la vraie forme des anneaux de Saturne. | Christiaan Huygens
+Quel chirurgien des rois est appelé « père de la chirurgie moderne » ? | Ambroise Paré | François Rabelais | Guy de Chauliac | Ambroise Croizat | Il ligaturait les artères au lieu de les brûler. | Ambroise Paré
+Quel Français a mis au point avec son frère l'autochrome, la photo en couleurs ? | Louis Lumière | Nadar | Gabriel Lippmann | Étienne-Jules Marey | Les plaques contenaient de la fécule de pomme de terre. | Autochrome
+Quel Français a fait voler l'« Éole », un engin à vapeur, en 1890 ? | Clément Ader | Louis Blériot | Henri Farman | Alberto Santos-Dumont | Le mot « avion » vient de lui. | Clément Ader
+Qui a inventé la carte à puce en 1974 ? | Roland Moreno | Marcel Bich | Louis Pouzin | Gérard Théodore | Il se décrivait lui-même comme un bricoleur. | Roland Moreno
+Quels frères ont créé la marque de pneus et le guide rouge ? | Les Michelin | Les Renault | Les Peugeot | Les Dunlop | Leur bonhomme s'appelle Bibendum. | Michelin
+Quel Allemand a donné son nom à un grand dirigeable ? | Ferdinand von Zeppelin | Otto Lilienthal | Hugo Junkers | Ernst Heinkel | Le « Hindenburg » a brûlé en 1937. | Ferdinand von Zeppelin
+Qui a inventé le Rubik's Cube ? | Ernő Rubik | John Conway | Alekseï Pajitnov | Uwe Rosenberg | Ce professeur hongrois a mis environ un mois à le résoudre. | Ernő Rubik
+Quel ingénieur suisse a inventé le Velcro en regardant des graines accrochées à son chien ? | George de Mestral | Auguste Piccard | Karl Elsener | Henri Nestlé | Le nom mélange « velours » et « crochet ». | George de Mestral
+Quel commandant a mis au point le scaphandre autonome avec Émile Gagnan ? | Jacques-Yves Cousteau | Jacques Piccard | Jacques Mayol | Paul-Émile Victor | Il a ensuite filmé « Le Monde du silence ». | Jacques-Yves Cousteau
+## qui 2
+Qui a inventé la lampe des mineurs qui évite les coups de grisou, en 1815 ? | Humphry Davy | Michael Faraday | Joseph Swan | William Murdoch | Une fine toile métallique empêche la flamme de se propager. | Lampe Davy
+Quel ingénieur a construit le premier bateau à vapeur commercial, le « Clermont » ? | Robert Fulton | Claude de Jouffroy | James Watt | Isambard Kingdom Brunel | Il avait aussi proposé un sous-marin à Bonaparte. | Robert Fulton
+Quel horloger anglais résout le problème de la longitude en mer ? | John Harrison | Thomas Tompion | George Graham | John Hadley | Il était charpentier de formation. | John Harrison (horloger)
+Quel chimiste allemand met au point la synthèse de l'ammoniac, base des engrais ? | Fritz Haber | Justus von Liebig | August Kekulé | Robert Bunsen | Il a aussi dirigé la guerre des gaz en 1915. | Fritz Haber
+Qui a synthétisé l'aspirine stable chez Bayer en 1897 ? | Felix Hoffmann | Paul Ehrlich | Charles Gerhardt | Gerhard Domagk | L'écorce de saule soulageait la fièvre depuis l'Antiquité. | Felix Hoffmann
+Quelle chimiste a inventé le Kevlar ? | Stephanie Kwolek | Dorothy Hodgkin | Gertrude Elion | Katharine Blodgett | Cette fibre sert dans les gilets pare-balles. | Stephanie Kwolek
+Quel chimiste de DuPont est à l'origine du nylon ? | Wallace Carothers | Roy Plunkett | Paul Flory | Hermann Staudinger | Les premiers produits vendus furent des brosses à dents. | Wallace Carothers
+Quel ingénieur a découvert l'effet des micro-ondes sur une barre de chocolat dans sa poche ? | Percy Spencer | Lee De Forest | Robert Watson-Watt | Edwin Armstrong | Le premier four mesurait près de deux mètres. | Percy Spencer
+Quelle Américaine a breveté un lave-vaisselle efficace en 1886 ? | Josephine Cochrane | Mary Anderson | Melitta Bentz | Margaret Knight | Elle trouvait que ses domestiques ébréchaient sa porcelaine. | Josephine Cochrane
+Quelle Allemande a inventé le filtre à café en papier ? | Melitta Bentz | Bertha Benz | Margarete Steiff | Josephine Cochrane | Son premier filtre venait du buvard d'un cahier d'école. | Melitta Bentz
+Qui a inventé la souris d'ordinateur ? | Douglas Engelbart | Alan Kay | Ivan Sutherland | Steve Wozniak | Le premier modèle était en bois. | Douglas Engelbart
+Quels ingénieurs ont conçu le protocole TCP/IP d'Internet ? | Vint Cerf et Robert Kahn | Page et Brin | Hewlett et Packard | Thompson et Ritchie | Ils se sont inspirés du réseau français Cyclades. | TCP/IP
+Quel programmeur finlandais a lancé Linux en 1991 ? | Linus Torvalds | Richard Stallman | Guido van Rossum | Dennis Ritchie | La mascotte du système est un manchot, Tux. | Linus Torvalds
+Quel médecin hollandais a construit le premier rein artificiel ? | Willem Kolff | Christiaan Barnard | Willem Einthoven | Christiaan Eijkman | Il a utilisé des boyaux de saucisse pendant la guerre. | Willem Kolff
+Quel Néerlandais a inventé l'électrocardiogramme ? | Willem Einthoven | Hendrik Lorentz | Pieter Zeeman | Willem Kolff | Son premier appareil pesait environ 270 kilos. | Willem Einthoven
+Quel ingénieur suédois a conçu la ceinture de sécurité à trois points ? | Nils Bohlin | Gustaf Dalén | Alfred Nobel | Baltzar von Platen | Volvo a laissé tous les constructeurs utiliser le brevet. | Nils Bohlin
+## quand 0
+À quelle époque les humains ont-ils appris à maîtriser le feu ? | À la Préhistoire | Dans l'Antiquité | Au Moyen Âge | À la Renaissance | Les traces sûres remontent à environ 400 000 ans. | Domestication du feu
+En quelle année Internet s'ouvre-t-il au grand public, avec le Web dans le domaine public ? | 1993 | 1973 | 1983 | 2003 | Le CERN renonce alors à tout droit sur le Web. | World Wide Web
+Dans quelle décennie le premier homme va-t-il dans l'espace ? | Les années 1960 | Les années 1940 | Les années 1950 | Les années 1980 | Son vol n'a duré qu'une heure et 48 minutes. | Youri Gagarine
+En quelle année Netflix est-il fondé, d'abord pour louer des DVD ? | 1997 | 1977 | 1987 | 2007 | Le streaming n'arrive que dix ans plus tard. | Netflix
+En quelle année Instagram est-il lancé ? | 2010 | 2000 | 2005 | 2015 | L'une des premières photos montrait un chien. | Instagram
+En quelle année le premier iPad est-il vendu ? | 2010 | 2004 | 2007 | 2014 | Le projet de tablette avait commencé avant l'iPhone. | IPad (1re génération)
+Au début de quel siècle apparaissent les premiers trains de voyageurs à vapeur ? | Au XIXe siècle | Au XVIIe siècle | Au XVIIIe siècle | Au XXe siècle | On craignait que la vitesse rende malade. | Histoire des chemins de fer
+Dans quelle décennie la télévision en couleurs arrive-t-elle en France ? | Les années 1960 | Les années 1930 | Les années 1940 | Les années 1980 | Elle utilise d'abord un procédé français, le SECAM. | Télévision en couleur
+À quel siècle invente-t-on la photographie ? | Au XIXe siècle | Au XVIIe siècle | Au XVIIIe siècle | Au XXe siècle | Les premières images demandaient des heures de pose. | Histoire de la photographie
+En quelle année sort la première Nintendo Wii ? | 2006 | 1996 | 2001 | 2012 | Son nom de code était « Revolution ». | Wii
+En quelle année Spotify est-il lancé au public ? | 2008 | 1998 | 2003 | 2015 | L'entreprise est née à Stockholm. | Spotify
+À quel siècle les premières automobiles à essence roulent-elles ? | Au XIXe siècle | Au XVIIIe siècle | Au XVIIe siècle | Au XXe siècle | Bertha Benz fit le premier long trajet, avec ses deux fils. | Histoire de l'automobile
+En quelle année WhatsApp est-il créé ? | 2009 | 1999 | 2004 | 2016 | Facebook le rachète cinq ans plus tard. | WhatsApp
+Dans quelle décennie le DVD arrive-t-il dans les magasins ? | Les années 1990 | Les années 1970 | Les années 1980 | Les années 2010 | Il remplace peu à peu la cassette VHS. | DVD
+En quelle année TikTok sort-il hors de Chine ? | 2017 | 2007 | 2012 | 2021 | En Chine, l'application s'appelle Douyin. | TikTok
+Dans quelle décennie les premiers téléphones à écran tactile sans clavier deviennent-ils courants ? | Les années 2000 | Les années 1970 | Les années 1980 | Les années 1990 | Avant eux, beaucoup d'appareils avaient un petit clavier. | Smartphone
+## quand 1
+En quelle année les premiers prix Nobel sont-ils remis ? | 1901 | 1851 | 1876 | 1926 | Henri Dunant, fondateur de la Croix-Rouge, est parmi les lauréats. | Prix Nobel
+En quelle année Louis Braille publie-t-il son alphabet en points ? | 1829 | 1759 | 1889 | 1919 | Il avait alors vingt ans. | Braille
+En quelle année a lieu la première greffe du visage, à Amiens ? | 2005 | 1975 | 1985 | 2015 | La patiente s'appelait Isabelle Dinoire. | Greffe du visage
+En quelle année la sonde Voyager 1 est-elle lancée ? | 1977 | 1957 | 1987 | 1997 | Elle emporte un disque d'or avec des sons de la Terre. | Voyager 1
+En quelle année le Walkman de Sony est-il mis en vente ? | 1979 | 1959 | 1969 | 1989 | En France, on parlait de baladeur. | Walkman
+En quelle année les Curie découvrent-ils le radium ? | 1898 | 1848 | 1868 | 1928 | Marie Curie a traité des tonnes de minerai dans un hangar. | Radium
+En quelle année le premier métro du monde ouvre-t-il à Londres ? | 1863 | 1803 | 1903 | 1923 | Les premières rames roulaient à la vapeur. | Métro de Londres
+En quelle année Lavoisier est-il guillotiné ? | 1794 | 1744 | 1814 | 1834 | Lagrange a dit qu'il ne fallut qu'un instant pour couper cette tête. | Antoine Lavoisier
+En quelle année Amelia Earhart traverse-t-elle l'Atlantique seule ? | 1932 | 1902 | 1912 | 1952 | Elle disparaît cinq ans plus tard dans le Pacifique. | Amelia Earhart
+En quelle année le mur du son est-il franchi en avion pour la première fois ? | 1947 | 1917 | 1927 | 1967 | Chuck Yeager pilotait malgré deux côtes cassées. | Chuck Yeager
+En quelle année le Minitel commence-t-il à être distribué en France ? | 1982 | 1962 | 1972 | 1998 | Il ne s'arrête qu'en 2012. | Minitel
+En quelle année le premier Boeing 747 vole-t-il ? | 1969 | 1939 | 1949 | 1989 | Sa bosse abritait un salon sur les premiers modèles. | Boeing 747
+En quelle année Alexei Leonov sort-il le premier dans l'espace ? | 1965 | 1955 | 1975 | 1985 | Son scaphandre avait gonflé, il a failli ne pas pouvoir rentrer. | Alexeï Leonov
+En quelle année Robert Peary affirme-t-il avoir atteint le pôle Nord ? | 1909 | 1859 | 1889 | 1939 | Son exploit est encore discuté aujourd'hui. | Robert Peary
+En quelle année le Titanic est-il retrouvé au fond de l'océan ? | 1985 | 1945 | 1965 | 2005 | Il repose à environ 3 800 mètres. | Épave du Titanic
+En quelle année est lancé le premier module de la Station spatiale internationale ? | 1998 | 1978 | 1988 | 2008 | Il s'appelait Zarya, « l'aube » en russe. | Zarya (ISS)
+## quand 2
+En quelle année Torricelli réalise-t-il l'expérience du baromètre ? | 1643 | 1543 | 1693 | 1743 | Il prouve ainsi que l'air a un poids. | Evangelista Torricelli
+En quelle année Volta présente-t-il sa pile électrique ? | 1800 | 1750 | 1775 | 1850 | Elle empilait du zinc, du cuivre et du carton mouillé. | Pile voltaïque
+En quelle année Louis Blériot traverse-t-il la Manche en avion ? | 1909 | 1889 | 1899 | 1929 | Le vol a duré un peu plus d'une demi-heure. | Louis Blériot
+En quelle année Röntgen découvre-t-il les rayons X ? | 1895 | 1855 | 1875 | 1915 | La première radio montre la main de l'épouse de Röntgen. | Rayon X
+En quelle année Dirac prédit-il l'antimatière ? | 1928 | 1898 | 1908 | 1958 | Le positron est observé quatre ans plus tard. | Paul Dirac
+En quelle année le premier réacteur nucléaire fonctionne-t-il, à Chicago ? | 1942 | 1912 | 1922 | 1962 | Il était installé sous les gradins d'un stade. | Chicago Pile-1
+En quelle année naît Amandine, premier bébé-éprouvette français ? | 1982 | 1962 | 1972 | 2002 | L'équipe réunissait René Frydman et Jacques Testart. | René Frydman
+En quelle année Shackleton perd-il son navire, l'Endurance, dans les glaces ? | 1915 | 1885 | 1895 | 1935 | Tout son équipage a survécu. | Endurance (navire)
+En quelle année Mercator publie-t-il sa célèbre carte du monde ? | 1569 | 1469 | 1669 | 1769 | Elle agrandit beaucoup les régions proches des pôles. | Projection de Mercator
+En quelle année le calendrier grégorien remplace-t-il le calendrier julien en France ? | 1582 | 1482 | 1682 | 1782 | On est passé directement du 9 au 20 décembre. | Calendrier grégorien
+En quelle année la planète Neptune est-elle découverte ? | 1846 | 1746 | 1796 | 1896 | Elle fut trouvée à moins d'un degré de la position calculée. | Neptune (planète)
+En quelle année la mission Apollo 13 frôle-t-elle la catastrophe ? | 1970 | 1960 | 1965 | 1975 | Un réservoir d'oxygène a explosé en route. | Apollo 13
+En quelle année l'Airbus A380 vole-t-il pour la première fois ? | 2005 | 1985 | 1995 | 2015 | C'est le plus gros avion de ligne jamais construit. | Airbus A380
+En quelle année les ondes gravitationnelles sont-elles détectées pour la première fois ? | 2015 | 1985 | 1995 | 2005 | Le signal venait de la fusion de deux trous noirs. | Onde gravitationnelle
+En quelle année l'appareil photo Kodak de George Eastman est-il lancé ? | 1888 | 1838 | 1858 | 1918 | Son slogan : « Appuyez sur le bouton, nous faisons le reste ». | Kodak
+En quelle année l'épave de l'« Endurance » est-elle retrouvée ? | 2022 | 1982 | 1992 | 2002 | Le froid et l'absence de vers l'ont très bien conservée. | Endurance (navire)
+## decouverte 0
+Quel savant aurait compris la gravité en voyant tomber une pomme ? | Newton | Einstein | Galilée | Darwin | Il a lui-même raconté l'histoire à la fin de sa vie. | Isaac Newton
+Quel explorateur vénitien raconte son voyage en Chine au XIIIe siècle ? | Marco Polo | Vasco de Gama | Christophe Colomb | Magellan | Il dicte son récit en prison, à Gênes. | Marco Polo
+Quel navigateur a donné son nom au détroit situé au sud du Chili ? | Magellan | Cook | Drake | Cartier | Il est mort aux Philippines avant la fin du voyage. | Détroit de Magellan
+Quel navigateur anglais explore Tahiti, la Nouvelle-Zélande et Hawaï ? | James Cook | Francis Drake | Walter Raleigh | Henry Hudson | Il a fait trois grands voyages dans le Pacifique. | James Cook
+Quelle maladie Pasteur a-t-il appris à prévenir chez les chiens et les humains ? | La rage | La grippe | Le rhume | Le paludisme | Le premier enfant vacciné s'appelait Joseph Meister. | Louis Pasteur
+Quel procédé doit son nom à Pasteur et conserve le lait ? | La pasteurisation | La fermentation | La congélation | La distillation | Elle a d'abord servi pour le vin. | Pasteurisation
+Comment appelle-t-on les restes d'êtres vivants conservés dans la pierre ? | Des fossiles | Des cristaux | Des minerais | Des météorites | Les ammonites en sont un exemple très courant. | Fossile
+Quel animal géant à poils et à longues défenses vivait à l'âge de glace ? | Le mammouth | Le mégathérium | L'aurochs | Le smilodon | Les derniers vivaient encore à l'époque des pyramides. | Mammouth
+Quel savant français a déchiffré les hiéroglyphes ? | Champollion | Buffon | Cuvier | Lavoisier | Il avait commencé à étudier les langues anciennes enfant. | Jean-François Champollion
+Dans quelle grotte de Dordogne des adolescents découvrent-ils des peintures en 1940 ? | Lascaux | Chauvet | Cosquer | Pech Merle | On visite aujourd'hui une copie, pour la protéger. | Grotte de Lascaux
+Quel grand dinosaure carnivore avait de tout petits bras ? | Le tyrannosaure | Le diplodocus | Le tricératops | Le stégosaure | Son nom veut dire « lézard tyran ». | Tyrannosaurus
+Quel célèbre australopithèque porte le prénom d'une chanson des Beatles ? | Lucy | Michelle | Julia | Eleanor | La chanson passait au campement des chercheurs. | Lucy (australopithèque)
+Quel astronome italien fut condamné pour avoir défendu que la Terre tourne ? | Galilée | Copernic | Kepler | Ptolémée | L'Église a reconnu son erreur en 1992. | Galilée (savant)
+Quelle molécule en double hélice porte notre patrimoine génétique ? | L'ADN | L'eau | L'insuline | Le glucose | Déroulé, celui d'une cellule mesure environ deux mètres. | Acide désoxyribonucléique
+Sur quelles îles Darwin observe-t-il les pinsons et les tortues géantes ? | Les Galápagos | Les Canaries | Les Seychelles | Les Maldives | Elles appartiennent à l'Équateur. | Îles Galápagos
+Quelle célèbre formule d'Einstein relie l'énergie et la masse ? | E = mc² | a² + b² = c² | F = ma | U = RI | La lettre c désigne la vitesse de la lumière. | E=mc2
+## decouverte 1
+Quel Norvégien atteint le premier le pôle Sud, en 1911 ? | Roald Amundsen | Robert Scott | Ernest Shackleton | Fridtjof Nansen | Il utilisait des chiens de traîneau. | Roald Amundsen
+Quel Britannique meurt au retour du pôle Sud, en 1912 ? | Robert Falcon Scott | Ernest Shackleton | George Mallory | John Franklin | Il était arrivé un mois après son rival. | Robert Falcon Scott
+Quel savant a énoncé la poussée de l'eau sur un corps plongé ? | Archimède | Pascal | Torricelli | Euclide | On calcule encore ainsi la flottaison des navires. | Poussée d'Archimède
+Quelle physicienne explique la fission nucléaire, découverte par Otto Hahn ? | Lise Meitner | Marie Curie | Chien-Shiung Wu | Maria Goeppert-Mayer | Le Nobel est allé à Hahn seul. | Lise Meitner
+Quel archéologue britannique fouille le palais de Cnossos, en Crète ? | Arthur Evans | Heinrich Schliemann | Howard Carter | Flinders Petrie | Il a appelé cette civilisation « minoenne ». | Arthur John Evans
+Quel passionné met au jour les ruines de Troie ? | Heinrich Schliemann | Howard Carter | Jean-François Champollion | Hiram Bingham | Il avait fait fortune dans le commerce. | Heinrich Schliemann
+Quelle cité inca Hiram Bingham fait-il connaître au monde en 1911 ? | Machu Picchu | Cuzco | Tikal | Chichén Itzá | Les habitants de la région la connaissaient déjà. | Machu Picchu
+Quel paléontologue français découvre Lucy avec Donald Johanson ? | Yves Coppens | Michel Brunet | Henry de Lumley | Pierre Teilhard de Chardin | Le squelette a été trouvé en Éthiopie. | Yves Coppens
+Quel chirurgien britannique impose l'antisepsie dans les opérations ? | Joseph Lister | Alexander Fleming | John Hunter | Edward Jenner | Une marque de bain de bouche s'est inspirée de son nom. | Joseph Lister
+Quel savant suédois classe les espèces avec deux noms latins ? | Carl von Linné | Georges Cuvier | Buffon | Lamarck | « Homo sapiens » vient de lui. | Carl von Linné
+Quel physicien écossais unit électricité, magnétisme et lumière ? | James Clerk Maxwell | Lord Kelvin | Michael Faraday | James Joule | Einstein avait son portrait dans son bureau. | James Clerk Maxwell
+Quel physicien italien réalise la première réaction nucléaire en chaîne ? | Enrico Fermi | Ettore Majorana | Guglielmo Marconi | Emilio Segrè | L'expérience a lieu à Chicago, en 1942. | Enrico Fermi
+Quelle primatologue étudie les chimpanzés de Gombe à partir de 1960 ? | Jane Goodall | Dian Fossey | Birutė Galdikas | Margaret Mead | Elle a observé qu'ils fabriquent des outils. | Jane Goodall
+Quelle zoologiste étudie les gorilles de montagne au Rwanda ? | Dian Fossey | Jane Goodall | Joy Adamson | Rachel Carson | Le film « Gorilles dans la brume » raconte sa vie. | Dian Fossey
+Quel médecin viennois fonde la psychanalyse ? | Sigmund Freud | Carl Jung | Alfred Adler | Josef Breuer | Son divan se trouve aujourd'hui à Londres. | Sigmund Freud
+Quel physiologiste russe est célèbre pour ses chiens qui salivent ? | Ivan Pavlov | Dmitri Mendeleïev | Ilia Metchnikov | Lev Vygotski | Il a reçu le Nobel pour ses travaux sur la digestion. | Ivan Pavlov
+## decouverte 2
+Quel chimiste suédois isole l'oxygène avant Priestley, mais publie trop tard ? | Carl Wilhelm Scheele | Jöns Jacob Berzelius | Anders Celsius | Svante Arrhenius | Il goûtait les produits qu'il étudiait. | Carl Wilhelm Scheele
+Quel géologue écossais comprend que la Terre est bien plus ancienne qu'on ne croyait ? | James Hutton | Charles Lyell | William Smith | Roderick Murchison | Il ne voyait « aucune trace d'un commencement ». | James Hutton
+Quel botaniste observe le mouvement désordonné des grains de pollen dans l'eau ? | Robert Brown | Joseph Banks | Asa Gray | Joseph Hooker | Einstein l'a expliqué en 1905. | Robert Brown (botaniste)
+Quel naturaliste propose l'évolution par sélection naturelle en même temps que Darwin ? | Alfred Russel Wallace | Thomas Huxley | Lamarck | Alexander von Humboldt | Sa lettre a poussé Darwin à publier. | Alfred Russel Wallace
+Quelle astronome découvre comment mesurer la distance des étoiles céphéides ? | Henrietta Leavitt | Annie Jump Cannon | Caroline Herschel | Vera Rubin | Hubble a utilisé sa loi pour ses propres découvertes. | Henrietta Swan Leavitt
+Quelle astronome montre que les étoiles sont surtout faites d'hydrogène ? | Cecilia Payne | Maria Mitchell | Henrietta Leavitt | Jocelyn Bell | On lui conseilla d'abord de ne pas le publier. | Cecilia Payne-Gaposchkin
+Quel médecin britannique arrête une épidémie de choléra en étudiant une pompe à eau ? | John Snow | Joseph Lister | William Farr | Edward Jenner | Il avait dessiné une carte des malades de Londres. | John Snow
+Quel médecin français identifie le parasite du paludisme en 1880 ? | Alphonse Laveran | Alexandre Yersin | Charles Nicolle | Émile Roux | Il travaillait alors en Algérie. | Alphonse Laveran
+Quel médecin isole le bacille de la peste à Hong Kong en 1894 ? | Alexandre Yersin | Robert Koch | Albert Calmette | Paul-Louis Simond | Il a fini sa vie au Viêt Nam, où il est très respecté. | Alexandre Yersin
+Quelle généticienne découvre les gènes sauteurs chez le maïs ? | Barbara McClintock | Rita Levi-Montalcini | Nettie Stevens | Rosalind Franklin | Elle reçoit le Nobel à 81 ans. | Barbara McClintock
+Quel médecin français publie en 1959 la cause de la trisomie 21, avec Marthe Gautier ? | Jérôme Lejeune | Jean Dausset | Robert Debré | Jean Bernard | La part de chacun dans la découverte est toujours débattue. | Trisomie 21
+Quel mathématicien démontre le grand théorème de Fermat ? | Andrew Wiles | Grigori Perelman | Cédric Villani | Terence Tao | L'énigme résistait depuis plus de 350 ans. | Andrew Wiles
+Quel Russe refuse un million de dollars après avoir prouvé la conjecture de Poincaré ? | Grigori Perelman | Andreï Kolmogorov | Maxim Kontsevitch | Andrew Wiles | Il a aussi refusé la médaille Fields. | Grigori Perelman
+Quel explorateur français reconnaît les côtes d'Australie avant de disparaître en 1788 ? | La Pérouse | Bougainville | Nicolas Baudin | Dumont d'Urville | Ses navires ont été retrouvés à Vanikoro. | Jean-François de La Pérouse
+Quel explorateur écossais traverse l'Afrique et fait connaître les chutes Victoria ? | David Livingstone | Henry Stanley | René Caillié | Richard Burton | « Dr Livingstone, je présume ? » : la phrase est restée. | David Livingstone
+Quel Français revient vivant de Tombouctou en 1828 ? | René Caillié | Pierre Savorgnan de Brazza | Mungo Park | Louis-Gustave Binger | Il voyageait en se faisant passer pour un musulman. | René Caillié

@@ -1,0 +1,154 @@
+# question | bonne réponse | faux | faux | faux | anecdote | page qui confirme (« = » : la page de la bonne réponse)
+## moyen 0
+Quel fossé rempli d'eau entourait souvent un château fort ? | Les douves | Les créneaux | Le donjon | Les oubliettes | Beaucoup de douves restaient en réalité à sec. | =
+Quelle est la tour principale d'un château fort ? | Le donjon | Le beffroi | Le clocher | Le minaret | C'était le dernier refuge en cas de siège. | =
+Quel jeu guerrier opposait deux cavaliers armés d'une lance ? | La joute | La quintaine | L'escrime | La soule | Le roi Henri II est mort d'une blessure reçue dans l'un de ces combats. | =
+Quel pont mobile fermait l'entrée d'un château fort ? | Le pont-levis | Le pont suspendu | La passerelle | L'aqueduc | On le relevait avec des chaînes ou des contrepoids. | =
+Qui recopiait les livres à la main au Moyen Âge ? | Les moines copistes | Les chevaliers | Les paysans | Les troubadours | Un seul livre pouvait demander des mois de travail. | Moine copiste
+Quel roi de France est devenu un saint de l'Église catholique ? | Louis IX | Louis XI | Philippe IV | François Ier | On raconte qu'il rendait la justice sous un chêne. | Louis IX
+Quelle fleur était l'emblème des rois de France ? | La fleur de lys | La rose | La tulipe | Le chardon | Elle apparaissait en or sur fond bleu. | Fleur de lys
+Dans quel village de Lorraine Jeanne d'Arc est-elle née ? | Domrémy | Vaucouleurs | Chinon | Patay | Il s'appelle aujourd'hui Domrémy-la-Pucelle. | Jeanne d'Arc
+Comment appelle-t-on le jeune noble qui sert un chevalier avant de le devenir ? | Un écuyer | Un vassal | Un ménestrel | Un héraut | Il s'occupait des armes et du cheval de son maître. | =
+Quelle cérémonie faisait d'un jeune noble un chevalier ? | L'adoubement | Le sacre | L'hommage | Le tournoi | Il recevait son épée et un coup du plat de la main sur la nuque. | =
+Quels poètes musiciens chantaient l'amour courtois dans le sud de la France ? | Les troubadours | Les druides | Les hérauts | Les gladiateurs | Dans le nord, on parlait de trouvères. | Troubadour
+Qui étaient les prêtres et les savants des Gaulois ? | Les druides | Les bardes | Les augures | Les vestales | Ils transmettaient leur savoir sans l'écrire. | Druide
+Quel roi des Huns envahit la Gaule en 451 ? | Attila | Gengis Khan | Alaric | Genséric | On disait que l'herbe ne repoussait pas là où il passait. | Attila
+Quel impôt en travail les paysans devaient-ils au seigneur, sans être payés ? | La corvée | La dîme | La gabelle | L'octroi | Le mot désigne encore aujourd'hui une tâche pénible. | Corvée
+Quel père de Charlemagne est surnommé « le Bref » ? | Pépin | Clotaire | Dagobert | Carloman | Il fut le premier roi de la dynastie carolingienne. | Pépin le Bref
+Quel roi, d'après une chanson, a mis sa culotte à l'envers ? | Dagobert | Clovis | Louis XVI | Charles le Chauve | La chanson date du XVIIIe siècle, plus de mille ans après lui. | Le Bon Roi Dagobert
+## moyen 1
+Sur quel oppidum Vercingétorix remporte-t-il une victoire contre César en 52 av. J.-C. ? | Gergovie | Alésia | Bibracte | Uxellodunum | La défaite d'Alésia suit quelques mois plus tard. | Siège de Gergovie
+Quelle bataille de 1525 se termine par la phrase « Tout est perdu, fors l'honneur » ? | Pavie | Marignan | Cérisoles | Saint-Quentin | François Ier l'aurait écrit à sa mère, sous une forme un peu différente. | Bataille de Pavie
+Quel roi achète le Dauphiné au nom de la France, en 1349 ? | Philippe VI | Charles VI | Louis XII | Jean Ier | Le fils aîné du roi portera dès lors le titre de dauphin. | Dauphiné
+Quel impôt sur le sel était très impopulaire sous l'Ancien Régime ? | La gabelle | La taille | La dîme | La corvée | Les contrebandiers s'appelaient les faux sauniers. | =
+Quel impôt était versé à l'Église, souvent en nature ? | La dîme | La taille | La gabelle | L'octroi | Son nom vient du mot « dixième ». | =
+Quelle dynastie règne sur les Francs avant les Carolingiens ? | Les Mérovingiens | Les Capétiens | Les Valois | Les Bourbons | Leur nom vient de Mérovée, un ancêtre à demi légendaire. | Mérovingiens
+Quel roi de France est surnommé « le Fol » après ses crises de démence ? | Charles VI | Charles VIII | Louis X | Henri III | Il croyait parfois être fait de verre. | Charles VI (roi de France)
+Quel roi est sacré à Reims en 1429 grâce à Jeanne d'Arc ? | Charles VII | Louis XI | Charles V | Louis XII | Il ne fit presque rien pour la sauver ensuite. | Charles VII (roi de France)
+Quel compagnon et maréchal de Jeanne d'Arc a été condamné pour des meurtres d'enfants ? | Gilles de Rais | La Hire | Dunois | Xaintrailles | On l'a souvent rapproché de Barbe-Bleue. | Gilles de Rais
+Quelle révolte de paysans éclate en 1358 dans la région de Beauvais ? | La Grande Jacquerie | La Fronde | La révolte des Canuts | La Ligue | Le mot « jacquerie » désigne depuis toute révolte paysanne. | Grande Jacquerie
+Quel prévôt des marchands de Paris se dresse contre le dauphin en 1358 ? | Étienne Marcel | Jacques Cœur | Nicolas Flamel | Bertrand du Guesclin | Il est assassiné la même année par des Parisiens. | Étienne Marcel
+Quel riche marchand devient le grand argentier de Charles VII ? | Jacques Cœur | Étienne Marcel | Enguerrand de Marigny | Jean Ango | Son palais se visite toujours à Bourges. | Jacques Cœur
+Quel chef de guerre breton devient connétable de Charles V ? | Bertrand du Guesclin | Olivier de Clisson | Dunois | Bayard | Il a repris une grande partie du royaume aux Anglais. | Bertrand du Guesclin
+Quel chevalier est dit « sans peur et sans reproche » ? | Bayard | Roland | Lancelot | La Palice | François Ier aurait voulu être fait chevalier par lui. | Pierre Terrail de Bayard
+Quelle nuit de 1572 voit le massacre de milliers de protestants à Paris ? | La Saint-Barthélemy | La Saint-Jean | La nuit des Rois | La Toussaint | Elle suit de quelques jours le mariage du futur Henri IV. | Massacre de la Saint-Barthélemy
+Quel artiste italien François Ier installe-t-il au Clos Lucé, à Amboise ? | Léonard de Vinci | Michel-Ange | Raphaël | Titien | Il y meurt en 1519. | Château du Clos Lucé
+## moyen 2
+Quel savant anglais dirige l'école du palais de Charlemagne ? | Alcuin | Éginhard | Suger | Bernard de Clairvaux | Il venait de la ville d'York. | Alcuin
+Quel abbé de Saint-Denis est à l'origine de la première église gothique ? | Suger | Abélard | Alcuin | Odon | Il fut aussi régent du royaume pendant la deuxième croisade. | Suger
+Quel traité de 911 donne à Rollon les terres de la future Normandie ? | Le traité de Saint-Clair-sur-Epte | Le traité de Verdun | Le traité de Mersen | Le traité de Paris | Aucun texte de l'époque n'en a été conservé. | Traité de Saint-Clair-sur-Epte
+Quel chef viking est le premier maître de la Normandie ? | Rollon | Ragnar | Harald | Siegfried | Guillaume le Conquérant est son descendant. | =
+Quel philosophe est resté célèbre pour son amour tragique avec Héloïse ? | Pierre Abélard | Guillaume d'Ockham | Thomas d'Aquin | Roscelin | Leurs tombes sont réunies au cimetière du Père-Lachaise. | Pierre Abélard
+Quelle défaite de 1302 oppose l'armée du roi aux milices flamandes ? | Courtrai | Cassel | Bouvines | Tournai | On l'appelle aussi la bataille des Éperons d'or. | Bataille de Courtrai (1302)
+Quel dernier grand maître des Templiers est brûlé à Paris en 1314 ? | Jacques de Molay | Hugues de Payns | Guillaume de Nogaret | Gérard de Ridefort | La légende veut qu'il ait maudit le roi et le pape. | Jacques de Molay
+Quelle coutume est invoquée pour écarter les femmes du trône de France ? | La loi salique | L'édit de Pîtres | Le droit d'aînesse | La Pragmatique Sanction | Elle vient d'un vieux code des Francs saliens. | Loi salique
+Quelle Pragmatique Sanction de 1438 limite le pouvoir du pape sur l'Église de France ? | Celle de Bourges | Celle de Blois | Celle de Tours | Celle de Reims | François Ier la remplace par le concordat de Bologne en 1516. | Pragmatique Sanction de Bourges
+Quel duc de Bourgogne est assassiné sur le pont de Montereau en 1419 ? | Jean sans Peur | Charles le Téméraire | Philippe le Hardi | Philippe le Bon | Ce meurtre pousse la Bourgogne dans le camp anglais. | Jean Ier de Bourgogne
+Devant quelle ville Charles le Téméraire est-il tué en 1477 ? | Nancy | Dijon | Metz | Beauvais | Son corps est retrouvé dans un étang gelé. | Charles le Téméraire
+Quelle héroïne aurait défendu Beauvais avec une hache en 1472 ? | Jeanne Hachette | Jeanne de Flandre | Marie Fouré | Isabeau de Bavière | Elle aurait arraché un étendard aux Bourguignons. | Jeanne Hachette
+Quel traité de 1559 met fin aux guerres d'Italie ? | Le Cateau-Cambrésis | Le traité de Madrid | La paix des Dames | Le traité de Crépy | C'est lors des fêtes de cette paix qu'Henri II est blessé à mort. | Traités du Cateau-Cambrésis
+Quelle conjuration protestante de 1560 tente d'enlever le roi François II ? | La conjuration d'Amboise | La conspiration de Cinq-Mars | Le complot de Biron | La journée des Dupes | Des conjurés furent pendus au balcon du château. | Conjuration d'Amboise
+Quel chef de la Ligue est assassiné à Blois en 1588 sur ordre d'Henri III ? | Le duc de Guise | L'amiral de Coligny | Le prince de Condé | Le duc de Sully | Il était surnommé « le Balafré ». | Henri Ier de Guise
+Quel moine assassine le roi Henri III en 1589 ? | Jacques Clément | François Ravaillac | Jean Châtel | Robert-François Damiens | Avec le roi s'éteint la branche des Valois. | Jacques Clément
+## revol 0
+Quel cardinal est le principal ministre de Louis XIII ? | Richelieu | Mazarin | Fleury | Rohan | Il est l'un des grands personnages des « Trois Mousquetaires ». | Armand Jean du Plessis de Richelieu
+Quel symbole de la liberté, un bonnet rouge, porte Marianne ? | Le bonnet phrygien | Le béret | La toque | Le tricorne | Les mascottes des Jeux de Paris 2024 en ont la forme. | Bonnet phrygien
+Quelle femme symbolise la République française ? | Marianne | Jeanne d'Arc | Marie-Antoinette | Joséphine | Son buste est présent dans la plupart des mairies. | Marianne
+Quel oiseau est un emblème de la France ? | Le coq | L'aigle | Le cygne | La colombe | En latin, « gallus » veut dire à la fois « coq » et « Gaulois ». | Coq gaulois
+Quel spectacle éclaire le ciel des villes le soir du 14 juillet ? | Un feu d'artifice | Un défilé de lampions | Une aurore | Un lâcher de lanternes | La fête rappelle la Bastille, mais aussi la Fédération de 1790. | Fête nationale française
+Comment appelait-on les révolutionnaires qui portaient un pantalon et non une culotte ? | Les sans-culottes | Les muscadins | Les chouans | Les girondins | La culotte courte était le vêtement des nobles et des bourgeois. | Sans-culottes
+Quel animal est resté associé au blason de Napoléon ? | L'aigle | Le lion | Le coq | Le cheval | Il l'avait choisi en souvenir de Rome et de Charlemagne. | Armorial du Premier Empire
+Quel célèbre chapeau à deux cornes portait Napoléon ? | Le bicorne | Le tricorne | Le haut-de-forme | Le képi | Il le portait « en bataille », les pointes vers les épaules. | Bicorne
+Dans quelle galerie de Versailles 357 miroirs font-ils face aux fenêtres ? | La galerie des Glaces | La galerie des Batailles | La galerie d'Apollon | La Grande Galerie | On y a signé le traité de 1919 avec l'Allemagne. | Galerie des Glaces
+Comment appelait-on le fils aîné du roi de France ? | Le dauphin | Le régent | L'infant | Le vicomte | Le titre venait du Dauphiné, cédé au royaume. | Dauphin (titre)
+Quel système de mesures est né pendant la Révolution ? | Le système métrique | Les pieds et pouces | Les miles | Les onces | Le mètre fut d'abord défini à partir du tour de la Terre. | Système métrique
+Quel monument parisien accueille les tombeaux de Voltaire, Rousseau et Hugo ? | Le Panthéon | Les Invalides | La Madeleine | Le Sacré-Cœur | Sa façade porte les mots « Aux grands hommes la patrie reconnaissante ». | Panthéon (Paris)
+Dans quel monument parisien se trouve le tombeau de Napoléon ? | Les Invalides | Le Panthéon | L'Arc de triomphe | Notre-Dame | Ses restes ont été rapportés de Sainte-Hélène en 1840. | Tombeau de Napoléon Ier
+Comment appelait-on les soldats d'élite de la Garde de Napoléon ? | Les grognards | Les poilus | Les mousquetaires | Les zouaves | Le surnom vient de leur habitude de se plaindre. | Grognard
+Quelle grande décoration française a été créée par Bonaparte ? | La Légion d'honneur | La croix de guerre | L'ordre du Mérite | La médaille militaire | Son ruban est rouge. | Légion d'honneur
+Comment appelait-on les soldats du roi rendus célèbres par Alexandre Dumas ? | Les mousquetaires | Les hussards | Les grenadiers | Les dragons | D'Artagnan a réellement existé. | Mousquetaire
+## revol 1
+Quel cardinal gouverne la France pendant l'enfance de Louis XIV ? | Mazarin | Richelieu | Dubois | Fleury | Né en Italie, il s'appelait Giulio Mazzarini. | Jules Mazarin
+Quel surintendant des Finances est arrêté après une fête trop somptueuse à Vaux-le-Vicomte ? | Nicolas Fouquet | Colbert | Louvois | Sully | C'est d'Artagnan qui l'arrête, en 1661. | Nicolas Fouquet
+Quel ministre d'Henri IV disait que labourage et pâturage sont les deux mamelles de la France ? | Sully | Richelieu | Turgot | Necker | Il fit aussi planter des arbres le long des routes. | Maximilien de Béthune
+Quelle Compagnie, créée par Colbert, fait du commerce avec l'Asie depuis Lorient ? | La Compagnie des Indes orientales | La Compagnie du Nord | La Compagnie du Levant | La Compagnie de Guinée | La ville de Lorient lui doit son nom. | Compagnie française des Indes orientales
+Quel jardinier a dessiné les jardins de Versailles ? | André Le Nôtre | Louis Le Vau | Charles Le Brun | Jules Hardouin-Mansart | Il a aussi dessiné le jardin des Tuileries. | André Le Nôtre
+Qui a fait creuser le canal du Midi ? | Pierre-Paul Riquet | Vauban | Colbert | Philippe de Girard | Il est mort quelques mois avant l'ouverture du canal. | Canal du Midi
+Qui poignarde Marat dans sa baignoire en juillet 1793 ? | Charlotte Corday | Madame Roland | Olympe de Gouges | Théroigne de Méricourt | Le peintre David a rendu la scène célèbre. | Charlotte Corday
+Quelle femme rédige la Déclaration des droits de la femme et de la citoyenne en 1791 ? | Olympe de Gouges | Germaine de Staël | Charlotte Corday | George Sand | Elle fut guillotinée en 1793. | Olympe de Gouges
+Quel peintre a immortalisé le sacre de Napoléon ? | Jacques-Louis David | Eugène Delacroix | Antoine-Jean Gros | Théodore Géricault | Il y a peint la mère de Napoléon, qui n'était pas venue. | Le Sacre de Napoléon
+Quelle nuit de 1789 voit l'abolition des privilèges ? | La nuit du 4 août | La nuit du 14 juillet | La nuit du 20 juin | La nuit du 10 août | Les droits seigneuriaux sont abolis en une seule séance. | Nuit du 4 août 1789
+Sous quel roi la France aide-t-elle les Américains à devenir indépendants ? | Louis XVI | Louis XV | Louis XIV | Charles X | La Fayette et Rochambeau combattent à leurs côtés. | Louis XVI
+Quel marquis français devient un héros de la guerre d'indépendance américaine ? | La Fayette | Montcalm | Mirabeau | Condorcet | Il s'embarque à 19 ans, contre l'avis du roi. | Gilbert du Motier de La Fayette
+Quelle seconde épouse de Napoléon est la fille de l'empereur d'Autriche ? | Marie-Louise | Joséphine | Hortense | Marie-Thérèse | Elle lui donne un fils, surnommé « l'Aiglon ». | Marie-Louise d'Autriche
+Comment surnomme-t-on le retour de Napoléon au pouvoir en 1815 ? | Les Cent-Jours | Les Trois Glorieuses | La Restauration | La Terreur blanche | Il se termine peu après Waterloo. | Cent-Jours
+Comment s'appelle le fils de Louis XVI, mort à la prison du Temple en 1795 ? | Louis XVII | Louis XVIII | Charles X | Louis-Philippe | Un test ADN sur son cœur a confirmé sa mort en 2000. | Louis XVII
+Quelle favorite de Louis XV soutient les arts et l'Encyclopédie ? | Madame de Pompadour | Madame de Montespan | Madame de Maintenon | Diane de Poitiers | Elle a donné son nom à une coiffure. | Madame de Pompadour
+## revol 2
+Quel banquier écossais lance un système de papier-monnaie sous la Régence ? | John Law | James Stuart | Adam Smith | David Hume | Sa banque fait faillite en 1720. | John Law (économiste)
+Quel ministre réformateur de Louis XVI libère le commerce des grains en 1774 ? | Turgot | Calonne | Necker | Maupeou | Ses réformes provoquent la « guerre des farines ». | Anne Robert Jacques Turgot
+Quel duc gouverne la France pendant la minorité de Louis XV ? | Philippe d'Orléans | Le duc du Maine | Le duc de Bourbon | Louis de Condé | On parle de la Régence, de 1715 à 1723. | Philippe d'Orléans (1674-1723)
+Quel traité de 1763 fait perdre le Canada à la France ? | Le traité de Paris | Le traité d'Utrecht | Le traité de Ryswick | Le traité d'Aix-la-Chapelle | La France garde Saint-Pierre-et-Miquelon pour la pêche. | Traité de Paris (1763)
+Quel traité de 1659 fixe la frontière avec l'Espagne ? | Le traité des Pyrénées | Le traité de Nimègue | Le traité de Westphalie | Le traité de Vervins | Il est signé sur une petite île de la Bidassoa. | Traité des Pyrénées
+Quel édit de Fontainebleau est signé par Louis XIV en 1685 ? | La révocation de l'édit de Nantes | L'expulsion des jésuites | La création des intendants | L'abolition des corporations | Environ 200 000 protestants quittent alors le royaume. | Édit de Fontainebleau
+Comment appelle-t-on la révolte des protestants des Cévennes sous Louis XIV ? | La guerre des Camisards | La révolte des Nu-pieds | La guerre des Farines | La révolte du Papier timbré | Leur nom viendrait de la chemise qu'ils portaient. | Guerre des Camisards
+Quel texte de 1685 règle l'esclavage dans les colonies ? | Le Code noir | Le Code civil | L'Exclusif | Le Code Louis | Il déclare les esclaves « êtres meubles ». | Code noir
+Quel ancien esclave dirige la révolution de Saint-Domingue ? | Toussaint Louverture | Jean-Jacques Dessalines | Henri Christophe | Louis Delgrès | Il meurt en 1803 prisonnier au fort de Joux, dans le Jura. | Toussaint Louverture
+Quel groupe de députés s'oppose aux Montagnards à la Convention ? | Les Girondins | Les Feuillants | Les Jacobins | Les Chouans | Beaucoup sont guillotinés à l'automne 1793. | Girondin
+Quel meneur de la conjuration des Égaux est guillotiné en 1797 ? | Gracchus Babeuf | Jacques Roux | Jacques-René Hébert | Pierre Victurnien Vergniaud | Il voulait l'abolition de la propriété privée. | Gracchus Babeuf
+Quel général royaliste est chef de la chouannerie bretonne et guillotiné en 1804 ? | Georges Cadoudal | François de Charette | Henri de La Rochejaquelein | Jacques Cathelineau | Il avait comploté pour enlever Bonaparte. | Georges Cadoudal
+Quel duc est fusillé dans les fossés de Vincennes en 1804 ? | Le duc d'Enghien | Le duc de Berry | Le duc de Chartres | Le duc d'Angoulême | Son exécution choque toute l'Europe. | Louis-Antoine de Bourbon-Condé
+Quel maréchal d'Empire devient roi de Suède ? | Bernadotte | Murat | Ney | Davout | Sa dynastie règne encore aujourd'hui. | Charles XIV Jean
+Quel maréchal, surnommé « le Brave des braves », est fusillé en 1815 ? | Ney | Lannes | Soult | Masséna | Il aurait donné lui-même l'ordre de tirer. | Michel Ney
+Quel ministre de la Police sert la Révolution, l'Empire et la Restauration ? | Joseph Fouché | Talleyrand | Savary | Cambacérès | Il avait voté la mort de Louis XVI. | Joseph Fouché
+## contemp 0
+Quel mot désigne ceux qui luttaient en secret contre l'occupant de 1940 à 1944 ? | Les résistants | Les collabos | Les poilus | Les communards | Certains groupes, cachés dans la nature, formaient des maquis. | Résistance intérieure française
+Dans quelles fosses les soldats de 14-18 vivaient-ils et combattaient-ils ? | Les tranchées | Les douves | Les catacombes | Les bunkers | Le front s'étendait de la mer du Nord à la Suisse. | Tranchée
+Quel ministre a donné son nom à de très nombreuses écoles françaises ? | Jules Ferry | Victor Hugo | Léon Gambetta | Aristide Briand | Il voulait une école ouverte à tous les enfants. | Jules Ferry
+Quelle grande route bordée de platanes, chantée par Trenet, mène de Paris au Midi ? | La nationale 7 | La route Napoléon | La route des Grandes Alpes | La nationale 20 | On l'appelait « la route des vacances ». | Route nationale 7
+Quelle croix était l'emblème de la France libre ? | La croix de Lorraine | La croix de Malte | La croix occitane | La croix basque | Elle a deux barres horizontales. | Croix de Lorraine
+Sous quel monument brûle la flamme du Soldat inconnu ? | L'Arc de triomphe | Le Panthéon | Les Invalides | La tour Eiffel | Elle est ravivée chaque soir à 18 h 30. | Tombe du Soldat inconnu (France)
+Quelle ville est la capitale de la zone non occupée après juin 1940 ? | Vichy | Lyon | Bordeaux | Toulouse | On l'a choisie pour ses nombreux hôtels. | Régime de Vichy
+Combien de temps dure le mandat d'un président français depuis 2002 ? | 5 ans | 7 ans | 4 ans | 6 ans | Avant, on parlait de septennat. | Quinquennat
+Quel président a donné son nom au grand centre d'art coloré de Paris ? | Georges Pompidou | Valéry Giscard d'Estaing | René Coty | Vincent Auriol | Les tuyaux colorés de la façade ont chacun un rôle. | Centre Pompidou
+Quel président succède à François Mitterrand en 1995 ? | Jacques Chirac | Nicolas Sarkozy | Lionel Jospin | Édouard Balladur | Il avait été maire de Paris pendant dix-huit ans. | Jacques Chirac
+Qui bat Marine Le Pen au second tour en 2017 ? | Emmanuel Macron | François Fillon | Jean-Luc Mélenchon | Benoît Hamon | C'était sa première candidature à une élection. | Élection présidentielle française de 2017
+Quelle fête célèbre-t-on le 1er mai, un brin de muguet à la main ? | La fête du Travail | La fête des Mères | La Chandeleur | La Saint-Valentin | Elle rappelle la lutte pour la journée de huit heures. | Fête du Travail
+Que fête la France le 8 mai ? | La victoire de 1945 | L'armistice de 1918 | La Libération de Paris | L'appel du 18 juin | L'Allemagne nazie capitule ce jour-là. | 8 mai 1945
+Quel train de luxe reliait Paris à Constantinople ? | L'Orient-Express | Le Transsibérien | Le Train bleu | Le Mistral | Agatha Christie en a fait le décor d'un roman. | Orient-Express
+Quel parti politique a pour emblème une rose tenue dans un poing ? | Le Parti socialiste | Le Parti communiste | Les Verts | Le Parti radical | Le poing serré autour de la fleur date des années 1970. | Parti socialiste (France)
+Quelle chanteuse et danseuse américaine, résistante, est entrée au Panthéon en 2021 ? | Joséphine Baker | Ella Fitzgerald | Nina Simone | Billie Holiday | Elle a transmis des informations cachées dans ses partitions. | Joséphine Baker
+## contemp 1
+Quel roi des Français règne de 1830 à 1848 ? | Louis-Philippe | Charles X | Louis XVIII | Napoléon III | Les caricaturistes le dessinaient en poire. | Louis-Philippe Ier
+Quel homme politique fait abolir l'esclavage dans les colonies en 1848 ? | Victor Schœlcher | Alphonse de Lamartine | Adolphe Thiers | Jules Ferry | Il est entré au Panthéon en 1949. | Victor Schœlcher
+Qui quitte Paris en ballon en 1870 pour organiser la défense du pays ? | Léon Gambetta | Jules Ferry | Adolphe Thiers | Georges Clemenceau | Paris est alors encerclé par les Prussiens. | Léon Gambetta
+Quel président du Conseil est surnommé « le Tigre » ? | Georges Clemenceau | Aristide Briand | Raymond Poincaré | Édouard Daladier | On l'appelle aussi « le Père la Victoire ». | Georges Clemenceau
+Quels véhicules parisiens transportent des soldats vers la Marne en 1914 ? | Des taxis | Des tramways | Des camions de pompiers | Des bateaux-mouches | Environ 600 voitures firent le trajet. | Taxis de la Marne
+Quel chef de la Résistance est arrêté à Caluire en juin 1943 ? | Jean Moulin | Pierre Brossolette | Henri Frenay | Jacques Bingen | Il meurt des tortures subies, sans avoir parlé. | Jean Moulin
+Quel village du Limousin est massacré par les SS le 10 juin 1944 ? | Oradour-sur-Glane | Vassieux-en-Vercors | Izieu | Maillé | Ses ruines ont été laissées en l'état. | Massacre d'Oradour-sur-Glane
+Quelle ligne de fortifications protégeait la frontière avec l'Allemagne en 1940 ? | La ligne Maginot | La ligne Siegfried | Le mur de l'Atlantique | La ligne Mannerheim | L'armée allemande la contourne par les Ardennes. | Ligne Maginot
+Quel général entre dans Paris avec la 2e division blindée en août 1944 ? | Leclerc | Juin | de Lattre de Tassigny | Giraud | Il avait juré à Koufra de libérer Strasbourg. | Philippe Leclerc de Hauteclocque
+Quel président de la Ve République meurt pendant son mandat, en 1974 ? | Georges Pompidou | Charles de Gaulle | François Mitterrand | Alain Poher | Il avait été professeur de lettres. | Georges Pompidou
+Qui est élu président en 1974 à 48 ans ? | Valéry Giscard d'Estaing | François Mitterrand | Jacques Chirac | Jacques Chaban-Delmas | Il fait abaisser la majorité à 18 ans la même année. | Valéry Giscard d'Estaing
+Quelle femme est la première à diriger un gouvernement français ? | Édith Cresson | Simone Veil | Élisabeth Borne | Ségolène Royal | Elle reste à Matignon moins d'un an, en 1991 et 1992. | Édith Cresson
+Quel ministre de la Justice défend l'abolition de la peine de mort en 1981 ? | Robert Badinter | Roland Dumas | Pierre Mauroy | Michel Rocard | Il est entré au Panthéon en 2025. | Robert Badinter
+Quel ministre de la Culture lance la Fête de la musique ? | Jack Lang | André Malraux | Jacques Toubon | Jacques Duhamel | La première a lieu le soir du solstice d'été. | Jack Lang
+Quel écrivain est ministre de la Culture du général de Gaulle ? | André Malraux | Albert Camus | François Mauriac | Romain Gary | Il fait ravaler les façades noircies de Paris. | André Malraux
+Quelle vague de colère porte des vêtements fluorescents à partir de novembre 2018 ? | Les Gilets jaunes | Les Bonnets rouges | Nuit debout | Les Zadistes | Le mouvement part d'une taxe sur les carburants. | Mouvement des Gilets jaunes
+## contemp 2
+Quel président de la République démissionne après une chute de train et des troubles, en 1920 ? | Paul Deschanel | Alexandre Millerand | Félix Faure | Jean Casimir-Perier | Il avait été retrouvé en pyjama le long de la voie. | Paul Deschanel
+Quel président est assassiné à Lyon en 1894 ? | Sadi Carnot | Félix Faure | Jules Grévy | Paul Doumer | Son meurtrier est un anarchiste italien, Caserio. | Sadi Carnot (homme d'État)
+Quel général manque de prendre le pouvoir en 1889 ? | Georges Boulanger | Patrice de Mac Mahon | Louis Faidherbe | Louis Trochu | Il se suicide sur la tombe de sa maîtresse, à Bruxelles. | Georges Boulanger
+Quel scandale financier touche des députés vers 1892 ? | Le scandale de Panama | L'affaire Stavisky | L'affaire des fiches | Le scandale des décorations | Des dizaines de milliers d'épargnants ont été ruinés. | Scandale de Panama
+Quelle révolte d'ouvriers de la soie éclate à Lyon en 1831 ? | Celle des Canuts | Celle des Luddites | Celle des Communards | Celle des Forgerons | Leur devise : « Vivre en travaillant ou mourir en combattant ». | Révolte des canuts
+Quel incident de 1898 oppose la France et le Royaume-Uni au Soudan ? | Fachoda | Agadir | Tanger | Adoua | Le commandant Marchand doit finalement se retirer. | Crise de Fachoda
+Quel accord de 1904 rapproche la France et le Royaume-Uni ? | L'Entente cordiale | La Triple-Alliance | Les accords de Locarno | Le traité de Londres | Il règle surtout des rivalités en Égypte et au Maroc. | Entente cordiale
+Quel général commande l'offensive ratée du Chemin des Dames en 1917 ? | Robert Nivelle | Ferdinand Foch | Joseph Joffre | Joseph Gallieni | Des mutineries éclatent ensuite dans l'armée. | Robert Nivelle
+Quel président de la République meurt à l'Élysée en 1899 ? | Félix Faure | Émile Loubet | Jules Grévy | Armand Fallières | Son décès en galante compagnie fit beaucoup rire Paris. | Félix Faure
+Quel socialiste et pacifiste est assassiné à Paris le 31 juillet 1914 ? | Jean Jaurès | Jules Guesde | Léon Blum | Édouard Vaillant | Il dînait au Café du Croissant. | Jean Jaurès
+Quel ministre propose en 1950 de mettre en commun le charbon et l'acier ? | Robert Schuman | Jean Monnet | Georges Bidault | René Pleven | La Journée de l'Europe, le 9 mai, rappelle sa déclaration. | Robert Schuman
+Quelle colonie d'Afrique est la seule à dire non à de Gaulle en 1958 ? | La Guinée | Le Sénégal | Le Mali | La Côte d'Ivoire | Sékou Touré y mène campagne pour l'indépendance. | Guinée
+Quel mouvement clandestin tente d'empêcher l'indépendance de l'Algérie ? | L'OAS | Le FLN | Le SAC | La Cagoule | Il est derrière l'attentat du Petit-Clamart contre de Gaulle. | Organisation de l'armée secrète
+Quels accords de mai 1968 augmentent fortement le salaire minimum ? | Les accords de Grenelle | Les accords de Matignon | Les accords d'Évian | Les accords de Nouméa | Ils portent le nom de la rue du ministère du Travail. | Accords de Grenelle
+Quel navire de Greenpeace est coulé par les services français en 1985 ? | Le Rainbow Warrior | L'Arctic Sunrise | Le Sea Shepherd | L'Esperanza | Un photographe y perd la vie, dans le port d'Auckland. | Affaire du Rainbow Warrior
+Quel accord de 1998 prépare l'avenir de la Nouvelle-Calédonie ? | L'accord de Nouméa | L'accord d'Évian | L'accord de Papeete | L'accord de Lomé | Trois référendums ont suivi, de 2018 à 2021. | Accord de Nouméa

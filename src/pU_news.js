@@ -13,6 +13,7 @@ const MUST = [
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v170", date: "30 déc.", title: "Quatre jeux de culture deux fois plus riches", text: "À partir du lundi 18 janvier : 576 nouvelles questions dans Histoire de France, Inventions, Nature et Gastronomie. Autant en Facile, en Moyen et en Difficile." },
   { id: "v169", date: "30 déc.", title: "Beaucoup plus de questions", text: "À partir du lundi 11 janvier, Le Cap et La Mise passent de 72 à 576 questions. Dans tous les jeux de questions, celles que ton groupe vient de voir passent en dernier." },
   { id: "v168", date: "29 déc.", title: "Ton familier a sa page à lui", text: "Dans Moi, touche ton familier : il est là en grand, avec vos souvenirs, son chemin et toute ta collection. Les couleurs chromatiques y ont enfin leur place, et le pinceau change son style." },
   { id: "v167", date: "29 déc.", title: "Ton familier joue ses émotions", text: "Dans le chat, chaque mimique devient une petite scène : il est surpris, puis il saute de joie, et une couronne lui tombe sur la tête. Tes réactions montrent aussi son visage." },

@@ -50,6 +50,25 @@ def quiz():  # réserve | catégorie | niveau, puis : question | bonne | faux | 
         if len(nu(o[0])) > 3 and nu(o[0]) in nu(q): err.append(f"{ou} : la réponse est dans la question")
         out.append((th, d, [typo(q), [typo(x) for x in o], typo(fact)]))
     return out
+def lot2():  # lot2-<jeu>.txt : même format que le quiz ; « = » en source : la page de la bonne réponse
+    out = {}; vus = {}
+    for f in sorted(x for x in os.listdir(C) if x.startswith("lot2-")):
+        jeu = f[5:-4]
+        for ou, th, d, c in lire(f):
+            if len(c) != 7: err.append(f"{ou} : {len(c)} colonnes au lieu de 7"); continue
+            q, *o, fact, src = c
+            if nu(q) in vus: err.append(f"{ou} : déjà écrite en {vus[nu(q)]}")
+            vus[nu(q)] = ou
+            if len({x.lower() for x in o}) != 4: err.append(f"{ou} : réponses en double")
+            if not src or not fact.endswith((".", "!", "?")): err.append(f"{ou} : source ou point manquant")
+            if len(q) > 110 or len(fact) > 110 or max(map(len, o)) > 66: err.append(f"{ou} : trop long ({len(q)}, {len(fact)}, {max(map(len, o))})")
+            if not q.endswith("?") or re.search("[—…]", q + fact): err.append(f"{ou} : ponctuation")
+            bonne = re.sub(r"^(les|le|la|l|un|une|des|du|de la) ", "", nu(o[0]))
+            if len(bonne) > 3 and re.search(rf"\b{bonne}\b", nu(q)): err.append(f"{ou} : la réponse est dans la question")
+            out.setdefault((jeu, th, d), []).append([typo(q), [typo(x) for x in o], typo(fact)])
+    for k, L in out.items():
+        if len(L) != 16: err.append(f"lot 2 {k} : {len(L)} questions au lieu de 16")
+    return out
 def retraits():
     out = {}; p = os.path.join(C, "retraits.txt")
     for l in open(p, encoding="utf8") if os.path.exists(p) else []:
@@ -57,7 +76,7 @@ def retraits():
     return out
 J = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 def main():
-    c, q, r = cap(), quiz(), retraits()
+    c, q, r, l2 = cap(), quiz(), retraits(), lot2()
     n = [len(x) for t in c.values() for x in t]
     if err: print("\n".join(err)); sys.exit(1)
     js = ["/* FICHIER FABRIQUÉ par scripts/contenu.py à partir de contenu/*.txt : ne pas le modifier à la main.\n   Lot 1 (v169) : questions du Cap et de La Mise, questions qui remplacent les doublons. Elles n'existent qu'à partir de TIRAGE_FROM. */"]
@@ -68,5 +87,9 @@ def main():
     for (th, d), rows in sorted(par.items()): js.append(f"{'QUOTES' if th.startswith('cit-') else 'DATA.quiz'}.{th.replace('cit-', '')}[{d}].push(...lotNeuf(TIRAGE_FROM, [\n" + ",\n".join("  " + J(x) for x in rows) + "\n]));")
     js.append("Object.assign(RETRAITS, {\n" + ",\n".join(f"  {J(k)}: new Set({J(v)})" for k, v in r.items()) + "\n});")
     if "--verifier" not in sys.argv: open(os.path.join(R, "src/pQ_lot1.js"), "w", encoding="utf8").write("\n".join(js) + "\n")
+    j2 = ["/* FICHIER FABRIQUÉ par scripts/contenu.py à partir de contenu/lot2-*.txt : ne pas le modifier à la main.\n   Lot 2 (v170) : jeux de culture, 16 questions de plus par case. Elles n'existent qu'à partir de LOT2_FROM. */\nconst LOT2_FROM = \"2027-01-18\";"]
+    for (jeu, th, d), rows in l2.items(): j2.append(f"NEWQ.{jeu}.{th}[{d}].push(...lotNeuf(LOT2_FROM, [\n" + ",\n".join("  " + J(x) for x in rows) + "\n]));")
+    if "--verifier" not in sys.argv: open(os.path.join(R, "src/pQ_lot2.js"), "w", encoding="utf8").write("\n".join(j2) + "\n")
+    print(f"Lot 2 : +{sum(map(len, l2.values()))} · jeux : {', '.join(sorted({k[0] for k in l2}))}")
     print(f"Le Cap et La Mise : +{sum(n)} · remplacements : +{len(q)} · retraits : {sum(map(len, r.values()))}")
 main()

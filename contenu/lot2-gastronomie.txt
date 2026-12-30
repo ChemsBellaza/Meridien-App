@@ -1,0 +1,154 @@
+# question | bonne réponse | faux | faux | faux | anecdote | page qui confirme (« = » : la page de la bonne réponse)
+## france 0
+Quelle viennoiserie en spirale contient des raisins secs ? | Le pain aux raisins | La chouquette | La brioche | Le croissant | On l'appelle aussi « escargot » dans certaines régions. | Pain aux raisins
+Comment appelle-t-on le pain au chocolat dans le Sud-Ouest ? | La chocolatine | Le petit pain | La couque | Le pain sucré | Le débat amuse la France entière. | Pain au chocolat
+Quel biscuit sec et rectangulaire, à petites dents, vient de Nantes ? | Le petit-beurre | Le palet | La gavotte | Le boudoir | Ses quatre coins sont appelés des « oreilles ». | Petit-beurre
+Quel dessert en forme de rondin mange-t-on à Noël ? | La bûche | La galette | Le savarin | La charlotte | Elle rappelle le morceau de bois qu'on brûlait à la veillée. | Bûche de Noël
+Que mange-t-on à la Chandeleur ? | Des crêpes | Des beignets | Des chocolats | De la dinde | On les fait sauter avec une pièce dans la main. | Chandeleur
+Quel sandwich chaud réunit jambon, fromage et pain de mie ? | Le croque-monsieur | Le pan-bagnat | Le jambon-beurre | Le club sandwich | Avec un œuf dessus, il devient « madame ». | Croque-monsieur
+Quel dessert a une croûte de caramel qu'on casse à la cuillère ? | La crème brûlée | La crème anglaise | L'île flottante | La mousse au chocolat | Le sucre est brûlé au chalumeau. | Crème brûlée
+Quelle volaille est mijotée au vin rouge dans un grand classique ? | Le coq | La pintade | L'oie | Le canard | La recette demande une longue cuisson. | Coq au vin
+Quel plat mijoté associe bœuf, carottes, poireaux et navets dans un bouillon ? | Le pot-au-feu | La blanquette | Le cassoulet | La daube | Le bouillon se sert souvent en premier. | Pot-au-feu
+Quel gratin de pommes de terre à la crème vient du Dauphiné ? | Le gratin dauphinois | L'aligot | La truffade | Le hachis parmentier | La vraie recette n'a pas de fromage. | Gratin dauphinois
+Quel plat réunit purée de pommes de terre et viande hachée ? | Le hachis parmentier | Le gratin dauphinois | La blanquette | La potée | Il porte le nom de celui qui fit aimer la pomme de terre. | Hachis parmentier
+Quel fromage est célèbre pour ses gros trous ? | L'emmental | Le munster | Le cantal | Le reblochon | Il est né en Suisse, dans la vallée de l'Emme. | Emmental
+Quelle ville est connue pour son jambon blanc qu'on met dans les sandwichs ? | Paris | Bayonne | Lyon | Strasbourg | Bayonne est connue pour son jambon séché. | Jambon de Paris
+Quel dessert empile des choux collés au caramel lors des mariages ? | La pièce montée | Le mille-feuille | Le fraisier | Le financier | On l'appelle aussi croquembouche. | Croquembouche
+Quel fromage de chèvre rond est mis chaud sur une salade ? | Le crottin de Chavignol | Le roquefort | Le brie | Le comté | Il vient des environs de Sancerre. | Crottin de Chavignol
+Quels fruits de mer mange-t-on crus, dans leur coquille, avec du citron ? | Les huîtres | Les moules | Les crevettes | Les bulots | On les conseille les mois en « r ». | Huître
+## france 1
+Quelle ville est célèbre pour son jambon séché ? | Bayonne | Paris | Reims | Nantes | Il est salé avec le sel du bassin de l'Adour. | Jambon de Bayonne
+Quelle volaille porte une appellation protégée et trois couleurs, bleu, blanc et rouge ? | La volaille de Bresse | La poule de Houdan | Le canard de Challans | L'oie de Guinée | Pattes bleues, plumes blanches, crête rouge. | Volaille de Bresse
+Quel ragoût de veau est servi avec une sauce blanche ? | La blanquette | La daube | Le navarin | L'osso buco | Elle tire son nom de la couleur de sa sauce. | Blanquette de veau
+Quel plat bourguignon mijote du bœuf dans du vin rouge ? | Le bœuf bourguignon | La potée | Le pot-au-feu | Le navarin | On le trouve souvent meilleur réchauffé. | Bœuf bourguignon
+Quelle ville du Nord organise une braderie avec des montagnes de coquilles de moules ? | Lille | Dunkerque | Amiens | Calais | Elle a lieu le premier week-end de septembre. | Braderie de Lille
+Quel fromage du Nord, orange et fort, trempe-t-on parfois dans le café ? | Le maroilles | La mimolette | Le livarot | Le pont-l'évêque | Il sent fort, mais son goût est plus doux. | Maroilles (fromage)
+Quelle ville est la capitale du champagne avec Épernay ? | Reims | Troyes | Nancy | Metz | Des kilomètres de caves courent sous la ville. | Reims
+Quelle tartinade provençale est faite d'olives, de câpres et d'anchois ? | La tapenade | L'aïoli | La rouille | L'anchoïade | Son nom vient du mot provençal qui désigne les câpres. | Tapenade
+Quelle galette de pois chiches est la spécialité de Nice ? | La socca | La panisse | La fougasse | La pissaladière | On la mange brûlante, avec beaucoup de poivre. | Socca
+Quelle tarte niçoise est couverte d'oignons, d'olives et d'anchois ? | La pissaladière | La tarte flambée | La fougasse | La quiche | Son nom vient d'une pâte de poissons salés. | Pissaladière
+Quel gâteau aux cerises est typique du Limousin ? | Le clafoutis | Le far | Le quatre-quarts | Le cannelé | On garde souvent les noyaux, pour le goût. | Clafoutis
+Quel dessert breton est un flan épais aux pruneaux ? | Le far | Le kouign-amann | Le gâteau nantais | Le palet | À l'origine, il était salé. | Far breton
+Quel fromage du Cantal et de l'Aubrac porte aussi le nom d'un village ? | Le laguiole | Le munster | L'époisses | Le chaource | Le village est connu aussi pour ses couteaux. | Laguiole (fromage)
+Quelle eau-de-vie de vin vient des Charentes ? | Le cognac | L'armagnac | Le calvados | Le kirsch | Elle vieillit dans des fûts de chêne. | Cognac (eau-de-vie)
+Quelle eau-de-vie normande est tirée du cidre ? | Le calvados | L'armagnac | Le pommeau | La mirabelle | Elle porte le nom d'un département. | Calvados (eau-de-vie)
+Quel apéritif à l'anis se boit surtout à Marseille ? | Le pastis | Le kir | Le vermouth | La suze | Il se trouble quand on ajoute de l'eau. | Pastis
+## france 2
+Quel apéritif mêle vin blanc et crème de cassis ? | Le kir | Le picon | Le vermouth | Le pineau | Il porte le nom d'un maire de Dijon. | Félix Kir
+Quel fromage de Bourgogne est lavé au marc ? | L'époisses | Le chaource | Le langres | Le munster | Il devient presque liquide quand il est bien fait. | Époisses (fromage)
+Quel fromage du Jura se mange chaud dans sa boîte en épicéa ? | Le mont-d'or | Le morbier | Le bleu de Gex | La cancoillotte | On ne le fabrique qu'une partie de l'année. | Mont d'Or (fromage)
+Quel fromage du Jura est traversé d'une ligne noire ? | Le morbier | Le comté | Le mont-d'or | Le bleu de Gex | La cendre protégeait autrefois le caillé du matin. | Morbier (fromage)
+Quelle spécialité lyonnaise, à base de poisson, a une forme allongée ? | La quenelle de brochet | Le gratin de queues d'écrevisses | La matelote | L'andouillette | On la sert souvent avec une sauce Nantua. | Quenelle
+Comment appelle-t-on les petits restaurants typiques de Lyon ? | Les bouchons | Les guinguettes | Les estaminets | Les winstubs | Leur nom n'aurait rien à voir avec les bouteilles. | Bouchon lyonnais
+Quelle femme obtient deux fois trois étoiles au guide Michelin en 1933 ? | Eugénie Brazier | Anne-Sophie Pic | La mère Poulard | La mère Fillioux | Paul Bocuse a travaillé chez elle. | Eugénie Brazier
+Quel chef renonce au nappage lourd et lance la « cuisine minceur » ? | Michel Guérard | Joël Robuchon | Alain Ducasse | Marc Veyrat | Son restaurant se trouve à Eugénie-les-Bains. | Michel Guérard
+Quel chef est célèbre pour sa purée très riche en beurre ? | Joël Robuchon | Pierre Gagnaire | Guy Savoy | Alain Passard | Il a longtemps été le chef le plus étoilé du monde. | Joël Robuchon
+Quelle sauce mère est à base de jaune d'œuf et de beurre, servie avec les asperges ? | La sauce hollandaise | La sauce mornay | La sauce espagnole | Le velouté | La béarnaise est sa cousine à l'estragon. | Sauce hollandaise
+Quel nom porte une béchamel à laquelle on ajoute du fromage ? | La sauce Mornay | La sauce Soubise | La sauce Nantua | La sauce suprême | On l'utilise pour les œufs et les gratins. | Sauce Mornay
+Quelle cuisson plonge un aliment quelques instants dans l'eau bouillante ? | Le blanchiment | Le braisage | Le pochage | Le rissolage | On passe ensuite l'aliment dans l'eau glacée. | Blanchiment (cuisine)
+Comment appelle-t-on de tout petits dés de légumes ? | Une brunoise | Une julienne | Une chiffonnade | Une paysanne | La julienne, elle, est faite de fins bâtonnets. | Brunoise
+Quel cépage blanc est le roi du chablis ? | Le chardonnay | Le sauvignon | Le riesling | Le chenin | Un village de Bourgogne porte son nom. | Chablis (AOC)
+Quel vin doux de Gironde naît de la pourriture noble ? | Le sauternes | Le muscat | Le banyuls | Le jurançon | Un champignon concentre le sucre du raisin. | Sauternes (AOC)
+Quel vin du Jura vieillit plus de six ans sous un voile de levures ? | Le vin jaune | Le vin de paille | Le macvin | Le crémant | Sa bouteille trapue s'appelle un clavelin. | Vin jaune
+## monde 0
+Quel plat italien se prépare avec du riz remué longtemps dans du bouillon ? | Le risotto | La polenta | Les gnocchis | Le minestrone | On utilise souvent du riz arborio. | Risotto
+Quel sandwich américain se compose de pain rond et de steak haché ? | Le hamburger | Le hot-dog | Le bagel | Le taco | Son nom vient de la ville de Hambourg. | Hamburger
+Quelle saucisse glisse-t-on dans un pain long avec de la moutarde ? | Le hot-dog | Le kebab | Le bretzel | Le burrito | C'est le grand classique des stades américains. | Hot-dog
+De quel pays viennent les pancakes servis au petit déjeuner avec du bacon ? | Les États-Unis | La Russie | La Norvège | Le Portugal | On en empile souvent trois ou quatre. | Pancake
+Quelles boulettes de pois chiches frites sont célèbres au Moyen-Orient ? | Les falafels | Les samoussas | Les gyozas | Les beignets | En Égypte, on les prépare plutôt avec des fèves. | Falafel
+Quelle glace italienne mange-t-on en cornet ? | Le gelato | Le granola | Le panettone | Le cannoli | Il contient moins d'air qu'une glace classique. | Glace italienne
+Avec quoi mange-t-on traditionnellement en Chine et au Japon ? | Des baguettes | Une fourchette | Une cuillère en bois | Un pic | On évite de les planter dans le riz. | Baguettes
+Quel plat traditionnel mangent les Américains à Thanksgiving ? | De la dinde | Du saumon | Du porc | Du homard | Le président en gracie une chaque année. | Thanksgiving
+Quelle célèbre pâte à tartiner aux noisettes est italienne ? | Le Nutella | Le Speculoos | Le Marmite | Le Vegemite | Elle est fabriquée par la famille Ferrero. | Nutella
+De quel pays vient le fromage gouda ? | Les Pays-Bas | La Suisse | L'Allemagne | Le Danemark | C'est d'abord le nom d'une ville. | Gouda (fromage)
+Quelle galette roulée et garnie est un classique tex-mex ? | Le burrito | La pita | Le bagel | Le bretzel | Son nom veut dire « petit âne » en espagnol. | Burrito
+Quelle petite brochette de viande grillée est un classique grec ? | Le souvlaki | La moussaka | Le tzatziki | La dolma | On en vend à tous les coins de rue d'Athènes. | Souvlaki
+Quel gâteau américain contient du fromage frais ? | Le cheesecake | Le brownie | Le muffin | Le pancake | Les Grecs anciens en faisaient déjà une version. | Cheesecake
+Quel gâteau américain au chocolat est plat et fondant ? | Le brownie | Le donut | Le cupcake | Le cookie | Son nom vient de sa couleur brune. | Brownie
+Quel beignet américain a un trou au milieu ? | Le donut | Le bagel | Le churro | Le pretzel | Homer Simpson en est fou. | Donut
+Quelle soupe italienne est pleine de légumes et de petites pâtes ? | Le minestrone | Le gaspacho | Le bortsch | Le velouté | La recette change avec les saisons. | Minestrone
+## monde 1
+Quel dessert portugais est une petite tarte à la crème et aux œufs ? | Le pastel de nata | Le tiramisu | La crema catalana | Le turrón | La recette viendrait de moines de Lisbonne. | Pastel de nata
+Quel gâteau italien de Noël est une haute brioche aux fruits confits ? | Le panettone | Le pandoro | Le cannolo | La cassata | Il vient de Milan. | Panettone
+Quelle sauce italienne verte est faite de basilic et de pignons ? | Le pesto | L'arrabbiata | La carbonara | Le ragù | Elle vient de Gênes. | Pesto
+Quels ingrédients composent la vraie carbonara romaine ? | Œuf, guanciale, pecorino | Crème et lardons | Tomate et basilic | Beurre et sauge | La crème n'y a pas sa place. | Pâtes à la carbonara
+Quel bouillon de crevettes épicé est une soupe thaïlandaise ? | Le tom yam | Le pho | Le miso | Le laksa | Citronnelle et piment lui donnent son goût. | Tom yam
+Quelles nouilles sautées sont le plat le plus connu de Thaïlande ? | Le pad thaï | Le chow mein | Le ramen | Le japchae | Le gouvernement l'a encouragé dans les années 1930 et 1940. | Pad thaï
+Quelles bouchées à la vapeur mange-t-on avec du thé à Canton ? | Les dim sum | Les makis | Les samoussas | Les empanadas | On les choisit souvent sur un chariot. | Dim sum
+Quel chausson farci mange-t-on en Argentine ? | L'empanada | La pierogi | Le samoussa | Le nem | Chaque région a sa façon de le plier. | Empanada
+Quelle fine tranche de veau panée est le plat vedette de l'Autriche ? | L'escalope viennoise | Le jarret de porc | La currywurst | Le rösti | Elle doit être plus grande que l'assiette, dit-on. | Escalope viennoise
+Quelle saucisse au curry est née à Berlin ? | La currywurst | La merguez | La chipolata | La francfort | Elle fut inventée après la guerre, en 1949. | Currywurst
+Quel cube turc, parfumé à la rose, est couvert de sucre glace ? | Le loukoum | Le halva | Le nougat | Le baklava | C'est la friandise d'Edmund dans « Le Monde de Narnia ». | Loukoum
+Quel ragoût de viande irlandais mijote avec des pommes de terre ? | L'irish stew | Le haggis | Le goulasch | Le chili | Il se faisait à l'origine avec du mouton. | Irish stew
+Quelle entrée libanaise mélange persil, tomate et boulgour ? | Le taboulé | Le fattouche | Le baba ganousch | Le labné | Le persil doit dominer, pas la semoule. | Taboulé
+Quelle purée d'aubergines grillées vient du Levant ? | Le baba ganousch | Le houmous | Le tzatziki | Le tarama | L'aubergine doit brûler sur la flamme. | Baba ganousch
+Quel petit chausson indien triangulaire est frit et farci ? | Le samoussa | Le naan | Le chapati | Le gyoza | Il est aussi très populaire à La Réunion. | Samoussa
+Quel plat de riz indien, très parfumé, est cuit avec de la viande et des épices ? | Le biryani | Le risotto | La paella | Le congee | Il était servi à la table des empereurs moghols. | Biryani
+## monde 2
+Quelle ville japonaise est connue pour son bœuf très persillé ? | Kobe | Osaka | Nagoya | Sapporo | Seuls quelques milliers de bêtes par an en portent le nom. | Bœuf de Kobe
+Quel poisson japonais mortel demande un cuisinier diplômé ? | Le fugu | L'anguille | Le poisson-pierre | La sériole | Son poison n'a pas d'antidote. | Fugu
+Quelle cinquième saveur fut identifiée au Japon en 1908 ? | L'umami | Le kokumi | L'amer | Le wasabi | On la trouve dans les algues, le parmesan et la tomate. | Umami
+Quel plat japonais est une crêpe épaisse garnie de chou ? | L'okonomiyaki | Le takoyaki | Le tonkatsu | Le tempura | Son nom veut dire à peu près « grillé comme tu veux ». | Okonomiyaki
+Quel plat national philippin cuit la viande dans le vinaigre et le soja ? | L'adobo | Le rendang | Le satay | Le larb | Le vinaigre aidait à conserver la viande. | Adobo philippin
+Quel ragoût indonésien de bœuf au lait de coco mijote des heures ? | Le rendang | Le satay | Le nasi goreng | Le gado-gado | Il vient du peuple Minangkabau. | Rendang
+Quel riz frit est un plat national d'Indonésie ? | Le nasi goreng | Le bibimbap | Le congee | Le donburi | On le sert souvent avec un œuf au plat. | Nasi goreng
+Quel plat sénégalais associe riz et poisson ? | Le thiéboudiène | Le mafé | Le yassa | L'attiéké | Il est inscrit au patrimoine de l'Unesco. | Thiéboudiène
+Quelle sauce à l'arachide accompagne un ragoût d'Afrique de l'Ouest ? | Le mafé | Le yassa | Le ndolé | Le saka-saka | On la sert avec du riz blanc. | Mafé
+Quelle semoule de manioc est une spécialité de Côte d'Ivoire ? | L'attiéké | Le foufou | Le tô | Le fonio | Elle accompagne souvent le poisson grillé. | Attiéké
+Quel plat sud-africain mêle viande hachée, curry et œuf ? | Le bobotie | Le biltong | Le boerewors | Le bunny chow | Il montre l'influence malaise du Cap. | Bobotie
+Quelle boisson d'Amérique du Sud se boit avec une paille en métal ? | Le maté | Le pisco | Le pulque | La chicha | On se passe la même calebasse entre amis. | Maté
+Quel alcool de raisin est disputé entre le Pérou et le Chili ? | Le pisco | La cachaça | Le mezcal | Le rhum | On en fait un cocktail au citron et au blanc d'œuf. | Pisco
+Quel alcool sert de base à la caïpirinha ? | La cachaça | Le rhum | La tequila | La vodka | Il est tiré du jus de canne à sucre. | Caïpirinha
+Quelle sauce mexicaine peut contenir du chocolat et du piment ? | Le mole | La salsa verde | Le chimichurri | Le pico de gallo | Certaines recettes comptent plus de vingt ingrédients. | Mole poblano
+Quel poisson suédois fermenté est connu pour son odeur terrible ? | Le surströmming | Le gravlax | Le lutefisk | Le rollmops | On conseille d'ouvrir la boîte dehors. | Surströmming
+## produits 0
+De quel animal vient le lait de la feta traditionnelle, avec un peu de chèvre ? | La brebis | La vache | La bufflonne | L'ânesse | Elle est conservée dans l'eau salée. | Feta
+Quel cristal blanc, tiré de la mer ou de mines, relève presque tous les plats ? | Le sel | Le sucre | La farine | La levure | Il a longtemps servi à conserver la viande et le poisson. | Sel alimentaire
+Quelle céréale éclate pour donner du pop-corn ? | Le maïs | Le blé | L'avoine | Le riz | C'est l'eau du grain qui le fait exploser. | Pop-corn
+Quel petit fruit rouge à noyau pousse par deux au bout d'une queue ? | La cerise | La framboise | La groseille | La myrtille | « Le Temps des cerises » est une célèbre chanson. | Cerise
+Quel légume vert et long met-on en rondelles froides, avec de la crème ? | Le concombre | L'aubergine | Le céleri | L'asperge | Il est composé d'environ 95 % d'eau. | Concombre
+Quel légume orange fête-t-on à Halloween ? | La citrouille | La carotte | Le poivron | La patate douce | Les Irlandais creusaient d'abord des navets. | Citrouille
+Quelle céréale mange-t-on le plus en Asie ? | Le riz | Le seigle | L'avoine | L'orge | Il pousse souvent les pieds dans l'eau. | Riz
+Avec quelle céréale fait-on le plus souvent le pain en France ? | Le blé | Le maïs | Le riz | Le millet | Il donne une pâte élastique grâce au gluten. | Pain
+Quel condiment jaune et piquant est fait avec des graines ? | La moutarde | Le ketchup | La mayonnaise | Le miel | Une grande partie des graines vient du Canada. | Moutarde (condiment)
+Quel légume violet sert à faire la moussaka ? | L'aubergine | La betterave | Le chou rouge | Le radis | Botaniquement, c'est un fruit. | Aubergine
+Quel fruit rouge met-on dans le ketchup ? | La tomate | La fraise | Le poivron | La cerise | Les premières recettes n'en contenaient pas. | Ketchup
+Quel gros fruit vert à chair rouge est plein d'eau ? | La pastèque | Le melon | La papaye | Le kiwi | Elle contient plus de 90 % d'eau. | Pastèque
+Quel fruit brun et poilu a une chair verte ? | Le kiwi | La figue | La noix de coco | Le litchi | Il porte le nom d'un oiseau. | Kiwi (fruit)
+Quel fruit à coque l'écureuil adore-t-il, et parfume la pâte à tartiner ? | La noisette | L'amande | La pistache | La cacahuète | Elle pousse sur le noisetier. | Noisette
+Quel petit légume rond et vert pousse dans une gousse ? | Le petit pois | La lentille | Le chou de Bruxelles | La câpre | Mendel l'a rendu célèbre en étudiant l'hérédité. | Petit pois
+Quel liquide blanc sert à faire le yaourt ? | Le lait | L'eau | La crème de riz | Le blanc d'œuf | Deux bactéries suffisent pour le transformer. | Yaourt
+## produits 1
+De quel arbre vient l'huile typique de la cuisine méditerranéenne ?  | L'olivier | Le palmier | Le noyer | L'amandier | L'Espagne en est le premier producteur mondial. | Huile d'olive
+Quel légume est en réalité une fleur qu'on mange avant qu'elle s'ouvre ? | L'artichaut | L'asperge | Le poireau | Le fenouil | La Bretagne en produit la plus grande part en France. | Artichaut
+Avec quoi fait-on le vinaigre balsamique ? | Du moût de raisin | Du cidre | De la bière | Du riz | Celui de Modène vieillit parfois plus de douze ans. | Vinaigre balsamique
+Quelle céréale rustique donne le pain noir allemand et nordique ? | Le seigle | Le maïs | Le riz | Le millet | Le pumpernickel cuit pendant de longues heures. | Pain de seigle
+Quel fruit les Anglais appellent-ils « pineapple » ? | L'ananas | La mangue | La papaye | La goyave | « Pineapple » voulait d'abord dire « pomme de pin ». | Ananas
+Quel fruit tropical pousse en longs régimes suspendus ? | La banane | La mangue | La papaye | La goyave | Celles de nos magasins sont presque toutes de la même variété. | Banane
+Quel fromage italien frais est fait avec le petit-lait ? | La ricotta | Le mascarpone | Le parmesan | Le gorgonzola | Son nom veut dire « recuite ». | Ricotta
+Quel petit œuf de poisson orange garnit les sushis ? | L'œuf de saumon | L'œuf d'esturgeon | L'œuf de hareng | L'œuf de cabillaud | Les Japonais l'appellent « ikura ». | Ikura
+Quel colorant naturel rose vient d'un légume racine ? | La betterave | Le radis | La carotte | Le navet | Elle colore aussi les doigts pendant des heures. | Bétanine
+Quelle pâte de sésame entre dans le houmous ? | Le tahini | Le miso | Le tofu | Le pesto | On l'utilise aussi dans le halva. | Tahini
+Quelle racine piquante mange-t-on en fines lamelles roses avec les sushis ? | Le gingembre | Le raifort | Le radis | Le navet | C'est en fait une tige souterraine. | Gingembre
+Quel champignon blanc est cultivé dans des caves ? | Le champignon de Paris | La girolle | Le cèpe | La morille | On l'a longtemps fait pousser dans les catacombes. | Agaricus bisporus
+Quelle herbe parfume le mojito ? | La menthe | Le basilic | Le persil | La coriandre | Ce cocktail vient de Cuba. | Mojito
+De quel arbre vient la pomme de pin dont on mange les graines, les pignons ? | Le pin parasol | Le sapin | Le cyprès | Le cèdre | Il faut des années pour qu'une pomme mûrisse. | Pin parasol
+Quelle plante donne à la bière son goût amer ? | Le houblon | L'orge | La gentiane | Le trèfle | C'est une liane qui grimpe sur de hauts fils. | Houblon
+Quel fruit à coque verte vient souvent d'Iran ou des États-Unis ? | La pistache | La noix | L'amande | La châtaigne | Sa coque s'ouvre toute seule en mûrissant. | Pistache
+## produits 2
+Quelle molécule rend le piment brûlant ? | La capsaïcine | La pipérine | La caféine | La quinine | Boire du lait calme mieux que boire de l'eau. | Capsaïcine
+Quelle échelle mesure la force des piments ? | L'échelle de Scoville | L'échelle de Mohs | L'échelle de Richter | L'échelle de Brix | Le poivron y vaut zéro. | Échelle de Scoville
+Quelle molécule du poivre pique la langue ? | La pipérine | La capsaïcine | La vanilline | Le menthol | Elle est différente de celle du piment. | Pipérine
+Quel jeune esclave réunionnais découvrit comment féconder la fleur de vanille ? | Edmond Albius | Toussaint Louverture | Pierre Poivre | Joseph Hubert | Il avait douze ans, en 1841. | Edmond Albius
+De quel arbre vient le sirop utilisé au Canada sur les pancakes ? | L'érable à sucre | Le bouleau | Le hêtre | Le tilleul | Il faut environ 40 litres de sève pour un litre de sirop. | Sirop d'érable
+Quel gélifiant végétal est tiré d'algues rouges ? | L'agar-agar | La gélatine | La pectine | La fécule | On l'utilise aussi dans les laboratoires. | Agar-agar
+Quelle substance gélifiante des pommes fait prendre les confitures ? | La pectine | La caséine | L'amidon | Le gluten | Les pépins et la peau en contiennent beaucoup. | Pectine
+Quelle réaction donne sa croûte dorée au pain et à la viande ? | La réaction de Maillard | La caramélisation | La fermentation | L'oxydation | Elle porte le nom d'un chimiste français. | Réaction de Maillard
+Quelle variété de café a le goût le plus fin et le moins de caféine ? | L'arabica | Le robusta | Le liberica | Le moka java | Il représente plus de la moitié de la production mondiale. | Coffea arabica
+Quel café très cher passe dans le ventre d'une civette ? | Le kopi luwak | Le blue mountain | Le bourbon pointu | Le moka | Des associations dénoncent l'élevage de ces animaux. | Kopi luwak
+Quel sel de Bretagne est récolté à la surface de l'eau ? | La fleur de sel | Le sel gemme | Le sel rose | Le gros sel gris | Les paludiers la cueillent les jours de vent sec. | Fleur de sel
+De quel pays vient le sel rose dit « de l'Himalaya » ? | Le Pakistan | Le Népal | L'Inde | Le Tibet | La mine se trouve à Khewra. | Sel rose de l'Himalaya
+Quelle épice en forme d'étoile entre dans le bouillon du pho ? | La badiane | Le cumin | La cardamome | Le fenugrec | On l'appelle aussi anis étoilé. | Badiane chinoise
+Quel mélange d'épices marocain signifie « tête de l'épicerie » ? | Le ras el-hanout | Le garam masala | Le zaatar | Le colombo | Il peut réunir plus de vingt épices. | Ras el-hanout
+Quel légume ancien au goût d'artichaut revient à la mode ? | Le topinambour | Le panais | Le rutabaga | Le crosne | Il a nourri les Français pendant la guerre. | Topinambour
+Quel poisson séché et salé est la base de la brandade ? | La morue | Le hareng | Le thon | La sardine | La plus célèbre recette vient de Nîmes. | Brandade de morue
