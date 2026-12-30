@@ -105,7 +105,7 @@ frise: {
       ["Accords Sykes-Picot", 1916, 1870, 1990, "Ces accords secrets franco-britanniques partagent le Moyen-Orient en zones d'influence."],
       ["Ouverture de la conférence de Berlin sur l'Afrique", 1884, 1800, 1930, "Les puissances européennes y fixent les règles du partage colonial de l'Afrique, sans aucun représentant africain."],
       ["Conférence de Bandung", 1955, 1930, 2000, "29 pays d'Asie et d'Afrique s'y réunissent et posent les bases du mouvement des non-alignés."],
-      ["Accords d'Oslo", 1993, 1960, 2015, "Signés à Washington, ils prévoient une reconnaissance mutuelle entre Israël et l'OLP."]
+      ["Traité sur l'Antarctique", 1959, 1920, 2000, "Signé à Washington par douze pays, il réserve le continent aux activités pacifiques."]
     ]
   ],
   geo: [

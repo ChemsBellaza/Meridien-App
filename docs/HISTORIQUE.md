@@ -74,6 +74,7 @@ PWA (manifeste, service worker « réseau d'abord », icônes), polices embarqu�
 
 ## 3. Décisions du propriétaire (à ne pas remettre en cause sans lui demander)
 - **Un seul jeu par jour**, comme Playus : pas d'entraînement libre exposé dans l'interface ; l'historique se consulte en lecture seule.
+- **Israël n'est pas dans le jeu** (30 déc. 2026) : ni question, ni réponse, ni pays de la liste. Tout nouveau contenu doit respecter ce choix (`tests/retrait.test.js` le vérifie).
 - **Pas de « duel entre amis »** pour l'instant ; multijoueur réel construit sur Supabase.
 - Saison de **21 jours** ; bonus de boussoles **+5 % par jour** (jour 1 = 0 %, jour 21 = +100 %).
 - **Plusieurs groupes** (5 maximum), **chaque groupe a son jeu du jour** et ses règles.

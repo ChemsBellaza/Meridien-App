@@ -113,7 +113,7 @@
         Q("Quel est le lac d'Afrique de plus grande superficie ?", "Le lac Victoria", "Le lac Tanganyika", "Le lac Tchad", "Le lac Malawi", "Trois pays le bordent : Ouganda, Kenya et Tanzanie."),
         Q("Quelle est la capitale de la Nouvelle-Zélande ?", "Wellington", "Auckland", "Christchurch", "Hamilton", "Auckland est la plus grande ville."),
         Q("Quel pays possède le plus de fuseaux horaires, outre-mer compris ?", "La France", "La Russie", "Les États-Unis", "La Chine", "Ses territoires d'outre-mer couvrent toute la planète."),
-        Q("Quel désert couvre une partie de la Mongolie et du nord de la Chine ?", "Le Gobi", "Le Thar", "Le Karakoum", "Le Néguev", "Il est célèbre pour ses fossiles de dinosaures."),
+        Q("Quel désert couvre une partie de la Mongolie et du nord de la Chine ?", "Le Gobi", "Le Thar", "Le Karakoum", "Le Kalahari", "Il est célèbre pour ses fossiles de dinosaures."),
         Q("Quel est le plus long fleuve d'Asie ?", "Le Yangzi Jiang", "Le Mékong", "Le Gange", "L'Indus", "Il mesure environ 6 300 km."),
         Q("Quel pays d'Amérique du Sud n'a pas d'accès à la mer ?", "La Bolivie", "Le Chili", "Le Pérou", "L'Équateur", "Le Paraguay est l'autre pays enclavé du continent."),
         Q("Quel est le point culminant de la France métropolitaine ?", "Le mont Blanc", "Le pic du Midi", "Le mont Ventoux", "Le puy de Sancy", "Il se situe en Haute-Savoie.")

@@ -238,7 +238,7 @@ cine: [
   add("hist", 1,
     ["Alésia", "Défaite de Vercingétorix en 52 av. J.-C.", 47.537, 4.500, "france", "Jules César y assiège Vercingétorix, qui se rend à la fin de l'été 52 av. J.-C."],
     ["Lascaux", "Grotte ornée de la préhistoire", 45.054, 1.169, "france", "Les peintures de la grotte, vieilles d'environ 17 000 ans, sont découvertes en 1940."],
-    ["Jérusalem", "Ville sainte de trois religions", 31.777, 35.235, "africa", "La vieille ville est sacrée pour le judaïsme, le christianisme et l'islam."],
+    ["Mycènes", "La cité du roi Agamemnon", 37.731, 22.756, "europe", "On y entre par la porte des Lionnes, vieille de plus de 3 000 ans."],
     ["Gettysburg", "Bataille de la guerre de Sécession, 1863", 39.830, -77.231, "americas", "La bataille, du 1er au 3 juillet 1863, est un tournant de la guerre de Sécession."]);
   add("hist", 2,
     ["Marathon", "Bataille de 490 av. J.-C.", 38.150, 23.960, "europe", "Les Athéniens y battent les Perses. La légende du messager qui court jusqu'à Athènes a inspiré l'épreuve du marathon."],
@@ -393,7 +393,7 @@ cine: [
     ["Nelson Mandela devient président de l'Afrique du Sud", 1994, 1960, 2010, "Il est élu lors des premières élections multiraciales du pays, après la fin de l'apartheid."],
     ["Traité de Maastricht", 1992, 1960, 2010, "Signé en février 1992, il crée l'Union européenne et prépare la monnaie unique."]);
   add("geopo", 1,
-    ["Guerre des Six Jours", 1967, 1930, 2000, "En six jours de juin 1967, Israël s'empare du Sinaï, de Gaza, de la Cisjordanie et du Golan."],
+    ["Coup d'État du général Pinochet au Chili", 1973, 1930, 2010, "Le 11 septembre 1973, l'armée renverse le président Salvador Allende."],
     ["Crise des missiles de Cuba", 1962, 1930, 1995, "Pendant treize jours d'octobre 1962, le monde frôle la guerre nucléaire."],
     ["Marche sur Washington", 1963, 1930, 1995, "Martin Luther King y prononce son discours « I have a dream » le 28 août 1963."],
     ["Élargissement de l'Union européenne à dix pays", 2004, 1980, 2026, "Le 1er mai 2004, dix pays, dont la Pologne et la Hongrie, rejoignent l'Union."]);
@@ -401,7 +401,7 @@ cine: [
     ["Congrès de Vienne", 1815, 1750, 1900, "Il redessine l'Europe après la chute de Napoléon."],
     ["Création de la Société des Nations", 1920, 1880, 1960, "Cette ancêtre de l'ONU est née du traité de Versailles."],
     ["Conférence de Yalta", 1945, 1910, 1990, "En février 1945, Churchill, Roosevelt et Staline y préparent l'après-guerre."],
-    ["Proclamation de l'État d'Israël", 1948, 1900, 2000, "David Ben Gourion la proclame à Tel-Aviv le 14 mai 1948."]);
+    ["Fondation de l'ASEAN", 1967, 1930, 2010, "Cinq pays d'Asie du Sud-Est la créent à Bangkok."]);
   add("geo", 0,
     ["Traversée de l'Atlantique par Lindbergh", 1927, 1880, 1980, "Charles Lindbergh relie New York à Paris sans escale en un peu plus de 33 heures."],
     ["Inauguration de la tour Eiffel", 1889, 1800, 1950, "Elle est construite pour l'Exposition universelle de Paris."],

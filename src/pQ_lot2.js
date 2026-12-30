@@ -949,8 +949,8 @@ NEWQ.histoiremonde.mondial[1].push(...lotNeuf(LOT2_FROM, [
   ["Quel révolutionnaire argentin a combattu aux côtés de Fidel Castro ?",["Che Guevara","Juan Perón","Simón Bolívar","Emiliano Zapata"],"Il avait étudié la médecine."],
   ["Quel système de ségrégation existait en Afrique du Sud jusqu’en 1991 ?",["L’apartheid","Le servage","Le goulag","La glasnost"],"Mandela est devenu président trois ans plus tard."],
   ["Quelle femme refuse de céder sa place dans un bus en 1955 ?",["Rosa Parks","Angela Davis","Harriet Tubman","Coretta King"],"Les Noirs de Montgomery ont boycotté les bus un an."],
-  ["Quelle Première ministre a dirigé Israël pendant la guerre du Kippour ?",["Golda Meir","Indira Gandhi","Margaret Thatcher","Benazir Bhutto"],"Elle avait grandi aux États-Unis."],
-  ["Quelle dirigeante indienne est assassinée en 1984 ?",["Indira Gandhi","Benazir Bhutto","Golda Meir","Sonia Gandhi"],"Elle était la fille de Nehru."],
+  ["Quelle Première ministre du Sri Lanka est, en 1960, la première femme au monde à ce poste ?",["Sirimavo Bandaranaike","Indira Gandhi","Benazir Bhutto","Corazon Aquino"],"Elle a dirigé le gouvernement à trois reprises."],
+  ["Quelle dirigeante indienne est assassinée en 1984 ?",["Indira Gandhi","Benazir Bhutto","Corazon Aquino","Sonia Gandhi"],"Elle était la fille de Nehru."],
   ["Quel dirigeant soviétique a dénoncé les crimes de Staline en 1956 ?",["Khrouchtchev","Brejnev","Gorbatchev","Andropov"],"Il aurait aussi brandi sa chaussure à l’ONU."],
   ["Quelle centrale nucléaire explose en Ukraine en 1986 ?",["Tchernobyl","Fukushima","Three Mile Island","Zaporijjia"],"La ville voisine de Pripiat est restée vide."],
   ["Quel syndicaliste polonais devient président en 1990 ?",["Lech Wałęsa","Jean-Paul II","Jaruzelski","Donald Tusk"],"Il était électricien au chantier de Gdansk."]
@@ -1421,7 +1421,7 @@ NEWQ.monuments.monde[0].push(...lotNeuf(LOT2_FROM, [
   ["Quel parc naturel américain a des geysers et des bisons ?",["Yellowstone","Yosemite","Les Everglades","Zion"],"C’est le plus ancien parc national du monde."],
   ["Dans quel pays se visite la place Jemaa el-Fna, avec ses conteurs et ses charmeurs de serpents ?",["Le Maroc","La Tunisie","L’Égypte","L’Algérie"],"Elle se trouve à Marrakech."],
   ["Dans quel pays se trouvent les soldats de l’armée de terre cuite ?",["La Chine","Le Japon","La Corée du Sud","Le Viêt Nam"],"Aucun visage ne serait tout à fait identique."],
-  ["Dans quelle ville d’Israël prie-t-on devant le mur des Lamentations ?",["Jérusalem","Tel-Aviv","Haïfa","Nazareth"],"Les fidèles glissent des papiers entre les pierres."]
+  ["Dans quelle ville turque se trouve la Mosquée bleue ?",["Istanbul","Ankara","Izmir","Bursa"],"Elle fait face à Sainte-Sophie."]
 ]));
 NEWQ.monuments.monde[1].push(...lotNeuf(LOT2_FROM, [
   ["Dans quelle ville indienne se trouve le Taj Mahal ?",["Agra","New Delhi","Jaipur","Bombay"],"Son marbre change de couleur au fil du jour."],
@@ -1884,7 +1884,7 @@ NEWQ.popculture.series[2].push(...lotNeuf(LOT2_FROM, [
   ["Quelle autrice a créé et joué « Fleabag » ?",["Phoebe Waller-Bridge","Michaela Coel","Sharon Horgan","Olivia Colman"],"C’était d’abord un spectacle seule en scène."],
   ["Quelle série danoise suit l’inspectrice Sarah Lund et ses pulls ?",["The Killing","Borgen","Bron","Follow the Money"],"Ses pulls des îles Féroé sont devenus à la mode."],
   ["Quel pont relie les deux pays de la série « Bron » ?",["Celui de l’Øresund","Celui du Storebælt","Celui de Brooklyn","Celui du Bosphore"],"Un corps est trouvé juste sur la frontière."],
-  ["De quel pays vient la série « Fauda » ?",["Israël","La Turquie","Le Liban","L’Égypte"],"Son titre veut dire « chaos » en arabe."],
+  ["De quel pays vient la série « Occupied », où la Russie prend le contrôle du pays ?",["La Norvège","La Suède","La Finlande","L’Estonie"],"L’idée vient de l’écrivain Jo Nesbø."],
   ["Quel mangaka a créé « One Piece » ?",["Eiichirō Oda","Akira Toriyama","Masashi Kishimoto","Naoko Takeuchi"],"Il a commencé la série en 1997."],
   ["Quel mangaka a créé « Dragon Ball » ?",["Akira Toriyama","Osamu Tezuka","Eiichirō Oda","Tite Kubo"],"Il a aussi dessiné les personnages de « Dragon Quest »."],
   ["Quelle série animée suit l’humanité cachée derrière de hauts murs ?",["L’Attaque des Titans","Death Note","Fullmetal Alchemist","Cowboy Bebop"],"Son auteur s’appelle Hajime Isayama."],
