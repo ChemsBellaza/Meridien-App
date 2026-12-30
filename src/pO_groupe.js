@@ -54,7 +54,7 @@ function gpCompet(k) {
 const gpLigne = (x, k, rid) => `<button class="gp-rg ${x.p.me ? "me" : ""}"${rid ? ` data-rid="${esc(x.p.id)}"` : ""} data-act="detail" data-v="${esc(x.p.id)}|${k}" aria-label="Détail des points de ${esc(x.p.name)}, ${fmtNum(x.v)} points, ${gpRang(x.r)}${x.p.gems ? `, ${fmtNum(x.p.gems)} boussoles` : ""}"><i class="num">${x.r}</i>${avatar(x.p)}<span>${gpNom(x.p)}</span>${gpGain(x.p)}<b class="num">${fmtNum(x.v)}</b></button>`; // une place hors du podium
 function gpSuite(k, J) { // sous le podium du jour : la 4e et la 5e place, et toi si tu es plus loin
   const li = J.slice(3).filter((x, i) => i < 2 || x.p.me).map(x => gpLigne(x, k)).join("");
-  return `<div class="gp-sol"><div class="gp-in">${li}${J.length ? `<button class="linkbtn" data-act="peekday">Tout le classement du jour ›</button>` : `<p class="note center">Le premier score ouvre le classement.</p>`}</div></div>`;
+  return `<div class="gp-sol"><div class="gp-in">${li}${J.length ? "" : `<p class="note center">Le premier score ouvre le classement.</p>`}<div class="gp-li2">${J.length ? `<button class="linkbtn" data-act="peekday">Tout le classement ›</button>` : ""}<button class="linkbtn" data-act="ghist">Jours précédents ›</button></div></div></div>`;
 }
 function gpCourse(st, fin) { return `<div class="gp-sol gp-ra"><div class="gp-in">${seasonChart(st)}<button class="linkbtn" data-act="season"><span class="gp-ct2">${fin[0].toUpperCase() + fin.slice(1)} · </span>Tout le classement ›</button></div></div>`; }
 function gpBascule(v) { // seule la compétition change : ni requête, ni réaffichage du jeu ou du chat
@@ -71,16 +71,16 @@ function gpJeuEtat(k) {
 }
 function gpJeu(k) {
   const fmt = fmtOf(k), F = FORMATS[fmt], E = gpJeuEtat(k), nom = esc(F.name), sous = E.mt.used ? `Dernier essai · meilleur : ${fmtNum(E.mt.best)} pts` : E.n > 1 ? `${E.n} essais · le meilleur compte` : "1 seul essai · jeu du dimanche";
-  const plus = [srvOn() && SRV.boost && SRV.boost.active_today ? "Boost actif" : srvOn() && SRV.boost && SRV.boost.can_use && !E.mt.used ? "Boost ×1,5" : "", srvOn() && (SRV.catchup || []).length ? `${SRV.catchup.length} à rattraper` : "", srvLost() ? "" : gpInfo()].filter(Boolean).slice(0, 2);
+  const plus = [srvOn() && (SRV.catchup || []).length ? `${SRV.catchup.length} à rattraper` : "", srvLost() ? "" : gpInfo()].filter(Boolean).slice(0, 2);
   const go = !E.left ? `<p class="gp-fi">Tes essais sont faits</p>` : ui.busyPlay ? `<button class="btn" disabled>Connexion…</button>` : `<button class="btn${firstRun() ? " pulse" : ""}" data-act="play" aria-label="${E.mot} : ${nom}. ${sous}">${E.mot}<small>${sous}</small></button>`;
-  return `<section class="gp-se gp-in" id="gp-jeu" aria-label="Jeu du jour">${gpAvis(k)}<div class="today gp-j"><button class="cover coverbtn" data-act="jeudet" aria-haspopup="dialog" aria-label="${nom}. ${E.puce.replace(" ›", "")}${plus.length ? ". " + plus.join(", ") : ""}. Voir le détail du jeu">${art(fmt, k)}${labels(E.puce, nom)}${plus.length ? `<span class="gp-pl">${plus.map(x => `<i>${x}</i>`).join("")}</span>` : ""}</button>${go}<p>${fr(F.sub)}</p></div></section>`;
+  return `<section class="gp-se gp-in" id="gp-jeu" aria-label="Jeu du jour">${gpAvis(k)}<div class="today gp-j"><button class="cover coverbtn" data-act="jeudet" aria-haspopup="dialog" aria-label="${nom}. ${E.puce.replace(" ›", "")}${plus.length ? ". " + plus.join(", ") : ""}. Voir le détail du jeu">${art(fmt, k)}${labels(E.puce, nom)}${plus.length ? `<span class="gp-pl">${plus.map(x => `<i>${x}</i>`).join("")}</span>` : ""}</button>${E.left ? vBoost() : srvOn() && SRV.boost && SRV.boost.active_today ? vBoost() : ""}${go}<p>${fr(F.sub)}</p></div></section>`;
 }
 // « 3 manches › » : tout ce qui entoure le jeu, sans prendre de place sur la page
 function vJeuSheet() {
   const k = today(), fmt = fmtOf(k), F = FORMATS[fmt], E = gpJeuEtat(k), pet = store.profile.pet, st = standings(k), me = st.list.find(r => r.me), notice = groupNotice();
   const essais = !E.left ? `Tes essais sont faits. Meilleur : ${fmtNum(E.mt.best)} pts.` : E.mt.used ? `Dernier essai, nouvelles questions. Meilleur : ${fmtNum(E.mt.best)} pts.` : E.n > 1 ? `${E.n} essais, le meilleur compte.` : "1 seul essai, jeu spécial du dimanche.";
   return `<div class="scrim" data-act="closesheet"><div class="sheet gp-sh" role="dialog" aria-label="Le jeu du jour" data-stop>
-    <div class="sheethead"><div><h3>${esc(F.name)}</h3><div class="muted">Jeu n°${issueNo(k)} · ${longDate(k)}</div></div><button class="stkclose" data-act="closesheet" aria-label="Fermer">✕</button></div>
+    ${shTop(esc(F.name), `Jeu n°${issueNo(k)} · ${longDate(k)}`)}
     <p>${fr(F.sub)}</p><div class="rounds">${manchesAffichees(k, fmt).map((m, i) => roundChip(m, i)).join("")}</div><p class="note">${essais}</p>
     <div class="countdown">Prochain jeu dans <b id="cd" class="num">--:--:--</b>${srvOn() ? ` <small>(à ${String(Math.floor(CONFIG.dayStartMin / 60)).padStart(2, "0")} h ${String(CONFIG.dayStartMin % 60).padStart(2, "0")}, heure de Barcelone)</small>` : ""}</div>
     ${filThread(1 - ((typeof srvSecondsLeft === "function" && srvSecondsLeft() !== null) ? srvSecondsLeft() : 86400 - (new Date().getHours() * 3600 + new Date().getMinutes() * 60)) / 86400, "Le jour avance vers le prochain Appel")}
@@ -97,14 +97,9 @@ function gpAvis(k) { // une seule ligne, et seulement quand on ne peut pas s'en 
 }
 
 /* ---------- la page ---------- */
-function gpHead() {
-  const G = SRV.groups && SRV.groups.length ? SRV.groups : null, cur = G ? (G.find(g => g.id === SRV.gid) || G[0]) : { id: "local", name: store.profile.group || "Mon groupe" };
-  const tabs = (G || []).filter(g => g.id !== cur.id).map(g => `<button class="ghtab" data-act="gchip" data-v="${esc(g.id)}" aria-label="Afficher le groupe ${esc(g.name)}${groupToPlay(g) ? ", à jouer" : ""}">${esc(g.name)}${groupToPlay(g) ? `<i class="gdot" aria-hidden="true"></i>` : ""}</button>`).join("");
-  return `<header class="ghead gp-h"><div class="ghline" role="group" aria-label="Groupe affiché"><h1 class="ghname">${esc(cur.name)}</h1>${tabs}</div>${srvOn() && SRV.group ? `<button class="nhbtn" data-act="ginfo" aria-label="Membres et invitation du groupe ${esc(cur.name)}">${navIco("people")}</button>` : ""}</header>`;
-}
 function vToday() {
   const k = today(), E = gpJeuEtat(k), nav = (v, t) => `<button data-act="gpgo" data-v="${v}">${t}</button>`;
-  return `${gpHead()}<div class="gp-wr"><nav class="gp-na" aria-label="Aller à"><div>${E.left && !E.mt.used ? `<button class="jo" data-act="play" ${ui.busyPlay ? "disabled" : ""}>Jouer</button>` : nav("jeu", "Jeu")}${nav("cp", "Scores")}${nav("ct", "Chat")}</div></nav>
+  return `${gHead()}<div class="gp-wr"><nav class="gp-na" aria-label="Aller à"><div>${E.left && !E.mt.used ? `<button class="jo" data-act="play" ${ui.busyPlay ? "disabled" : ""}>Jouer</button>` : nav("jeu", "Jeu")}${nav("cp", "Scores")}${nav("ct", "Chat")}</div></nav>
   <div class="gp-fl" id="gpfl" tabindex="0" role="region" aria-label="Page du groupe">${gpJeu(k)}${gpCompet(k)}<section class="gp-se gp-ct" id="gp-ct" aria-label="Le chat"><div class="gp-in"><h2 class="gp-t">Le chat</h2>${vFeed(k)}</div></section></div>
   <div class="gp-dk${GPF.la ? " la" : ""}"><button class="gp-vc" data-act="gpgo" data-v="ct">${gpVers()}</button>${vComposer()}</div></div>`;
 }

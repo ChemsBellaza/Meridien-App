@@ -54,9 +54,9 @@ function vHistoireSheet() {
   const pet = store.profile.pet, L = petChapters(pet), i = Math.max(0, Math.min(L.length - 1, ui.chap || 0)), c = L[i], lu = chapsRead(pet), read = L.filter(x => x.open).length;
   const dots = L.map((x, j) => `<button class="chdot ${j === i ? "on" : ""} ${x.open ? "" : "lock"}" data-act="chap" data-v="${j}" ${j === i ? 'aria-current="true"' : ""} aria-label="Chapitre ${j + 1}, ${x.open ? esc(x.title) + (lu.includes(j) ? "" : ", nouveau") : "verrouillé"}"><span>${x.open ? j + 1 : I.lock}</span></button>`).join("");
   return `<div class="scrim" data-act="closesheet"><div class="sheet histoire" role="dialog" aria-label="Histoire de ${esc(petName(pet))}" data-stop>
-    <div class="sheethead"><button class="sheetback" data-act="closesheet" aria-label="Retour"><span aria-hidden="true">‹</span> Retour</button></div>
+    ${shTop(c.open ? esc(c.title) : "???", `Chapitre ${i + 1} sur ${L.length}`)}
     ${chapScene(pet, i, c.open)}
-    <article class="chtext"><span class="kicker">Chapitre ${i + 1} sur ${L.length}</span><h3>${c.open ? esc(c.title) : "???"}</h3>
+    <article class="chtext">
       ${c.open ? `<p>${fr(chDit(pet, c.txt))}</p>` : `<p class="muted">${fr(c.why)}</p>`}
       ${i === 2 && c.open ? `<p class="sens"><b>Le sens</b> : ${fr(STORY[pet.species].s)}</p>` : ""}</article>
     <div class="chdots" role="group" aria-label="Chapitres, ${read} sur ${L.length} débloqués">${dots}</div>

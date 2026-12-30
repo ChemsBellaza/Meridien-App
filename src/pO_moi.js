@@ -124,8 +124,7 @@ function vMemo() {
 // les cartes terminées, avec le récit reçu ce jour-là
 function vCartesSheet() {
   const sp = store.profile.pet.species, n = carteState(sp).done;
-  return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Vos cartes terminées" data-stop><div class="sheethead"><button class="sheetback" data-act="closesheet" aria-label="Retour"><span aria-hidden="true">‹</span> Retour</button></div>
-    <h3 class="nttl">Vos cartes</h3><div class="fvc">${Array.from({ length: n }, (_, i) => n - 1 - i).map(i => `<article><h4>Carte ${i + 1}</h4><div>${carteSVG(sp, i, CARTE_N)}</div><p>${fr(LATE_FRAGMENTS[i % LATE_FRAGMENTS.length])}</p></article>`).join("")}</div></div></div>`;
+  return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Vos cartes terminées" data-stop>${shTop("Vos cartes")}<div class="fvc">${Array.from({ length: n }, (_, i) => n - 1 - i).map(i => `<article><h4>Carte ${i + 1}</h4><div>${carteSVG(sp, i, CARTE_N)}</div><p>${fr(LATE_FRAGMENTS[i % LATE_FRAGMENTS.length])}</p></article>`).join("")}</div></div></div>`;
 }
 
 /* ---------- 6) Son chemin : rencontre, évolutions, chapitres et cinématiques sur une seule ligne ---------- */
@@ -175,7 +174,7 @@ function vStyleSheet() {
   const rond = (cat, it, on, open, vis, lab, fond) => { const c = `<span class="fo" ${fond ? `style="--b:${fond}"` : ""}>${vis}</span>${esc(open ? lab : reqText(it.need))}${it.rar ? `<small>${RAR_LABEL[it.rar]}</small>` : ""}`;
     return open ? `<button data-act="equip" data-v="${cat}|${it.id}" aria-pressed="${on}">${c}</button>` : `<span class="fno">${c}</span>`; };
   const ligne = (titre, html) => `<div role="group" aria-label="${titre}"><h4>${titre}</h4><div class="fsw">${html}</div></div>`;
-  return `<div class="scrim fclair" data-act="closesheet"><div class="sheet fstyl" role="dialog" aria-label="Son style" data-stop><div class="mohd"><h3>Son style</h3><button class="fx" data-act="closesheet" aria-label="Fermer">✕</button></div>
+  return `<div class="scrim fclair" data-act="closesheet"><div class="sheet fstyl" role="dialog" aria-label="Son style" data-stop>${shTop("Son style")}
     ${ligne("Son décor", ITEMS.bg.list.map(it => rond("bg", it, pet.bg === it.id, isOpen("bg", it, pp), "", it.id === "type" ? "Le sien" : it.label, BGS[it.id] || TYPES[S.type].color)).join(""))}
     ${ligne("Son apparence", ITEMS.stage.list.map((it, i) => rond("stage", it, stageOf(pet) === i + 1, i < max, tete({ ...pet, stage: it.id }, { sil: i >= max }), S.names[i])).join("") + ITEMS.shiny.list.map(it => { const o = isOpen("shiny", it, pp); return rond("shiny", it, pet.shiny === it.id, o, tete({ ...pet, shiny: it.id }, { sil: !o }), it.id === "normal" ? "D’origine" : "Chromatique"); }).join(""))}
     ${ligne("Ses accessoires", ITEMS.acc.list.map(it => rond("acc", it, (pet.acc || "none") === it.id, isOpen("acc", it, prog), tete({ ...pet, acc: it.id }, {}), it.label)).join(""))}</div></div>`;

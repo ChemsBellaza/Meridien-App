@@ -155,7 +155,7 @@ function vHub() {
     const more = mem.length > 4 ? `<span class="avmore num">+${mem.length - 4}</span>` : "";
     // pilote Accueil : carte compacte (image à gauche, statut, rang et boussoles de CE groupe ; plus de série commune à tous les groupes)
     return `<button class="gc2 ${played ? "done" : "due"}" data-act="gopen" data-v="${esc(g.id)}" aria-label="${esc(g.name)}, ${mystery ? "nouveau jeu surprise" : esc(F ? F.name : "")}, ${played ? "déjà joué aujourd'hui, " + fmtNum(r.best_today) + " points" : "à jouer aujourd'hui"}${r && r.my_rank ? ", rang " + r.my_rank + " de la saison" : ""}">
-      <span class="gc2art">${mystery ? artMystery(g.id) : F ? art(f, k) : ""}<span class="gc2st">${played ? `✓ ${fmtNum(r.best_today)} pts` : "À jouer"}</span></span>
+      <span class="gc2art">${mystery ? artMystery(g.id) : F ? art(f, k) : ""}<span class="gc2st">${played ? `✓ ${fmtNum(r.best_today)} pts` : "À jouer"}</span>${embleme(g, "xs")}</span>
       <span class="gc2main"><b>${esc(g.name)}</b>
         <small>${mystery ? "Nouveau jeu · surprise" : esc(F ? F.name : "")}</small>
         <span class="gc2foot"><span class="gavs">${av}${more}</span>${r && r.my_rank ? `<i class="gc2rk num">#${r.my_rank} ${I.trophy(13)}</i>` : ""}</span></span></button>`;
@@ -185,16 +185,15 @@ function vGroupsSheet() {
   const a = ui.gadd = ui.gadd || { mode: "", msg: "" }, max = 5;
   const rows = SRV.groups.map(x => {
     const on = x.id === SRV.gid;
-    return `<li class="grow2"><button class="gbtn ${on ? "on" : ""}" data-act="gswitch" data-v="${x.id}" aria-pressed="${on}"><b>${esc(x.name)}</b><small>${esc(fmtCode(x.code))} · ${on ? "groupe affiché" : "afficher"}</small></button><button class="smallbtn ghost" data-act="gleave" data-v="${x.id}" aria-label="Quitter le groupe ${esc(x.name)}">Quitter</button></li>`;
+    return `<li class="grl${on ? " on" : ""}"><button class="grb" data-act="gswitch" data-v="${x.id}" aria-pressed="${on}">${embleme(x)}<span class="ltx"><b>${esc(x.name)}</b><small>${esc(fmtCode(x.code))} · ${on ? "groupe affiché" : "afficher"}</small></span></button><button class="quitte" data-act="gleave" data-v="${x.id}" aria-label="Quitter le groupe ${esc(x.name)}">Quitter</button></li>`;
   }).join("");
   const form = a.mode ? `<form id="groupAddForm" class="plainform" novalidate><div class="field"><label for="gaddv">${a.mode === "create" ? "Nom du nouveau groupe" : "Code du groupe"}</label><input id="gaddv" ${a.mode === "create" ? `maxlength="24"` : `maxlength="8" placeholder="Ex. : K7Q4ZP" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase" value="${esc(a.value || "")}"`}></div>${a.msg ? `<p class="err" role="alert">${esc(a.msg)}</p>` : ""}<div class="btnline"><button class="smallbtn" type="submit">${a.mode === "create" ? "Créer" : "Rejoindre"}</button><button class="smallbtn ghost" type="button" data-act="gaddno">Annuler</button></div></form>`
     : SRV.groups.length >= max ? `<p class="note">Tu es dans ${max} groupes, le maximum.</p>`
-    : `<div class="btnline"><button class="smallbtn" data-act="gaddmode" data-v="create">+ Nouveau groupe</button><button class="smallbtn" data-act="gaddmode" data-v="join">Rejoindre un groupe</button></div>`;
+    : `<div class="btnline"><button class="mbtn" data-act="gaddmode" data-v="create">+ Nouveau groupe</button><button class="mbtn soft" data-act="gaddmode" data-v="join">Rejoindre un groupe</button></div>`;
   return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Mes groupes" data-stop>
-    <div class="sheethead"><div><h3>Mes groupes</h3><div class="muted">Chaque groupe a son propre jeu du jour et son propre classement.</div></div></div>
-    ${rows ? `<ul class="glist">${rows}</ul>` : `<p class="note">Tu n'es dans aucun groupe pour l'instant.</p>`}
+    ${shTop("Mes groupes", "Chaque groupe a son jeu du jour et son classement.")}
+    ${rows ? `<ul class="mbr grs">${rows}</ul>` : `<p class="note">Tu n'es dans aucun groupe pour l'instant.</p>`}
     ${form}
-    <button class="btn ghost" data-act="closesheet">Fermer</button>
   </div></div>`;
 }
 async function srvAddGroup(mode, value) { // créer ou rejoindre un groupe de plus ; renvoie { ok } ou { ok:false, error }
@@ -728,13 +727,7 @@ function vCatchup() { // cartes « Jeux à rattraper » de l'accueil
   const list = SRV.catchup || []; if (!list.length || !srvOn()) return "";
   return `<section class="catchup" aria-label="Jeux à rattraper"><div class="cuhead"><span class="cubadge" aria-hidden="true">${list.length}</span><span class="cutx"><b>Jeux à rattraper</b><small>1 seul essai chacun</small></span></div><p class="note">Les 3 derniers jeux manqués, un seul essai chacun. Ton score entre dans le même classement que les autres.</p><div class="cgrid">${list.map(x => { const F = FORMATS[x.fmt]; if (!F) return ""; return `<button class="hcard sq" data-act="catchup" data-v="${x.day}" aria-label="Rattraper ${esc(F.name)}, ${longDate(x.day)}">${art(x.fmt, x.day)}${labels(`${shortDate(x.day)} · à rattraper`, F.name)}</button>`; }).join("")}</div></section>`;
 }
-// boost : une fois par saison dans chaque groupe, ×1,5 sur le score d'un jeu ; à activer avant le premier essai du jour dans ce groupe
-function vBoost() {
-  const b = srvOn() && SRV.boost; if (!b) return "";
-  if (b.active_today) return `<p class="boostnote on" role="status"><span aria-hidden="true">⚡</span> Boost actif : ton score d'aujourd'hui compte ×1,5.</p>`;
-  if (b.can_use) return `<button class="btn boostbtn" data-act="boostask"><span class="stack"><span><span aria-hidden="true">⚡</span> Activer mon boost</span><small>Score ×1,5 · une fois par saison</small></span></button>`;
-  return "";
-}
+// boost : une fois par saison dans chaque groupe, ×1,5 sur le score d'un jeu ; à activer avant le premier essai du jour (affichage : vBoost, pO_interface.js)
 async function srvUseBoost() {
   const r = await srvRpc("use_boost", { p_group: SRV.gid || null });
   if (!r || !r.ok) { srvHomeMsg(r && r.error === "already_started" ? "Trop tard : tu as déjà commencé ce jeu aujourd'hui." : r && r.error === "boost_already_used" ? "Tu as déjà utilisé ton boost cette saison dans ce groupe." : srvMsg(r && r.error)); }

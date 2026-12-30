@@ -17,10 +17,8 @@ const sceneFam = () => { const pr = progress(); return Object.keys(SPECIES).filt
 function vScenesSheet() {
   const L = sceneFam();
   return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Mes cinématiques" data-stop>
-    <div class="sheethead"><button class="sheetback" data-act="closesheet" aria-label="Retour"><span aria-hidden="true">‹</span> Retour</button></div>
-    <h3 class="nttl">Mes cinématiques</h3><p class="note">Choisis un familier pour revoir ses scènes. Il n’a pas besoin d’être avec toi.</p>
-    ${L.map(k => { const on = ui.scSp === k, p = petStateOf(k), nb = sceneListe(k).filter(s => s.ok && !s.due).length; return `<div class="scfam"><button type="button" class="scrow" data-act="scfam" data-v="${k}" aria-expanded="${on}">${petAv(p, "", "")}<span class="grow"><b>${esc(petName(p))}</b><small>${nb} scène${nb > 1 ? "s" : ""} sur 4</small></span><span class="fchev" aria-hidden="true">›</span></button>${on ? vSceneTuiles(k) : ""}</div>`; }).join("")}
-    <button class="btn ghost" data-act="closesheet">Fermer</button></div></div>`;
+    ${shTop("Mes cinématiques")}<p class="note">Choisis un familier pour revoir ses scènes. Il n’a pas besoin d’être avec toi.</p>
+    ${L.map(k => { const on = ui.scSp === k, p = petStateOf(k), nb = sceneListe(k).filter(s => s.ok && !s.due).length; return `<div class="scfam"><button type="button" class="scrow" data-act="scfam" data-v="${k}" aria-expanded="${on}">${petAv(p, "", "")}<span class="grow"><b>${esc(petName(p))}</b><small>${nb} scène${nb > 1 ? "s" : ""} sur 4</small></span><span class="fchev" aria-hidden="true">›</span></button>${on ? vSceneTuiles(k) : ""}</div>`; }).join("")}</div></div>`;
 }
 function sceneJoue(v) {
   const [sp, q] = v.split("|"), s = SPECIES[sp] && sceneListe(sp).find(x => x.v === q); if (!s || !s.ok || s.due || ui.evo) return;

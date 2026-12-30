@@ -31,7 +31,7 @@ function render() {
   if (ui.view === "hub" && store.profile && (!srvOn() || !tutoState().done)) ui.view = "group";
   if (ui.view === "group" && navReady() && srvOn() && SRV.syncedAt && !SRV.groups.length && !srvLost()) ui.view = "hub";
   if (ui.joinLink && navReady() && srvOn() && !ui.sheet && ["group", "hub"].includes(ui.view)) { ui.sheet = "groups"; ui.gadd = { mode: "join", msg: "", value: ui.joinLink }; ui.joinLink = null; } // lien d'invitation ouvert : on propose de rejoindre
-  revealCheck();
+  revealCheck(); shSuivi();
   let html = "";
   if (ui.view === "recover") html = vRecover();
   else if (ui.view === "emailcode" && store.profile) html = vEmailCode();
@@ -61,7 +61,7 @@ function render() {
   ui.enterKey = ek;
   $app.className = "app" + (/<nav class="tabbar[ "]/.test(html) ? " hastabs" : "") + gpCls() + (ui.view === "group" && ui.tab === "scores" && ui.rsub !== "day" && store.profile ? " dotted" : "") + (enter ? " enter" : "");
   bindAfterRender();
-  gpApres();
+  gpApres(); shPlace(); hiApres();
   syncBack();
   revApres();
 }
@@ -163,70 +163,6 @@ function vRanking(k, o = {}) {
   ${res.waiting.length ? `<div class="waiting">${res.waiting.map(w => `<span class="w">${avatar(w, "sm")}${esc(w.name)} · pas encore joué</span>`).join("")}</div>` : ""}</div>`;
 }
 
-// historique en ligne : tous mes jeux joués (tous groupes), sur le mois glissant (30 jours) ou depuis le début
-function vHistoryOnline() {
-  const k = today(), all = ui.hmode === "all", h = SRV.hist, groups = SRV.groups || [];
-  // un groupe à la fois (par défaut le groupe actif) pour ne pas mélanger les classements ; « Tous » les réunit
-  const gsel = ui.hgrp === "all" || groups.some(g => g.id === ui.hgrp) ? ui.hgrp : (SRV.gid || "all");
-  const rows = (h || []).filter(r => (gsel === "all" || r.group_id === gsel) && (all || diffDays(r.play_day, k) < 30)), S = seasonOf(k);
-  const grpPick = groups.length > 1 ? `<div class="chips" role="group" aria-label="Groupe">${groups.map(g => `<button data-act="hgrp" data-v="${g.id}" aria-pressed="${gsel === g.id}">${esc(g.name)}</button>`).join("")}<button data-act="hgrp" data-v="all" aria-pressed="${gsel === "all"}">Tous</button></div>` : "";
-  const wins = rows.filter(r => r.pos === 1 && r.n >= 2).length;
-  const card = r => {
-    const f = r.fmt, F = FORMATS[f]; if (!F) return "";
-    const open = r.group_id === SRV.gid && r.play_day >= S.start;
-    const top = r.n >= 2 ? `<span class="htop num">#${r.pos}/${r.n}</span>` : "";
-    const lab = labels(`${r.play_day === k ? "aujourd'hui" : shortDate(r.play_day)} · ${fmtNum(r.best)} pts`, F.name);
-    const aria = `${F.name}, ${longDate(r.play_day)}, groupe ${r.group_name}, ton score : ${fmtNum(r.best)} points${r.n >= 2 ? ", rang " + r.pos + " sur " + r.n : ""}`;
-    return `<${open ? `button data-act="day" data-v="${r.play_day}"` : "div"} class="hcard sq" aria-label="${esc(aria)}">${art(f, r.play_day)}${top}<span class="hgrp">${esc(r.group_name)}</span>${lab}</${open ? "button" : "div"}>`;
-  };
-  return `<div class="sheetpage">
-    <button class="closepill" data-act="back">${I.down}<span>Fermer</span></button>
-    <div class="sheetbody">
-      <h1 class="bigtitle">Mes jeux joués</h1>
-      <div class="hstats"><div class="hs"><b class="num">${rows.length}</b><span>Joués</span></div><div class="hs"><b class="num">${wins}</b><span>Gagnés</span></div><div class="hs"><b class="num">${SRV.groups.length}</b><span>Groupe${SRV.groups.length > 1 ? "s" : ""}</span></div></div>
-      ${grpPick}
-      <div class="seg light" role="group" aria-label="Période"><button data-act="hmode" data-v="month" aria-pressed="${!all}">30 derniers jours</button><button data-act="hmode" data-v="all" aria-pressed="${all}">Depuis le début</button></div>
-      <button class="row" data-act="season">${I.trophy(26)}<span class="grow">Stats de la saison</span>${I.chev}</button>
-      <p class="note center">Un seul jeu par jour et par groupe, et c'est la surprise : les jeux passés se consultent, mais ne se rejouent pas.</p>
-      ${h === null || h === undefined ? `<p class="note center">Chargement…</p>` : rows.length ? (() => {
-        const ok = rows.filter(r => FORMATS[r.fmt]), rk = r => r.play_day + "|" + r.group_id, cur = ok.find(r => rk(r) === ui.histSel) || ok[0];
-        if (!cur) return "";
-        const open = cur.group_id === SRV.gid && cur.play_day >= S.start;
-        const strip = histStrip(ok.map(r => ({ key: rk(r), d: r.play_day, f: r.fmt, rank: r.n >= 2 ? r.pos : 0, label: `${longDate(r.play_day)}, ${r.group_name}` })), rk(cur));
-        if (open) return strip + dayBody(cur.play_day);
-        const F = FORMATS[cur.fmt];
-        return `${strip}<div class="hcard static">${art(cur.fmt, cur.play_day)}${labels(`${longDate(cur.play_day)} · ${cur.group_name}`, F.name)}</div>
-      <div class="hsum"><span><small>Joueurs</small><b class="num">${cur.n}</b></span><span><small>Classement</small><b class="num">${cur.n >= 2 ? "#" + cur.pos : "–"}</b></span><span><small>Score</small><b class="num">${fmtNum(cur.best)}</b></span></div>`;
-      })() : `<p class="note center">Aucun jeu joué sur cette période. Lance le jeu du jour !</p>`}
-    </div></div>`;
-}
-
-function vHistory() {
-  if (srvOn()) return vHistoryOnline();
-  const k = today(), S = seasonOf(k), days = [];
-  for (let d = k; d >= S.start; d = addDays(d, -1)) days.push(d);
-  // jeux déjà joués par le groupe ; le jeu du jour n'apparaît qu'une fois joué (la surprise reste entière)
-  const past = days.map(d => { const res = dayResults(d); return { d, res, f: fmtOf(d), me: res.played.find(r => r.me) }; }).filter(x => x.res.N > 0 && (x.d !== k || x.me));
-  return `<div class="sheetpage">
-    <button class="closepill" data-act="back">${I.down}<span>Fermer</span></button>
-    <div class="sheetbody">
-      <h1 class="bigtitle">Jeux précédents</h1><div class="spaced">Saison ${S.n}</div>
-      <button class="row" data-act="season">${I.trophy(26)}<span class="grow">Stats de la saison</span>${I.chev}</button>
-      <p class="note center">Un seul jeu par jour, et c'est la surprise : les jeux passés se consultent, mais ne se rejouent pas.</p>
-      ${past.length ? (() => {
-        const sel = past.find(x => x.d === ui.histSel) || past[0];
-        return `${histStrip(past.map(x => ({ key: x.d, d: x.d, f: x.f, rank: x.me ? x.me.pos : 0, label: longDate(x.d) })), sel.d)}${dayBody(sel.d)}`;
-      })() : `<p class="note center">Aucun jeu précédent pour l'instant. Reviens demain !</p>`}
-    </div></div>`;
-}
-
-// bandeau des jours : jour, date, ton rang ; le jour choisi est en surbrillance
-function histStrip(items, sel) {
-  return `<div class="hstrip" role="group" aria-label="Choisir un jour">${items.map(x => {
-    const dt = parseKey(x.d), on = x.key === sel, rk = x.rank ? "#" + x.rank : "–";
-    return `<button class="hday ${on ? "on" : ""}" data-act="histsel" data-v="${esc(x.key)}" aria-pressed="${on}" aria-label="${esc(x.label)}${x.rank ? ", rang " + x.rank : ", non joué"}"><span class="hart">${art(x.f, x.d)}</span><small>${esc(dt.toLocaleDateString("fr-FR", { weekday: "short" }))}</small><b class="num">${dt.getDate()}</b><i class="num">${rk}</i></button>`;
-  }).join("")}</div>`;
-}
 // détail d'un jour : le jeu, ses 3 manches, le classement
 function dayBody(d) {
   const f = fmtOf(d), res = dayResults(d), me = res.played.find(r => r.me);
@@ -236,11 +172,7 @@ function dayBody(d) {
       ${vRanking(d)}
       <p class="note center">Ce jeu ne se rejoue pas : un nouveau jeu t'attend chaque jour.</p>`;
 }
-function vDay(d) {
-  return `<div class="sheetpage">
-    <button class="closepill" data-act="history">${I.back}<span>Jeux précédents</span></button>
-    <div class="sheetbody">${dayBody(d)}</div></div>`;
-}
+function vDay(d) { return `<div class="hipage">${pgTop(hiJour(d))}${dayBody(d)}</div>`; }
 
 function vSeasonBody() {
   const k = today(), st = standings(k), prev = diffDays(st.S.start, k) > 0 ? standings(addDays(k, -1)) : null;
@@ -269,6 +201,7 @@ function equipSpecies(id) {
   P.seen = [...new Set([...(P.seen || []), `species:${id}`, ...unlockedIds(progress()).filter(x => x.includes("@"))])]; // pas de faux « nouveau déblocage » au changement ; un nouveau familier, lui, reste à annoncer (v153)
 }
 function vSheet() {
+  if (SET[ui.sheet]) return vReglages();
   if (ui.sheet === "jeu") return vJeuSheet();
   if (ui.sheet === "news") return vNewsSheet();
   if (ui.sheet === "histoire") return vHistoireSheet();
@@ -288,39 +221,22 @@ function vSheet() {
   if (ui.sheet === "recap") return vRecapSheet();
   if (ui.sheet === "ginfo") return vGroupInfo();
   if (ui.sheet === "rename") return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Changer de pseudo" data-stop>
-    <div class="sheethead"><div><h3>Changer de pseudo</h3><div class="muted">Tes amis verront ce nouveau nom (2 à 16 caractères).</div></div></div>
-    <form id="renameForm" class="plainform" novalidate><div class="field"><label for="newName">Pseudo</label><input id="newName" maxlength="16" autocomplete="nickname" value="${esc(store.profile.name)}"></div>${ui.renameMsg ? `<p class="err" role="alert">${esc(ui.renameMsg)}</p>` : ""}<div class="btnline"><button class="smallbtn" type="submit">Enregistrer</button><button class="smallbtn ghost" type="button" data-act="closesheet">Annuler</button></div></form>
+    ${shTop("Changer de pseudo", "Tes amis verront ce nouveau nom (2 à 16 caractères).")}
+    <form id="renameForm" class="plainform" novalidate><div class="field"><label for="newName">Pseudo</label><input id="newName" maxlength="16" autocomplete="nickname" value="${esc(store.profile.name)}"></div>${ui.renameMsg ? `<p class="err" role="alert">${esc(ui.renameMsg)}</p>` : ""}<div class="btnline"><button class="smallbtn" type="submit">Enregistrer</button><button class="smallbtn ghost" type="button" data-act="shback">Annuler</button></div></form>
   </div></div>`;
-  const me = meP(), online = srvOn();
-  return `<div class="scrim" data-act="closesheet"><div class="sheet settings" role="dialog" aria-label="Réglages" data-stop>
-    <div class="sheethead">${avatar(me, "lg")}<div><h3>${esc(store.profile.name)}</h3><div class="muted">Réglages et compte</div></div></div>
-    ${vEssentiel()}
-    <div class="walletline">${I.compass(18)}<span>Tes boussoles :<b class="num">${fmtNum(wallet())}</b></span></div>
-    ${pointsLink("btn ghost")}
-    <div class="fold plus"><button type="button" class="foldhead" data-act="plustoggle" aria-expanded="${!!ui.plusOpen}" aria-controls="plusbody"><span>Plus de réglages</span><span class="fchev" aria-hidden="true">›</span></button><div id="plusbody" class="foldbody" ${ui.plusOpen ? "" : "hidden"}>
-    <section class="sect">${reminderBlock()}</section>
-    <section class="sect"><h4>Application</h4>${mobileSheetBlocks() || `<p class="note">Rien à régler pour l'instant.</p>`}</section>
-    <section class="sect"><h4>Compte</h4>${accountSheetBlock()}</section>
-    ${online ? "" : `<section class="sect"><h4>Code d'invitation</h4><div class="codebox"><code id="gcodeTxt">${esc(fmtCode(store.profile.code))}</code><button class="smallbtn" data-act="copy">${ui.toast === "copied" ? "Copié" : "Copier"}</button></div></section>`}
-    <section class="sect"><h4>Aide</h4><button class="smallbtn" data-act="tuto">Revoir le tutoriel</button></section>
-    <section class="sect"><h4>Zone sensible</h4><button class="linkbtn" data-act="askreset">Réinitialiser le prototype</button></section>
-    </div></div>
-    <button class="btn ghost" data-act="closesheet">Fermer</button>
-    <p class="note center">Dictionnaire du petit bac enrichi grâce au Wiktionnaire (licence CC BY-SA).</p>
-    <p class="note center">Drapeaux : Twemoji, © Twitter, Inc. et contributeurs (licence CC BY 4.0).</p>
-  </div></div>`;
+  return vReglages();
 }
 
 const tryList = r => { const l = r.tryScores || (r.plays && r.plays.length > 1 ? r.plays.map(p => p.score) : null); return l && l.length > 1 ? l : null; };
 // détail d'un score (clic sur une ligne du classement) : points du jeu, rang et décompte des boussoles
 function vDetailSheet() {
   const d = ui.detail || {}, k = d.k || today(), res = dayResults(k), r = res.played.find(x => String(x.id) === String(d.pid));
-  if (!r) return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Détail" data-stop><p class="note">Ce score n'est plus disponible.</p><button class="btn ghost" data-act="closesheet">Fermer</button></div></div>`;
+  if (!r) return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Détail" data-stop>${shTop("Détail")}<p class="note">Ce score n'est plus disponible.</p></div></div>`;
   const tot = (standings(k).list.find(x => String(x.id) === String(r.id)) || {}).total;
   const f = fmtOf(k), N = r.n || res.N, rk = gemRankPts(N, r.pos); // moitié des boussoles selon la place (en %), moitié selon le score
   const line = (ic, label, v) => `<li class="dline"><span class="dic" aria-hidden="true">${ic}</span><span>${label}</span><b class="num">${v}</b></li>`;
   return `<div class="scrim" data-act="closesheet"><div class="sheet detail" role="dialog" aria-label="Détail des points de ${esc(r.name)}" data-stop>
-    <div class="dhead">${avatar(r, "lg")}<div><h3>${esc(r.name)}${r.me ? toi : ""}</h3><div class="muted">${esc(FORMATS[f].name)} · ${shortDate(k)}</div></div></div>
+    ${shTop(esc(r.name) + (r.me ? toi : ""), `${esc(FORMATS[f].name)} · ${shortDate(k)}`, avatar(r, "md"))}
     <div class="dpills"><span class="dpill">${I.trophy(18)}Classement <b class="num">#${r.pos}</b></span><span class="dpill">${I.compass(18)}Boussoles <b class="num">${fmtNum(tot || 0)}</b></span></div>
     ${r.boost ? `<p class="boostnote on"><span aria-hidden="true">⚡</span> Boost ×1,5 activé : les scores ci-dessous en tiennent compte.</p>` : ""}
     <div class="dscore"><b class="num">${fmtNum(r.best)} pts</b><span>${r.tries > 1 ? `meilleur de ${r.tries} essais` : "1 essai"}</span></div>
@@ -334,13 +250,12 @@ function vDetailSheet() {
     </ul>` : `<p class="note">Il faut au moins 2 joueurs ce jour-là pour gagner des boussoles.</p>`}
     <p class="note">Plus la saison avance, plus les boussoles rapportent : les derniers jours comptent le plus.</p>
     ${pointsLink()}
-    <button class="btn ghost" data-act="closesheet">Fermer</button>
   </div></div>`;
 }
 
 function vConfirm() {
   const c = ui.confirm;
-  return `<div class="confirm"><div class="form" role="dialog" aria-label="${esc(c.title)}"><h3 class="display">${esc(c.title)}</h3><p class="muted">${esc(c.text)}</p><div class="btnrow"><button class="btn ghost" data-act="confirm-no">${esc(c.no)}</button><button class="btn danger" data-act="confirm-yes">${esc(c.yes)}</button></div></div></div>`;
+  return `<div class="confirm"><div class="form" role="dialog" aria-label="${esc(c.title)}"><h3 class="display">${esc(c.title)}</h3><p class="muted">${esc(c.text)}</p><div class="btnrow"><button class="btn ghost" data-act="confirm-no">${esc(c.no)}</button><button class="btn ${c.doux ? "" : "danger"}" data-act="confirm-yes">${esc(c.yes)}</button></div></div></div>`;
 }
 
 /* ---------- photo de profil ---------- */
@@ -422,21 +337,20 @@ document.addEventListener("click", e => {
     case "cartes": ui.sheet = "cartes"; render(); break;
     case "appris": go("appris"); break;
     case "goprofile": ui.sheet = false; go("profile"); break;
-    case "ginfo": ui.sheet = "ginfo"; ui.toast = ""; render(); srvRefreshGroup(); break;
+    case "ginfo": ui.sheet = "ginfo"; ui.toast = ""; render(); srvRefreshGroup(); halCharge(); break;
     case "gshare": inviteShare(); break;
-    case "boostask": ui.confirm = { title: "Activer ton boost ?", text: `Une seule fois par saison dans ce groupe. Ton score de ce jeu dans « ${(SRV.group && SRV.group.name) || "ce groupe"} » comptera ×1,5 dans le classement. Impossible de l'annuler, et à faire avant ton premier essai.`, yes: "Activer le boost", no: "Plus tard", run: () => srvUseBoost() }; render(); break;
+    case "boostask": ui.confirm = { title: "Activer ton boost ?", text: `Une seule fois par saison dans ce groupe. Ton score de ce jeu dans « ${(SRV.group && SRV.group.name) || "ce groupe"} » comptera ×1,5 dans le classement. Impossible de l'annuler, et à faire avant ton premier essai.`, yes: "Activer le boost", no: "Plus tard", doux: 1, run: () => srvUseBoost() }; render(); break;
     case "recap": ui.sheet = "recap"; render(); break;
     case "news": openNews(); break;
     case "must": ui.sheet = "must"; render(); break;
     case "acct": ui.sheet = "acct"; render(); break;
-    case "plustoggle": { const sh = document.querySelector(".sheet"), top = sh ? sh.scrollTop : 0; ui.plusOpen = !ui.plusOpen; render(); const sh2 = document.querySelector(".sheet"); if (sh2) sh2.scrollTop = top; break; }
     case "rankall": ui.rankAll = !ui.rankAll; render(); break;
     case "seasonall": ui.seasonAll = !ui.seasonAll; render(); break;
     case "rxwho": ui.rxEv = v; ui.sheet = "rxwho"; render(); break;
     case "cernext": if (ui.cer && ui.cer.step < (ui.cer.n || CER_STEPS.length) - 1) { ui.cer.step++; render(); } break;
     case "cerskip": if (ui.cer && ui.cer.pod > ui.cer.step) { ui.cer.step = ui.cer.pod; render(); } break; // v147
     case "cerprev": if (ui.cer && ui.cer.step > 0) { ui.cer.step--; render(); } break;
-    case "cerclose": ui.cer = null; ui.sheet = false; render(); setTimeout(srvCheckCeremony, 400); break;
+    case "cerclose": ui.cer = null; shRetour(); render(); setTimeout(srvCheckCeremony, 400); break;
     case "ceropen": { const [cg, cs] = String(v).split("|"); cerOpen(cg, cs); break; }
     case "cershare": cerShare(); break;
     case "cerplay": ui.cer = null; ui.sheet = false; ui.view = "group"; ui.tab = "today"; window.scrollTo(0, 0); srvSwitchGroup(v || SRV.gid); break; // v146 : fin de la cérémonie → jeu du jour
@@ -477,8 +391,12 @@ document.addEventListener("click", e => {
     case "recoveragain": ui.rec = { step: 0, email: (ui.rec && ui.rec.email) || "", msg: "" }; render(); break;
     case "acctagain": ui.acct = { step: 0, email: (ui.acct && ui.acct.email) || "", msg: "" }; render(); break;
     case "closesheet": ui.sheet = false; render(); break;
+    case "shback": shRetour(); render(); break;
+    case "setpg": if (SET[v]) { ui.sheet = v; render(); } break;
+    case "ghist": ui.histIn = true; ui.histSel = null; ui.sheet = false; ui.histFrom = "group"; go("history"); if (srvOn()) srvLoadHistory(); break;
+    case "hstep": hiVa(v); break;
     case "points": ui.sheet = "points"; render(); break;
-    case "history": ui.sheet = false; if (!["history", "day"].includes(ui.view)) ui.histFrom = ui.view; go("history"); if (srvOn()) srvLoadHistory(); break;
+    case "history": ui.sheet = false; ui.histIn = false; ui.histSel = null; if (!["history", "day"].includes(ui.view)) ui.histFrom = ui.view; go("history"); if (srvOn()) srvLoadHistory(); break;
     case "hmode": ui.hmode = v; render(); break;
     case "season": raceStop(); ui.raceDay = null; ui.sheet = false; ui.tab = "scores"; ui.rsub = "season"; go("group"); break;
     case "pet": ui.sheet = false; ui.ft = "ens"; go("pet"); break;

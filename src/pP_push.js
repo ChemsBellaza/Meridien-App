@@ -77,10 +77,9 @@ function vPushHelp() {
     : android ? ["Touche le <b>cadenas</b> ou le menu ⋮ à côté de l’adresse", "Choisis <b>Autorisations</b>, puis <b>Notifications</b>", "Mets <b>Autoriser</b>"]
     : ["Clique sur le <b>cadenas</b> à gauche de l’adresse", "Mets <b>Notifications</b> sur <b>Autoriser</b>", "Recharge la page"];
   return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Notifications bloquées" data-stop>
-    <div class="sheethead"><div><h3>Notifications bloquées</h3><div class="muted">Le navigateur ne redemande pas. Il faut les rouvrir à la main.</div></div></div>
+    ${shTop("Notifications bloquées", `Le navigateur ne redemande pas. Il faut les rouvrir à la main.`)}
     <ol class="isteps">${steps.map((t, i) => `<li><span class="in num">${i + 1}</span><span class="tx"><span>${t}</span></span></li>`).join("")}</ol>
-    <p class="note">Ensuite, reviens ici et touche « Activer ».</p>
-    <button class="btn ghost" data-act="closesheet">Fermer</button></div></div>`;
+    <p class="note">Ensuite, reviens ici et touche « Activer ».</p></div></div>`;
 }
 /* ---------- carte discrète sur l'accueil, après la première vraie partie ; « Plus tard » la masque 7 jours ---------- */
 function pushNotice() {

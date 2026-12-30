@@ -129,7 +129,7 @@ function entNote(g) {
   if (g.practice) return "Entraînement, sans effet sur ton classement";
   if (g.catchup) return "Un seul essai, compté dès que tu pars";
   const b = srvOn() && SRV.boost, t = triesOf(g.k) === 1 ? "Un seul essai" : `Essai ${g.tryIdx + 1} sur ${triesOf(g.k)}`;
-  return `${t}, compté dès que tu pars${b && b.active_today ? ". Boost ×1,5 actif" : b && b.can_use && !g.tryIdx ? ". Ton boost ×1,5 s'active sur l'accueil" : ""}`;
+  return `${t}, compté dès que tu pars${b && b.active_today ? ". Boost ×1,5 actif" : b && b.can_use && !g.tryIdx ? ". Ton boost ×1,5 s'active sur la page du groupe, avant de partir" : ""}`;
 }
 function vEntree(g) {
   const F = FORMATS[g.fmt], sun = g.fmt === "megaquiz", C = entCouleur(F.color), neuf = F.how && !((store.stats.fmts || {})[g.fmt] > 0), att = ui.busyPlay || g.starting;

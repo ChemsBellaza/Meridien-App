@@ -8,11 +8,12 @@
 const MUST = [
   ["Relie ton e-mail.", "Moi, Réglages, puis Compte. Sans ça, un téléphone perdu, c’est un profil perdu."],
   ["Installe l’appli.", "Ajoute Méridien à l’écran d’accueil : plein écran, un geste pour l’ouvrir."],
-  ["Active les notifications.", "Moi, Réglages, puis Notifications. Tu sauras quand le jeu change et quand ton groupe écrit."],
+  ["Active les notifications.", "Moi, Réglages, puis Application. Tu sauras quand le jeu change et quand ton groupe écrit."],
   ["Joue avant 14 h 30.", "Un jeu par jour, à l’heure de Barcelone. Raté ? Le jeu de la veille se rattrape, un seul essai."],
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 const NEWS = [
+  { id: "v174", date: "30 déc.", title: "Tout est plus facile à trouver", text: "Ton boost ×1,5 est posé juste au-dessus de « Jouer ». Chaque groupe a son emblème, son historique et son palmarès : touche son nom. Dans le temps, la flèche de droite va toujours vers le plus récent." },
   { id: "v173", date: "30 déc.", title: "Chaque manche a son horizon", text: "En haut de l’écran, le dessin du jeu se pose sur la courbe du globe et une ligne dorée relie les trois manches. Pendant la partie, tout se resserre pour laisser la place au jeu." },
   { id: "v172", date: "30 déc.", title: "Trois nouveaux jeux arrivent", text: "Le Damier le lundi 25 janvier, Le Dîner des ambassadeurs le lundi 1er février, et Dézoom dans l’expédition du dimanche 21 février. Le même jour pour tous les groupes." },
   { id: "v170", date: "30 déc.", title: "Treize jeux de culture deux fois plus riches", text: "À partir du lundi 18 janvier : 1 872 nouvelles questions, de Monuments à Sports, de Chanson à Expressions. Autant en Facile, en Moyen et en Difficile." },
@@ -118,18 +119,15 @@ function vNewsSheet() { // « Quoi de neuf ? » : uniquement les nouveautés
   const keep = Math.max(5, unseen); // les 5 plus récentes (et toutes les nouvelles) ; le reste est replié pour alléger la page
   const recent = NEWS.slice(0, keep).map(entry).join(""), older = NEWS.slice(keep).map((n, i) => entry(n, keep + i)).join("");
   return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Quoi de neuf\u00a0?" data-stop>
-    <div class="sheethead"><button class="sheetback" data-act="closesheet" aria-label="Retour"><span aria-hidden="true">\u2039</span> Retour</button></div>
-    <h3 class="nttl">Quoi de neuf\u00a0?</h3>
+    ${shTop("Quoi de neuf\u00a0?")}
     <ul class="nlist">${recent}</ul>
-    ${older ? `<details class="nolder"><summary>Nouveaut\u00e9s plus anciennes (${NEWS.length - keep})</summary><ul class="nlist">${older}</ul></details>` : ""}
-    <button class="btn ghost" data-act="closesheet">Fermer</button></div></div>`;
+    ${older ? `<details class="nolder"><summary>Nouveaut\u00e9s plus anciennes (${NEWS.length - keep})</summary><ul class="nlist">${older}</ul></details>` : ""}</div></div>`;
 }
 function vMustSheet() { // « Les indispensables » : uniquement ce qu'il faut pour que le jeu se passe bien
   const must = MUST.map(([t, d], i) => `<li><span class="in num">${i + 1}</span><span class="tx"><span><b>${esc(t)}</b></span><small>${esc(d)}</small></span></li>`).join("");
   return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Les indispensables" data-stop>
-    <div class="sheethead"><div><h3>Les indispensables</h3><div class="muted">Pour que le jeu se passe bien.</div></div></div>
-    <ol class="isteps">${must}</ol>
-    <button class="btn ghost" data-act="closesheet">Fermer</button></div></div>`;
+    ${shTop("Les indispensables", "Pour que le jeu se passe bien.")}
+    <ol class="isteps">${must}</ol></div></div>`;
 }function openNews() {
   if (!store.profile) return;
   ui.newsBefore = store.profile.newsSeen || ""; // pour garder le repère « nouveau » le temps de la lecture
@@ -164,16 +162,14 @@ function groupNotice() {
 /* ---------- fenêtre « Sauvegarde du compte » : relier son e-mail en un toucher ---------- */
 function vAcctSheet() {
   return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Sauvegarde du compte" data-stop>
-    <div class="sheethead"><div><h3>Relie ton e-mail</h3><div class="muted">Pour retrouver ton profil sur un autre téléphone.</div></div></div>
-    ${accountSheetBlock()}
-    <button class="btn ghost" data-act="closesheet">Fermer</button></div></div>`;
+    ${shTop("Relie ton e-mail", "Pour retrouver ton profil sur un autre téléphone.")}
+    ${accountSheetBlock()}</div></div>`;
 }
 /* ---------- Réglages : l'essentiel d'abord, avec l'état de chaque point ---------- */
-function vEssentiel() {
+function vEtat() { // les lignes du haut des réglages (pO_interface.js)
   const online = srvOn(), email = online && SRV.sess && SRV.sess.user && SRV.sess.user.email, rows = [];
   if (online) rows.push({ ok: !!email, t: "Compte", v: email ? `E-mail relié · ${maskEmail(email)}` : "E-mail à relier", act: email ? "" : "acct" });
   if (online && typeof pushSupported === "function" && (pushSupported() || pushNeedsInstall())) rows.push({ ok: !!PUSH.on, t: "Notifications", v: PUSH.on ? "Activées" : pushRowText("À activer"), act: PUSH.on ? "" : (pushNeedsInstall() ? "installpage" : "pushon") });
   if (isMobileDev()) rows.push({ ok: isStandalone(), t: "Application", v: isStandalone() ? "Installée" : "À installer sur l’écran d’accueil", act: isStandalone() ? "" : "installpage" });
-  if (!rows.length) return "";
-  return `<div class="essentiel" role="group" aria-label="État du compte et des notifications">${rows.map(r => `<${r.act ? "button" : "div"} class="mrow ${r.ok ? "ok" : ""}" ${r.act ? `data-act="${r.act}"` : ""}><span class="mchk" aria-hidden="true">${r.ok ? "✓" : ""}</span><span class="ntx"><b>${esc(r.t)}</b><small>${esc(r.v)}</small></span>${r.act ? `<span class="nchev" aria-hidden="true">›</span>` : ""}</${r.act ? "button" : "div"}>`).join("")}</div>`;
+  return rows.map(r => ({ t: esc(r.t), s: esc(r.v), act: r.act, ic: r.ok ? "✓" : "!", cls: r.ok ? "ok" : "todo" }));
 }
