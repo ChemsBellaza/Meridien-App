@@ -79,7 +79,7 @@ Object.assign(NEWQ, {
       [
         Q3("Quel fleuve a le plus grand débit du monde ?", "L'Amazone", "Le Nil", "Le Yangtsé", "Le Mississippi", "Il déverse à lui seul environ un cinquième de l'eau douce des fleuves vers les océans."),
         Q3("Quel instrument mesure les séismes ?", "Le sismographe", "Le baromètre", "L'anémomètre", "Le thermomètre", "Il enregistre les vibrations du sol."),
-        Q3("Quelle mer est si salée qu'on y flotte facilement ?", "La mer Morte", "La mer Rouge", "La mer Noire", "La mer Baltique", "Elle se situe entre Israël et la Jordanie."),
+        Q3("Quelle mer est si salée qu'on y flotte facilement ?", "La mer Morte", "La mer Rouge", "La mer Noire", "La mer Baltique", "Elle est bien plus salée que l'océan."),
         Q3("Quel phénomène provoque les marées ?", "L'attraction de la Lune et du Soleil", "Le vent", "Les courants marins", "Les séismes", "La Lune joue le rôle principal."),
         Q3("Quelle forêt est surnommée le « poumon de la planète » ?", "L'Amazonie", "La forêt des Landes", "La taïga sibérienne", "La Forêt-Noire", "Elle abrite une biodiversité immense."),
         Q3("Quel est le plus grand lac d'eau douce du monde par sa surface ?", "Le lac Supérieur", "Le lac Léman", "Le lac Titicaca", "Le lac Balaton", "Il se situe entre le Canada et les États-Unis."),

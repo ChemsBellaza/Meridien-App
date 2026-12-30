@@ -117,7 +117,7 @@ Quel grand hôtel de Dubaï a la forme d'une voile ? | Le Burj al-Arab | Le Burj
 Quel parc naturel américain a des geysers et des bisons ? | Yellowstone | Yosemite | Les Everglades | Zion | C'est le plus ancien parc national du monde. | Parc national de Yellowstone
 Dans quel pays se visite la place Jemaa el-Fna, avec ses conteurs et ses charmeurs de serpents ? | Le Maroc | La Tunisie | L'Égypte | L'Algérie | Elle se trouve à Marrakech. | Place Jemaa el-Fna
 Dans quel pays se trouvent les soldats de l'armée de terre cuite ? | La Chine | Le Japon | La Corée du Sud | Le Viêt Nam | Aucun visage ne serait tout à fait identique. | Mausolée de l'empereur Qin
-Dans quelle ville d'Israël prie-t-on devant le mur des Lamentations ? | Jérusalem | Tel-Aviv | Haïfa | Nazareth | Les fidèles glissent des papiers entre les pierres. | Mur des Lamentations
+Dans quelle ville turque se trouve la Mosquée bleue ? | Istanbul | Ankara | Izmir | Bursa | Elle fait face à Sainte-Sophie. | Mosquée bleue
 ## monde 1
 Dans quelle ville indienne se trouve le Taj Mahal ? | Agra | New Delhi | Jaipur | Bombay | Son marbre change de couleur au fil du jour. | Taj Mahal
 Quel architecte danois a imaginé l'opéra de Sydney ? | Jørn Utzon | Arne Jacobsen | Bjarke Ingels | Alvar Aalto | Il n'est jamais retourné le voir terminé. | Opéra de Sydney

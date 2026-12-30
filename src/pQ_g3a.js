@@ -138,7 +138,7 @@ Object.assign(NEWQ, {
       [
         Q3("Quelle civilisation a construit le Machu Picchu ?", "Les Incas", "Les Aztèques", "Les Mayas", "Les Olmèques", "La cité se trouve dans les Andes péruviennes."),
         Q3("Quel empire a pour capitale Tenochtitlan ?", "L'empire aztèque", "L'empire inca", "L'empire maya", "L'empire mongol", "Elle se trouvait à l'emplacement de Mexico."),
-        Q3("Dans quel pays se trouve la cité de Pétra ?", "La Jordanie", "L'Égypte", "La Syrie", "Israël", "Ses monuments sont taillés dans la roche rose."),
+        Q3("Dans quel pays se trouve la cité de Pétra ?", "La Jordanie", "L'Égypte", "La Syrie", "Le Liban", "Ses monuments sont taillés dans la roche rose."),
         Q3("Quel pharaon est célèbre pour son tombeau découvert en 1922 ?", "Toutânkhamon", "Ramsès II", "Khéops", "Akhenaton", "Howard Carter y trouve un trésor intact."),
         Q3("Quelle civilisation a inventé l'écriture cunéiforme ?", "Les Sumériens", "Les Égyptiens", "Les Phéniciens", "Les Perses", "On écrivait sur des tablettes d'argile."),
         Q3("Quel peuple de navigateurs explore l'Atlantique Nord autour de l'an mille ?", "Les Vikings", "Les Vandales", "Les Huns", "Les Wisigoths", "Leif Erikson atteint l'Amérique avant Colomb."),
@@ -188,7 +188,7 @@ Object.assign(NEWQ, {
         Q3("Quelle organisation est fondée en 1945 pour préserver la paix ?", "L'ONU", "L'OTAN", "La SDN", "L'UNESCO", "Son siège principal est à New York.")
       ],
       [
-        Q3("Quelle crise de 1962 oppose les États-Unis et l'URSS au sujet de missiles à Cuba ?", "La crise des missiles de Cuba", "Le blocus de Berlin", "La guerre du Kippour", "La crise de Suez", "Le monde frôle la guerre nucléaire."),
+        Q3("Quelle crise de 1962 oppose les États-Unis et l'URSS au sujet de missiles à Cuba ?", "La crise des missiles de Cuba", "Le blocus de Berlin", "La guerre de Corée", "La crise de Suez", "Le monde frôle la guerre nucléaire."),
         Q3("Quel traité de 1648 met fin à la guerre de Trente Ans ?", "Le traité de Westphalie", "Le traité d'Utrecht", "Le traité de Vienne", "Le traité de Tordesillas", "Il pose les bases de la souveraineté des États."),
         Q3("Quel événement de 1914 déclenche la Première Guerre mondiale ?", "L'assassinat de l'archiduc François-Ferdinand", "L'invasion de la Pologne", "Le naufrage du Lusitania", "La révolution russe", "Il est tué à Sarajevo."),
         Q3("Quel mode d'action Gandhi défend-il pour obtenir l'indépendance de l'Inde ?", "La résistance non violente", "La guérilla", "Le coup d'État", "La guerre éclair", "L'Inde devient indépendante en 1947."),

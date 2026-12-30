@@ -18,7 +18,7 @@ const damIni = s => norm(s).replace(/[^a-z]/g, "")[0], damRaw = s => s.normalize
 const damName = (c, ok) => (ok(c.name) ? true : c.alt.some(ok) ? null : false); // le nom d'usage du jeu fait foi ; un autre nom (Birmanie, Myanmar) n'est jamais compté faux
 const DAM_CASP = "KAZ AZE TKM"; // bordés par la mer Caspienne : « sans accès à la mer » se discute
 const DAM_EURAS = "RUS TUR GEO ARM AZE KAZ CYP"; // à cheval, ou rangés dans l'un ou l'autre selon les sources
-/* f : famille (deux règles de la même famille ne se croisent pas) · s : en-tête · p : « le pays … » (sert aussi au Dîner) · l : niveau minimum */
+/* f : famille (deux règles de la même famille ne se croisent pas) · s : en-tête · p : « le pays … » (sert aussi au Dîner) · l : niveau minimum · e : règle large, en Facile seulement */
 const DAM_RULES = [
   { k: "eu", f: "cont", s: "Europe", p: "le pays d’Europe", fn: c => (DAM_EURAS.includes(c.id) ? null : c.cont === "eu") },
   { k: "af", f: "cont", s: "Afrique", p: "le pays d’Afrique", fn: c => c.cont === "af" },
@@ -47,14 +47,18 @@ const DAM_RULES = [
   { k: "p50", f: "taille", s: "Plus de 50 millions d’habitants", fn: c => intOver(c.pop, 50), near: 1 },
   { k: "p1", f: "taille", s: "Moins d’un million d’habitants", fn: c => { const v = intOver(c.pop, 1); return v === null ? null : !v; }, near: 1 },
   { k: "fr+", f: "taille", s: "Plus grand que la France", fn: c => (c.id === "FRA" ? false : c.area > 480 && c.area < 740 ? null : c.area > 600), near: 1 },
+  { k: "p10", e: 1, f: "taille", s: "Plus de 10 millions d’habitants", fn: c => intOver(c.pop, 10), near: 1 },
+  { k: "fr-", e: 1, f: "taille", s: "Plus petit que la France", fn: c => (c.id === "FRA" ? false : c.area > 480 && c.area < 740 ? null : c.area < 600), near: 1 },
   { k: "equ", f: "carte", s: "Traversé par l’équateur", p: "le pays traversé par l’équateur", fn: damFact("L’équateur te traverse-t-il ?") },
   { k: "gau", f: "carte", s: "On y roule à gauche", p: "le pays où l’on roule à gauche", fn: damFact("Roule-t-on à gauche chez toi ?", "AUS NZL FJI KIR NRU PNG SLB TON TUV WSM") },
   { k: "and", f: "carte", s: "Traversé par les Andes", p: "le pays des Andes", l: 1, fn: damFact("Les Andes te traversent-elles ?") },
   { k: "sah", f: "carte", s: "A une part du Sahara", p: "le pays du Sahara", l: 1, fn: damFact("As-tu une partie du Sahara ?") },
   { k: "crt", f: "nom", s: "Nom de 5 lettres ou moins", w: 1, fn: c => damName(c, n => !/[ -]/.test(n) && damRaw(n).length <= 5) },
+  { k: "fe", e: 1, f: "nom", s: "Nom qui finit par E", w: 1, fn: c => damName(c, n => /E$/.test(damRaw(n))) },
+  { k: "lr", e: 1, f: "nom", s: "Un R dans le nom", w: 1, fn: c => damName(c, n => /R/.test(damRaw(n))) },
   { k: "ie", f: "nom", s: "Nom qui finit par «\u00a0ie\u00a0»", w: 1, fn: c => damName(c, n => /IE$/.test(damRaw(n))) },
   ..."ABCEGILMNPRST".split("").map(L => ({ k: "n" + L, f: "nom", s: `Commence par ${L}`, l: 1, w: 1, fn: c => damName(c, n => damRaw(n)[0] === L) })),
-  ..."ABDKLMPRST".split("").map(L => ({ k: "c" + L, f: "cap", s: `Capitale en ${L}`, l: 1, w: 1, fn: c => (["ISR", ""].includes(c.id) || !c.cap ? null : damRaw(c.cap)[0] === L ? true : c.capAlt.some(x => damRaw(x)[0] === L) ? null : false) }))
+  ..."ABDKLMPRST".split("").map(L => ({ k: "c" + L, f: "cap", s: `Capitale en ${L}`, l: 1, w: 1, fn: c => (!c.cap ? null : damRaw(c.cap)[0] === L ? true : c.capAlt.some(x => damRaw(x)[0] === L) ? null : false) }))
 ];
 const DAM_BY = Object.fromEntries(DAM_RULES.map(R => [R.k, R]));
 const damVal = (() => { const M = new Map(); return (R, c) => { const k = R.k + c.id; if (!M.has(k)) M.set(k, R.fn(c)); return M.get(k); }; })();
@@ -70,23 +74,24 @@ function damMatch(cells) { // neuf pays différents peuvent-ils remplir la grill
 const DAM_COLS = { conts: ["cont"], mers: ["mer"], clubs: ["club", "lang"], noms: ["nom", "cap"] };
 function damOk(cells, d) { // richesse des cases selon le niveau
   const kn = (L, t) => L.filter(id => CBY[id].tier <= t).length;
-  if (d === 0) return cells.every(L => L.length >= 3 && kn(L, 1) >= 1 && kn(L, 2) >= 2) && cells.filter(L => kn(L, 1) >= 3).length >= 5;
+  if (d === 0) return cells.every(L => L.length >= 4 && kn(L, 1) >= 3); // Facile : au moins quatre réponses par case, dont trois pays connus
   if (d === 1) return cells.every(L => L.length >= 3 && kn(L, 2) >= 2) && cells.filter(L => kn(L, 1) >= 1).length >= 7;
   return cells.every(L => L.length >= 2 && L.length <= 14 && kn(L, 2) >= 1) && cells.filter(L => L.length <= 3).length >= 4;
 }
 function damMake(kind, d, r) {
   // Facile : règles larges (première lettre seulement dans la manche des lettres) ; Moyen : au moins une règle de lettres ; Difficile : des cases à deux ou trois réponses
-  const pool = DAM_RULES.filter(R => (R.l || 0) <= d || (kind === "noms" && R.w)), cols = pool.filter(R => DAM_COLS[kind].includes(R.f)), rows = pool.filter(R => !DAM_COLS[kind].includes(R.f));
+  const pool = DAM_RULES.filter(R => ((R.l || 0) <= d || (kind === "noms" && R.w)) && !(R.e && d)), cols = pool.filter(R => DAM_COLS[kind].includes(R.f)), rows = pool.filter(R => !DAM_COLS[kind].includes(R.f));
+  const lib = !d && kind === "conts"; // trois continents en colonnes : peu de règles larges vont partout
   for (let t = 0; t < 4000; t++) {
     const C = shuffle(cols, r).slice(0, 3); if (kind === "clubs" && C.filter(R => R.f === "lang").length > 1) continue;
-    const L = []; for (const R of shuffle(rows, r)) { if (L.filter(x => x.f === R.f).length >= (R.f === "taille" || R.f === "cont" && kind !== "noms" ? 1 : 2)) continue; if (C.every(c => damCross(c, R)) && damOk1(C, R, d)) L.push(R); if (L.length === 3) break; }
-    if (L.length < 3 || (d > 0 && kind !== "noms" && !L.some(R => R.w)) || L.filter(R => R.w).length > (d < 2 ? 1 : 2)) continue;
+    const L = []; for (const R of shuffle(rows, r)) { if (L.filter(x => x.f === R.f).length >= (R.f === "taille" && !lib || R.f === "cont" && kind !== "noms" ? 1 : 2)) continue; if (C.every(c => damCross(c, R)) && damOk1(C, R, d)) L.push(R); if (L.length === 3) break; }
+    if (L.length < 3 || (d > 0 && kind !== "noms" && !L.some(R => R.w)) || L.filter(R => R.w).length > (d < 2 && !lib ? 1 : 2)) continue;
     const cells = L.flatMap(R => C.map(c => damSet(c, R)));
     if (damOk(cells, d) && damMatch(cells.map(x => x.filter(id => CBY[id].tier <= (d ? 2 : 1))))) return { d, kind, C: C.map(x => x.k), L: L.map(x => x.k) };
   }
   return null;
 }
-const damOk1 = (C, R, d) => C.every(c => { const L = damSet(c, R); return d === 2 ? L.length >= 2 && L.length <= 14 : L.length >= 3; });
+const damOk1 = (C, R, d) => C.every(c => { const L = damSet(c, R); return d === 2 ? L.length >= 2 && L.length <= 14 : L.length >= (d ? 3 : 4); });
 const damCell = (q, i) => [DAM_BY[q.C[i % 3]], DAM_BY[q.L[Math.floor(i / 3)]]], damAns = (q, i) => damSet(...damCell(q, i));
 const DAM_SHORT = { COD: "RD Congo", COG: "Congo", CAF: "Centrafrique", DOM: "Rép. domini­caine", ARE: "Émirats", VCT: "Saint-Vincent", KNA: "Saint-Christophe", PNG: "Papouasie", GNQ: "Guinée équat." };
 const damNm = id => DAM_SHORT[id] || esc(CBY[id].name);
@@ -120,7 +125,7 @@ ENG.damier = {
     if (bad) return `${grid}<div class="dmq ko" role="status"><strong>${lock}Case bloquée</strong><p>${flagOf(bad)} <b>${esc(LeN(bad).replace("'", "’"))}</b> ne va pas avec</p><b class="r">${no.s}</b><small>0 point pour cette case. Les autres restent ouvertes.</small></div>
       <button class="btn" data-g="damnext">Case suivante</button>${fin}`;
     if (id) return `${grid}<div class="dmq ok" role="status"><strong>${flagOf(CBY[id])} ${esc(CBY[id].name)} : juste</strong><small>${a.s} + ${b.s}</small></div><button class="btn ghost" data-g="damfree">Reprendre ${esc(leN(CBY[id]))} pour une autre case</button><button class="btn" data-g="damnext">Case suivante</button>${fin}`;
-    return `${grid}<div class="dmq" role="status"><strong>Trouve un pays pour cette case</strong><b class="r">${a.s}</b><i>et</i><b class="r">${b.s}</b><small>${n} réponses possibles · ${pt} pts</small></div>
+    return `${grid}<div class="dmq" role="status"><strong>Trouve un pays pour cette case</strong><b class="r">${a.s}</b><i>et</i><b class="r">${b.s}</b><small><b>${n} réponses possibles</b> · ${pt} pts</small></div>
       <p class="dmw">${lock}<span><b>Une seule réponse par case.</b> Si elle est fausse, la case se bloque.</span></p>${payBox("Un pays…")}${fin}`;
   },
   type(g, val, submit) {

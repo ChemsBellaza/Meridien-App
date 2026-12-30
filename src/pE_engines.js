@@ -418,7 +418,7 @@ function pbDict() {
     const have = new Set(PB_DICT[k].flatMap(e => e.keys)); let prev = "";
     PB_LEX[k].split("|").forEach(t => {
       const w = prev.slice(0, A.indexOf(t[0])) + t.slice(1); prev = w;
-      const key = norm(w); if (!key || have.has(key)) return; have.add(key);
+      const key = norm(w); if (!key || have.has(key) || /isra[eë]l/i.test(w)) return; have.add(key);
       const label = w[0].toUpperCase() + w.slice(1);
       PB_DICT[k].push({ label, al: [label], keys: [key], x: true });
     });

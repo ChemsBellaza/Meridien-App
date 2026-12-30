@@ -117,7 +117,6 @@ IND;IN;Inde;;as;New Delhi;Delhi|New Dehli;1450;3287;1;
 IDN;ID;Indonésie;;as;Jakarta;;283.5;1905;1;
 IRN;IR;Iran;;as;Téhéran;Teheran;91.6;1648;1;
 IRQ;IQ;Irak;Iraq;as;Bagdad;Baghdad;46;438;1;
-ISR;IL;Israël;;as;Jérusalem;Tel-Aviv;9.4;22;1;
 JPN;JP;Japon;;as;Tokyo;;124;378;1;m
 JOR;JO;Jordanie;;as;Amman;;11.6;89;2;m
 KAZ;KZ;Kazakhstan;;as;Astana;;20.6;2725;1;l
@@ -216,7 +215,7 @@ const CBY = Object.fromEntries(COUNTRIES.map(c => [c.id, c]));
 const contGroup = c => c.cont === "oc" ? "as" : c.cont;
 const flagOf = c => c.iso2.replace(/./g, ch => String.fromCodePoint(127397 + ch.charCodeAt(0)));
 // articles : « la France », « le Mali », « l'Iran », « les Philippines », « Cuba »
-const NO_ART = new Set(["CUB", "HTI", "MDG", "MLT", "MCO", "SGP", "CYP", "DJI", "BHR", "OMN", "ISR", "MUS", "STP", "SMR", "LCA", "VCT", "KNA", "ATG", "KIR", "TUV", "NRU", "BRN", "TTO"]);
+const NO_ART = new Set(["CUB", "HTI", "MDG", "MLT", "MCO", "SGP", "CYP", "DJI", "BHR", "OMN", "MUS", "STP", "SMR", "LCA", "VCT", "KNA", "ATG", "KIR", "TUV", "NRU", "BRN", "TTO"]);
 const PLUR = new Set(["COM", "MDV", "SYC", "BHS", "PHL", "NLD", "USA", "ARE", "MHL", "SLB", "FJI", "PLW", "WSM", "TON"]);
 const MASC_E = new Set(["MEX", "KHM", "MOZ", "ZWE", "BLZ", "SUR", "GBR"]), FEM_X = new Set(["SLE"]);
 function artOf(c) {

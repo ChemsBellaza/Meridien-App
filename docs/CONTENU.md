@@ -2,6 +2,8 @@
 
 Règle : **rien n'entre dans le jeu sans être passé par les quatre étapes ci-dessous.** Un texte proposé par une IA reste une proposition tant que Chems n'a pas relu et validé la PR.
 
+Israël n'est pas dans le jeu (décision de Chems) : ni question, ni réponse. `tests/retrait.test.js` le vérifie.
+
 ## Les fichiers
 - `contenu/cap-*.txt` : Le Cap et La Mise. `question | valeur | unité | largeur de l'échelle | anecdote | page qui confirme` (page de Wikipédia en français, sauf préfixe `en:`).
 - `contenu/quiz-remplacements.txt` : quiz et citations. `question | bonne | faux | faux | faux | anecdote | page`.

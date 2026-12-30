@@ -25,7 +25,7 @@ const SIZES = [[375, 667], [390, 844], [320, 568], [1280, 800]], FMTS = ["damier
     for (const kind of Object.keys(FORMATS.damier.kinds)) for (const d of [0, 1, 2]) for (let i = 0; i < 40; i++) {
       const q = damMake(kind, d, R); ok("damier : grille", !!q, [kind, d]); if (!q) continue;
       const C = [...Array(9)].map((_, k) => damAns(q, k)), M = damMatch(C); ok("damier : solution complète", M && new Set(M).size === 9 && M.every((id, k) => C[k].includes(id)), [kind, d, q]);
-      ok("damier : règles différentes", new Set([...q.C, ...q.L]).size === 6); ok("damier : cases du niveau", d === 2 ? C.filter(L => L.length <= 3).length >= 4 : C.every(L => L.length >= 3), [d, C.map(L => L.length)]);
+      ok("damier : règles différentes", new Set([...q.C, ...q.L]).size === 6); ok("damier : cases du niveau", d === 2 ? C.filter(L => L.length <= 3).length >= 4 : C.every(L => L.length >= (d ? 3 : 4) && (d || L.filter(id => CBY[id].tier <= 1).length >= 3)) && (d || ![...Array(9)].some((_, k) => ["as", "medi"].every(x => damCell(q, k).some(z => z.k === x)))), [d, C.map(L => L.length)]);
     }
     // Dézoom : le départ est dans le pays, plus petit que l'arrivée, et l'arrivée montre tout le pays
     const wd = [];

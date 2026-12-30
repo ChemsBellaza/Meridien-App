@@ -4,6 +4,7 @@
 
 ## 1. À faire par Chems (je ne peux pas le faire à sa place)
 - [ ] **Pilotes 3 (branche `claude/pilotes-3`)** : Le Damier, Dézoom et Le Dîner, deuxième version à noter par Chems. Dézoom est déjà inscrit au dimanche 21 février 2027. Pour Le Damier et Le Dîner : une migration de calendrier et un geste d'entrée (`ENT_GESTE`) à faire après validation.
+- [ ] **v171, retrait d'Israël (branche `claude/retrait-israel`)** : codé et testé. À fusionner après les PR 46 et 47.
 - [ ] **v170, Les réserves, lot 2 (branche `claude/reserves-2`)** : codé et testé. Relecture par Chems, puis PR, à fusionner après la PR 46 et **avant le 11 janvier 2027** (les questions entrent le 18). Treize jeux de culture, 1 872 questions.
 - [ ] **v169, Les réserves, lot 1 (branche `claude/reserves`)** : codé et testé. Relecture d'un échantillon par Chems, puis PR à fusionner **avant le 4 janvier 2027** : les nouvelles questions entrent le 11, il faut une semaine pour que les téléphones se mettent à jour.
 - [ ] Listes d'alliances de Blocs (BRICS, Ligue arabe, Commonwealth) à revérifier une fois par an.

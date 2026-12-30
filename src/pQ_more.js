@@ -278,7 +278,7 @@ const NEWQ = {
       ],
       [
         ["Dans quel pays se trouve le temple d'Angkor Vat ?", ["Le Cambodge", "La Thaïlande", "Le Viêt Nam", "Le Laos"], "Le plus grand monument religieux du monde."],
-        ["Dans quel pays se trouve la cité rose de Pétra ?", ["La Jordanie", "L'Égypte", "Israël", "La Syrie"], "Elle est taillée dans la roche par les Nabatéens."],
+        ["Dans quel pays se trouve la cité rose de Pétra ?", ["La Jordanie", "L'Égypte", "Le Liban", "La Syrie"], "Elle est taillée dans la roche par les Nabatéens."],
         ["Dans quel pays se trouve le site maya de Chichén Itzá ?", ["Le Mexique", "Le Pérou", "Le Guatemala", "Le Honduras"], "Sa pyramide de Kukulkán est un calendrier de pierre."],
         ["Dans quelle ville se trouve la Cité interdite ?", ["Pékin", "Shanghai", "Hong Kong", "Tokyo"], "Palais des empereurs chinois pendant près de cinq siècles."],
         ["Dans quel pays se trouve le rocher sacré d'Uluru ?", ["L'Australie", "L'Afrique du Sud", "Le Brésil", "La Namibie"], "Un monolithe rouge au cœur du désert."],
