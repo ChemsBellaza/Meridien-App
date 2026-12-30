@@ -1,0 +1,154 @@
+# question | bonne réponse | faux | faux | faux | anecdote | page qui confirme (« = » : la page de la bonne réponse)
+## mythes 0
+Quelle arme Zeus lance-t-il quand il est en colère ? | La foudre | Un marteau | Une épée | Un filet | Les Cyclopes l'avaient forgée pour lui. | Zeus
+Quel petit dieu ailé tire des flèches d'amour ? | Cupidon | Mercure | Apollon | Bacchus | Les Grecs l'appelaient Éros. | Cupidon
+Quel est l'autre nom d'Hercule chez les Grecs ? | Héraclès | Persée | Jason | Achille | Hercule est son nom romain. | Hercule
+Quelle créature a un corps de femme et une queue de poisson dans les contes ? | La sirène | La harpie | La nymphe | La gorgone | Chez les Grecs, elle avait plutôt un corps d'oiseau. | Sirène (mythologie grecque)
+Quel animal fabuleux crache souvent du feu ? | Le dragon | La licorne | Le phénix | Le griffon | En Chine, il porte bonheur et apporte la pluie. | Dragon
+Quel oiseau renaît de ses cendres ? | Le phénix | Le corbeau | L'aigle | La chouette | On dit encore « renaître comme un phénix ». | Phénix
+Quel cheval blanc porte une corne sur le front ? | La licorne | Pégase | Le centaure | L'hippogriffe | C'est l'animal national de l'Écosse. | Licorne
+Quel monstre a une tête de taureau et vit dans un labyrinthe ? | Le Minotaure | Le Cyclope | Le Sphinx | Le Cerbère | Il vivait en Crète, chez le roi Minos. | Minotaure
+Avec quoi les Grecs entrent-ils dans Troie par la ruse ? | Un cheval de bois | Une échelle d'or | Un tapis volant | Un faux bateau | Des soldats s'étaient cachés à l'intérieur. | Cheval de Troie
+Quel oiseau accompagne la déesse Athéna ? | La chouette | L'aigle | Le paon | Le corbeau | Elle figure encore sur la pièce grecque d'un euro. | Chouette d'Athéna
+Quel animal allaite Romulus et Rémus ? | Une louve | Une ourse | Une vache | Une lionne | C'est toujours le symbole de Rome. | Louve capitoline
+Quel dieu romain correspond à Arès, le dieu de la guerre ? | Mars | Vulcain | Mercure | Pluton | Un mois et une planète portent son nom. | Mars (mythologie)
+Quel dieu romain correspond à Poséidon ? | Neptune | Pluton | Vulcain | Saturne | Une planète bleue s'appelle comme lui. | Neptune (mythologie)
+Quelle boisson donne l'immortalité aux dieux grecs, servie avec l'ambroisie ? | Le nectar | Le vin | Le lait | L'hydromel | On utilise encore le mot pour un délicieux jus de fruits. | Nectar (mythologie)
+Quel héros breton retire l'épée Excalibur d'un rocher ? | Le roi Arthur | Lancelot | Merlin | Tristan | Dans d'autres versions, une dame du lac la lui donne. | Excalibur
+Quel enchanteur conseille le roi Arthur ? | Merlin | Gandalf | Mordred | Perceval | On montre son tombeau en forêt de Paimpont. | Merlin
+## mythes 1
+Quel dieu grec forge les armes des dieux ? | Héphaïstos | Hermès | Arès | Apollon | Il boite et travaille sous les volcans. | Héphaïstos
+Quelle déesse grecque veille sur les moissons ? | Déméter | Hestia | Artémis | Héra | L'hiver arrive quand sa fille est aux Enfers. | Déméter
+Quelle jeune fille est enlevée par Hadès ? | Perséphone | Ariane | Daphné | Eurydice | Elle a mangé des grains de grenade aux Enfers. | Perséphone
+Qui donne à Thésée le fil pour sortir du labyrinthe ? | Ariane | Phèdre | Médée | Pénélope | On parle encore du « fil » qui porte son nom. | Ariane
+Quel architecte construit le labyrinthe de Crète ? | Dédale | Pygmalion | Icare | Cadmos | Son nom est devenu un mot courant. | Dédale
+Que doivent rapporter Jason et ses compagnons ? | La Toison d'or | Les pommes d'or | Le Graal | La tête de Méduse | Leur navire s'appelait l'Argo. | Toison d'or
+Quel héros tranche la tête de Méduse ? | Persée | Thésée | Jason | Héraclès | Il l'a regardée dans le reflet de son bouclier. | Persée
+Quel roi change en or tout ce qu'il touche ? | Midas | Crésus | Minos | Priam | Il a vite regretté son vœu à l'heure du repas. | Midas
+Comment s'appelle le cyclope aveuglé par Ulysse ? | Polyphème | Triton | Antée | Géryon | Ulysse lui avait dit s'appeler « Personne ». | Polyphème
+Quelle magicienne change les compagnons d'Ulysse en porcs ? | Circé | Médée | Calypso | Cassandre | Ulysse résiste grâce à une herbe magique. | Circé
+Quelle créature pose une énigme aux voyageurs de Thèbes ? | Le Sphinx | La Chimère | L'Hydre | La Gorgone | La réponse était l'homme. | Sphinx (mythologie grecque)
+Quel héros résout l'énigme du Sphinx ? | Œdipe | Thésée | Ajax | Cadmos | Il devient alors roi de Thèbes, sans savoir qui il est. | Œdipe
+Quel monstre voit ses têtes repousser quand on les coupe ? | L'hydre de Lerne | Python | Le Léviathan | Typhon | Héraclès a brûlé les cous pour en venir à bout. | Hydre de Lerne
+Quelle déesse égyptienne reconstitue le corps d'Osiris ? | Isis | Hathor | Sekhmet | Maât | Elle est aussi la mère d'Horus. | Isis
+Comment appelle-t-on le paradis des guerriers vikings ? | Le Valhalla | L'Olympe | L'Éden | L'Avalon | Ils y festoient et s'y battent chaque jour. | Valhalla
+Comment s'appellent les guerrières qui emportent les morts au Valhalla ? | Les Walkyries | Les Amazones | Les Nornes | Les Érinyes | Wagner leur a consacré un opéra. | Valkyrie
+## mythes 2
+Quel dieu égyptien assassine son frère Osiris ? | Seth | Horus | Thot | Ptah | C'est le dieu du désert et du désordre. | Seth
+Quel dieu égyptien à tête d'ibis est le patron des scribes ? | Thot | Sobek | Khnoum | Amon | On lui attribuait l'invention de l'écriture. | Thot
+Quel dieu égyptien a une tête de crocodile ? | Sobek | Thot | Bès | Khépri | De vrais crocodiles étaient momifiés en son honneur. | Sobek
+Que pèse-t-on face au cœur du mort dans l'au-delà égyptien ? | Une plume | Une pièce d'or | Un scarabée | Une fleur de lotus | C'est la plume de Maât, déesse de la vérité. | Maât
+Quel loup géant doit dévorer Odin ? | Fenrir | Garm | Sköll | Hati | Il fut attaché par un ruban magique. | Fenrir
+Quel serpent géant entoure le monde des Vikings ? | Jörmungandr | Nidhögg | Fafnir | Apophis | Thor a failli le pêcher. | Jörmungandr
+Quel cheval à huit pattes porte Odin ? | Sleipnir | Grani | Bucéphale | Pégase | Loki est sa mère. | Sleipnir
+Quel dieu nordique meurt à cause d'une branche de gui ? | Baldr | Tyr | Freyr | Bragi | Sa mère avait oublié de faire jurer cette plante. | Baldr
+Quelle princesse troyenne prédit l'avenir sans être crue ? | Cassandre | Hécube | Andromaque | Polyxène | Apollon l'avait punie ainsi. | Cassandre
+Quel fils de Vénus fuit Troie avec son père sur le dos ? | Énée | Hector | Pâris | Ascagne | Les Romains voyaient en lui leur ancêtre. | Énée
+Quelle reine de Carthage meurt d'amour pour Énée ? | Didon | Lavinia | Créuse | Médée | Purcell en a fait un opéra. | Didon
+Qui est condamné à avoir toujours faim et soif, devant de l'eau et des fruits ? | Tantale | Sisyphe | Ixion | Prométhée | On parle encore de son « supplice ». | Tantale
+Quelle nymphe se change en laurier pour fuir Apollon ? | Daphné | Écho | Syrinx | Calypso | Le Bernin en a fait une sculpture célèbre. | Daphné
+Quel sculpteur tombe amoureux de sa statue ? | Pygmalion | Dédale | Phidias | Épiméthée | Aphrodite donne la vie à l'œuvre. | Pygmalion et Galatée
+Quel héros mésopotamien cherche l'immortalité après la mort de son ami Enkidu ? | Gilgamesh | Marduk | Utnapishtim | Sargon | Son récit compte parmi les plus vieux du monde. | Gilgamesh
+Quel dieu aztèque est un serpent à plumes ? | Quetzalcoatl | Tlaloc | Huitzilopochtli | Tezcatlipoca | Les Mayas l'appelaient Kukulkan. | Quetzalcoatl
+## auteurs 0
+Qui a créé Boule et Bill ? | Jean Roba | Peyo | Franquin | Uderzo | Bill est un cocker, comme le chien de l'auteur. | Boule et Bill
+Qui a dessiné les aventures d'Astérix ? | Albert Uderzo | Morris | Hergé | Jijé | Il aimait aussi beaucoup les Ferrari. | Albert Uderzo
+Qui a créé les Schtroumpfs ? | Peyo | Franquin | Roba | Hergé | Le mot est né en demandant du sel à table. | Peyo
+Qui a créé Gaston Lagaffe ? | André Franquin | Peyo | Morris | Jean Roba | Il a aussi inventé le Marsupilami. | André Franquin
+Qui a dessiné Lucky Luke ? | Morris | Uderzo | Hergé | Franquin | Son cow-boy a remplacé sa cigarette par un brin d'herbe. | Morris (dessinateur)
+Qui a écrit la version la plus connue du « Petit Chaperon rouge » en France, en 1697 ? | Charles Perrault | Les frères Grimm | Andersen | Madame d'Aulnoy | Dans sa version, personne ne sauve la fillette. | Le Petit Chaperon rouge
+Quel auteur danois a écrit « La Petite Sirène » ? | Andersen | Perrault | Grimm | Ibsen | Une statue de son héroïne se trouve à Copenhague. | La Petite Sirène
+Quels frères allemands ont recueilli « Hansel et Gretel » ? | Les frères Grimm | Les frères Lumière | Les frères Goncourt | Les frères Mann | Ils travaillaient aussi à un grand dictionnaire. | Hansel et Gretel
+Qui a écrit « Le Tour du monde en quatre-vingts jours » ? | Jules Verne | Victor Hugo | Alexandre Dumas | Hector Malot | Le voyage part d'un pari. | Le Tour du monde en quatre-vingts jours
+Qui a écrit « Matilda » et « Le Bon Gros Géant » ? | Roald Dahl | J. K. Rowling | Enid Blyton | Lewis Carroll | Il avait été pilote de chasse. | Matilda (roman)
+Quel poète a écrit « Demain, dès l'aube » ? | Victor Hugo | Paul Verlaine | Jacques Prévert | Arthur Rimbaud | Le poème parle de sa fille Léopoldine. | Demain dès l'aube
+Quelle romancière a créé Hercule Poirot et Miss Marple ? | Agatha Christie | Mary Higgins Clark | P. D. James | Fred Vargas | Ses livres se sont vendus par milliards. | Agatha Christie
+Qui a écrit « Les Quatre Filles du docteur March » ? | Louisa May Alcott | Jane Austen | Astrid Lindgren | Enid Blyton | Elle s'est inspirée de ses propres sœurs. | Les Quatre Filles du docteur March
+Qui a écrit « Les Malheurs de Sophie » ? | La comtesse de Ségur | George Sand | Colette | Madame de La Fayette | Elle était née en Russie. | Les Malheurs de Sophie
+Qui a écrit « Sans famille », l'histoire de Rémi et de Vitalis ? | Hector Malot | Jules Verne | Alphonse Daudet | Jules Renard | Rémi voyage avec un singe et des chiens. | Sans famille
+Qui a écrit « Fifi Brindacier » ? | Astrid Lindgren | Tove Jansson | Selma Lagerlöf | Enid Blyton | Elle a inventé l'histoire pour sa fille malade. | Fifi Brindacier
+## auteurs 1
+Qui a écrit « Candide » ? | Voltaire | Rousseau | Diderot | Montesquieu | Le héros finit par vouloir cultiver son jardin. | Candide
+Qui a écrit « Du contrat social » ? | Jean-Jacques Rousseau | Voltaire | Montesquieu | Diderot | Il était né à Genève. | Du contrat social
+Qui a écrit les « Lettres persanes » ? | Montesquieu | Voltaire | Diderot | Marivaux | Deux étrangers y observent les Parisiens. | Lettres persanes
+Qui a écrit « Le Cid » ? | Pierre Corneille | Jean Racine | Molière | Beaumarchais | La pièce déclencha une grande querelle. | Le Cid
+Qui a écrit « Andromaque » et « Bérénice » ? | Jean Racine | Pierre Corneille | Molière | Marivaux | Il devint ensuite historien du roi. | Andromaque (Racine)
+Qui a écrit « Le Mariage de Figaro » ? | Beaumarchais | Marivaux | Molière | Musset | Mozart en a tiré un opéra. | Le Mariage de Figaro
+Qui a écrit « Gargantua » ? | François Rabelais | Michel de Montaigne | Clément Marot | Ronsard | Il était aussi médecin. | Gargantua
+Qui a écrit les « Essais » au XVIe siècle ? | Michel de Montaigne | Rabelais | Blaise Pascal | Descartes | Il fut maire de Bordeaux. | Essais (Montaigne)
+Qui a écrit « La Mare au diable » ? | George Sand | Colette | Madame de Staël | Marguerite Duras | Son vrai prénom était Aurore. | La Mare au diable
+Quel poète a écrit « Le Dormeur du val » ? | Arthur Rimbaud | Paul Verlaine | Stéphane Mallarmé | Charles Baudelaire | Il a cessé d'écrire vers vingt ans. | Le Dormeur du val
+Quel poète a écrit « Le Pont Mirabeau » ? | Guillaume Apollinaire | Paul Éluard | Louis Aragon | Blaise Cendrars | Il est mort de la grippe espagnole. | Le Pont Mirabeau
+Qui a écrit « L'Écume des jours » ? | Boris Vian | Raymond Queneau | Albert Camus | Jacques Prévert | Un nénuphar y pousse dans un poumon. | L'Écume des jours
+Qui a écrit « La Peste » ? | Albert Camus | Jean-Paul Sartre | André Malraux | Jean Giono | L'histoire se passe à Oran. | La Peste
+Qui a écrit « L'Île au trésor » ? | Robert Louis Stevenson | Daniel Defoe | Jack London | Mark Twain | Il a fini sa vie aux îles Samoa. | L'Île au trésor
+Qui a écrit « Robinson Crusoé » ? | Daniel Defoe | Jonathan Swift | Robert Louis Stevenson | Charles Dickens | Un vrai marin abandonné l'a peut-être inspiré. | Robinson Crusoé
+Qui a écrit « Les Raisins de la colère » ? | John Steinbeck | William Faulkner | Ernest Hemingway | Scott Fitzgerald | Une famille y fuit l'Oklahoma pour la Californie. | Les Raisins de la colère
+## auteurs 2
+Qui a écrit « La Princesse de Clèves » ? | Madame de La Fayette | Madame de Sévigné | Louise Labé | Madame de Staël | Le livre parut d'abord sans nom d'auteur. | La Princesse de Clèves
+Qui a écrit « Jacques le Fataliste » ? | Denis Diderot | Voltaire | Jean-Jacques Rousseau | Marivaux | Il dirigeait aussi l'Encyclopédie. | Jacques le Fataliste et son maître
+Qui a écrit « Mémoires d'outre-tombe » ? | Chateaubriand | Lamartine | Vigny | Saint-Simon | Il est enterré face à la mer à Saint-Malo. | Mémoires d'outre-tombe
+Qui a écrit « L'Amant », prix Goncourt 1984 ? | Marguerite Duras | Françoise Sagan | Nathalie Sarraute | Annie Ernaux | Elle avait grandi en Indochine. | L'Amant
+Qui a écrit « La Vie mode d'emploi » ? | Georges Perec | Raymond Queneau | Claude Simon | Italo Calvino | Il a aussi écrit un roman entier sans la lettre « e ». | La Vie mode d'emploi
+Qui a écrit « La Cantatrice chauve » ? | Eugène Ionesco | Samuel Beckett | Jean Genet | Jean Anouilh | On la joue sans arrêt à Paris depuis 1957. | La Cantatrice chauve
+Quelle Française reçoit le prix Nobel de littérature en 2022 ? | Annie Ernaux | Leïla Slimani | Amélie Nothomb | Maryse Condé | « Les Années » est l'un de ses livres majeurs. | Annie Ernaux
+Qui a écrit « Lolita » ? | Vladimir Nabokov | Boris Pasternak | Saul Bellow | Philip Roth | Il était aussi spécialiste des papillons. | Lolita
+Qui a écrit « Le Maître et Marguerite » ? | Mikhaïl Boulgakov | Boris Pasternak | Maxime Gorki | Anton Tchekhov | Le diable s'y promène à Moscou avec un chat. | Le Maître et Marguerite
+Qui a écrit « La Montagne magique » ? | Thomas Mann | Hermann Hesse | Stefan Zweig | Robert Musil | Le roman se passe dans un sanatorium de Davos. | La Montagne magique
+Qui a écrit « Le Nom de la rose » ? | Umberto Eco | Italo Calvino | Primo Levi | Dino Buzzati | Un moine y enquête dans une abbaye. | Le Nom de la rose
+Qui a écrit « Mrs Dalloway » ? | Virginia Woolf | Katherine Mansfield | Edith Wharton | Doris Lessing | Tout se passe en une seule journée à Londres. | Mrs Dalloway
+Qui a écrit « Beloved » et reçu le Nobel en 1993 ? | Toni Morrison | Alice Walker | Maya Angelou | Nadine Gordimer | Elle fut aussi éditrice à New York. | Toni Morrison
+Qui a écrit « Fictions », recueil plein de labyrinthes ? | Jorge Luis Borges | Julio Cortázar | Pablo Neruda | Octavio Paz | Devenu aveugle, il dirigeait la Bibliothèque nationale. | Jorge Luis Borges
+Quel Chilien a écrit « Vingt poèmes d'amour et une chanson désespérée » ? | Pablo Neruda | Octavio Paz | César Vallejo | Vicente Huidobro | Il fut aussi ambassadeur à Paris. | Pablo Neruda
+Qui a écrit « Le Décaméron » ? | Boccace | Pétrarque | Dante | L'Arioste | Dix jeunes gens s'y racontent cent histoires. | Décaméron
+## personnages 0
+Quelle fillette entre dans la maison des trois ours ? | Boucle d'or | Gretel | Alice | Fifi | Elle casse la plus petite des chaises. | Boucles d'or et les Trois Ours
+Quel personnage de conte sème des cailloux blancs ? | Le Petit Poucet | Pinocchio | Le Vaillant Petit Tailleur | Le Chat botté | Il est le plus petit de sept frères. | Le Petit Poucet
+Quelle princesse dort pendant cent ans ? | La Belle au bois dormant | Blanche-Neige | Raiponce | Peau d'Âne | Elle s'était piquée avec un fuseau. | La Belle au bois dormant
+Dans quel conte des frères Grimm quatre animaux partent-ils devenir musiciens ? | Les Musiciens de Brême | Le Vilain Petit Canard | Les Trois Petits Cochons | Le Chat botté | Un âne, un chien, un chat et un coq font fuir des voleurs. | Les Musiciens de Brême
+Qui trouve une lampe habitée par un génie ? | Aladin | Ali Baba | Sinbad | Shéhérazade | Son histoire a été ajoutée par un traducteur français. | Aladin ou la Lampe merveilleuse
+Qui dit « Sésame, ouvre-toi » pour entrer dans une grotte ? | Ali Baba | Aladin | Sinbad | Robin des Bois | Quarante voleurs y cachaient leur trésor. | Ali Baba et les Quarante Voleurs
+Quel hors-la-loi vole aux riches pour donner aux pauvres ? | Robin des Bois | Zorro | Arsène Lupin | Ivanhoé | Il se cache dans la forêt de Sherwood. | Robin des Bois
+Quel justicier masqué signe d'un Z ? | Zorro | Robin des Bois | Batman | Fantômas | Son nom veut dire « renard » en espagnol. | Zorro
+Quel cow-boy tire plus vite que son ombre ? | Lucky Luke | Blueberry | Billy the Kid | Buffalo Bill | Son cheval s'appelle Jolly Jumper. | Lucky Luke
+Quels quatre frères bandits sont les ennemis de Lucky Luke ? | Les Dalton | Les James | Les Marx | Les Clanton | Plus ils sont grands, plus ils sont bêtes. | Lucky Luke
+Comment s'appelle le chien d'Obélix ? | Idéfix | Milou | Rantanplan | Bill | Il pleure quand on abat un arbre. | Idéfix
+Quel druide prépare la potion magique ? | Panoramix | Assurancetourix | Abraracourcix | Agecanonix | Il cueille le gui avec une serpe d'or. | Panoramix
+Quel ami barbu et marin accompagne Tintin ? | Le capitaine Haddock | Le professeur Tournesol | Dupont | Nestor | « Mille sabords ! » est l'un de ses jurons. | Capitaine Haddock
+Quel savant distrait et dur d'oreille aide Tintin ? | Le professeur Tournesol | Dupond | Rastapopoulos | Allan | Il porte toujours un pendule. | Professeur Tournesol
+Quelle fée minuscule accompagne Peter Pan ? | La fée Clochette | La fée Carabosse | Mélusine | La fée bleue | On la sauve en applaudissant. | Fée Clochette
+Quel ours gourmand adore le miel et vit avec Porcinet ? | Winnie l'ourson | Paddington | Baloo | Yogi | Il porte le nom d'une vraie ourse du zoo de Londres. | Winnie l'ourson
+## personnages 1
+Quel Anglais fait le tour du monde en 80 jours ? | Phileas Fogg | Passepartout | Michel Strogoff | Fix | Il a fait ce pari dans un club de Londres. | Phileas Fogg
+Comment s'appelle le valet français de Phileas Fogg ? | Passepartout | Conseil | Planchet | Figaro | Il oublie d'éteindre le gaz avant de partir. | Passepartout
+Quel mousquetaire de Dumas rêve d'entrer dans les ordres ? | Aramis | Athos | Porthos | D'Artagnan | Il porte la soutane autant que l'épée. | Aramis
+Quel policier poursuit Jean Valjean ? | Javert | Thénardier | Marius | Vidocq | Il croit à la loi plus qu'à la pitié. | Javert
+Quel gamin de Paris chante sur les barricades ? | Gavroche | Poil de Carotte | Oliver Twist | Rémi | Son nom désigne aujourd'hui un gamin des rues. | Gavroche
+Quelle petite fille Jean Valjean arrache-t-il aux Thénardier ? | Cosette | Éponine | Fantine | Azelma | Il lui offre une grande poupée. | Cosette
+Quel compagnon indigène Robinson rencontre-t-il sur son île ? | Vendredi | Lundi | Mardi | Dimanche | Il porte le nom du jour de leur rencontre. | Robinson Crusoé
+Dans quel pays Gulliver est-il un géant ? | Lilliput | Brobdingnag | Laputa | Utopia | Ses habitants mesurent environ quinze centimètres. | Lilliput
+Quel savant fabrique une créature avec des morceaux de cadavres ? | Victor Frankenstein | Le docteur Jekyll | Le docteur Moreau | Le professeur Challenger | On donne souvent son nom à la créature, par erreur. | Victor Frankenstein
+Quel ami médecin raconte les enquêtes de Sherlock Holmes ? | Le docteur Watson | Lestrade | Moriarty | Mycroft | Il revient de la guerre d'Afghanistan. | Docteur Watson
+Quel est le pire ennemi de Sherlock Holmes ? | Moriarty | Lestrade | Watson | Mycroft | Ils tombent ensemble près d'une cascade suisse. | Professeur Moriarty
+Quel hobbit doit détruire l'Anneau ? | Frodon | Sam | Bilbon | Pippin | Son oncle l'avait trouvé dans une grotte. | Frodon Sacquet
+Quelle créature appelle l'Anneau « mon précieux » ? | Gollum | Sauron | Saroumane | Sylvebarbe | Il s'appelait autrefois Sméagol. | Gollum
+Quel vampire de Transylvanie voyage jusqu'en Angleterre ? | Dracula | Nosferatu | Lestat | Carmilla | Il se déplace avec des caisses de terre. | Comte Dracula
+Quel mari jaloux garde une pièce interdite dans son château ? | Barbe-Bleue | Le duc de Berry | L'ogre | Riquet | Ses femmes disparaissaient l'une après l'autre. | La Barbe bleue
+Quelle conteuse sauve sa vie en racontant une histoire chaque nuit ? | Shéhérazade | Dinarzade | Morgane | Pénélope | Elle s'arrêtait toujours au meilleur moment. | Shéhérazade
+## personnages 2
+Quel valet rusé trompe Géronte dans une pièce de Molière ? | Scapin | Sganarelle | Figaro | Arlequin | « Que diable allait-il faire dans cette galère ? » | Les Fourberies de Scapin
+Quel bourgeois de Molière apprend qu'il fait de la prose sans le savoir ? | Monsieur Jourdain | Argan | Orgon | Chrysale | Il rêve de devenir gentilhomme. | Le Bourgeois gentilhomme
+Quel misanthrope est amoureux de Célimène ? | Alceste | Philinte | Oronte | Dorante | Il déteste l'hypocrisie des salons. | Le Misanthrope
+Quelle femme inspire l'amour de Cyrano et de Christian ? | Roxane | Chimène | Célimène | Rosine | Elle est la cousine de Cyrano. | Cyrano de Bergerac (Rostand)
+Quelle jeune fille aime Rodrigue, qui a tué son père ? | Chimène | Camille | Junie | Hermione | Elle lui dit : « Va, je ne te hais point. » | Le Cid
+Quelle courtisane de Zola meurt défigurée à la fin du roman ? | Nana | Gervaise | Renée | Séverine | C'est la fille de Gervaise, dans « L'Assommoir ». | Nana (roman)
+Quel est le nom du mineur révolté de « Germinal » ? | Étienne Lantier | Maheu | Souvarine | Chaval | Il est le frère de Nana. | Étienne Lantier
+Quel forçat évadé se cache derrière Vautrin chez Balzac ? | Jacques Collin | Lucien de Rubempré | Eugène de Rastignac | Goriot | Il finit chef de la police. | Vautrin
+Quel jeune poète d'Angoulême perd ses illusions à Paris ? | Lucien de Rubempré | Rastignac | Julien Sorel | Frédéric Moreau | Il est le héros d'« Illusions perdues ». | Illusions perdues
+Quel héros de Flaubert aime Madame Arnoux toute sa vie ? | Frédéric Moreau | Charles Bovary | Bouvard | Salammbô | Le roman s'appelle « L'Éducation sentimentale ». | L'Éducation sentimentale
+Quel ambitieux de Maupassant réussit grâce aux femmes ? | Georges Duroy | Julien Sorel | Rastignac | Des Esseintes | On le surnomme Bel-Ami. | Bel-Ami
+Quel vieux pêcheur cubain d'Hemingway lutte contre un espadon géant ? | Santiago | Achab | Queequeg | Ismaël | Il n'avait rien pêché depuis quatre-vingt-quatre jours. | Le Vieil Homme et la Mer
+Quel homme se réveille transformé en insecte chez Kafka ? | Gregor Samsa | Joseph K. | Karl Rossmann | Le Chasseur Gracchus | Son premier souci est d'arriver en retard au travail. | La Métamorphose
+Quel héros de Salinger erre dans New York après son renvoi du lycée ? | Holden Caulfield | Tom Sawyer | Nick Carraway | Dean Moriarty | Il déteste tout ce qui sonne faux. | L'Attrape-cœurs
+Quel riche mystérieux donne des fêtes à Long Island pour revoir Daisy ? | Gatsby | Nick Carraway | Tom Buchanan | Dorian Gray | Une lumière verte brille de l'autre côté de la baie. | Gatsby le Magnifique
+Quel jeune homme reste beau tandis que son portrait vieillit ? | Dorian Gray | Lord Henry | Heathcliff | Basil Hallward | C'est le seul roman d'Oscar Wilde. | Le Portrait de Dorian Gray

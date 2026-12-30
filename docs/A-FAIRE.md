@@ -3,6 +3,7 @@
 > Mis à jour le 19 novembre 2026 (après la v43). Cocher (✅) ou déplacer dans « Fait » à chaque lot. Remplace progressivement `ROADMAP.md` (ancien plan par lots).
 
 ## 1. À faire par Chems (je ne peux pas le faire à sa place)
+- [ ] **v170, Les réserves, lot 2 (branche `claude/reserves-2`)** : codé et testé. Relecture par Chems, puis PR, à fusionner après la PR 46 et **avant le 11 janvier 2027** (les questions entrent le 18). Treize jeux de culture, 1 872 questions.
 - [ ] **v169, Les réserves, lot 1 (branche `claude/reserves`)** : codé et testé. Relecture d'un échantillon par Chems, puis PR à fusionner **avant le 4 janvier 2027** : les nouvelles questions entrent le 11, il faut une semaine pour que les téléphones se mettent à jour.
 - [ ] Listes d'alliances de Blocs (BRICS, Ligue arabe, Commonwealth) à revérifier une fois par an.
 - [x] v168, Moi et mon familier : en ligne (PR 45). Reste à vérifier sur téléphone.

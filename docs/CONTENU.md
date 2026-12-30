@@ -5,8 +5,9 @@ Règle : **rien n'entre dans le jeu sans être passé par les quatre étapes ci-
 ## Les fichiers
 - `contenu/cap-*.txt` : Le Cap et La Mise. `question | valeur | unité | largeur de l'échelle | anecdote | page qui confirme` (page de Wikipédia en français, sauf préfixe `en:`).
 - `contenu/quiz-remplacements.txt` : quiz et citations. `question | bonne | faux | faux | faux | anecdote | page`.
+- `contenu/lot2-<jeu>.txt` : jeux de culture, 16 questions de plus par case. Même format que le quiz ; `=` en dernière colonne veut dire « la page de la bonne réponse », et `wikt:` une page du Wiktionnaire (Langues, Expressions).
 - `contenu/retraits.txt` : questions qui ne sont plus posées, avec le double qui reste. Rien n'est effacé de `src/`.
-- `src/pQ_lot1.js` : **généré**, ne pas modifier à la main.
+- `src/pQ_lot1.js`, `src/pQ_lot2.js` : **générés**, ne pas modifier à la main.
 
 ## Les quatre étapes
 1. **Écrire** dans `contenu/`, avec une page source par question. On vérifie un fait sur la page, on ne recopie jamais son texte.
