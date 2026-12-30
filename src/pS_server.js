@@ -393,9 +393,10 @@ SRV.attempts = {}; SRV.ov = null; SRV.sum = null;
 // Réponse illisible ou réseau coupé : on garde la dernière copie connue.
 async function srvLoadRots(day) {
   if (SRV.rotDay === day) return;
-  const r = await srvGet("/rest/v1/rotations?select=from_day,position,format&order=from_day,position");
+  let r, L = []; // par paquets de 500 : le serveur ne rend jamais plus de 1000 lignes à la fois, un calendrier coupé donnerait un autre jeu
+  do { r = await srvGet(`/rest/v1/rotations?select=from_day,position,format&order=from_day,position&limit=500&offset=${L.length}`); if (r.ok && Array.isArray(r.data)) L = L.concat(r.data); } while (r.ok && Array.isArray(r.data) && r.data.length === 500);
   if (!r.ok && r.status !== 404) return;
-  const by = {}; if (r.ok && Array.isArray(r.data)) r.data.forEach(x => { (by[x.from_day] = by[x.from_day] || [])[x.position] = x.format; });
+  const by = {}; if (r.ok) L.forEach(x => { (by[x.from_day] = by[x.from_day] || [])[x.position] = x.format; });
   const rots = Object.keys(by).map(from => ({ from, order: Array.from(by[from]) }));
   if (rots.some(R => R.order.some(f => !FORMATS[f]))) return; // jeu inconnu de cette version de l'appli
   SRV.rotDay = day;

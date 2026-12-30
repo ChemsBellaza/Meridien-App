@@ -29,7 +29,7 @@ const SIZES = [[375, 667], [390, 844], [320, 568]], FMTS = ["interro", "grandtou
     const E = { hasard: [], milieu: [] };
     for (const c of Object.keys(FORMATS.echelle.kinds)) for (const d of [0, 1, 2]) for (let i = 0; i < 40; i++) {
       const id = echPick(c, d, R, new Set()); ok("échelle : pays d’un autre continent", id && echShape(id) && CBY[id].cont !== ECH_MAP[c][3], [c, d, id]);
-      const lo = -(.12 + .76 * R()) * ECH_W; E.hasard.push(echShare(lo + R() * ECH_W, d)); E.milieu.push(echShare(lo + ECH_W / 2, d));
+      for (let t = 0; t < 20; t++) { const lo = -(.12 + .76 * R()) * ECH_W; E.hasard.push(echShare(lo + R() * ECH_W, d)); E.milieu.push(echShare(lo + ECH_W / 2, d)); }
     }
     // surface réellement dessinée = surface du pays, à 1 % près
     const cv = Object.keys(MAP.shapes).filter(id => echShape(id)).map(id => { const a = echShape(id).d.split("M").filter(Boolean).reduce((n, x) => n + echArea(x.replace("Z", "").split("L").map(p => p.split(" ").map(Number))), 0); return Math.abs(a / CBY[id].area - 1); });
