@@ -1,6 +1,6 @@
 # Journal des versions
 
-- **v174 (30 déc. 2026, branche `claude/interface`, posée sur `claude/entetes`, à valider par Chems) — Interface : boost, groupes, historique, palmarès, réglages** (`src/pO_interface.js`, `tests/interface.test.js` et `tests/demo-groupes.js` nouveaux ; `src/p5_ui.js`, `pO_groupe.js`, `pO_nav.js`, `pS_server.js`, `pW_rituals.js`, `pZ_season.js`, `pU_news.js`, `pM_mobile.js`, `head.html`…) :
+- **v174 (30 déc. 2026, branche `claude/interface`, validé par Chems) — Interface : boost, groupes, historique, palmarès, réglages** (`src/pO_interface.js`, `tests/interface.test.js` et `tests/demo-groupes.js` nouveaux ; `src/p5_ui.js`, `pO_groupe.js`, `pO_nav.js`, `pS_server.js`, `pW_rituals.js`, `pZ_season.js`, `pU_news.js`, `pM_mobile.js`, `head.html`…) :
   - **boost** : un billet doré au-dessus de « Jouer » (disponible, activé, pas encore utilisé). Mêmes règles, même confirmation ;
   - **en-tête de groupe** : un seul composant pour Aujourd'hui et Classement. Emblème par groupe (emoji du nom ou initiales), joueurs, autres groupes, historique ;
   - **historique dans le groupe** : la page d'historique existante, limitée au groupe ouvert ;
