@@ -84,19 +84,23 @@ function nvRetour(s) {
 
 /* ---------- les retrouvailles, à la première ouverture ---------- */
 const nvAttend = () => { const e = SRV.fam; return !!(e && e.actif && !e.commence && e.droit && store.profile && !nvOn()); };
+// v176, demande de Chems : on ne passe plus à côté. La scène ne se joue qu'une fois, mais le choix revient à chaque lancement et passe avant « Jouer », jusqu'à ce qu'il soit fait.
+// Seule sortie : le serveur n'a pas pu enregistrer (retroFin). Le joueur joue quand même, et le choix revient au lancement suivant.
+const nvDevant = () => nvAttend() && ui.nvPause !== today() && tutoState().done;
+function nvAvantJeu() { if (!nvDevant()) return false; if (!ui.retro) nvLance(!store.profile.nvVu); return true; }
 function nvLance(scene) {
   const P = store.profile, B = P.petBook || {}, K = [...(P.kept || []), ...(P.seen || [])], sp = P.pet.species;
-  const o = { sp, stade: stageOf(P.pet), shiny: P.pet.shiny || "normal", parties: (B[sp] || {}).games || 0, connus: Object.keys(SPECIES).filter(k => k !== sp && (((B[k] || {}).games || 0) > 0 || K.includes("species:" + k))) };
+  const o = { vue: ["group", "me"].includes(ui.view) ? ui.view : "", sp, stade: stageOf(P.pet), shiny: P.pet.shiny || "normal", parties: (B[sp] || {}).games || 0, connus: Object.keys(SPECIES).filter(k => k !== sp && (((B[k] || {}).games || 0) > 0 || K.includes("species:" + k))) };
   P.nvVu = 1; save(); const b = P.nvBr || {}; // choix déjà faits avant une fermeture : on les retrouve
   if (b.comp) Object.assign(o, { comp: b.comp, dons: (b.dons || []).filter(k => k in SPECIES && k !== b.comp) });
   if (scene) retroOuvre(o); else { ui.retro = { comp: NV_ORDRE.includes(sp) ? sp : "", dons: [], ...o, etape: b.comp && b.etape || "choix" }; window.scrollTo(0, 0); render(); }
 }
-// une seule fois toute seule ; ensuite une carte sur l'accueil et dans Moi. Jamais pendant une partie, une fenêtre ou une saisie
+// toute seule à chaque lancement tant que rien n'est choisi. Jamais pendant une partie, une fenêtre ou une saisie : elle attend son tour
 let nvMin = 0;
 function nvAuto() {
-  clearTimeout(nvMin); if (!nvAttend() || store.profile.nvVu || game || !["hub", "group", "me"].includes(ui.view) || !tutoState().done) return;
-  const a = document.activeElement; if (ui.evo || ui.sheet || ui.confirm || ui.retro || SRV.cerBusy || document.hidden || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { nvMin = setTimeout(nvAuto, 1500); return; }
-  nvLance(true);
+  clearTimeout(nvMin); if (!nvDevant() || game || ui.retro) return;
+  const a = document.activeElement; if (!["hub", "group", "me"].includes(ui.view) || ui.evo || ui.sheet || ui.confirm || SRV.cerBusy || document.hidden || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { nvMin = setTimeout(nvAuto, 1500); return; }
+  nvLance(!store.profile.nvVu);
 }
 function nvVa(v) {
   if (v === "go") nvLance(false);

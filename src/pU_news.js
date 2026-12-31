@@ -26,6 +26,7 @@ const AGENDA = [
   { d: "2027-02-21", t: "Dézoom", s: "Nouveau mini-jeu du dimanche", f: ["dezoom"] }
 ];
 const NEWS = [
+  { id: "v176", date: "31 déc.", title: "Le choix de ton familier passe en premier", text: "Si tu n’as pas encore choisi ton compagnon du nouveau chapitre, l’appli te le propose dès l’ouverture, avant le jeu du jour. Tes points et ton historique ne changent pas." },
   { id: "v175", date: "31 déc.", title: "Tout ce qui arrive, dans l’ordre", text: "Les prochains jeux sont réunis dans un calendrier, en haut de cette page. Les réglages tiennent en une liste, et le raccourci du chat ne cache plus le podium." },
   { id: "v174", date: "30 déc.", title: "Tout est plus facile à trouver", text: "Ton boost ×1,5 est posé juste au-dessus de « Jouer ». Chaque groupe a son emblème, son historique et son palmarès : touche son nom. Dans le temps, la flèche de droite va toujours vers le plus récent." },
   { id: "v173", date: "30 déc.", title: "Chaque manche a son horizon", text: "En haut de l’écran, le dessin du jeu se pose sur la courbe du globe et une ligne dorée relie les trois manches. Pendant la partie, tout se resserre pour laisser la place au jeu." },

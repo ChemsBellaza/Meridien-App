@@ -30,7 +30,7 @@ function vEveil() {
     <canvas data-c="C" aria-hidden="true"></canvas>
     <div class="evcinq" data-c="Q" role="group" aria-label="Qui part avec toi ?" hidden>${evCinq().map(k => `<button data-act="eveilcomp" data-v="${k}" aria-pressed="${e.comp === k}" aria-label="${esc(SPECIES[k].names[0])}${k === e.species && !e.neuf ? ", ton compagnon d’avant" : ""}"></button>`).join("")}</div>
     <div class="ctxt" data-c="T"><p class="csay" data-c="S" aria-hidden="true"></p>
-      <div class="cend" data-c="E" hidden><button class="btn" data-act="eveilgo" ${e.comp ? "" : "disabled"}>${evBouton(e)}</button><button class="linkbtn evtard" data-act="${e.neuf ? "cinereplay" : "retro"}" data-v="sortir">${e.neuf ? "Revoir" : "Pas maintenant"}</button></div></div>
+      <div class="cend" data-c="E" hidden><button class="btn" data-act="eveilgo" ${e.comp ? "" : "disabled"}>${evBouton(e)}</button><button class="linkbtn evtard" data-act="cinereplay">Revoir</button></div></div>
     <div class="evoskips" data-c="K"><button class="linkbtn evoskip" data-act="cineskip">Passer</button></div>
   </div></div>`;
 }

@@ -16,7 +16,7 @@ const revKey = () => (srvOn() ? SRV.gid || "" : "local");
 const revLon = id => REV_LON[[...String(id)].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7) % REV_LON.length];
 const revVu = id => (store.profile.revealSeen || {})[id] === today();
 function revNote(id) { store.profile.revealSeen = { ...(store.profile.revealSeen || {}), [id]: today() }; save(); }
-const revLibre = () => !!store.profile && !!store.profile.pet && tutoState().done && !game && !ui.confirm && !ui.evo && !ui.retro && !(nvAttend() && !store.profile.nvVu); // le nouveau chapitre d'abord (pV_depart.js)
+const revLibre = () => !!store.profile && !!store.profile.pet && tutoState().done && !game && !ui.confirm && !ui.evo && !ui.retro && !nvDevant(); // le nouveau chapitre d'abord (pV_depart.js)
 const revIci = () => ui.view === "group" && ui.tab === "today" && !game && !ui.sheet && !ui.confirm && !ui.evo && !ui.retro;
 
 /* ---------- quand la lancer ---------- */

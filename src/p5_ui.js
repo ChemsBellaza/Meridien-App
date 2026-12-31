@@ -59,7 +59,7 @@ function render() {
   // v127 : fondu d'entrée quand on change d'écran (vue, onglet, jour), pas à chaque réaffichage ni quand on bascule Chat / Scores ; pas au tout premier affichage
   const ek = [ui.view, ui.tab, ui.rsub, ui.dayKey, store.profile ? 1 : 0].join("|"), enter = ui.enterKey !== undefined && ek !== ui.enterKey;
   ui.enterKey = ek;
-  $app.className = "app" + (/<nav class="tabbar[ "]/.test(html) ? " hastabs" : "") + gpCls() + (ui.view === "group" && ui.tab === "scores" && ui.rsub !== "day" && store.profile ? " dotted" : "") + (enter ? " enter" : "");
+  $app.className = "app" + (/<nav class="tabbar[ "]/.test(html) ? " hastabs" : "") + (ui.retro && ui.retro.etape !== "scene" || ui.nvPick ? "" : gpCls()) + (ui.view === "group" && ui.tab === "scores" && ui.rsub !== "day" && store.profile ? " dotted" : "") + (enter ? " enter" : "");
   bindAfterRender();
   gpApres(); shPlace(); hiApres();
   syncBack();
