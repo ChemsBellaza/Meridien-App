@@ -1,5 +1,13 @@
 # Journal des versions
 
+- **v175 (31 déc. 2026, branche `claude/iphone`, retours de Chems sur son iPhone, à valider) — Corrections iPhone et calendrier** (`src/head.html`, `pO_interface.js`, `pO_groupe.js`, `pU_news.js`, `tests/interface.test.js`, `tests/groupe.test.js`) :
+  - **panneaux coupés en haut** : la hauteur maximale ne comptait pas les marges intérieures, le panneau dépassait de 58 points. Il tient maintenant dans l'écran visible mesuré, sous `safe-area-inset-top` ; en-tête collé ;
+  - « Réinitialiser le prototype » masqué pour les joueurs (visible seulement avec `?reset` dans l'adresse) ;
+  - en-tête de groupe : nom sur une ligne, deux emblèmes au plus, puis « +N » qui ouvre Mes groupes ;
+  - le raccourci « X a écrit » a sa ligne entre le jeu et le podium, il ne flotte plus ;
+  - Réglages : une seule ligne Compte, Notifications, Application, avec l'état et la page derrière ;
+  - « Quoi de neuf » : calendrier `AGENDA` des dates à venir, comparé au vrai tirage par les tests. À tenir à jour avec chaque nouveauté datée ;
+  - aucune règle, aucune donnée changées ; pas de migration.
 - **v174 (30 déc. 2026, branche `claude/interface`, validé par Chems) — Interface : boost, groupes, historique, palmarès, réglages** (`src/pO_interface.js`, `tests/interface.test.js` et `tests/demo-groupes.js` nouveaux ; `src/p5_ui.js`, `pO_groupe.js`, `pO_nav.js`, `pS_server.js`, `pW_rituals.js`, `pZ_season.js`, `pU_news.js`, `pM_mobile.js`, `head.html`…) :
   - **boost** : un billet doré au-dessus de « Jouer » (disponible, activé, pas encore utilisé). Mêmes règles, même confirmation ;
   - **en-tête de groupe** : un seul composant pour Aujourd'hui et Classement. Emblème par groupe (emoji du nom ou initiales), joueurs, autres groupes, historique ;

@@ -8,16 +8,30 @@
 const MUST = [
   ["Relie ton e-mail.", "Moi, Réglages, puis Compte. Sans ça, un téléphone perdu, c’est un profil perdu."],
   ["Installe l’appli.", "Ajoute Méridien à l’écran d’accueil : plein écran, un geste pour l’ouvrir."],
-  ["Active les notifications.", "Moi, Réglages, puis Application. Tu sauras quand le jeu change et quand ton groupe écrit."],
+  ["Active les notifications.", "Moi, Réglages, puis Notifications. Tu sauras quand le jeu change et quand ton groupe écrit."],
   ["Joue avant 14 h 30.", "Un jeu par jour, à l’heure de Barcelone. Raté ? Le jeu de la veille se rattrape, un seul essai."],
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
+/* Ce qui arrive : une date = une ligne, dans l'ordre. Une ligne disparaît le lendemain de sa date.
+   Une entrée de NEWS qui n'annonce que ces dates porte `cal` (sa dernière date) : elle reste dans le calendrier, pas en double dans la liste, jusqu'à ce jour-là.
+   tests/interface.test.js compare ces dates à celles du jeu. */
+const AGENDA = [
+  { d: "2027-01-03", t: "Le Convoi", s: "Nouveau mini-jeu du dimanche", f: ["convoi"] },
+  { d: "2027-01-10", t: "La Boussole folle et La Frise vivante", s: "Nouveaux mini-jeux du dimanche", f: ["boussole", "frisev"] },
+  { d: "2027-01-11", t: "Le Cap et La Mise", s: "De 72 à 576 questions chacun", from: "TIRAGE_FROM" },
+  { d: "2027-01-17", t: "La Dérive et Le Fleuve", s: "Nouveaux mini-jeux du dimanche", f: ["derive", "fleuve"] },
+  { d: "2027-01-18", t: "Treize jeux de culture deux fois plus riches", s: "1 872 nouvelles questions", from: "LOT2_FROM" },
+  { d: "2027-01-25", t: "Le Damier", s: "Nouveau jeu, le même jour pour tous les groupes", sem: "damier" },
+  { d: "2027-02-01", t: "Le Dîner des ambassadeurs", s: "Nouveau jeu, le même jour pour tous les groupes", sem: "diner" },
+  { d: "2027-02-21", t: "Dézoom", s: "Nouveau mini-jeu du dimanche", f: ["dezoom"] }
+];
 const NEWS = [
+  { id: "v175", date: "31 déc.", title: "Tout ce qui arrive, dans l’ordre", text: "Les prochains jeux sont réunis dans un calendrier, en haut de cette page. Les réglages tiennent en une liste, et le raccourci du chat ne cache plus le podium." },
   { id: "v174", date: "30 déc.", title: "Tout est plus facile à trouver", text: "Ton boost ×1,5 est posé juste au-dessus de « Jouer ». Chaque groupe a son emblème, son historique et son palmarès : touche son nom. Dans le temps, la flèche de droite va toujours vers le plus récent." },
   { id: "v173", date: "30 déc.", title: "Chaque manche a son horizon", text: "En haut de l’écran, le dessin du jeu se pose sur la courbe du globe et une ligne dorée relie les trois manches. Pendant la partie, tout se resserre pour laisser la place au jeu." },
-  { id: "v172", date: "30 déc.", title: "Trois nouveaux jeux arrivent", text: "Le Damier le lundi 25 janvier, Le Dîner des ambassadeurs le lundi 1er février, et Dézoom dans l’expédition du dimanche 21 février. Le même jour pour tous les groupes." },
-  { id: "v170", date: "30 déc.", title: "Treize jeux de culture deux fois plus riches", text: "À partir du lundi 18 janvier : 1 872 nouvelles questions, de Monuments à Sports, de Chanson à Expressions. Autant en Facile, en Moyen et en Difficile." },
-  { id: "v169", date: "30 déc.", title: "Beaucoup plus de questions", text: "À partir du lundi 11 janvier, Le Cap et La Mise passent de 72 à 576 questions. Dans tous les jeux de questions, celles que ton groupe vient de voir passent en dernier." },
+  { id: "v172", cal: "2027-02-21", date: "30 déc.", title: "Trois nouveaux jeux arrivent", text: "Le Damier le lundi 25 janvier, Le Dîner des ambassadeurs le lundi 1er février, et Dézoom dans l’expédition du dimanche 21 février. Le même jour pour tous les groupes." },
+  { id: "v170", cal: "2027-01-18", date: "30 déc.", title: "Treize jeux de culture deux fois plus riches", text: "À partir du lundi 18 janvier : 1 872 nouvelles questions, de Monuments à Sports, de Chanson à Expressions. Autant en Facile, en Moyen et en Difficile." },
+  { id: "v169", cal: "2027-01-11", date: "30 déc.", title: "Beaucoup plus de questions", text: "À partir du lundi 11 janvier, Le Cap et La Mise passent de 72 à 576 questions. Dans tous les jeux de questions, celles que ton groupe vient de voir passent en dernier." },
   { id: "v168", date: "29 déc.", title: "Ton familier a sa page à lui", text: "Dans Moi, touche ton familier : il est là en grand, avec vos souvenirs, son chemin et toute ta collection. Les couleurs chromatiques y ont enfin leur place, et le pinceau change son style." },
   { id: "v167", date: "29 déc.", title: "Ton familier joue ses émotions", text: "Dans le chat, chaque mimique devient une petite scène : il est surpris, puis il saute de joie, et une couronne lui tombe sur la tête. Tes réactions montrent aussi son visage." },
   { id: "v166", date: "29 déc.", title: "Ton score grimpe sur le podium", text: "À la fin d’une partie, ton familier saute de marche en marche jusqu’à ta place. Une barre par manche montre où tu peux gagner des points, et la saison s’ouvre d’un toucher." },
@@ -40,12 +54,12 @@ const NEWS = [
   { id: "v145", date: "20 déc.", title: "Dimanche : les bons mini-jeux affichés", text: "Sur l’écran Aujourd’hui, la liste des trois manches du dimanche montrait les anciennes catégories du méga-quiz au lieu des vrais mini-jeux. C’est corrigé, la partie elle-même n’était pas touchée." },
   { id: "v144", date: "17 déc.", title: "Retouches des Veilleurs", text: "Le Colibri et l’Araignée ont un nouveau stade 1, Carapin devient un vrai ninja de l’ombre avec sa capuche et ses shurikens, et le Renard gagne des sourcils au stade 3. Les couleurs chromatiques sont refaites : tout le familier change de teinte, pas seulement son pelage." },
   { id: "v143", date: "17 déc.", title: "Tes familiers changent de visage", text: "Les 24 Veilleurs ont un nouveau dessin, plus rond et plus lisible, du stade 1 au stade 3. Même espèce, même nom, même évolution : seul le trait change. Ton familier garde ses couleurs, son fond et son stade." },
-  { id: "v142", date: "17 déc.", title: "Le Fleuve, nouveau mini-jeu du dimanche", text: "On te donne le pays où naît un fleuve. Tu touches, dans l’ordre, les pays qu’il traverse : le bateau avance à chaque bon pays, et le nombre d’erreurs permises est limité. Dès le 17 janvier." },
-  { id: "v141", date: "17 déc.", title: "La Dérive, nouveau mini-jeu du dimanche", text: "Un pays a quitté sa place : sa silhouette dérive en mer. Tu la fais glisser jusqu’à sa vraie place sur une carte du continent, plus tu es près, plus tu gagnes. En Difficile, le nom n’est pas donné. Dès le 17 janvier." },
-  { id: "v140", date: "17 déc.", title: "La Boussole folle, nouveau mini-jeu du dimanche", text: "Une ville de départ, une ville d’arrivée, pas de carte : tu fais tourner l’aiguille pour donner le cap, puis tu estimes la distance. Le cadran est décalé : il faut lire ses lettres, pas le haut de l’écran. Dès le 10 janvier." },
-  { id: "v138b", date: "17 déc.", title: "La Frise vivante, nouveau mini-jeu du dimanche", text: "Cinq événements, une seule frise : le premier est posé avec sa date, tu places les quatre autres un par un, sans voir leur date. Chaque bon placement rapporte plus que le précédent, une erreur fait s’effondrer la frise. Elle rejoint les mini-jeux du dimanche, dès le 10 janvier." },
+  { id: "v142", cal: "2027-01-17", date: "17 déc.", title: "Le Fleuve, nouveau mini-jeu du dimanche", text: "On te donne le pays où naît un fleuve. Tu touches, dans l’ordre, les pays qu’il traverse : le bateau avance à chaque bon pays, et le nombre d’erreurs permises est limité. Dès le 17 janvier." },
+  { id: "v141", cal: "2027-01-17", date: "17 déc.", title: "La Dérive, nouveau mini-jeu du dimanche", text: "Un pays a quitté sa place : sa silhouette dérive en mer. Tu la fais glisser jusqu’à sa vraie place sur une carte du continent, plus tu es près, plus tu gagnes. En Difficile, le nom n’est pas donné. Dès le 17 janvier." },
+  { id: "v140", cal: "2027-01-10", date: "17 déc.", title: "La Boussole folle, nouveau mini-jeu du dimanche", text: "Une ville de départ, une ville d’arrivée, pas de carte : tu fais tourner l’aiguille pour donner le cap, puis tu estimes la distance. Le cadran est décalé : il faut lire ses lettres, pas le haut de l’écran. Dès le 10 janvier." },
+  { id: "v138b", cal: "2027-01-10", date: "17 déc.", title: "La Frise vivante, nouveau mini-jeu du dimanche", text: "Cinq événements, une seule frise : le premier est posé avec sa date, tu places les quatre autres un par un, sans voir leur date. Chaque bon placement rapporte plus que le précédent, une erreur fait s’effondrer la frise. Elle rejoint les mini-jeux du dimanche, dès le 10 janvier." },
   { id: "v138", date: "17 déc.", title: "La Mise, nouveau mini-jeu du dimanche", text: "Un nombre à deviner, mais tu paries : trois seuils plus ou moins proches de la vraie valeur, trois mises. Tu choisis, puis tu dis si la réponse est au-dessus ou au-dessous. Plus le seuil est proche, plus ça rapporte. Dès le 27 décembre." },
-  { id: "v137", date: "17 déc.", title: "Le Convoi, nouveau mini-jeu du dimanche", text: "Un convoi doit rejoindre un pays d'arrivée de frontière en frontière. Après ta première étape, une tempête ferme un pays qui était sur le chemin le plus court : il faut contourner. Le convoi laisse une piste sur la carte. Dès le 3 janvier." },
+  { id: "v137", cal: "2027-01-03", date: "17 déc.", title: "Le Convoi, nouveau mini-jeu du dimanche", text: "Un convoi doit rejoindre un pays d'arrivée de frontière en frontière. Après ta première étape, une tempête ferme un pays qui était sur le chemin le plus court : il faut contourner. Le convoi laisse une piste sur la carte. Dès le 3 janvier." },
   { id: "v136", date: "17 déc.", title: "La Piste, nouveau mini-jeu du dimanche", text: "Un lieu mystère dont on ne donne pas le nom : trois indices arrivent un par un, la zone où il se cache se resserre, et tu poses ton repère quand tu veux. Plus tu le poses tôt, plus ça rapporte. Elle rejoint les mini-jeux du dimanche, dès le 27 décembre." },
   { id: "v134", date: "17 déc.", title: "Kazakhstan et mer Caspienne", text: "Une joueuse nous a signalé une erreur : le Kazakhstan borde bien la mer Caspienne. La question dit maintenant « aucun accès à l'océan », ce qui est exact, et l'explication précise que la Caspienne est une mer fermée. Même correction pour l'Azerbaïdjan et le Turkménistan." },
   { id: "v133", date: "17 déc.", title: "Le dimanche : trois mini-jeux", text: "Dès le 20 décembre, le dimanche devient La Grande Expédition : trois mini-jeux différents au lieu d'un quiz, et ce ne sont pas les mêmes d'un dimanche à l'autre. Toujours un seul essai, boussoles ×2." },
@@ -112,16 +126,20 @@ function vNewsCard() {
   const n = NEWS[0], fresh = newsFresh();
   return `<button class="newscard ${fresh ? "fresh" : ""}" data-act="news" aria-label="Quoi de neuf ? ${esc(n.title)}${fresh ? ", nouveau" : ""}"><span class="ntx"><b>Quoi de neuf ?</b><small>${esc(n.title)}</small></span>${fresh ? `<i class="ndot">Nouveau</i>` : `<span class="nchev" aria-hidden="true">›</span>`}</button>`;
 }
+function vAgenda(k) {
+  const A = AGENDA.filter(a => a.d >= k); if (!A.length) return "";
+  return `<section class="agd"><h4 class="sht">Ce qui arrive</h4><ol>${A.map(a => { const D = parseKey(a.d); return `<li><time datetime="${a.d}"><small>${esc(D.toLocaleDateString("fr-FR", { weekday: "short" }))}</small><b>${D.getDate() === 1 ? "1er" : D.getDate()}</b><small>${esc(D.toLocaleDateString("fr-FR", { month: "short" }))}</small></time><span><b>${esc(a.t)}</b><small>${a.d === k ? "Aujourd’hui · " : ""}${esc(a.s)}</small></span></li>`; }).join("")}</ol></section>`;
+}
 function vNewsSheet() { // « Quoi de neuf ? » : uniquement les nouveautés
   const seen = (ui.newsBefore !== undefined ? ui.newsBefore : (store.profile && store.profile.newsSeen)) || "";
   const idx = NEWS.findIndex(n => n.id === seen), unseen = idx < 0 ? NEWS.length : idx; // les entrées au-dessus de la dernière vue sont « nouvelles »
-  const entry = (n, i) => `<li class="nentry ${i < unseen ? "new" : ""}"><div class="nh"><b>${esc(n.title)}</b><span>${esc(n.date)}${i < unseen ? ` · <em>nouveau</em>` : ""}</span></div><p>${esc(n.text)}</p></li>`;
-  const keep = Math.max(5, unseen); // les 5 plus récentes (et toutes les nouvelles) ; le reste est replié pour alléger la page
-  const recent = NEWS.slice(0, keep).map(entry).join(""), older = NEWS.slice(keep).map((n, i) => entry(n, keep + i)).join("");
+  const entry = (n, i) => `<li class="nentry ${i < unseen ? "new" : ""}"><div class="nh"><b>${esc(n.title)}</b><span>${esc(n.date)}${i < unseen ? ` · <em>nouveau</em>` : ""}</span></div><p>${esc(n.text.replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»"))}</p></li>`;
+  // les 5 plus récentes (et toutes les nouvelles) ; le reste est replié pour alléger la page
+  const k = today(), L = NEWS.map((n, i) => ({ n, i })).filter(x => !x.n.cal || x.n.cal < k), rec = L.filter((x, j) => j < 5 || x.i < unseen), anc = L.slice(rec.length), recent = rec.map(x => entry(x.n, x.i)).join(""), older = anc.map(x => entry(x.n, x.i)).join("");
   return `<div class="scrim" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Quoi de neuf\u00a0?" data-stop>
     ${shTop("Quoi de neuf\u00a0?")}
-    <ul class="nlist">${recent}</ul>
-    ${older ? `<details class="nolder"><summary>Nouveaut\u00e9s plus anciennes (${NEWS.length - keep})</summary><ul class="nlist">${older}</ul></details>` : ""}</div></div>`;
+    ${vAgenda(k)}<h4 class="sht">Déjà là</h4><ul class="nlist">${recent}</ul>
+    ${older ? `<details class="nolder"><summary>Nouveaut\u00e9s plus anciennes (${anc.length})</summary><ul class="nlist">${older}</ul></details>` : ""}</div></div>`;
 }
 function vMustSheet() { // « Les indispensables » : uniquement ce qu'il faut pour que le jeu se passe bien
   const must = MUST.map(([t, d], i) => `<li><span class="in num">${i + 1}</span><span class="tx"><span><b>${esc(t)}</b></span><small>${esc(d)}</small></span></li>`).join("");
@@ -166,10 +184,10 @@ function vAcctSheet() {
     ${accountSheetBlock()}</div></div>`;
 }
 /* ---------- Réglages : l'essentiel d'abord, avec l'état de chaque point ---------- */
-function vEtat() { // les lignes du haut des réglages (pO_interface.js)
-  const online = srvOn(), email = online && SRV.sess && SRV.sess.user && SRV.sess.user.email, rows = [];
-  if (online) rows.push({ ok: !!email, t: "Compte", v: email ? `E-mail relié · ${maskEmail(email)}` : "E-mail à relier", act: email ? "" : "acct" });
-  if (online && typeof pushSupported === "function" && (pushSupported() || pushNeedsInstall())) rows.push({ ok: !!PUSH.on, t: "Notifications", v: PUSH.on ? "Activées" : pushRowText("À activer"), act: PUSH.on ? "" : (pushNeedsInstall() ? "installpage" : "pushon") });
-  if (isMobileDev()) rows.push({ ok: isStandalone(), t: "Application", v: isStandalone() ? "Installée" : "À installer sur l’écran d’accueil", act: isStandalone() ? "" : "installpage" });
-  return rows.map(r => ({ t: esc(r.t), s: esc(r.v), act: r.act, ic: r.ok ? "✓" : "!", cls: r.ok ? "ok" : "todo" }));
+function vEtat() { // Compte, Notifications, Application : une seule ligne chacun, l'état dessous et la page derrière (pO_interface.js)
+  const online = srvOn(), email = online && SRV.sess && SRV.sess.user && SRV.sess.user.email, rows = [], app = mobileSheetBlocks();
+  rows.push({ ok: !!email, t: "Compte", v: email ? `E-mail relié · ${maskEmail(email)}` : online ? "E-mail à relier" : "Hors ligne", pg: "set:compte" });
+  if (online) rows.push({ ok: !!PUSH.on, t: "Notifications", v: PUSH.on ? "Activées" : pushSupported() || pushNeedsInstall() ? pushRowText("À activer") : "Pas disponibles sur cet appareil", non: !pushSupported() && !pushNeedsInstall(), pg: "set:push" });
+  if (isMobileDev() || app) rows.push({ ok: !isMobileDev() || isStandalone(), t: "Application", v: !isMobileDev() ? "Vibrations et installation" : isStandalone() ? "Installée" : "À installer sur l’écran d’accueil", pg: app ? "set:app" : "" });
+  return rows.map(r => ({ t: esc(r.t), s: esc(r.v), act: r.pg ? "setpg" : "", dv: r.pg, ic: r.ok ? "✓" : r.non ? "–" : "!", cls: r.ok ? "ok" : r.non ? "neu" : "todo" }));
 }

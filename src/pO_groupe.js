@@ -100,8 +100,8 @@ function gpAvis(k) { // une seule ligne, et seulement quand on ne peut pas s'en 
 function vToday() {
   const k = today(), E = gpJeuEtat(k), nav = (v, t) => `<button data-act="gpgo" data-v="${v}">${t}</button>`;
   return `${gHead()}<div class="gp-wr"><nav class="gp-na" aria-label="Aller à"><div>${E.left && !E.mt.used ? `<button class="jo" data-act="play" ${ui.busyPlay ? "disabled" : ""}>Jouer</button>` : nav("jeu", "Jeu")}${nav("cp", "Scores")}${nav("ct", "Chat")}</div></nav>
-  <div class="gp-fl" id="gpfl" tabindex="0" role="region" aria-label="Page du groupe">${gpJeu(k)}${gpCompet(k)}<section class="gp-se gp-ct" id="gp-ct" aria-label="Le chat"><div class="gp-in"><h2 class="gp-t">Le chat</h2>${vFeed(k)}</div></section></div>
-  <div class="gp-dk${GPF.la ? " la" : ""}"><button class="gp-vc" data-act="gpgo" data-v="ct">${gpVers()}</button>${vComposer()}</div></div>`;
+  <div class="gp-fl" id="gpfl" tabindex="0" role="region" aria-label="Page du groupe">${gpJeu(k)}<div class="gp-vl"><button class="gp-vc" data-act="gpgo" data-v="ct">${gpVers()}</button></div>${gpCompet(k)}<section class="gp-se gp-ct" id="gp-ct" aria-label="Le chat"><div class="gp-in"><h2 class="gp-t">Le chat</h2>${vFeed(k)}</div></section></div>
+  <div class="gp-dk${GPF.la ? " la" : ""}">${vComposer()}</div></div>`;
 }
 function gpVers() { // le raccourci vers le chat dit qui a écrit en dernier
   const l = feed(today()).filter(e => e.type !== "launch" && e.type !== "score").pop(), p = l && !l.mine ? l.p : null;
@@ -129,7 +129,7 @@ function vComposer() {
 }
 
 /* ---------- le défilement : on garde sa place quand la page se réaffiche ; au bout, on reste sur le dernier message ---------- */
-const GPF = { cle: "", bas: false, y: 0, geste: 0, go: "", la: false }; let gpRO = null;
+const GPF = { h: 0, cle: "", bas: false, y: 0, geste: 0, go: "", la: false }; let gpRO = null;
 const gpFil = () => document.getElementById("gpfl"), gpBas = f => f.scrollHeight - f.scrollTop - f.clientHeight;
 function gpAvant() { const f = gpFil(); if (f) { GPF.y = f.scrollTop; GPF.bas = gpBas(f) < 24; } } // avant un réaffichage
 function gpApres() {
@@ -138,14 +138,15 @@ function gpApres() {
   const cle = (SRV.gid || "local") + today(), neuf = cle !== GPF.cle; GPF.cle = cle; if (neuf) GPF.bas = false;
   if (GPF.go) { gpVa(GPF.go); GPF.go = ""; } else f.scrollTop = neuf ? 0 : GPF.bas ? f.scrollHeight : GPF.y;
   const o = ui.reactOpen && f.querySelector(".rxpick"); if (o) (o.closest(".gp-ev,.gp-m") || o).scrollIntoView({ block: "nearest" });
-  if (window.ResizeObserver) { gpRO = new ResizeObserver(() => { if (f.isConnected) gpColle(f); }); gpRO.observe(f); }
-  if (!f.dataset.ok) { f.dataset.ok = 1; f.addEventListener("load", () => gpColle(f), true); f.addEventListener("scroll", () => { GPF.y = f.scrollTop; GPF.bas = gpBas(f) < 24; gpEtat(); }, { passive: true }); } // load : un GIF arrivé après coup
+  GPF.h = f.clientHeight; // un défilement causé par le clavier (hauteur changée) ne veut pas dire que le joueur a quitté le bas
+  if (window.ResizeObserver) { gpRO = new ResizeObserver(() => { if (f.isConnected) { GPF.h = f.clientHeight; gpColle(f); } }); gpRO.observe(f); }
+  if (!f.dataset.ok) { f.dataset.ok = 1; f.addEventListener("load", () => gpColle(f), true); f.addEventListener("scroll", () => { GPF.y = f.scrollTop; if (f.clientHeight === GPF.h) GPF.bas = gpBas(f) < 24; gpEtat(); }, { passive: true }); } // load : un GIF arrivé après coup
   const v = $app.querySelector(".gp-vc"); if (v) v.innerHTML = gpVers();
   gpEtat();
 }
 ["wheel", "touchmove", "keydown"].forEach(t => document.addEventListener(t, e => { if (e.target.closest && e.target.closest(".gp-fl")) GPF.geste = performance.now(); }, { passive: true }));
 function gpColle(f) { if (GPF.bas && performance.now() - GPF.geste > 500) f.scrollTop = f.scrollHeight; } // jamais pendant un geste du joueur
-function chatToEnd() { const f = gpFil(); if (!f || game || ui.sheet) return; f.scrollTop = f.scrollHeight; GPF.bas = true; GPF.y = f.scrollTop; gpEtat(); }
+function chatToEnd() { const f = gpFil(); if (!f || game || ui.sheet) return; GPF.geste = -1e4; f.scrollTop = f.scrollHeight; GPF.bas = true; GPF.y = f.scrollTop; gpEtat(); }
 function gpVa(id, doux) { // jeu, compétition (cp) ou chat (ct)
   const f = gpFil(), e = document.getElementById("gp-" + id); if (!e) return;
   f.scrollTo({ top: id === "ct" ? f.scrollHeight : id === "jeu" ? 0 : f.scrollTop + e.getBoundingClientRect().top - f.getBoundingClientRect().top - 58, behavior: doux && !reduceMotion() ? "smooth" : "instant" });
