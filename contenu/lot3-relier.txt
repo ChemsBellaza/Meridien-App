@@ -1,0 +1,106 @@
+# une grille par ligne : titre de gauche / titre de droite | cinq paires « gauche = droite » séparées par « ; ». Dans une grille, chaque réponse n'a qu'un seul partenaire possible.
+## hist 0
+Personnage / Surnom | Louis XIV = Le Roi-Soleil ; Jeanne d'Arc = La Pucelle d'Orléans ; Richard Ier d'Angleterre = Cœur de Lion ; Georges Clemenceau = Le Tigre ; Napoléon Ier = Le Petit Caporal
+Civilisation / Monument | Égypte antique = Pyramides de Gizeh ; Incas = Machu Picchu ; Rome antique = Colisée ; Grèce antique = Parthénon ; Mayas = Chichén Itzá
+Personnage / Métier | Cléopâtre = Reine d'Égypte ; Jules César = Général romain ; Christophe Colomb = Navigateur ; Neil Armstrong = Astronaute ; Molière = Auteur de théâtre
+Événement / Année | Naufrage du Titanic = 1912 ; Appel du général de Gaulle = 1940 ; Inauguration de la tour Eiffel = 1889 ; Fin de la peine de mort en France = 1981 ; Premiers billets en euros = 2002
+Époque / Symbole | Préhistoire = Grotte de Lascaux ; Antiquité = Combats de gladiateurs ; Moyen Âge = Tournois de chevaliers ; Renaissance = Léonard de Vinci ; Révolution française = Guillotine
+Personnage / Pays | Nelson Mandela = Afrique du Sud ; Winston Churchill = Royaume-Uni ; Abraham Lincoln = États-Unis ; Charles de Gaulle = France ; Isabelle la Catholique = Espagne
+## hist 1
+Bataille / Année | Poitiers, Charles Martel = 732 ; Hastings = 1066 ; Bouvines = 1214 ; Azincourt = 1415 ; Austerlitz = 1805
+Roi de France / Surnom | Louis IX = Saint Louis ; Philippe IV = Le Bel ; Louis VI = Le Gros ; Henri IV = Le Vert Galant ; Philippe II = Auguste
+Explorateur / Exploit | Vasco de Gama = Route des Indes par le cap ; Magellan = Premier tour du monde ; Jacques Cartier = Fleuve Saint-Laurent ; Marco Polo = Voyage en Chine ; Roald Amundsen = Pôle Sud
+Empire / Capitale | Empire byzantin = Constantinople ; Empire aztèque = Tenochtitlan ; Empire inca = Cuzco ; Autriche-Hongrie = Vienne ; Empire russe = Saint-Pétersbourg
+Personnage / Combat | Simone Veil = Droit à l'avortement ; Jules Ferry = École gratuite et obligatoire ; Victor Schœlcher = Abolition de l'esclavage ; Robert Badinter = Fin de la peine de mort ; Léon Blum = Congés payés
+Événement / Lieu | Assassinat de François-Ferdinand = Sarajevo ; Assassinat de Kennedy = Dallas ; Première bombe atomique larguée = Hiroshima ; Armistice de 1918 = Forêt de Compiègne ; Attaque japonaise de 1941 = Pearl Harbor
+## hist 2
+Dynastie / Pays | Tudor = Angleterre ; Romanov = Russie ; Ming = Chine ; Safavides = Iran ; Joseon = Corée
+Événement / Année | Chute de Constantinople = 1453 ; Massacre de la Saint-Barthélemy = 1572 ; Grand incendie de Londres = 1666 ; Indépendance d'Haïti = 1804 ; Commune de Paris = 1871
+Souverain / Royaume | Soliman le Magnifique = Empire ottoman ; Gustave II Adolphe = Suède ; Chaka = Royaume zoulou ; Akbar = Empire moghol ; Ménélik II = Éthiopie
+Bataille / Vainqueur | Gaugamèles = Alexandre le Grand ; Cannes, 216 av. J.-C. = Hannibal ; Actium = Octave ; Hattin = Saladin ; Sekigahara = Tokugawa Ieyasu
+Dirigeant / Pays | Salazar = Portugal ; Tito = Yougoslavie ; Perón = Argentine ; Soekarno = Indonésie ; Kwame Nkrumah = Ghana
+Texte / Année | Magna Carta = 1215 ; Ordonnance de Villers-Cotterêts = 1539 ; Indépendance des États-Unis = 1776 ; Code civil = 1804 ; Déclaration universelle des droits de l'homme = 1948
+## arts 0
+Héros / Créateur | Tintin = Hergé ; Astérix = Goscinny et Uderzo ; Harry Potter = J. K. Rowling ; Sherlock Holmes = Arthur Conan Doyle ; Hercule Poirot = Agatha Christie
+Instrument / Famille | Violon = Cordes frottées ; Guitare = Cordes pincées ; Trompette = Cuivres ; Clarinette = Bois ; Tambour = Percussions
+Musée / Ville | Le Louvre = Paris ; Le Prado = Madrid ; Le British Museum = Londres ; Le MoMA = New York ; La galerie des Offices = Florence
+Conte / Auteur | La Petite Sirène = Andersen ; Le Petit Poucet = Charles Perrault ; Pinocchio = Carlo Collodi ; Alice au pays des merveilles = Lewis Carroll ; Peter Pan = J. M. Barrie
+Livre / Personnage | Les Misérables = Jean Valjean ; Notre-Dame de Paris = Quasimodo ; Les Trois Mousquetaires = D'Artagnan ; Vingt Mille Lieues sous les mers = Le capitaine Nemo ; Le Livre de la jungle = Mowgli
+Musique / Compositeur | La Flûte enchantée = Mozart ; Les Quatre Saisons = Vivaldi ; Le Boléro = Ravel ; La Lettre à Élise = Beethoven ; Carmen = Bizet
+## arts 1
+Opéra ou ballet / Compositeur | La Traviata = Verdi ; Le Barbier de Séville = Rossini ; Madame Butterfly = Puccini ; Le Lac des cygnes = Tchaïkovski ; La Walkyrie = Wagner
+Livre / Auteur | 1984 = George Orwell ; Le Vieil Homme et la Mer = Ernest Hemingway ; Les Raisins de la colère = John Steinbeck ; La Métamorphose = Franz Kafka ; Crime et Châtiment = Dostoïevski
+Peintre / Mouvement | Claude Monet = Impressionnisme ; Salvador Dalí = Surréalisme ; Georges Braque = Cubisme ; Andy Warhol = Pop art ; Georges Seurat = Pointillisme
+Bâtiment / Architecte | La Sagrada Família = Antoni Gaudí ; La pyramide du Louvre = Ieoh Ming Pei ; Le Guggenheim de Bilbao = Frank Gehry ; L'Opéra de Paris = Charles Garnier ; La Villa Savoye = Le Corbusier
+Danse / Pays | Tango = Argentine ; Flamenco = Espagne ; Samba = Brésil ; Sirtaki = Grèce ; Valse viennoise = Autriche
+Pièce / Auteur | L'Avare = Molière ; Phèdre = Racine ; Le Cid = Corneille ; Cyrano de Bergerac = Edmond Rostand ; Le Mariage de Figaro = Beaumarchais
+## arts 2
+Livre / Auteur | Cent ans de solitude = Gabriel García Márquez ; Le Nom de la rose = Umberto Eco ; Mrs Dalloway = Virginia Woolf ; Beloved = Toni Morrison ; Le Tambour = Günter Grass
+Tableau / Peintre | La Jeune Fille à la perle = Vermeer ; Le Baiser = Klimt ; Les Époux Arnolfini = Jan van Eyck ; Nighthawks = Edward Hopper ; American Gothic = Grant Wood
+Sculpture / Sculpteur | L'Extase de sainte Thérèse = Le Bernin ; Maman, araignée géante = Louise Bourgeois ; Les Bourgeois de Calais = Rodin ; La Petite Danseuse de quatorze ans = Degas ; L'Oiseau dans l'espace = Brancusi
+Instrument / Origine | Sitar = Inde ; Koto = Japon ; Balalaïka = Russie ; Didgeridoo = Australie ; Kora = Afrique de l'Ouest
+Nom d'auteur / Vrai nom | Voltaire = François-Marie Arouet ; Stendhal = Henri Beyle ; George Sand = Aurore Dupin ; Mark Twain = Samuel Clemens ; Molière = Jean-Baptiste Poquelin
+Musique / Compositeur | Le Sacre du printemps = Stravinsky ; Symphonie du Nouveau Monde = Dvořák ; Peer Gynt = Grieg ; Les Planètes = Holst ; Rhapsody in Blue = Gershwin
+## sciences 0
+Mère / Petit | Vache = Veau ; Jument = Poulain ; Brebis = Agneau ; Chèvre = Chevreau ; Truie = Porcelet
+Planète / Particularité | Mars = La planète rouge ; Saturne = Ses grands anneaux ; Jupiter = La plus grosse ; Mercure = La plus proche du Soleil ; Neptune = La plus éloignée du Soleil
+Organe / Rôle | Cœur = Pomper le sang ; Poumons = Respirer ; Estomac = Digérer ; Reins = Fabriquer l'urine ; Cerveau = Penser
+Unité / Mesure | Mètre = Longueur ; Kilogramme = Masse ; Litre = Volume ; Volt = Tension électrique ; Degré Celsius = Température
+Animal / Cri | Chien = Aboiement ; Chat = Miaulement ; Cheval = Hennissement ; Mouton = Bêlement ; Lion = Rugissement
+Élément / Symbole | Oxygène = O ; Hydrogène = H ; Carbone = C ; Fer = Fe ; Or = Au
+## sciences 1
+Instrument / Mesure | Baromètre = Pression de l'air ; Anémomètre = Vitesse du vent ; Sismographe = Tremblements de terre ; Hygromètre = Humidité de l'air ; Altimètre = Altitude
+Phobie / Peur | Arachnophobie = Araignées ; Claustrophobie = Espaces clos ; Acrophobie = Hauteur ; Cynophobie = Chiens ; Nyctophobie = Obscurité
+Médecin / Spécialité | Cardiologue = Cœur ; Néphrologue = Reins ; Dermatologue = Peau ; Ophtalmologue = Yeux ; Hépatologue = Foie
+Élément / Symbole | Sodium = Na ; Potassium = K ; Argent = Ag ; Plomb = Pb ; Mercure = Hg
+Lune / Planète | Titan = Saturne ; Ganymède = Jupiter ; Phobos = Mars ; Triton = Neptune ; Titania = Uranus
+Science / Étude | Entomologie = Insectes ; Mycologie = Champignons ; Ichtyologie = Poissons ; Sismologie = Séismes ; Paléontologie = Fossiles
+## sciences 2
+Unité / Mesure | Pascal = Pression ; Newton = Force ; Joule = Énergie ; Hertz = Fréquence ; Ohm = Résistance électrique
+Élément / Symbole | Tungstène = W ; Étain = Sn ; Antimoine = Sb ; Manganèse = Mn ; Krypton = Kr
+Hormone / Organe | Insuline = Pancréas ; Adrénaline = Glandes surrénales ; Thyroxine = Thyroïde ; Mélatonine = Glande pinéale ; Testostérone = Testicules
+Découverte / Savant | La poussée des fluides = Archimède ; Le principe d'incertitude = Heisenberg ; La radioactivité = Becquerel ; La dérive des continents = Wegener ; L'expansion de l'Univers = Hubble
+Maladie / Manque | Scorbut = Vitamine C ; Rachitisme = Vitamine D ; Anémie = Fer ; Goitre = Iode ; Béribéri = Vitamine B1
+Engin spatial / Destination | Rosetta = Une comète ; Cassini = Saturne ; New Horizons = Pluton ; Juno = Jupiter ; Perseverance = Mars
+## cine 0
+Personnage / Film | Simba = Le Roi lion ; Woody = Toy Story ; Elsa = La Reine des neiges ; Jack Sparrow = Pirates des Caraïbes ; Rémy = Ratatouille
+Acteur / Rôle | Daniel Radcliffe = Harry Potter ; Harrison Ford = Indiana Jones ; Sylvester Stallone = Rocky ; Christian Clavier = Jacquouille ; Margot Robbie = Barbie
+Héros / Objet | Indiana Jones = Un fouet ; Luke Skywalker = Un sabre laser ; Captain America = Un bouclier ; Thor = Un marteau ; Harry Potter = Une baguette
+Film / Animal | Les Dents de la mer = Un requin ; Babe = Un cochon ; Ratatouille = Un rat ; Sauvez Willy = Une orque ; Beethoven = Un chien
+Réplique / Film | « Je suis ton père » = Star Wars ; « Vers l'infini et au-delà ! » = Toy Story ; « Je suis le roi du monde ! » = Titanic ; « Hakuna Matata » = Le Roi lion ; « Okay ! » = Les Visiteurs
+Film / Décor | Titanic = Un paquebot ; Jurassic Park = Un parc de dinosaures ; Vaiana = Une île du Pacifique ; Bienvenue chez les Ch'tis = Le nord de la France ; Gladiator = La Rome antique
+## cine 1
+James Bond / Film | Sean Connery = Goldfinger ; Roger Moore = Moonraker ; Pierce Brosnan = GoldenEye ; Daniel Craig = Skyfall ; Timothy Dalton = Permis de tuer
+Film / Compositeur | Star Wars = John Williams ; Le Bon, la Brute et le Truand = Ennio Morricone ; Gladiator = Hans Zimmer ; Le Grand Bleu = Éric Serra ; Amélie Poulain = Yann Tiersen
+Film / Réalisateur | Edward aux mains d'argent = Tim Burton ; Matrix = Les Wachowski ; Forrest Gump = Robert Zemeckis ; Fargo = Les frères Coen ; Drive = Nicolas Winding Refn
+Film / Acteur | Le Gendarme de Saint-Tropez = Louis de Funès ; Le Magnifique = Jean-Paul Belmondo ; Le Dîner de cons = Jacques Villeret ; La Vache et le Prisonnier = Fernandel ; Le Samouraï = Alain Delon
+Série / Ville | Friends = New York ; Breaking Bad = Albuquerque ; Stranger Things = Hawkins ; Peaky Blinders = Birmingham ; Grey's Anatomy = Seattle
+Festival ou lieu / Récompense | Cannes = Palme d'or ; Venise = Lion d'or ; Berlin = Ours d'or ; Locarno = Léopard d'or ; Hollywood = Oscar
+## cine 2
+Film / Réalisateur | Le Septième Sceau = Ingmar Bergman ; Stalker = Andreï Tarkovski ; Le Voleur de bicyclette = Vittorio De Sica ; Voyage à Tokyo = Yasujirō Ozu ; Nosferatu le vampire = F. W. Murnau
+Film / Réalisateur | Mulholland Drive = David Lynch ; Playtime = Jacques Tati ; Blow-Up = Michelangelo Antonioni ; Les Enfants du paradis = Marcel Carné ; Certains l'aiment chaud = Billy Wilder
+Palme d'or / Réalisateur | La Leçon de piano = Jane Campion ; Titane = Julia Ducournau ; Apocalypse Now = Francis Ford Coppola ; Anatomie d'une chute = Justine Triet ; Entre les murs = Laurent Cantet
+Film / Interprète | Raging Bull = Robert De Niro ; La Môme = Marion Cotillard ; Ray = Jamie Foxx ; Truman Capote = Philip Seymour Hoffman ; Le Dernier Roi d'Écosse = Forest Whitaker
+Réalisateur / Pays | Satyajit Ray = Inde ; Lars von Trier = Danemark ; Abbas Kiarostami = Iran ; Ousmane Sembène = Sénégal ; Youssef Chahine = Égypte
+Film / Année | Le Voyage dans la Lune = 1902 ; Le Chanteur de jazz = 1927 ; Autant en emporte le vent = 1939 ; Orange mécanique = 1971 ; Blade Runner = 1982
+## sport 0
+Sport / Lieu | Tennis = Court ; Boxe = Ring ; Natation = Bassin ; Judo = Tatami ; Ski alpin = Piste
+Sport / Matériel | Badminton = Volant ; Hockey sur glace = Palet ; Golf = Club ; Escrime = Fleuret ; Baseball = Batte
+Champion / Sport | Stephen Curry = Basket-ball ; Kylian Mbappé = Football ; Serena Williams = Tennis ; Léon Marchand = Natation ; Max Verstappen = Formule 1
+Sport / Joueurs par équipe | Football = 11 ; Basket-ball = 5 ; Rugby à XV = 15 ; Handball = 7 ; Volley-ball = 6
+Champion / Pays | Rafael Nadal = Espagne ; Cristiano Ronaldo = Portugal ; Lionel Messi = Argentine ; Novak Djokovic = Serbie ; Usain Bolt = Jamaïque
+Compétition / Sport | Tour de France = Cyclisme ; Coupe Davis = Tennis ; Tournoi des Six Nations = Rugby ; 24 Heures du Mans = Automobile ; Vendée Globe = Voile
+## sport 1
+Club de football / Ville | Juventus = Turin ; Ajax = Amsterdam ; Celtic = Glasgow ; Benfica = Lisbonne ; Galatasaray = Istanbul
+Jeux d'été / Année | Barcelone = 1992 ; Sydney = 2000 ; Athènes = 2004 ; Pékin = 2008 ; Paris = 2024
+Équipe NBA / Ville | Lakers = Los Angeles ; Bulls = Chicago ; Celtics = Boston ; Heat = Miami ; Spurs = San Antonio
+Équipe de rugby / Surnom | Nouvelle-Zélande = All Blacks ; Australie = Wallabies ; Afrique du Sud = Springboks ; Argentine = Pumas ; Angleterre = XV de la Rose
+Art de combat / Pays | Aïkido = Japon ; Taekwondo = Corée du Sud ; Capoeira = Brésil ; Kung-fu = Chine ; Savate = France
+Champion / Sport | Tony Parker = Basket-ball ; Laura Flessel = Escrime ; Eddy Merckx = Cyclisme ; Alain Prost = Formule 1 ; Florence Arthaud = Voile
+## sport 2
+Mot / Sport | Ippon = Judo ; Birdie = Golf ; Strike = Bowling ; Chistera = Pelote basque ; Maul = Rugby
+Stade / Ville | Maracanã = Rio de Janeiro ; San Siro = Milan ; Anfield = Liverpool ; Camp Nou = Barcelone ; La Bombonera = Buenos Aires
+Circuit / Pays | Spa-Francorchamps = Belgique ; Silverstone = Royaume-Uni ; Interlagos = Brésil ; Suzuka = Japon ; Monza = Italie
+Champion / Sport | Nadia Comăneci = Gymnastique ; Magnus Carlsen = Échecs ; Jahangir Khan = Squash ; Phil Taylor = Fléchettes ; Hermann Maier = Ski alpin
+Coupe du monde de football / Vainqueur | 1930 = Uruguay ; 1966 = Angleterre ; 1978 = Argentine ; 1998 = France ; 2010 = Espagne
+Jeux d'hiver / Année | Lake Placid = 1980 ; Sarajevo = 1984 ; Albertville = 1992 ; Nagano = 1998 ; Turin = 2006

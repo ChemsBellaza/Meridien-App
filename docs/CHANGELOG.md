@@ -1,5 +1,9 @@
 # Journal des versions
 
+- **v179 (31 déc. 2026, branche `claude/reserves-3`, lot 5 des réserves, première partie, à relire par Chems) — Relier et Sigles** (`contenu/lot3-*.txt`, `src/pQ_lot3.js`, `src/pE_engines.js`, `scripts/contenu.py`, `tests/tirage.test.js`) :
+  - Relier : 90 grilles de cinq paires (450 paires), chacune avec ses propres titres (surnoms, lunes, phobies, stades…). Une manche tire une grille entière : une réponse n'a jamais deux partenaires possibles. Huit grilles par case au lieu de deux ;
+  - Sigles : 144 de plus, 16 par case. Les longs sigles (CAPTCHA, MERCOSUR) ne sont plus coupés en deux ;
+  - entrée en jeu le 8 février 2027. Faits cherchés dans Wikipédia : 592 sur 594 retrouvés automatiquement dans une page. Ce contrôle repère que les deux éléments y figurent ensemble, il ne remplace pas la relecture.
 - **v178 (31 déc. 2026, branche `claude/memoire-groupe`, lot 4 des réserves, validé par Chems) — La mémoire des questions** (`supabase/migrations/20270202000000_memoire_des_questions.sql`, `src/pJ_tirage.js`, `pJ_game.js`, `pS_server.js`, `tests/base/memoire.js`) :
   - le serveur note l'empreinte des questions reçues par chaque joueur (un nombre, ni le texte ni la réponse), dans tous ses groupes ;
   - au premier départ du jour, il fige une seule liste pour le groupe. L'appli range la file d'après elle : ce qu'un membre a vu il y a moins de 30 jours passe en dernier, puis d'abord ce que le moins de membres ont vu, puis le plus ancien. Tout le groupe garde les mêmes questions ;
