@@ -42,8 +42,10 @@ const nbJoueurs = n => `${n} joueur${n > 1 ? "s" : ""}`;
 function gHead(sous = "") {
   const G = SRV.groups && SRV.groups.length ? SRV.groups : null, cur = G ? (G.find(g => g.id === SRV.gid) || G[0]) : { id: "local", name: store.profile.group || "Mon groupe" }, on = srvOn() && SRV.group;
   const mb = on ? (SRV.members || (SRV.hub && SRV.hub.members[cur.id]) || []).length : players().length, s = [sous, mb ? nbJoueurs(mb) : ""].filter(Boolean).join(" · ");
-  const qui = `${embleme(cur)}<span class="ghx"><h1 class="ghname${[...cur.name].length > 15 ? " long" : ""}">${esc(cur.name)}</h1><small>${s}</small></span>`;
-  const autres = (G || []).filter(g => g.id !== cur.id).map(g => { const du = groupToPlay(g); return `<button class="ghtab" data-act="gchip" data-v="${esc(g.id)}" aria-label="Afficher le groupe ${esc(g.name)}${du ? ", à jouer" : ""}">${embleme(g)}<b>${esc(g.name)}</b>${du ? `<i class="gdot" aria-hidden="true"></i>` : ""}</button>`; }).join("");
+  const qui = `${embleme(cur)}<span class="ghx"><h1 class="ghname">${esc(cur.name)}</h1><small>${s}</small></span>`;
+  // deux places au plus, jamais un emblème coupé ; au-delà, un groupe (à jouer d'abord) et « +N » qui ouvre la liste
+  const X = (G || []).filter(g => g.id !== cur.id), tete = X.length > 2 ? X.find(groupToPlay) || X[0] : null, reste = X.filter(g => tete && g !== tete);
+  const autres = (tete ? [tete] : X).map(g => { const du = groupToPlay(g); return `<button class="ghtab" data-act="gchip" data-v="${esc(g.id)}" aria-label="Afficher le groupe ${esc(g.name)}${du ? ", à jouer" : ""}">${embleme(g)}<b>${esc(g.name)}</b>${du ? `<i class="gdot" aria-hidden="true"></i>` : ""}</button>`; }).join("") + (reste.length ? `<button class="ghtab ghplus" data-act="groups" aria-label="Mes ${reste.length} autres groupes${reste.some(groupToPlay) ? ", à jouer" : ""}"><span class="emb"><i>+${reste.length}</i></span>${reste.some(groupToPlay) ? `<i class="gdot" aria-hidden="true"></i>` : ""}</button>` : "");
   return `<header class="ghead"><div class="ghcur">${qui}${on ? `<button class="ghgo" data-act="ginfo" aria-label="${esc(cur.name)} : membres, invitation, palmarès et historique"></button>` : ""}</div>${autres ? `<div class="ghaut" role="group" aria-label="Mes autres groupes">${autres}</div>` : ""}<button class="ghhis" data-act="ghist" aria-label="Historique du groupe ${esc(cur.name)}">${I.history}</button></header>`;
 }
 
@@ -93,17 +95,16 @@ function vHall() {
 }
 
 /* ---------- les réglages : une liste, et une page par sujet ---------- */
-const SET = { "set:rappel": ["Rappel quotidien", () => reminderBlock()], "set:app": ["Application", () => mobileSheetBlocks() || `<p class="note">Rien à régler pour l'instant.</p>`], "set:compte": ["Compte", () => accountSheetBlock()] };
+const SET = { "set:rappel": ["Rappel quotidien", () => reminderBlock()], "set:push": ["Notifications", () => pushBlock()], "set:app": ["Application", () => mobileSheetBlocks() || `<p class="note">Rien à régler pour l'instant.</p>`], "set:compte": ["Compte", () => accountSheetBlock()] };
 function vReglages() {
-  if (SET[ui.sheet]) return fen(SET[ui.sheet][0], `${shTop(SET[ui.sheet][0])}<div class="setpg">${SET[ui.sheet][1]()}</div>`, "settings");
-  const on = srvOn(), etat = vEtat();
+  if (SET[ui.sheet]) return fen(SET[ui.sheet][0], `${shTop(SET[ui.sheet][0])}<div class="setpg${ui.sheet === "set:push" ? " seul" : ""}">${SET[ui.sheet][1]()}</div>`, "settings");
+  const on = srvOn();
   return fen("Réglages", `${shTop("Réglages")}
     <button class="setme" data-act="goprofile">${avatar(meP(), "lg")}<span class="ltx"><b>${esc(store.profile.name)}</b><small>Pseudo et photo</small></span><i class="lch" aria-hidden="true">${I.chev}</i></button>
-    ${lst(etat, "État du compte et des notifications")}
+    ${lst([...vEtat(), { t: "Rappel quotidien", s: "Dans le calendrier du téléphone", act: "setpg", dv: "set:rappel", ic: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`, cls: "neu" }, { t: "Revoir le tutoriel", act: "tuto", ic: "?", cls: "neu" }], "Compte, notifications et application")}
     ${lst([{ t: "Tes boussoles", v: `<b class="num">${fmtNum(wallet())}</b>${I.compass(20)}` }, { t: "Comment sont comptés les points ?", act: "points" }])}
-    ${lst([{ t: "Rappel quotidien", act: "setpg", dv: "set:rappel" }, { t: "Application", act: "setpg", dv: "set:app" }, { t: "Compte", act: "setpg", dv: "set:compte" }, { t: "Revoir le tutoriel", act: "tuto" }], "Plus de réglages")}
     ${on ? "" : `<div class="invit"><div><small>Code d'invitation</small><code id="gcodeTxt">${esc(fmtCode(store.profile.code))}</code></div><button class="mbtn soft" data-act="copy">${ui.toast === "copied" ? "Copié ✓" : "Copier"}</button></div>`}
-    <button class="quitte" data-act="askreset">Réinitialiser le prototype</button>
+    ${/[?&]reset\b/.test(location.search) ? `<button class="quitte" data-act="askreset">Réinitialiser le prototype</button>` : ""}
     <p class="setcr">Dictionnaire du petit bac enrichi grâce au Wiktionnaire (licence CC BY-SA). Drapeaux : Twemoji, © Twitter, Inc. et contributeurs (licence CC BY 4.0).</p>`, "settings");
 }
 
