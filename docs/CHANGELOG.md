@@ -1,6 +1,6 @@
 # Journal des versions
 
-- **v178 (31 déc. 2026, branche `claude/memoire-groupe`, lot 4 des réserves) — La mémoire des questions** (`supabase/migrations/20270202000000_memoire_des_questions.sql`, `src/pJ_tirage.js`, `pJ_game.js`, `pS_server.js`, `tests/base/memoire.js`) :
+- **v178 (31 déc. 2026, branche `claude/memoire-groupe`, lot 4 des réserves, validé par Chems) — La mémoire des questions** (`supabase/migrations/20270202000000_memoire_des_questions.sql`, `src/pJ_tirage.js`, `pJ_game.js`, `pS_server.js`, `tests/base/memoire.js`) :
   - le serveur note l'empreinte des questions reçues par chaque joueur (un nombre, ni le texte ni la réponse), dans tous ses groupes ;
   - au premier départ du jour, il fige une seule liste pour le groupe. L'appli range la file d'après elle : ce qu'un membre a vu il y a moins de 30 jours passe en dernier, puis d'abord ce que le moins de membres ont vu, puis le plus ancien. Tout le groupe garde les mêmes questions ;
   - `start_try` n'est pas modifiée : `ouvrir_essai` l'enveloppe. Mémoire en panne, coupée, ou SQL pas passé : tirage habituel. Le dimanche garde son tirage habituel, mais ses questions sont notées ;
