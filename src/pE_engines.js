@@ -57,7 +57,7 @@ ENG.mcq = {
     if (q.kind === "text") top = `<h2 class="qtitle">${fr(q.prompt)}</h2>`;
     if (q.kind === "emoji") top = `<div class="bigemoji" role="img" aria-label="Rébus emoji">${q.big}</div><p class="qsub center">${q.prompt}</p>`;
     if (q.kind === "quote") top = `<blockquote class="quote">${fr("« " + q.quote + " »")}</blockquote><p class="qsub">${q.prompt}</p>`;
-    if (q.kind === "sigle") top = `<div class="bigsigle" role="img" aria-label="Sigle ${esc(q.big)}">${esc(q.big)}</div><p class="qsub center">Que signifie ce sigle ?</p>`;
+    if (q.kind === "sigle") top = `<div class="bigsigle" style="font-size:min(54px,calc((100vw - 60px) / ${q.big.length}))" role="img" aria-label="Sigle ${esc(q.big)}">${esc(q.big)}</div><p class="qsub center">Que signifie ce sigle ?</p>`;
     if (q.kind === "flag") top = `<div class="bigflag" role="img" aria-label="Drapeau">${q.flag}</div><p class="qsub center">De quel pays est ce drapeau ?</p>`;
     if (q.kind === "shape") top = MAP.ready ? `<div class="shapebox">${silhouetteSVG(q.id)}</div><p class="qsub center">Quel est ce pays ?</p>` : `<div class="mapwrap"><div class="mapfail">${MAP.failed ? `La carte n'a pas pu se charger.<br><br><button class="smallbtn" data-g="mcqskip">Passer (0 pt)</button>` : "Chargement de la carte…"}</div></div>`;
     return `${top}${rev ? "" : timerHTML(false)}
@@ -854,6 +854,12 @@ ENG.clues = {
 };
 
 /* ===================== RELIER ===================== */
+// v179 : à partir de LOT3_FROM, une manche tire une GRILLE entière (deux titres, cinq paires) : dans une grille, chaque réponse n'a qu'un seul partenaire.
+// Les dix paires d'origine de chaque case en forment deux.
+const RELG = {};
+function relGrilles(key, d) {
+  return RELG[key + d] || (RELG[key + d] = [0, 5].map(i => { const h = PAIRS[key].hh[d], p = PAIRS[key].d[d].slice(i, i + 5); return { t: `${h.join("/")} : ${p[0][0]}`, h, p }; }));
+}
 const PAIR_COL = ["#6B5BE2", "#1FA36A", "#E08A2E", "#2BA3B8", "#C2417A"];
 ENG.pairs = {
   stepWord: "Grille",
@@ -862,6 +868,7 @@ ENG.pairs = {
       const r = roundRng(g), list = countryQueue(["af", "eu", "as", "am"][Math.floor(r() * 4)], d, r, c => !!c.cap).slice(0, 5);
       return [{ h: ["Pays", "Capitale"], pairs: list.map(c => [c.name, c.cap]) }];
     }
+    if (g.practice || g.k >= LOT3_FROM) { const x = fromPool(g, relGrilles(m.key, d), 1, `relg|${m.key}|${d}`)[0]; return [{ h: x.h, pairs: x.p }]; }
     const P = PAIRS[m.key];
     return [{ h: P.hh[d], pairs: fromPool(g, P.d[d], 5, `pairs|${m.key}|${d}`) }];
   },

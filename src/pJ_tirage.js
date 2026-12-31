@@ -9,6 +9,7 @@
    dans tous leurs groupes (20270202000000_memoire_des_questions.sql). La file est alors rangée du plus frais au plus vu. Sans liste, ou liste vide : la file telle quelle. */
 const empreinteQ = q => hashSeed(cleQ(q));
 const TIRAGE_FROM = "2027-01-11";
+const LOT3_FROM = "2027-02-08";
 const LOTS = new WeakMap(); // question → jour à partir duquel elle existe (les questions sans date sont d'origine)
 const lotNeuf = (from, rows) => { rows.forEach(r => LOTS.set(r, from)); return rows; };
 const RETRAITS = {}; // réserve → questions retirées à partir de TIRAGE_FROM (doublons), voir pQ_lot1.js

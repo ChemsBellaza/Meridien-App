@@ -3,7 +3,9 @@
 > Mis à jour le 19 novembre 2026 (après la v43). Cocher (✅) ou déplacer dans « Fait » à chaque lot. Remplace progressivement `ROADMAP.md` (ancien plan par lots).
 
 ## 1. À faire par Chems (je ne peux pas le faire à sa place)
-- [ ] **v178, la mémoire des questions (branche `claude/memoire-groupe`)** : 1) fusionner la PR ; 2) coller `supabase/migrations/20270202000000_memoire_des_questions.sql` dans le SQL Editor ; le contrôle doit rendre « 01/02/2027 » et 2. L'ordre n'a pas d'importance, mais les deux **avant le 1er février 2027**, le plus tôt étant le mieux.
+- [ ] **v179, Relier et Sigles (branche `claude/reserves-3`)** : validé par Chems le 31 déc. 2026, à fusionner **avant le 1er février 2027** (entrée en jeu le 8). Pas de SQL.
+- [ ] Lot 5, suite : L'intrus, Rébus emoji, Qui suis-je ?, Qui a dit ça ?, Connexions, La Carte, Top 10, Voisins, Le Fleuve ; puis la banque dans un fichier séparé et les jeux de culture à 432.
+- [ ] **v178, la mémoire des questions (PR 55, fusionnée le 31 déc. 2026)** : reste à coller `supabase/migrations/20270202000000_memoire_des_questions.sql` dans le SQL Editor ; le contrôle doit rendre « 01/02/2027 » et 2. L'ordre n'a pas d'importance, mais les deux **avant le 1er février 2027**, le plus tôt étant le mieux.
 - [ ] Mémoire des questions, plus tard : taux de réussite par question, pour recaler les niveaux (pas fait dans la v178).
 - [x] **v177, jeux à rattraper (PR 54)** : fusionnée et en ligne le 31 déc. 2026. Pas de SQL.
 - [ ] **v176, choix du familier avant le jeu (PR 53)** : fusionnée et en ligne le 31 déc. 2026. Pas de SQL. Ensuite, Chaperché ferme et rouvre l'appli deux fois.

@@ -69,6 +69,29 @@ def lot2():  # lot2-<jeu>.txt : même format que le quiz ; « = » en source : l
     for k, L in out.items():
         if len(L) != 16: err.append(f"lot 2 {k} : {len(L)} questions au lieu de 16")
     return out
+def lot3():  # Sigles : sigle | bonne | faux | faux | faux | anecdote | source. Relier : titre / titre | cinq paires
+    sig, rel, vus = {}, {}, {}
+    for ou, th, d, c in lire("lot3-sigles.txt"):
+        if len(c) != 7: err.append(f"{ou} : {len(c)} colonnes au lieu de 7"); continue
+        s, *o, fact, src = c
+        if s in vus: err.append(f"{ou} : déjà écrit en {vus[s]}")
+        vus[s] = ou
+        if len({nu(x) for x in o}) != 4: err.append(f"{ou} : réponses en double")
+        if not src or not fact.endswith((".", "!", "?")) or len(fact) > 110 or max(map(len, o)) > 80 or "—" in fact: err.append(f"{ou} : source, point ou longueur")
+        sig.setdefault((th, d), []).append([s, *map(typo, o), typo(fact)])
+    for ou, th, d, c in lire("lot3-relier.txt"):
+        h = c[0].split(" / "); p = [x.strip().split(" = ") for x in c[1].split(" ; ")]
+        if len(h) != 2 or len(p) != 5 or any(len(x) != 2 for x in p): err.append(f"{ou} : il faut deux titres et cinq paires"); continue
+        if len({nu(x[0]) or x[0] for x in p}) != 5 or len({nu(x[1]) for x in p}) != 5: err.append(f"{ou} : deux fois le même élément dans la grille")
+        if any(nu(a) == nu(b) for a, b in p) or max(len(y) for x in p for y in x) > 46: err.append(f"{ou} : paire trop longue ou identique")
+        rel.setdefault((th, d), []).append({"t": f"{h[0]}/{h[1]} : {typo(p[0][0])}", "h": h, "p": [[typo(y) for y in x] for x in p]})
+    for k, L in sig.items():
+        if len(L) != 16: err.append(f"sigles {k} : {len(L)} au lieu de 16")
+        r = sum(len(x[1]) == max(map(len, x[1:5])) and sorted(map(len, x[1:5]))[-2] < len(x[1]) for x in L)
+        if r > 10: err.append(f"sigles {k} : la bonne réponse est la plus longue {r} fois sur 16")
+    for k, L in rel.items():
+        if len(L) != 6 or len({x["t"] for x in L}) != 6: err.append(f"relier {k} : {len(L)} grilles au lieu de 6")
+    return sig, rel
 def retraits():
     out = {}; p = os.path.join(C, "retraits.txt")
     for l in open(p, encoding="utf8") if os.path.exists(p) else []:
@@ -76,7 +99,7 @@ def retraits():
     return out
 J = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 def main():
-    c, q, r, l2 = cap(), quiz(), retraits(), lot2()
+    c, q, r, l2 = cap(), quiz(), retraits(), lot2(); sig, rel = lot3()
     n = [len(x) for t in c.values() for x in t]
     if err: print("\n".join(err)); sys.exit(1)
     js = ["/* FICHIER FABRIQUÉ par scripts/contenu.py à partir de contenu/*.txt : ne pas le modifier à la main.\n   Lot 1 (v169) : questions du Cap et de La Mise, questions qui remplacent les doublons. Elles n'existent qu'à partir de TIRAGE_FROM. */"]
@@ -90,6 +113,11 @@ def main():
     j2 = ["/* FICHIER FABRIQUÉ par scripts/contenu.py à partir de contenu/lot2-*.txt : ne pas le modifier à la main.\n   Lot 2 (v170) : jeux de culture, 16 questions de plus par case. Elles n'existent qu'à partir de LOT2_FROM. */\nconst LOT2_FROM = \"2027-01-18\";"]
     for (jeu, th, d), rows in l2.items(): j2.append(f"NEWQ.{jeu}.{th}[{d}].push(...lotNeuf(LOT2_FROM, [\n" + ",\n".join("  " + J(x) for x in rows) + "\n]));")
     if "--verifier" not in sys.argv: open(os.path.join(R, "src/pQ_lot2.js"), "w", encoding="utf8").write("\n".join(j2) + "\n")
+    j3 = ["/* FICHIER FABRIQUÉ par scripts/contenu.py à partir de contenu/lot3-*.txt : ne pas le modifier à la main.\n   Lot 3 des contenus (v179) : Sigles et Relier. Rien n'existe avant LOT3_FROM (défini dans pJ_tirage.js). */"]
+    for (th, d), rows in sig.items(): j3.append(f"SIGLES.{th}[{d}].push(...lotNeuf(LOT3_FROM, [\n" + ",\n".join("  " + J(x) for x in rows) + "\n]));")
+    for (th, d), rows in rel.items(): j3.append(f"relGrilles({J(th)}, {d}).push(...lotNeuf(LOT3_FROM, [\n" + ",\n".join("  " + J(x) for x in rows) + "\n]));")
+    if "--verifier" not in sys.argv: open(os.path.join(R, "src/pQ_lot3.js"), "w", encoding="utf8").write("\n".join(j3) + "\n")
+    print(f"Lot 3 : sigles +{sum(map(len, sig.values()))} · grilles de Relier +{sum(map(len, rel.values()))}")
     print(f"Lot 2 : +{sum(map(len, l2.values()))} · jeux : {', '.join(sorted({k[0] for k in l2}))}")
     print(f"Le Cap et La Mise : +{sum(n)} · remplacements : +{len(q)} · retraits : {sum(map(len, r.values()))}")
 main()
