@@ -1,6 +1,6 @@
 # Journal des versions
 
-- **v180 (31 déc. 2026, branche `claude/reserves-4`, lot 5 des réserves, deuxième partie, à relire par Chems) — quatre jeux** (`contenu/lot4-*.txt`, `src/pQ_lot4.js`, `scripts/contenu.py`, `tests/tirage.test.js`) :
+- **v180 (31 déc. 2026, branche `claude/reserves-4`, lot 5 des réserves, deuxième partie, validé par Chems) — quatre jeux** (`contenu/lot4-*.txt`, `src/pQ_lot4.js`, `scripts/contenu.py`, `tests/tirage.test.js`) :
   - Qui suis-je ? : 120 énigmes de plus (8 par case, soit le double) ; Rébus emoji : 108 (12 par case, le double) ; L'intrus : 144 (12 par case) ; Qui a dit ça ? : 96 citations (8 par case) ;
   - entrée en jeu le 15 février 2027. Règles, points et calendrier inchangés ;
   - contrôle automatique : un indice de Qui suis-je ? ne contient jamais la réponse. Noms propres, dates et auteurs cherchés dans Wikipédia. L'intrus et les expressions des rébus n'ont pas de contrôle automatique des faits : la relecture compte davantage.
