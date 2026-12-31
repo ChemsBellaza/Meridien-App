@@ -1,6 +1,6 @@
 # Journal des versions
 
-- **v176 (31 déc. 2026, branche `claude/depart-familiers`, demande de Chems, à valider) — Le choix du familier passe avant le jeu** (`src/pV_depart.js`, `pV_retro.js`, `pV_eveil.js`, `pS_server.js`, `pY_reveal.js`, `p5_ui.js`, `pU_news.js`) :
+- **v176 (31 déc. 2026, branche `claude/depart-familiers`, demande de Chems, validé) — Le choix du familier passe avant le jeu** (`src/pV_depart.js`, `pV_retro.js`, `pV_eveil.js`, `pS_server.js`, `pY_reveal.js`, `p5_ui.js`, `pU_news.js`) :
   - constat : un joueur ancien pouvait quitter l'invitation, qui ne s'ouvrait seule qu'une fois, puis jouer chaque jour en montrant son ancien familier au stade 3 ;
   - tant que le compagnon n'est pas choisi, le choix s'ouvre à chaque lancement et passe avant « Jouer » et le rattrapage. La scène ne se joue seule qu'une fois ; ensuite, le choix reprend là où il s'était arrêté ;
   - « Pas maintenant » retiré. Les deux cadeaux peuvent toujours attendre. Si le serveur n'enregistre pas, « Jouer d'abord, choisir plus tard » laisse jouer ce jour-là ;
