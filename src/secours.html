@@ -1,0 +1,7 @@
+<script>
+// La banque de questions n'est pas arrivée (réseau coupé au mauvais moment) : un nouvel essai, puis un message clair. La sauvegarde n'est pas touchée.
+function banqueAbsente() {
+  try { if (!sessionStorage.getItem("banqueEssai")) { sessionStorage.setItem("banqueEssai", "1"); setTimeout(function () { location.reload(); }, 1500); return; } } catch (e) {}
+  document.getElementById("app").innerHTML = '<main style="min-height:80vh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px"><h1 style="font-size:24px;margin:0">Méridien n\'a pas pu se charger</h1><p style="font-size:17px;line-height:1.5;margin:0">Vérifie ta connexion, puis réessaie. Tes scores sont gardés.</p><button type="button" class="btn" style="min-height:52px" onclick="location.reload()">Réessayer</button></main>';
+}
+</script>

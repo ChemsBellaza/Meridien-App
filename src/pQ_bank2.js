@@ -1,7 +1,6 @@
 /* ============ Jeux de culture : banques agrandies (v71) ============
    Chaque case (catégorie × difficulté) passe de 8 à 16 questions. Mêmes formats que pQ_g3a.js : Q3(question, bonne, faux1, faux2, faux3, fait).
    Partie 1 : Histoire de France et Histoire du monde. Chargé après pQ_g3a.js (Q3 et NEWQ existent déjà). */
-const AQ = (fmt, cat, lvl, ...rows) => NEWQ[fmt][cat][lvl].push(...rows);
 
 /* ---------- Histoire de France ---------- */
 AQ("histoirefr", "moyen", 0,

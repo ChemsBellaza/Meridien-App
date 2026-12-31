@@ -1,7 +1,6 @@
 /* ============ 6 jeux de culture générale en plus (v39) : Histoire de France, Histoire du monde, Sports, Gastronomie, Sciences et nature, Langues du monde ============
    Même principe que pQ_more.js : NEWQ[format][catégorie][niveau] = 8 questions [question, [bonne réponse, faux, faux, faux], « le saviez-vous »].
    Q3(question, bonne, faux1, faux2, faux3, fait) est un simple raccourci d'écriture. Partie A : histoire. */
-const Q3 = (t, a, b, c, d, f) => [t, [a, b, c, d], f];
 Object.assign(NEWQ, {
   histoirefr: {
     moyen: [

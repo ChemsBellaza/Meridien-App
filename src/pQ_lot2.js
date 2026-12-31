@@ -1,6 +1,5 @@
 /* FICHIER FABRIQUÉ par scripts/contenu.py à partir de contenu/lot2-*.txt : ne pas le modifier à la main.
    Lot 2 (v170) : jeux de culture, 16 questions de plus par case. Elles n'existent qu'à partir de LOT2_FROM. */
-const LOT2_FROM = "2027-01-18";
 NEWQ.chanson.francaise[0].push(...lotNeuf(LOT2_FROM, [
   ["Qui a chanté « Djadja » ?",["Aya Nakamura","Angèle","Wejdene","Louane"],"Le titre a été numéro un aux Pays-Bas."],
   ["Quelle chanteuse belge a sorti « Balance ton quoi » ?",["Angèle","Lara Fabian","Clara Luciani","Pomme"],"Son frère Roméo Elvis est rappeur."],

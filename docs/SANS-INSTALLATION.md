@@ -10,7 +10,7 @@ Au choix, depuis le dossier du projet :
 | PowerShell (présent sur tout Windows) | `powershell -ExecutionPolicy Bypass -File scripts\build.ps1` |
 | Python 3 (si déjà installé) | `python scripts\build.py` |
 
-Résultat : `dist\meridien.html` (≈ 1,2 Mo). Les trois méthodes produisent exactement le même fichier. Les fichiers à assembler sont listés dans `scripts\order.json` (un nouveau fichier `src\*.js` doit y être ajouté, sinon le build refuse).
+Résultat : `dist\meridien.html` (un seul fichier, pour essayer), et `dist\index.html` avec `dist\banque-….js` (la version en ligne). Les trois méthodes produisent exactement le même fichier. Les fichiers à assembler sont listés dans `scripts\order.json` (un nouveau fichier `src\*.js` doit y être ajouté, sinon le build refuse).
 
 ## 2. L'ouvrir et le vérifier à la main
 - Double-clic sur `dist\meridien.html`, ou, avec Python : `python -m http.server 8000 --directory dist` puis `http://localhost:8000/meridien.html`.

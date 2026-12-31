@@ -5,8 +5,9 @@
 ## 1. À faire par Chems (je ne peux pas le faire à sa place)
 - [x] v179, Relier et Sigles : PR 56, fusionnée le 31 déc. 2026.
 - [x] v180, quatre jeux : PR 57, fusionnée le 31 déc. 2026.
-- [ ] **v181, Connexions, Top 10, Voisins, La Carte, Le Fleuve (branche `claude/reserves-5`)** : validé par Chems le 31 déc. 2026, à fusionner **avant le 15 février 2027** (entrée en jeu le 22). Pas de SQL.
-- [ ] Lot 5, fin : la banque dans un fichier séparé, puis les jeux de culture à 432.
+- [x] v181, cinq jeux : PR 58, fusionnée le 31 déc. 2026.
+- [ ] **v182, banque de questions séparée (branche `claude/banque-separee`)** : PR à la demande de Chems. Pas de SQL.
+- [ ] Lot 5, fin : les jeux de culture à 432.
 - [ ] **v178, la mémoire des questions (PR 55, fusionnée le 31 déc. 2026)** : reste à coller `supabase/migrations/20270202000000_memoire_des_questions.sql` dans le SQL Editor ; le contrôle doit rendre « 01/02/2027 » et 2. L'ordre n'a pas d'importance, mais les deux **avant le 1er février 2027**, le plus tôt étant le mieux.
 - [ ] Mémoire des questions, plus tard : taux de réussite par question, pour recaler les niveaux (pas fait dans la v178).
 - [x] **v177, jeux à rattraper (PR 54)** : fusionnée et en ligne le 31 déc. 2026. Pas de SQL.

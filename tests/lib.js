@@ -8,7 +8,7 @@ process.chdir(OUT);                                      // les scripts écriven
 const exe = process.env.CHROME_PATH || undefined;        // chemin d'un Chrome/Chromium déjà installé
 const channel = process.env.BROWSER_CHANNEL || undefined; // ou "msedge" / "chrome" : utilise Edge ou Chrome déjà présents (aucun téléchargement)
 exports.chromium = { launch: (o = {}) => pw.launch({ ...o, ...(exe ? { executablePath: exe } : {}), ...(channel ? { channel } : {}) }) };
-exports.URL = pathToFileURL(path.join(ROOT, "dist", "meridien.html")).href;
+exports.URL = pathToFileURL(path.join(ROOT, "dist", "index.html")).href;
 // première ouverture : bienvenue (et installation), l'éveil (passé), choix du familier, sa scène (passée), puis le pseudo
 exports.inscrire = async (page, nom = "Chems") => {
   for (const a of ["onbstart", "instnext"]) if (await page.$(`[data-act="${a}"]`)) await page.click(`[data-act="${a}"]`);
