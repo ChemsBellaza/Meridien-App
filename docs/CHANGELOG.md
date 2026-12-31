@@ -1,5 +1,10 @@
 # Journal des versions
 
+- **v181 (31 déc. 2026, branche `claude/reserves-5`, lot 5 des réserves, troisième partie, à relire par Chems) — cinq jeux** (`contenu/lot5-*.txt`, `src/pQ_lot5.js`, `src/pN_fleuve.js`, `scripts/contenu.py`, `tests/tirage.test.js`) :
+  - Connexions : 42 grilles (14 par niveau, le double) ; Top 10 : 36 listes (12 par niveau) ; Voisins : 36 pays (12 par niveau) ; La Carte : 108 lieux en histoire, sport et cinéma (12 par case) ; Le Fleuve : 8 cours d'eau ;
+  - Le Fleuve accepte aussi des rivières : les textes à l'écran disent « son cours », plus « le fleuve » ;
+  - entrée en jeu le 22 février 2027. Règles, points et calendrier inchangés ;
+  - contrôles : voisins et cours d'eau recoupés avec la carte du monde du jeu, coordonnées tirées de Wikipédia (celles d'Iten corrigées à la main), réponses de Top 10 jamais confondues entre elles.
 - **v180 (31 déc. 2026, branche `claude/reserves-4`, lot 5 des réserves, deuxième partie, validé par Chems) — quatre jeux** (`contenu/lot4-*.txt`, `src/pQ_lot4.js`, `scripts/contenu.py`, `tests/tirage.test.js`) :
   - Qui suis-je ? : 120 énigmes de plus (8 par case, soit le double) ; Rébus emoji : 108 (12 par case, le double) ; L'intrus : 144 (12 par case) ; Qui a dit ça ? : 96 citations (8 par case) ;
   - entrée en jeu le 15 février 2027. Règles, points et calendrier inchangés ;

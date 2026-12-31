@@ -1,0 +1,40 @@
+# pays | voisins | anecdote
+## vois 0
+CHL | PER BOL ARG | Le Chili s'étire sur plus de 4 000 km du nord au sud.
+SVK | CZE POL UKR HUN AUT | Bratislava, sa capitale, touche à la fois l'Autriche et la Hongrie.
+HRV | SVN HUN SRB BIH MNE | La Croatie compte plus de mille îles.
+KHM | THA LAO VNM | Les temples d'Angkor figurent sur son drapeau.
+MYS | THA IDN BRN | La Malaisie est coupée en deux par la mer de Chine méridionale.
+SEN | MRT MLI GIN GNB GMB | La Gambie est presque entièrement entourée par le Sénégal.
+KEN | ETH SOM SSD UGA TZA | Le Kenya partage le lac Victoria avec l'Ouganda et la Tanzanie.
+NGA | BEN NER TCD CMR | Le Nigeria est le pays le plus peuplé d'Afrique.
+BGR | ROU SRB MKD GRC TUR | Le Danube forme presque toute sa frontière avec la Roumanie.
+BLR | POL LTU LVA RUS UKR | La Biélorussie n'a aucun accès à la mer.
+IDN | MYS PNG TLS | L'Indonésie partage trois îles avec ses voisins : Bornéo, la Nouvelle-Guinée et Timor.
+LTU | LVA BLR POL RUS | Elle touche la Russie par l'enclave de Kaliningrad.
+## vois 1
+VEN | COL BRA GUY | Le Venezuela revendique une grande partie du Guyana.
+LBY | TUN DZA NER TCD SDN EGY | La Libye est presque entièrement couverte par le Sahara.
+LAO | CHN VNM KHM THA MMR | C'est le seul pays d'Asie du Sud-Est sans accès à la mer.
+MMR | BGD IND CHN LAO THA | La Birmanie a déplacé sa capitale à Naypyidaw en 2005.
+CIV | LBR GIN MLI BFA GHA | La Côte d'Ivoire est le premier producteur mondial de cacao.
+GEO | RUS TUR ARM AZE | Le Caucase la sépare de la Russie.
+GTM | MEX BLZ HND SLV | Le Guatemala touche deux océans.
+LVA | EST LTU BLR RUS | Riga, sa capitale, est connue pour son Art nouveau.
+SVN | ITA AUT HUN HRV | Sa côte sur l'Adriatique mesure moins de 50 km.
+PRY | BRA ARG BOL | Le Paraguay n'a pas d'accès à la mer, mais il a une marine.
+GHA | CIV BFA TGO | Le Ghana s'appelait la Côte-de-l'Or avant 1957.
+MOZ | TZA MWI ZMB ZWE ZAF SWZ | Une arme figure sur son drapeau.
+## vois 2
+ZMB | COD TZA MWI MOZ ZWE BWA NAM AGO | Sa frontière avec le Botswana est l'une des plus courtes du monde.
+AGO | COG COD ZMB NAM | L'enclave de Cabinda fait toucher l'Angola et le Congo.
+BFA | MLI NER BEN TGO GHA CIV | Son nom veut dire « pays des hommes intègres ».
+TCD | LBY SDN CAF CMR NGA NER | Il doit son nom à un lac qui a beaucoup rétréci.
+CAF | TCD SDN SSD COD COG CMR | Bangui, sa capitale, est au bord de l'Oubangui.
+UGA | SSD KEN TZA RWA COD | Churchill l'a surnommé la perle de l'Afrique.
+SSD | SDN ETH KEN UGA COD CAF | Il est indépendant depuis 2011.
+TJK | KGZ CHN AFG UZB | Les montagnes couvrent plus de 90 % du pays.
+TKM | KAZ UZB AFG IRN | Un cratère de gaz y brûle depuis des dizaines d'années.
+KGZ | KAZ UZB TJK CHN | Le toit d'une yourte est dessiné sur son drapeau.
+GIN | GNB SEN MLI CIV LBR SLE | Le Niger et la Gambie y prennent leur source.
+ZWE | ZAF BWA ZMB MOZ | Les chutes Victoria sont à sa frontière avec la Zambie.

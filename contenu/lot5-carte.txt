@@ -1,0 +1,118 @@
+# lieu | indice | région de la carte | anecdote | page Wikipédia dont viennent les coordonnées | latitude, longitude
+## hist 0
+Stonehenge | Le grand cercle de pierres du sud de l'Angleterre | europe | Ses plus grosses pierres pèsent autour de 25 tonnes. | Stonehenge | 51.18, -1.83
+Carcassonne | La cité fortifiée du Languedoc | france | Viollet-le-Duc l'a restaurée au XIXe siècle. | Cité de Carcassonne | 43.21, 2.36
+La Bastille | La prison prise le 14 juillet 1789 | france | Elle ne gardait plus que sept prisonniers ce jour-là. | Bastille (Paris) | 48.85, 2.37
+Le Taj Mahal | Le mausolée de marbre blanc d'un empereur moghol | asia | Chah Jahan l'a fait bâtir pour son épouse Mumtaz Mahal. | Taj Mahal | 27.18, 78.04
+Auschwitz | Le plus grand camp de concentration et d'extermination nazi | europe | Le camp a été libéré le 27 janvier 1945 par l'Armée rouge. | Auschwitz | 50.04, 19.18
+Pearl Harbor | La base américaine attaquée le 7 décembre 1941 | world | L'attaque japonaise fit entrer les États-Unis dans la guerre. | Pearl Harbor | 21.37, -157.95
+Le mont Rushmore | Les visages de quatre présidents américains dans la roche | americas | On y voit Washington, Jefferson, Theodore Roosevelt et Lincoln. | Mont Rushmore | 43.88, -103.46
+Le World Trade Center | Les tours jumelles détruites le 11 septembre 2001 | americas | Deux grands bassins marquent aujourd'hui leur emplacement. | Mémorial du 11-Septembre | 40.71, -74.01
+Abou Simbel | Les temples de Ramsès II au bord du lac Nasser | africa | On les a démontés et remontés plus haut pour les sauver des eaux. | Temples d'Abou Simbel | 22.34, 31.63
+Tchernobyl | La centrale nucléaire qui explosa en 1986 | europe | La ville voisine de Pripiat est restée abandonnée. | Centrale nucléaire de Tchernobyl | 51.39, 30.1
+Le château de Chambord | Le grand château voulu par François Ier | france | Son escalier à double hélice permet de monter sans se croiser. | Château de Chambord | 47.62, 1.52
+La Cité interdite | Le palais des empereurs de Chine | asia | Vingt-quatre empereurs y ont vécu. | Cité interdite | 39.91, 116.39
+## hist 1
+Delphes | L'oracle le plus célèbre de la Grèce antique | europe | Les Grecs y plaçaient le nombril du monde. | Delphes | 38.48, 22.5
+Chichén Itzá | La pyramide maya du Yucatán | americas | Aux équinoxes, l'ombre dessine un serpent sur l'escalier. | Chichén Itzá | 20.68, -88.57
+Teotihuacan | La cité des pyramides du Soleil et de la Lune | americas | La ville était déjà en ruine quand les Aztèques l'ont découverte. | Teotihuacan | 19.69, -98.84
+Domrémy-la-Pucelle | Le village natal de Jeanne d'Arc | france | Sa maison natale se visite encore. | Domrémy-la-Pucelle | 48.44, 5.68
+Guernica | La ville basque bombardée en 1937 | europe | Picasso en a tiré l'un de ses tableaux les plus célèbres. | Guernica | 43.32, -2.68
+Sarajevo | L'attentat qui déclencha la Première Guerre mondiale | europe | L'archiduc François-Ferdinand y fut tué le 28 juin 1914. | Sarajevo | 43.85, 18.36
+Dunkerque | L'évacuation des soldats alliés en mai et juin 1940 | france | Plus de 330 000 hommes ont pu rejoindre l'Angleterre. | Dunkerque | 51.04, 2.38
+Ajaccio | La ville natale de Napoléon | france | Sa maison natale est aujourd'hui un musée. | Ajaccio | 41.93, 8.74
+Sainte-Hélène | L'île du dernier exil de Napoléon | world | Il y meurt le 5 mai 1821. | Sainte-Hélène (île) | -15.95, -5.7
+L'île de Gorée | Un lieu de mémoire de la traite des esclaves | africa | Elle se trouve en face de Dakar. | Gorée | 14.67, -17.4
+Persépolis | La capitale de cérémonie de l'Empire perse | asia | Alexandre le Grand la fit incendier en 330 av. J.-C. | Persépolis | 29.93, 52.89
+Nagasaki | La seconde ville frappée par une bombe atomique | asia | La bombe est tombée le 9 août 1945. | Nagasaki | 32.77, 129.86
+## hist 2
+Azincourt | La défaite de la chevalerie française en 1415 | france | Les archers anglais y ont joué un rôle décisif. | Azincourt | 50.46, 2.13
+Poltava | La victoire de Pierre le Grand sur les Suédois | europe | La bataille eut lieu en 1709. | Poltava | 49.57, 34.57
+Palmyre | La cité de la reine Zénobie, dans le désert syrien | africa | Plusieurs de ses temples ont été détruits en 2015. | Palmyre | 34.55, 38.27
+Le Grand Zimbabwe | La cité de pierre qui a donné son nom à un pays | africa | Ses murs ont été montés sans mortier. | Grand Zimbabwe | -20.27, 30.93
+Lalibela | Les églises taillées dans la roche en Éthiopie | africa | Onze églises y ont été creusées d'un seul bloc. | Lalibela | 12.03, 39.04
+Karakorum | L'ancienne capitale de l'Empire mongol | asia | Le voyageur Guillaume de Rubrouck la visita en 1254. | Karakorum | 47.2, 102.82
+Cnossos | Le palais du légendaire roi Minos | europe | La légende y place le labyrinthe du Minotaure. | Cnossos | 35.3, 25.16
+El-Alamein | La victoire de Montgomery sur Rommel en 1942 | africa | Elle a mis fin à l'avancée allemande vers le canal de Suez. | El-Alamein | 30.83, 28.95
+Xi'an | L'armée de terre cuite du premier empereur | asia | Des paysans ont découvert les statues en 1974. | Xi'an | 34.25, 108.95
+Borobudur | Le plus grand temple bouddhiste du monde | asia | Il se dresse sur l'île de Java. | Borobudur | -7.61, 110.2
+Tikal | La grande cité maya du Guatemala | americas | Ses temples dépassent la cime des arbres de la jungle. | Tikal | 17.22, -89.62
+Cluny | L'abbaye qui rayonna sur l'Europe médiévale | france | Son église resta longtemps la plus grande de la chrétienté. | Abbaye de Cluny | 46.43, 4.66
+## sport 0
+L'Alpe d'Huez | La montée aux 21 virages du Tour de France | france | Chaque virage porte le nom d'un vainqueur de l'étape. | Huez | 45.08, 6.06
+San Siro | Le stade de l'Inter et de l'AC Milan | europe | Son autre nom est Giuseppe-Meazza. | Stade Giuseppe-Meazza | 45.48, 9.12
+Le stade Santiago-Bernabéu | Le stade du Real Madrid | europe | Il porte le nom d'un ancien président du club. | Stade Santiago-Bernabéu | 40.45, -3.69
+Le stade Vélodrome | Le stade de l'Olympique de Marseille | france | On y a longtemps couru à vélo, d'où son nom. | Stade Vélodrome | 43.27, 5.4
+Le Madison Square Garden | La salle de New York où l'on joue au basket et où l'on boxe | americas | Ali et Frazier s'y sont affrontés en 1971. | Madison Square Garden | 40.75, -73.99
+Twickenham | Le temple du rugby anglais | europe | On y cultivait autrefois des choux. | Stade de Twickenham | 51.46, -0.34
+L'Allianz Arena | Le stade du Bayern Munich | europe | Sa façade change de couleur. | Allianz Arena | 48.22, 11.62
+Clairefontaine | Le centre d'entraînement des Bleus | france | Kylian Mbappé et Thierry Henry y ont été formés. | Clairefontaine-en-Yvelines | 48.61, 1.91
+Les Sables-d'Olonne | Le départ et l'arrivée du Vendée Globe | france | Les marins y partent seuls faire le tour du monde. | Les Sables-d'Olonne | 46.51, -1.78
+Les Champs-Élysées | L'arrivée habituelle du Tour de France | france | Le Tour y arrive depuis 1975, sauf en 2024, à Nice. | Avenue des Champs-Élysées | 48.87, 2.31
+Albertville | Les Jeux d'hiver de 1992 | france | Philippe Decouflé a mis en scène la cérémonie d'ouverture. | Albertville | 45.68, 6.39
+Anfield | Le stade du Liverpool FC | europe | Ses supporters y chantent You'll Never Walk Alone. | Anfield | 53.43, -2.96
+## sport 1
+Monza | Le Grand Prix d'Italie de Formule 1 | europe | On surnomme ce circuit le temple de la vitesse. | Autodromo Nazionale di Monza | 45.62, 9.29
+Spa-Francorchamps | Le Grand Prix de Belgique de Formule 1 | europe | Le Raidillon de l'Eau Rouge est son passage le plus célèbre. | Circuit de Spa-Francorchamps | 50.44, 5.97
+Le Nürburgring | Le circuit allemand surnommé l'Enfer vert | europe | Niki Lauda y a eu un terrible accident en 1976. | Nürburgring | 50.33, 6.94
+Lake Placid | Les Jeux d'hiver de 1932 et de 1980 | americas | En 1980, les hockeyeurs américains y ont battu l'URSS. | Lake Placid (New York) | 44.28, -73.98
+Le col du Tourmalet | Le géant pyrénéen du Tour de France | france | Le Tour l'a franchi pour la première fois en 1910. | Col du Tourmalet | 42.91, 0.14
+Roubaix | L'arrivée de l'Enfer du Nord | france | Le vainqueur reçoit un pavé en trophée. | Vélodrome André-Pétrieux | 50.68, 3.21
+Croke Park | Le stade des sports gaéliques, à Dublin | europe | On y joue au hurling et au football gaélique. | Croke Park | 53.36, -6.25
+L'Ellis Park | Le stade où l'Afrique du Sud devint championne du monde en 1995 | africa | Nelson Mandela y remit la coupe avec le maillot des Springboks. | Ellis Park Stadium | -26.2, 28.06
+Calgary | Les Jeux d'hiver de 1988 | americas | L'équipe jamaïcaine de bobsleigh y a fait ses débuts. | Calgary | 51.05, -114.06
+L'Eden Park | Le stade des All Blacks à Auckland | world | Il a accueilli la première finale de Coupe du monde de rugby, en 1987. | Eden Park | -36.88, 174.75
+La Bombonera | Le stade de Boca Juniors | americas | Son nom veut dire « la bonbonnière ». | La Bombonera | -34.64, -58.36
+Le Celtic Park | Le stade du Celtic, à Glasgow | europe | Le Celtic a gagné la Coupe d'Europe des clubs en 1967. | Celtic Park | 55.85, -4.21
+## sport 2
+Holmenkollen | Le tremplin de saut à ski d'Oslo | europe | On y organise des concours depuis 1892. | Holmenkollbakken | 59.96, 10.67
+Pebble Beach | Le parcours de golf au bord du Pacifique | americas | L'US Open de golf y a été joué plusieurs fois. | Pebble Beach Golf Links | 36.56, -121.94
+Iten | Le village d'entraînement des coureurs kényans | africa | Il est situé à environ 2 400 m d'altitude. | Iten (Kenya) | 0.67, 35.51
+Teahupoo | La vague de Tahiti des Jeux de 2024 | world | L'épreuve de surf s'est tenue à plus de 15 000 km de Paris. | Teahupoo | -17.85, -149.27
+Zandvoort | Le Grand Prix des Pays-Bas de Formule 1 | europe | Le circuit est tracé dans les dunes. | Circuit de Zandvoort | 52.39, 4.54
+Churchill Downs | L'hippodrome du Kentucky Derby | americas | La course y a lieu depuis 1875. | Churchill Downs | 38.2, -85.77
+Le stade Azteca | Le stade de deux finales de Coupe du monde, en 1970 et 1986 | americas | Maradona y a marqué son but « de la main de Dieu ». | Stade Azteca | 19.3, -99.15
+Le Ryōgoku Kokugikan | La grande salle de sumo de Tokyo | asia | Elle peut accueillir plus de 10 000 personnes. | Ryōgoku Kokugikan | 35.7, 139.79
+Nazaré | Les vagues géantes du Portugal | europe | Un canyon sous-marin y fait grossir la houle. | Nazaré (Portugal) | 39.61, -9.07
+Daytona | Les 500 miles les plus célèbres de la NASCAR | americas | Le circuit a ouvert en 1959. | Daytona International Speedway | 29.19, -81.07
+Cowes | Le berceau de la Coupe de l'America, sur l'île de Wight | europe | La première course a fait le tour de l'île en 1851. | Cowes | 50.76, -1.3
+Lillehammer | Les Jeux d'hiver de 1994 | europe | Pour la première fois, ils n'avaient pas lieu la même année que ceux d'été. | Lillehammer | 61.13, 10.49
+## cine 0
+Bergues | Le village de Bienvenue chez les Ch'tis | france | On peut y visiter le beffroi que l'on voit dans le film. | Bergues | 50.97, 2.43
+Saint-Tropez | La ville du gendarme joué par Louis de Funès | france | L'ancienne gendarmerie est devenue un musée. | Saint-Tropez | 43.27, 6.64
+Montmartre | Le quartier d'Amélie Poulain | france | Le Café des Deux Moulins existe vraiment. | Montmartre | 48.89, 2.34
+Philadelphie | La ville de Rocky | americas | Les marches qu'il grimpe mènent au musée d'Art. | Philadelphie | 39.95, -75.16
+Alcatraz | L'île prison de San Francisco | americas | Clint Eastwood tente de s'en évader dans un film de 1979. | Île d'Alcatraz | 37.83, -122.42
+La gare de King's Cross | Le quai du Poudlard Express | europe | Un chariot à moitié entré dans un mur y attend les visiteurs. | Gare de King's Cross | 51.53, -0.12
+Las Vegas | La ville de Casino et d'Ocean's Eleven | americas | Les scènes de Very Bad Trip s'y déroulent aussi. | Las Vegas | 36.17, -115.15
+La Ciotat | L'arrivée d'un train filmée par les frères Lumière | france | L'Eden, l'un des plus vieux cinémas du monde, s'y trouve. | La Ciotat | 43.17, 5.61
+L'Empire State Building | Le gratte-ciel escaladé par King Kong | americas | Le bâtiment n'avait que deux ans à la sortie du film. | Empire State Building | 40.75, -73.99
+Rochefort | La ville des Demoiselles de Jacques Demy | france | Le film est sorti en 1967. | Rochefort (Charente-Maritime) | 45.94, -0.97
+Annecy | Le festival du film d'animation | france | Le festival existe depuis 1960. | Annecy | 45.92, 6.13
+Deauville | Le festival du cinéma américain | france | Les cabines des Planches portent des noms de stars. | Deauville | 49.36, 0.07
+## cine 1
+Casablanca | La ville du Rick's Café, avec Humphrey Bogart | africa | Le film a été tourné en studio, en Californie. | Casablanca | 33.58, -7.61
+Cherbourg | La ville des Parapluies de Jacques Demy | france | Tous les dialogues du film sont chantés. | Cherbourg-Octeville | 49.64, -1.62
+Salzbourg | La ville de La Mélodie du bonheur | europe | C'est aussi la ville natale de Mozart. | Salzbourg | 47.8, 13.05
+L'Institut Lumière | Le lieu du premier film des frères Lumière | france | La sortie de leur usine y a été filmée en 1895, à Lyon. | Institut Lumière | 45.75, 4.87
+Bruges | La ville où se cachent deux tueurs dans un film de 2008 | europe | Colin Farrell et Brendan Gleeson y jouent les tueurs. | Bruges | 51.2, 3.22
+La fontaine de Trevi | Le bain d'Anita Ekberg dans La dolce vita | europe | Le film de Fellini a reçu la Palme d'or en 1960. | Fontaine de Trevi | 41.9, 12.48
+Roswell | La ville américaine des soucoupes volantes | americas | Un ballon militaire serait à l'origine de la légende, en 1947. | Roswell (Nouveau-Mexique) | 33.39, -104.52
+La Devils Tower | Le rocher de Rencontres du troisième type | americas | Ce fut le premier monument national des États-Unis, en 1906. | Devils Tower | 44.59, -104.71
+Étretat | Les falaises de l'Aiguille creuse d'Arsène Lupin | france | La série Lupin y a tourné des scènes. | Étretat | 49.71, 0.21
+Martha's Vineyard | L'île où furent tournées Les Dents de la mer | americas | Le requin mécanique y tombait souvent en panne. | Martha's Vineyard | 41.4, -70.62
+Locarno | Le festival qui remet un Léopard d'or | europe | On y projette des films en plein air sur la Piazza Grande. | Locarno | 46.17, 8.8
+Karlovy Vary | Le grand festival de cinéma tchèque | europe | La ville est aussi une célèbre station thermale. | Karlovy Vary | 50.23, 12.87
+## cine 2
+Le désert de Tabernas | Le décor espagnol des westerns de Sergio Leone | europe | On y visite encore des villages de western. | Désert de Tabernas | 37, -2.45
+Le Timberline Lodge | La façade de l'hôtel de Shining | americas | L'hôtel est sur les pentes du mont Hood, en Oregon. | Timberline Lodge | 45.33, -121.71
+Ko Phi Phi | Les îles de La Plage, avec Leonardo DiCaprio | asia | La baie de Maya a dû fermer pour laisser la nature se refaire. | Îles Phi Phi | 7.73, 98.77
+Kauai | L'île verte de Jurassic Park | world | Un ouragan a frappé l'île pendant le tournage. | Kauai | 22.07, -159.5
+Savannah | Le banc de Forrest Gump | americas | Le banc du film est aujourd'hui dans un musée de la ville. | Savannah (Géorgie) | 32.08, -81.09
+Matera | La ville troglodyte de La Passion du Christ | europe | James Bond y roule aussi dans Mourir peut attendre. | Matera | 40.67, 16.6
+Le Preikestolen | La falaise norvégienne de Mission impossible : Fallout | europe | Elle domine un fjord, à 604 mètres de haut. | Preikestolen | 58.99, 6.19
+Park City | La ville du festival de Sundance pendant plus de quarante ans | americas | Robert Redford a fait connaître ce festival de films indépendants. | Park City (Utah) | 40.66, -111.5
+L'escalier du Potemkine | La scène du landau filmée par Eisenstein | europe | Cet escalier d'Odessa compte 192 marches. | Escalier du Potemkine | 46.49, 30.74
+Busan | Le grand festival de cinéma de Corée du Sud | asia | Un film de zombies raconte un train qui roule vers cette ville. | Busan | 35.1, 129.03
+Ouagadougou | Le grand festival du cinéma africain | africa | Le Fespaco remet l'Étalon de Yennenga. | Ouagadougou | 12.37, -1.52
+Fårö | L'île suédoise d'Ingmar Bergman | europe | Il y a vécu et il y est enterré. | Fårö | 57.93, 19.15

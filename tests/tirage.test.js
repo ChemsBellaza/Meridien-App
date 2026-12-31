@@ -32,6 +32,21 @@ const fs = require("fs"), path = require("path"), { spawnSync } = require("child
     for (const k of dates) for (let t = 0; t < triesOf(k); t++) for (let r = 0; r < 3; r++) partie(k, t, r, 1).s.forEach(s => s.q.forEach(q => { if (tous.has(q)) { if (k < LOT2_FROM) tropTot++; else vu2.add(q); } }));
     for (const k of ["2027-01-03", "2027-01-10", "2027-01-17"]) for (const th in MEGA_SRC) fromPool({ fmt: "megaquiz", k, tryIdx: 0, round: 0 }, megaPool(th, 1, k), 4, "quiz|" + th + "|1").forEach(q => { if (tous.has(cleQ(q))) tropTot++; });
     ok("lot 2 : rien avant la date, puis il sort", Object.keys(L2).length === 117 && tropTot === 0 && vu2.size > 60, [Object.keys(L2).length, tropTot, vu2.size]);
+    // lot 5 (v181) : La Carte, Top 10, Voisins, Connexions, Le Fleuve. Frontières recoupées avec la carte du monde du jeu
+    { const nf = L => L.filter(q => LOTS.get(q) === LOT5_FROM), sain = (L, n) => nf(L).length === n && new Set(L.map(cleQ)).size === L.length, S5 = { carte: new Set(), top10: new Set(), voisins: new Set(), connexions: new Set() }, G = itinGraph();
+      for (const t of ["hist", "sport", "cine"]) [0, 1, 2].forEach(d => { const L = cartePool(t, d, "2027-03-01"); nf(L).forEach(q => S5.carte.add(cleQ(q))); ok(`lot 5 carte ${t} ${d}`, sain(L, 12), [nf(L).length, L.length]); });
+      { const lieux = {}; for (const t of FORMATS.carte.themes) [0, 1, 2].forEach(d => cartePool(t, d, "2027-03-01").forEach(q => { (lieux[t + norm(q[0])] = lieux[t + norm(q[0])] || []).push(d); })); ok("lot 5 carte : pas de lieu en double dans un thème", !Object.values(lieux).some(x => x.length > 1), Object.entries(lieux).filter(x => x[1].length > 1)); }
+      [0, 1, 2].forEach(d => {
+        for (const [f, P, n] of [["top10", TOPS, 12], ["voisins", NEIGHBORS, 12], ["connexions", CONNEX, 14]]) { nf(P[d]).forEach(q => S5[f].add(cleQ(q))); ok(`lot 5 ${f} ${d}`, sain(P[d], n), [nf(P[d]).length, P[d].length]); }
+        nf(TOPS[d]).forEach(T => { const I = T.items.map(parseItem), flou = []; I.forEach((a, i) => I.forEach((b, j) => { if (i !== j && a.keys.some(k => b.keys.includes(k) || (listDist(k, b.keys) >= 0 && listDist(k, a.keys) !== 0))) flou.push(a.label + "/" + b.label); })); ok(`lot 5 top : ${T.t}`, !flou.length, flou); });
+        nf(NEIGHBORS[d]).forEach(N => { const a = [...N.n].sort().join(" "), b = [...(G[N.id] || [])].sort().join(" "); ok(`lot 5 voisins ${N.id}`, a === b, { ecrit: a, carte: b }); });
+        nf(CONNEX[d]).forEach(P => { const w = P.flatMap(x => x[1]); ok(`lot 5 connexions ${w[0]}`, w.length === 16 && new Set(w.map(norm)).size === 16, w); });
+      });
+      const ids = NEIGHBORS.flat().map(x => x.id); ok("lot 5 voisins : aucun pays deux fois", new Set(ids).size === ids.length, ids.filter((x, i) => ids.indexOf(x) !== i));
+      for (const c in FLEUVES) nf(FLEUVES[c]).forEach(r => { const p = [r[1], ...r[2].split(" ")], tout = p.concat(r[3] ? r[3].split(" ") : []); ok(`lot 5 fleuve ${r[0]}`, tout.every(x => CBY[x]) && p.every((x, i) => !i || G[p[i - 1]].has(x)) && new Set(tout).size === tout.length, p); });
+      groupe(1); const g0 = SRV.group; let avant = 0, apres = 0, sortis = 0;
+      for (let i = 0; i < 46; i += 3) { g0.fmt_offset = i; for (const k of dates) { const f = fmtOf(k); if (isSunday(k) || !S5[f]) continue; for (let r = 0; r < 3; r++) partie(k, 0, r, 1).s.forEach(s => s.q.forEach(q => { const n = S5[f].has(q); if (k < LOT5_FROM && n) avant++; if (k >= LOT5_FROM) { apres++; if (n) sortis++; } })); } }
+      ok("lot 5 : rien avant la date, puis il sort", avant === 0 && sortis > apres / 4, [avant, sortis, apres]); }
     // lot 4 (v180) : Qui suis-je ?, Rébus emoji, L'intrus, Qui a dit ça ?
     { const B4 = { quisuisje: [CLUES, 8, 16], rebus: [REBUS, 12, 24], intrus: [INTRUS, 12, 20], citations: [QUOTES, 8, 16] }, S4 = {};
       for (const f in B4) for (const m of FORMATS[f].themes) [0, 1, 2].forEach(d => { const L = f === "intrus" ? intrusPool(m, d, "2027-03-01") : B4[f][0][m][d], nf = L.filter(q => LOTS.get(q) === LOT4_FROM), cl = L.map(cleQ), t0 = new Set(L.filter(q => !nf.includes(q)).map(cleQ));

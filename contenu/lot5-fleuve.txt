@@ -1,0 +1,12 @@
+# cours d'eau | source | pays traversés dans l'ordre | pays seulement longés | explication | page
+## eu
+L'Escaut | FRA | BEL NLD | - | L'Escaut naît dans l'Aisne, arrose Gand et Anvers en Belgique, puis se jette dans la mer du Nord aux Pays-Bas. | Escaut
+La Daugava | RUS | BLR LVA | - | La Daugava naît en Russie, traverse la Biélorussie puis la Lettonie, et rejoint la Baltique près de Riga. | Daugava
+La Tisza | UKR | HUN SRB | ROU SVK | La Tisza naît dans les Carpates ukrainiennes, traverse la Hongrie du nord au sud, puis se jette dans le Danube en Serbie. | Tisza
+La Drave | ITA | AUT SVN HRV | HUN | La Drave naît dans les Alpes italiennes, traverse l'Autriche et la Slovénie, puis rejoint le Danube en Croatie. | Drave
+## af
+L'Okavango | AGO | NAM BWA | - | L'Okavango naît en Angola, coupe une bande de Namibie, puis se perd dans un delta au Botswana, sans atteindre la mer. | Okavango
+La Gambie | GIN | SEN GMB | - | La Gambie naît en Guinée, traverse le Sénégal, puis coupe en deux le petit pays qui porte son nom. | Gambie (fleuve)
+## as
+L'Irtych | CHN | KAZ RUS | - | L'Irtych naît dans l'Altaï chinois, traverse le Kazakhstan, puis se jette dans l'Ob en Sibérie. | Irtych
+Le Sutlej | CHN | IND PAK | - | Le Sutlej naît au Tibet, traverse le nord de l'Inde, puis rejoint le bassin de l'Indus au Pakistan. | Sutlej
