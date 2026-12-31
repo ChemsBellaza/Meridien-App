@@ -48,7 +48,9 @@ function persistScore() {
 function chooseDiff(d) {
   const g = game; g.diffs[g.round] = d;
   if (g.exp) g.fmt = g.exp.fmts[g.round]; // v133 : le mini-jeu de la manche
+  g.tires = g.online && g.attemptId ? [] : null;
   g.qs = E().build(g, g.manches[g.round], d) || [];
+  if (g.tires && g.tires.length) srvNoter(g);
   g.qi = 0; persistScore(); startQuestion();
 }
 function startQuestion() {

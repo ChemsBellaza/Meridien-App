@@ -10,7 +10,7 @@ const { chromium, URL: APP } = require("./lib");
       if (o.serveur) { // faux serveur : on ne remplace que les appels réseau
         window.S = { sync: 300, essai: 200, ok: true, rep: null, appels: 0, jour: today(), envois: 0 }; store.profile.srv = { uid: "u1" }; SRV.sess = { user: { id: "u1" } }; SRV.gid = "G1"; SRV.group = { id: "G1", name: "G" }; SRV.groups = [SRV.group]; SRV.members = []; SRV.ov = []; SRV.syncedAt = 1;
         srvToday = () => S.jour; srvSync = async () => { S.syncs = (S.syncs || 0) + 1; await new Promise(r => setTimeout(r, S.sync)); if (S.pendant) S.pendant(); return S.ok; };
-        srvRpc = async (f, a) => { if (f !== "start_try") return null; S.appels++; await new Promise(r => setTimeout(r, S.essai)); return S.rep || { ok: true, day: S.jour, fmt: fmtOf(S.jour), try_idx: (SRV.attempts[S.jour] || []).length, attempt_id: "a" + S.appels }; };
+        srvRpc = async (f, a) => { if (!["start_try", "ouvrir_essai"].includes(f)) return null; S.appels++; await new Promise(r => setTimeout(r, S.essai)); return S.rep || { ok: true, day: S.jour, fmt: fmtOf(S.jour), try_idx: (SRV.attempts[S.jour] || []).length, attempt_id: "a" + S.appels }; };
       }
       save(); go("group"); render();
     }, o); return p;
