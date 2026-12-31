@@ -1,6 +1,6 @@
 # Journal des versions
 
-- **v179 (31 déc. 2026, branche `claude/reserves-3`, lot 5 des réserves, première partie, à relire par Chems) — Relier et Sigles** (`contenu/lot3-*.txt`, `src/pQ_lot3.js`, `src/pE_engines.js`, `scripts/contenu.py`, `tests/tirage.test.js`) :
+- **v179 (31 déc. 2026, branche `claude/reserves-3`, lot 5 des réserves, première partie, validé par Chems) — Relier et Sigles** (`contenu/lot3-*.txt`, `src/pQ_lot3.js`, `src/pE_engines.js`, `scripts/contenu.py`, `tests/tirage.test.js`) :
   - Relier : 90 grilles de cinq paires (450 paires), chacune avec ses propres titres (surnoms, lunes, phobies, stades…). Une manche tire une grille entière : une réponse n'a jamais deux partenaires possibles. Huit grilles par case au lieu de deux ;
   - Sigles : 144 de plus, 16 par case. Les longs sigles (CAPTCHA, MERCOSUR) ne sont plus coupés en deux ;
   - entrée en jeu le 8 février 2027. Faits cherchés dans Wikipédia : 592 sur 594 retrouvés automatiquement dans une page. Ce contrôle repère que les deux éléments y figurent ensemble, il ne remplace pas la relecture.
