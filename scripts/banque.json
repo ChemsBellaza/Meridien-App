@@ -1,0 +1,4 @@
+{
+  "donnees": ["d0_data.js", "d2_content.js", "d4_dict.js", "d5_new.js", "d6_lex.js", "d7_map.js", "pQ_bank3.js", "pQ_frise.js", "pQ_carte.js", "pQ_geo2.js"],
+  "paquets": ["d3_bank.js", "pQ_pop.js", "pQ_g3a.js", "pQ_g3b.js", "pQ_g3c.js", "pQ_bank2.js", "pQ_extra.js", "pQ_lot1.js", "pQ_lot2.js", "pQ_lot3.js", "pQ_lot4.js", "pQ_lot5.js"]
+}

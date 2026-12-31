@@ -1,5 +1,11 @@
 # Journal des versions
 
+- **v182 (31 déc. 2026, branche `claude/banque-separee`) — la banque de questions dans son propre fichier** (`scripts/build.*`, `scripts/banque.json`, `src/secours.html`, `public/sw.js`, `tests/banque.test.js`) :
+  - la page passe de 4,3 à 2,3 Mo (de 1,5 à 0,75 Mo compressée) ; la banque (2 Mo, 0,8 compressée) n'est retéléchargée que si son contenu change ;
+  - hors ligne comme avant ; si la banque d'une nouvelle version n'arrive pas, la version précédente s'ouvre en entier ; sans aucune version gardée : un nouvel essai, puis un message avec « Réessayer » ;
+  - questions, tirages, points et écrans identiques : les 1 628 éléments déclarés par le jeu comparés avant et après ;
+  - `"use strict"` retiré de `p1_config.js` : jamais appliqué jusqu'ici (pas en tête du script), il le serait devenu avec la découpe et aurait cassé l'écran du groupe ;
+  - les tests ouvrent désormais `dist/index.html`, la vraie version en ligne.
 - **v181 (31 déc. 2026, branche `claude/reserves-5`, lot 5 des réserves, troisième partie, validé par Chems) — cinq jeux** (`contenu/lot5-*.txt`, `src/pQ_lot5.js`, `src/pN_fleuve.js`, `scripts/contenu.py`, `tests/tirage.test.js`) :
   - Connexions : 42 grilles (14 par niveau, le double) ; Top 10 : 36 listes (12 par niveau) ; Voisins : 36 pays (12 par niveau) ; La Carte : 108 lieux en histoire, sport et cinéma (12 par case) ; Le Fleuve : 8 cours d'eau ;
   - Le Fleuve accepte aussi des rivières : les textes à l'écran disent « son cours », plus « le fleuve » ;

@@ -172,7 +172,7 @@ def main():
     for (th, d), rows in sorted(par.items()): js.append(f"{'QUOTES' if th.startswith('cit-') else 'DATA.quiz'}.{th.replace('cit-', '')}[{d}].push(...lotNeuf(TIRAGE_FROM, [\n" + ",\n".join("  " + J(x) for x in rows) + "\n]));")
     js.append("Object.assign(RETRAITS, {\n" + ",\n".join(f"  {J(k)}: new Set({J(v)})" for k, v in r.items()) + "\n});")
     if "--verifier" not in sys.argv: open(os.path.join(R, "src/pQ_lot1.js"), "w", encoding="utf8").write("\n".join(js) + "\n")
-    j2 = ["/* FICHIER FABRIQUÉ par scripts/contenu.py à partir de contenu/lot2-*.txt : ne pas le modifier à la main.\n   Lot 2 (v170) : jeux de culture, 16 questions de plus par case. Elles n'existent qu'à partir de LOT2_FROM. */\nconst LOT2_FROM = \"2027-01-18\";"]
+    j2 = ["/* FICHIER FABRIQUÉ par scripts/contenu.py à partir de contenu/lot2-*.txt : ne pas le modifier à la main.\n   Lot 2 (v170) : jeux de culture, 16 questions de plus par case. Elles n'existent qu'à partir de LOT2_FROM. */"]
     for (jeu, th, d), rows in l2.items(): j2.append(f"NEWQ.{jeu}.{th}[{d}].push(...lotNeuf(LOT2_FROM, [\n" + ",\n".join("  " + J(x) for x in rows) + "\n]));")
     if "--verifier" not in sys.argv: open(os.path.join(R, "src/pQ_lot2.js"), "w", encoding="utf8").write("\n".join(j2) + "\n")
     j3 = ["/* FICHIER FABRIQUÉ par scripts/contenu.py à partir de contenu/lot3-*.txt : ne pas le modifier à la main.\n   Lot 3 des contenus (v179) : Sigles et Relier. Rien n'existe avant LOT3_FROM (défini dans pJ_tirage.js). */"]

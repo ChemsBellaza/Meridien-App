@@ -1,6 +1,9 @@
 /* ============ 4 jeux de culture générale en plus (v26) : Expressions françaises, Inventions et découvertes, Monuments du monde, Corps humain et santé ============
    Moteur : le QCM existant (ENG.mcq). Données : NEWQ[format][catégorie][difficulté] = liste de [question, [bonne réponse, faux, faux, faux], « le saviez-vous »].
    8 questions par case (3 catégories × 3 niveaux) : 2 essais × 3 questions ne se recoupent pas, puis la réserve tourne (voir fromPool). */
+// raccourcis d'écriture des fichiers de la banque (pQ_g3*.js, pQ_bank2.js)
+const Q3 = (t, a, b, c, d, f) => [t, [a, b, c, d], f];
+const AQ = (fmt, cat, lvl, ...rows) => NEWQ[fmt][cat][lvl].push(...rows);
 const NEWQ = {
   expressions: {
     sens: [

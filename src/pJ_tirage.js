@@ -9,6 +9,7 @@
    dans tous leurs groupes (20270202000000_memoire_des_questions.sql). La file est alors rangée du plus frais au plus vu. Sans liste, ou liste vide : la file telle quelle. */
 const empreinteQ = q => hashSeed(cleQ(q));
 const TIRAGE_FROM = "2027-01-11";
+const LOT2_FROM = "2027-01-18";
 const LOT3_FROM = "2027-02-08";
 const LOT4_FROM = "2027-02-15";
 const LOT5_FROM = "2027-02-22";

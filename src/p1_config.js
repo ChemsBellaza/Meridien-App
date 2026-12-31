@@ -1,5 +1,4 @@
 /* =================== MÉRIDIEN — prototype =================== */
-"use strict";
 
 /* ---------- réglages du jeu (faciles à modifier) ---------- */
 const CONFIG = {

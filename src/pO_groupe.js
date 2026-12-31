@@ -115,7 +115,7 @@ function vFeed(k) {
   const li = ev.map(e => {
     const ouv = ui.reactOpen === e.id, h = ouv ? `<small class="gp-hm num">${hm(e.at)}</small>` : "";
     if (e.type === "score") {
-      prev = null; const un = !lance; lance = true, w = e.p.me;
+      prev = null; const un = !lance; lance = true; const w = e.p.me;
       return `<div class="gp-ev"><button data-act="reactopen" data-v="${e.id}" aria-expanded="${ouv}" aria-label="${w ? "Ton score" : "Score de " + esc(e.p.name)}, ${fmtNum(e.score)} points, à ${hm(e.at)}. Réagir"><b>${w ? "Tu" : esc(e.p.name)}</b> ${un ? (w ? "lances le jeu" : "lance le jeu") : (w ? "joues" : "joue")} : ${fmtNum(e.score)} pts</button>${h}${reactRow(k, e)}</div>`;
     }
     const moi = !!e.mine, x = prev !== e.p.id; prev = e.p.id; const nu = msgKind(e.text) === "sticker";
