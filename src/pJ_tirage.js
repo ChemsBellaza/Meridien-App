@@ -10,6 +10,7 @@
 const empreinteQ = q => hashSeed(cleQ(q));
 const TIRAGE_FROM = "2027-01-11";
 const LOT3_FROM = "2027-02-08";
+const LOT4_FROM = "2027-02-15";
 const LOTS = new WeakMap(); // question → jour à partir duquel elle existe (les questions sans date sont d'origine)
 const lotNeuf = (from, rows) => { rows.forEach(r => LOTS.set(r, from)); return rows; };
 const RETRAITS = {}; // réserve → questions retirées à partir de TIRAGE_FROM (doublons), voir pQ_lot1.js

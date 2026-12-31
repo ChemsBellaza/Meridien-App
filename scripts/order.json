@@ -79,6 +79,7 @@
   "pN_cap.js",
   "pQ_lot1.js",
   "pQ_lot2.js", "pQ_lot3.js",
+  "pQ_lot4.js",
   "pN_itin.js",
   "pN_piste.js",
   "pN_convoi.js",
