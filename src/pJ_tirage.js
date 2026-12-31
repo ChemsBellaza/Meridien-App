@@ -4,7 +4,10 @@
    - les questions d'un nouveau lot passent devant, puis viennent les anciennes, de la plus oubliée à la plus récente ;
    - la file n'avance que si la catégorie est vraiment jouée ce jour-là (avant, les dix thèmes du Quiz éclair avançaient ensemble, même absents) ;
    - Le Cap et La Mise partagent la même file : une question posée dans l'un ne revient pas aussitôt dans l'autre.
-   Rien n'est tiré au hasard en direct et rien n'est demandé au serveur : même groupe, même jour, mêmes questions. */
+   Rien n'est tiré au hasard en direct : même groupe, même jour, mêmes questions.
+   v178, la mémoire : au premier départ du jour, le serveur fige pour tout le groupe une liste { empreinte : poids } de ce que ses membres ont déjà vu,
+   dans tous leurs groupes (20270202000000_memoire_des_questions.sql). La file est alors rangée du plus frais au plus vu. Sans liste, ou liste vide : la file telle quelle. */
+const empreinteQ = q => hashSeed(cleQ(q));
 const TIRAGE_FROM = "2027-01-11";
 const LOTS = new WeakMap(); // question → jour à partir duquel elle existe (les questions sans date sont d'origine)
 const lotNeuf = (from, rows) => { rows.forEach(r => LOTS.set(r, from)); return rows; };
@@ -51,8 +54,12 @@ function fromPool(g, pool, per, poolKey, shared) {
   if (!pool || !pool.length) return [];
   if (g.practice) return shuffle(pool).slice(0, per);
   if (g.k < TIRAGE_FROM || g.fmt === "megaquiz" || !g.manches) return poolAncien(g, pool.filter(q => !(LOTS.get(q) > g.k)), per, poolKey, shared);
-  const { file, pos } = fileTirage(g, pool, per, poolKey, shared), dim = isSunday(g.k), off = pos + (dim ? 0 : shared ? (g.tryIdx * 3 + g.round) * per : g.tryIdx * per);
-  return Array.from({ length: per }, (_, i) => file[(off + i) % file.length]);
+  const { file, pos } = fileTirage(g, pool, per, poolKey, shared), dim = isSunday(g.k), off = dim ? 0 : shared ? (g.tryIdx * 3 + g.round) * per : g.tryIdx * per;
+  let L = file.map((_, i) => file[(pos + i) % file.length]);
+  if (g.tirage && !dim) { const poids = q => g.tirage[empreinteQ(q)] || 0; L = L.map((q, i) => ({ q, i, p: poids(q) })).sort((a, b) => a.p - b.p || a.i - b.i).map(x => x.q); }
+  const out = Array.from({ length: per }, (_, i) => L[(off + i) % L.length]);
+  if (g.tires) out.forEach(q => g.tires.push(empreinteQ(q))); // ce que la manche a posé, pour la mémoire
+  return out;
 }
 // Drapeaux et Silhouettes : une file de pays par continent et par niveau, au lieu d'un hasard qui ramenait souvent les mêmes
 function filePays(g, cont, d, per, pool) {

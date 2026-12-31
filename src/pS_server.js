@@ -706,13 +706,29 @@ async function playToday(mode) {
 }
 // « C'est parti » : l'essai est compté par le serveur (jour et jeu décidés par lui)
 async function srvBeginTry(g) {
-  const r = await srvRpc("start_try", { p_group: SRV.gid || null, p_day: g.catchup ? g.k : null });
+  const arg = { p_group: SRV.gid || null, p_day: g.catchup ? g.k : null };
+  let r = SRV.sansMem ? null : await srvRpc("ouvrir_essai", arg);
+  if (SRV.sansMem || absente(r)) { SRV.sansMem = 1; r = await srvRpc("start_try", arg); } // SQL de la v178 pas encore passé : l'essai s'ouvre comme avant
   if (!r || !r.ok) return r || { ok: false, error: "server" };
   if (g.catchup) SRV.catchup = (SRV.catchup || []).filter(x => x.day !== g.k); // l'essai de rattrapage est compté dès qu'il démarre
   if (r.day !== g.k || r.fmt !== g.fmt) return { ok: false, error: "day_changed" };
-  g.attemptId = r.attempt_id; g.slow = timeFactor();
+  g.attemptId = r.attempt_id; g.slow = timeFactor(); g.tirage = r.tirage && Object.keys(r.tirage).length ? r.tirage : null;
   (SRV.attempts[r.day] = SRV.attempts[r.day] || []).push({ day: r.day, try_idx: r.try_idx, score: null, submitted_at: null, fmt: r.fmt, slow: g.slow });
   return r;
+}
+// v178, la mémoire des questions : les empreintes d'une manche partent dès qu'elle est tirée ; sans réseau, elles attendent dans store.vus (40 manches au plus)
+const absente = r => !!(r && !r.ok && r.detail && r.detail.code === "PGRST202"); // la fonction n'existe pas sur le serveur : rien n'a été exécuté
+function srvNoter(g) {
+  if (SRV.sansMem) return;
+  store.vus = (store.vus || []).concat({ a: g.attemptId, f: g.fmt, q: [...new Set(g.tires)].slice(0, 60).join(",") }).slice(-40); save(); srvNoterEnvoi();
+}
+async function srvNoterEnvoi() {
+  if (SRV.noteBusy || !srvOn()) return; SRV.noteBusy = 1;
+  try { while ((store.vus || []).length) {
+    const x = store.vus[0], r = await srvRpc("noter_questions", { p_attempt: x.a, p_fmt: x.f, p_q: x.q });
+    if ((!r || ["offline", "server", "session"].includes(r.error)) && !absente(r)) break; // on réessaiera
+    store.vus = (store.vus || []).filter(y => y !== x); save();
+  } } finally { SRV.noteBusy = 0; }
 }
 // rattraper un jeu précédent de la saison (nouveau membre) : 1 seul essai, décidé par le serveur
 async function playCatchup(day) {
@@ -762,6 +778,7 @@ function srvSubmit(g) {
   });
 }
 async function srvFlushPending() {
+  srvNoterEnvoi();
   const q = (store.pending || []).slice(); if (!q.length) return;
   for (const job of q) {
     const r = await srvTrySubmit(job);

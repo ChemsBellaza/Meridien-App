@@ -1,5 +1,11 @@
 # Journal des versions
 
+- **v178 (31 déc. 2026, branche `claude/memoire-groupe`, lot 4 des réserves) — La mémoire des questions** (`supabase/migrations/20270202000000_memoire_des_questions.sql`, `src/pJ_tirage.js`, `pJ_game.js`, `pS_server.js`, `tests/base/memoire.js`) :
+  - le serveur note l'empreinte des questions reçues par chaque joueur (un nombre, ni le texte ni la réponse), dans tous ses groupes ;
+  - au premier départ du jour, il fige une seule liste pour le groupe. L'appli range la file d'après elle : ce qu'un membre a vu il y a moins de 30 jours passe en dernier, puis d'abord ce que le moins de membres ont vu, puis le plus ancien. Tout le groupe garde les mêmes questions ;
+  - `start_try` n'est pas modifiée : `ouvrir_essai` l'enveloppe. Mémoire en panne, coupée, ou SQL pas passé : tirage habituel. Le dimanche garde son tirage habituel, mais ses questions sont notées ;
+  - la liste sert à partir du 1er février 2027. Couper : `select public.memoire_arreter();`
+  - simulation d'un an, réserve de 32 par case, joueur dans trois groupes, toujours au même niveau : questions revues en moins de 30 jours, de 17,5 % à 0,8 % ; questions déjà vues dans l'année, 70,5 % dans les deux cas (seule une réserve plus grande y change quelque chose). Niveaux variés : 6 % à 0,2 %, et 35 % à 30 %.
 - **v177 (31 déc. 2026, branche `claude/rattrapage`, demande de Chems, validé) — Les jeux à rattraper de nouveau en vue** (`src/pS_server.js`, `pO_groupe.js`, `pU_news.js`, `src/head.html`, `tests/interface.test.js`) : depuis la v165, il ne restait qu'une étiquette sur l'image du jeu, et les jeux étaient dans la fenêtre de détail. Ils sont maintenant sur la page du groupe, sous le jeu du jour : un, deux ou trois jeux, dans un seul bloc orangé qui rappelle l'ancienne carte (v121) : dessins bord à bord, jour et nom dessous. Un toucher ouvre le jeu. Rien à rattraper : rien ne s'affiche. Aucune règle changée, pas de SQL.
 - **v176 (31 déc. 2026, branche `claude/depart-familiers`, demande de Chems, validé) — Le choix du familier passe avant le jeu** (`src/pV_depart.js`, `pV_retro.js`, `pV_eveil.js`, `pS_server.js`, `pY_reveal.js`, `p5_ui.js`, `pU_news.js`) :
   - constat : un joueur ancien pouvait quitter l'invitation, qui ne s'ouvrait seule qu'une fois, puis jouer chaque jour en montrant son ancien familier au stade 3 ;
