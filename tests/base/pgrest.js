@@ -18,7 +18,7 @@ exports.route = async (ctx, db, o = {}) => ctx.route(/supabase\.co/, async r => 
     if (x.err) { if (o.log !== false && !/season_hall|push/.test(P)) console.log("RPC", rpc[1], x.err.slice(0, 200)); return rep(/does not exist/.test(x.err) ? 404 : 400, { code: /does not exist/.test(x.err) ? "PGRST202" : "P0001", message: x.err }); }
     if (o.apres) await o.apres(rpc[1], body); if (o.perd && o.perd(rpc[1])) return r.abort(); return rep(200, x.out || "null"); }
   const t = P.split("/").pop(), W = [], sel = u.searchParams.get("select") || "*";
-  for (const [k, v] of u.searchParams) if (!["select", "order", "limit", "on_conflict"].includes(k)) { const [op, ...z] = v.split("."); W.push(`t.${k} ${op === "eq" ? "=" : op === "gte" ? ">=" : "="} ${q(z.join("."))}`); }
+  for (const [k, v] of u.searchParams) if (!["select", "order", "limit", "offset", "on_conflict"].includes(k)) { const [op, ...z] = v.split("."); W.push(`t.${k} ${op === "eq" ? "=" : op === "gte" ? ">=" : "="} ${q(z.join("."))}`); }
   const w = W.length ? " where " + W.join(" and ") : "";
   if (rq.method() === "GET") {
     const parts = sel.match(/\w+(\([^)]*\))?/g) || [], cols = parts.map(c => { const m = c.match(/^(\w+)\((.*)\)$/); if (!m) return c === "*" ? "" : `'${c}', t.${c}`; const key = m[1] === "profiles" ? "user_id" : "group_id"; return `'${m[1]}', (select jsonb_build_object(${m[2].split(",").map(z => `'${z}', e.${z}`).join(",")}) from public.${m[1]} e where e.id = t.${key})`; }).join(",");

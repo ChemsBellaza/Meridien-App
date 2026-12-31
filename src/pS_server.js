@@ -691,7 +691,7 @@ function srvHomeMsg(m) { ui.homeMsg = m; if (!game) render(); clearTimeout(srvHo
 const SRV_PLAYMSG = { catchup_unavailable: "Ce jeu n'est plus disponible au rattrapage.", no_tries_left: "Tu as déjà joué tes 2 essais aujourd'hui. Reviens demain !", no_profile: "Ton profil n'existe pas encore en ligne." };
 async function playToday(mode) {
   // l'écran de lancement s'ouvre tout de suite ; la vérification (jour, essais restants) se fait pendant, et « C'est parti » l'attend
-  if (ui.busyPlay || game) return;
+  if (ui.busyPlay || game || nvAvantJeu()) return;
   const n = playsOf(today()).length; if (n >= triesOf(today())) { if (!srvOn()) return; } else entOuvre(mode || (n ? "vite" : "entree"));
   if (!srvOn()) return startGame(false);
   ui.busyPlay = true; if (n < triesOf(today())) startGame(false); else render();
@@ -701,6 +701,7 @@ async function playToday(mode) {
   if (g && (!ok || playsOf(today()).length >= triesOf(today()))) exitGame();
   if (!ok) { render(); return srvHomeMsg(srvLost() ? srvMsg("session") : "Connexion nécessaire pour jouer le jeu du jour."); }
   if (playsOf(today()).length >= triesOf(today())) { render(); return srvHomeMsg(SRV_PLAYMSG.no_tries_left); }
+  if (nvDevant()) { if (g) exitGame(); nvAvantJeu(); return; } // « Jouer » touché avant la première réponse du serveur
   const reg = g && g.regles; startGame(false); if (reg && game) { game.regles = true; renderGame(); } // partie refaite avec le jour et l'essai confirmés par le serveur
 }
 // « C'est parti » : l'essai est compté par le serveur (jour et jeu décidés par lui)
@@ -715,12 +716,13 @@ async function srvBeginTry(g) {
 }
 // rattraper un jeu précédent de la saison (nouveau membre) : 1 seul essai, décidé par le serveur
 async function playCatchup(day) {
-  if (!srvOn() || ui.busyPlay) return;
+  if (!srvOn() || ui.busyPlay || nvAvantJeu()) return;
   ui.busyPlay = true; render();
   const ok = await srvSync(true);
   ui.busyPlay = false;
   if (!ok) { render(); return srvHomeMsg(srvLost() ? srvMsg("session") : "Connexion nécessaire pour rattraper un jeu."); }
   if (!(SRV.catchup || []).some(x => x.day === day)) { render(); return srvHomeMsg("Ce jeu n'est plus disponible au rattrapage."); }
+  if (nvAvantJeu()) return;
   entOuvre("vite"); startGame(false, null, day);
 }
 function vCatchup() { // cartes « Jeux à rattraper » de l'accueil

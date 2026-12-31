@@ -3,7 +3,8 @@
 > Mis à jour le 19 novembre 2026 (après la v43). Cocher (✅) ou déplacer dans « Fait » à chaque lot. Remplace progressivement `ROADMAP.md` (ancien plan par lots).
 
 ## 1. À faire par Chems (je ne peux pas le faire à sa place)
-- [ ] **v175, corrections iPhone (branche `claude/iphone`)** : validé par Chems le 31 déc. 2026, à fusionner. Pas de SQL. Vérifier sur iPhone : titre et croix des panneaux sous l'encoche.
+- [ ] **v176, choix du familier avant le jeu (branche `claude/depart-familiers`)** : à valider par Chems, puis PR. Pas de SQL.
+- [x] **v175, corrections iPhone (PR 52)** : fusionnée et vérifiée par Chems sur son iPhone le 31 déc. 2026.
 - [ ] **Suppression de compte** : « Réinitialiser » était le seul moyen pour un joueur de supprimer son compte. Décider d'un vrai « Supprimer mon compte » dans Réglages, Compte.
 - [ ] **v174, interface (branche `claude/interface`)** : validé par Chems le 30 déc. 2026.. Pas de SQL. Vérifier sur un vrai téléphone : retour d'Android dans les fenêtres, glissement entre les jours.
 - [ ] **v173, nouvel en-tête des jeux (branche `claude/entetes`)** : validé par Chems le 30 déc. 2026. À fusionner après la v172. Pas de SQL.

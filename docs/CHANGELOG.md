@@ -1,5 +1,12 @@
 # Journal des versions
 
+- **v176 (31 déc. 2026, branche `claude/depart-familiers`, demande de Chems, à valider) — Le choix du familier passe avant le jeu** (`src/pV_depart.js`, `pV_retro.js`, `pV_eveil.js`, `pS_server.js`, `pY_reveal.js`, `p5_ui.js`, `pU_news.js`) :
+  - constat : un joueur ancien pouvait quitter l'invitation, qui ne s'ouvrait seule qu'une fois, puis jouer chaque jour en montrant son ancien familier au stade 3 ;
+  - tant que le compagnon n'est pas choisi, le choix s'ouvre à chaque lancement et passe avant « Jouer » et le rattrapage. La scène ne se joue seule qu'une fois ; ensuite, le choix reprend là où il s'était arrêté ;
+  - « Pas maintenant » retiré. Les deux cadeaux peuvent toujours attendre. Si le serveur n'enregistre pas, « Jouer d'abord, choisir plus tard » laisse jouer ce jour-là ;
+  - après le choix, retour sur la page d'où l'on vient. Ouvert depuis un groupe, l'écran de choix retrouve ses marges ;
+  - aucune règle, aucun point, aucun fichier SQL ;
+  - tests : `tests/base/pgrest.js` prenait `offset` pour une colonne ; `tests/base/depart.js` et `tests/eveil.test.js` alignés sur les écrans actuels.
 - **v175 (31 déc. 2026, branche `claude/iphone`, retours de Chems sur son iPhone, validé) — Corrections iPhone et calendrier** (`src/head.html`, `pO_interface.js`, `pO_groupe.js`, `pU_news.js`, `tests/interface.test.js`, `tests/groupe.test.js`) :
   - **panneaux coupés en haut** : la hauteur maximale ne comptait pas les marges intérieures, le panneau dépassait de 58 points. Il tient maintenant dans l'écran visible mesuré, sous `safe-area-inset-top` ; en-tête collé ;
   - « Réinitialiser le prototype » masqué pour les joueurs (visible seulement avec `?reset` dans l'adresse) ;

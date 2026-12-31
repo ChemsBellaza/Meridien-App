@@ -41,7 +41,7 @@ function vRetro() {
     return `<div class="onb retro">${tete(1, "Qui part avec toi ?", "Un seul des cinq. Les autres te rejoindront en jouant.")}
       <div class="rtl" role="group" aria-label="Ton compagnon">${L.map(k => `<button class="rtc" data-act="retro" data-v="comp:${k}" aria-pressed="${R.comp === k}"><span class="rti">${retroImg(k)}</span><span class="rtx"><b>${esc(nom(k))}</b><small>${k === R.sp ? "Ton compagnon d’avant" : R.connus.includes(k) ? "Vous vous connaissez" : esc(SPECIES[k].traits.slice(0, 2).join(", "))}</small></span></button>`).join("")}</div>
       ${RETRO_DEPART.includes(R.sp) ? "" : `<p class="note center">${esc(nom(R.sp))} t’attend à l’étape suivante, avec tes cadeaux.</p>`}
-      <div class="onbfoot"><button class="btn" data-act="retro" data-v="dons" ${R.comp ? "" : "disabled"}>${R.comp ? `Partir avec ${esc(nom(R.comp))}` : "Choisis un compagnon"}</button><button class="linkbtn plainlink" data-act="retro" data-v="sortir">Pas maintenant</button></div></div>`; }
+      <div class="onbfoot"><button class="btn" data-act="retro" data-v="dons" ${R.comp ? "" : "disabled"}>${R.comp ? `Partir avec ${esc(nom(R.comp))}` : "Choisis un compagnon"}</button></div></div>`; }
   if (R.etape === "dons") { const reste = 2 - R.dons.length, L = Object.keys(SPECIES).filter(k => k !== R.comp && !(R.pris || []).includes(k)), vus = L.filter(k => k === R.sp || R.connus.includes(k)).sort((a, b) => (b === R.sp) - (a === R.sp)), neufs = L.filter(k => !vus.includes(k)).sort((a, b) => RETRO_DEPART.includes(a) - RETRO_DEPART.includes(b));
     const carte = k => `<button class="rtg" data-act="retro" data-v="don:${k}" aria-pressed="${R.dons.includes(k)}" ${!reste && !R.dons.includes(k) ? "disabled" : ""}><span class="rti">${retroImg(k)}</span><b>${esc(nom(k))}</b><small>${esc(retroNeed(k))}</small></button>`;
     return `<div class="onb retro">${(R.tard ? (n, t, p) => tete(n, t, p).replace(/<span class="kicker">.*?<\/span>/, "") : tete)(2, "Tes deux cadeaux", "Pour tout le chemin déjà fait. Sous chaque nom, ce qu’il faut normalement pour le rencontrer.")}
@@ -56,7 +56,7 @@ function vRetro() {
     <p class="note center">${T.length < 3 ? "Tes cadeaux t’attendent dans Moi. Ils n’expirent pas." : "Ce choix est définitif. Les autres familiers se rencontrent en jouant."}</p>
     ${R.tard ? "" : `<div class="rtga"><div><b>Ce qui reste</b><span>Tes points et boussoles, tes séries, tes succès, tes trophées, ton carnet, tes souvenirs.</span></div><div><b>Ce qui repart</b><span>Les familiers, leurs stades, leurs couleurs chromatiques et leurs chapitres.</span></div></div>`}
     ${R.err ? `<p class="err" role="alert">${esc(R.err)}</p>` : ""}
-    <div class="onbfoot"><button class="btn" data-act="retro" data-v="fin" ${R.envoi ? "disabled" : ""}>${R.envoi ? "Enregistrement…" : R.tard ? "Valider mes cadeaux" : `Commencer avec ${esc(nom(R.comp))}`}</button><button class="linkbtn plainlink" data-act="retro" data-v="dons">Modifier mes choix</button></div></div>`;
+    <div class="onbfoot"><button class="btn" data-act="retro" data-v="fin" ${R.envoi ? "disabled" : ""}>${R.envoi ? "Enregistrement…" : R.tard ? "Valider mes cadeaux" : `Commencer avec ${esc(nom(R.comp))}`}</button><button class="linkbtn plainlink" data-act="retro" data-v="dons">Modifier mes choix</button>${R.err && !R.tard ? `<button class="linkbtn plainlink" data-act="retro" data-v="sortir">Jouer d’abord, choisir plus tard</button>` : ""}</div></div>`;
 }
 // les choix en cours survivent à une fermeture de l'appli ; rien n'est définitif avant retroFin()
 function retroNote() { const R = ui.retro; if (R && !R.tard && store.profile && !nvOn()) { store.profile.nvBr = { comp: R.comp, dons: R.dons, etape: ["dons", "recap"].includes(R.etape) ? R.etape : "" }; save(); } }
@@ -64,7 +64,7 @@ function retroVa(v) {
   const R = ui.retro, [a, k] = v.split(":"); if (!R) return; let haut = true;
   if (a === "comp") { R.comp = k; R.dons = R.dons.filter(x => x !== k); haut = false; }
   else if (a === "don") { R.dons = R.dons.includes(k) ? R.dons.filter(x => x !== k) : R.dons.length < 2 ? [...R.dons, k] : R.dons; haut = false; }
-  else if (a === "sortir") { ui.retro = null; ui.evo = null; ui.evoQueue = []; window.scrollTo(0, 0); render(); return; }
+  else if (a === "sortir") { if (!R.tard) ui.nvPause = today(); ui.retro = null; ui.evo = null; ui.evoQueue = []; window.scrollTo(0, 0); render(); return; }
   else if (a === "tard") { R.dons = []; R.etape = "recap"; }
   else if (a === "fin") { retroFin(); return; }
   else { ui.evo = null; ui.evoQueue = []; R.etape = a; if (a === "dons" && !R.dons.length && !RETRO_DEPART.includes(R.sp)) R.dons = [R.sp]; }
@@ -80,6 +80,6 @@ async function retroFin() {
     if (R.tard) { SRV.fam = e; if (e.dons) nvDons(e.dons); srvPushPet(); }
   } else if (R.tard) nvDons(dons);
   else { delete store.profile.nv; nvDebut({ compagnon: R.comp, dons, droit: true, depart: today(), stats: {} }, null); }
-  ui.retro = null; ui.evo = null; ui.view = R.tard ? "me" : srvOn() ? "hub" : "group"; window.scrollTo(0, 0);
+  ui.retro = null; ui.evo = null; ui.view = R.tard ? "me" : R.vue || (srvOn() ? "hub" : "group"); window.scrollTo(0, 0);
   if (!R.tard && (R.comp !== R.sp || (R.stade || 1) < 1)) openRenc(store.profile.pet.species, { suite: "retro" }); render(); // il garde le même : ils viennent de se retrouver, une seule scène suffit
 }
