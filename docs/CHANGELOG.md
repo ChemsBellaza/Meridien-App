@@ -1,6 +1,6 @@
 # Journal des versions
 
-- **v175 (31 déc. 2026, branche `claude/iphone`, retours de Chems sur son iPhone, à valider) — Corrections iPhone et calendrier** (`src/head.html`, `pO_interface.js`, `pO_groupe.js`, `pU_news.js`, `tests/interface.test.js`, `tests/groupe.test.js`) :
+- **v175 (31 déc. 2026, branche `claude/iphone`, retours de Chems sur son iPhone, validé) — Corrections iPhone et calendrier** (`src/head.html`, `pO_interface.js`, `pO_groupe.js`, `pU_news.js`, `tests/interface.test.js`, `tests/groupe.test.js`) :
   - **panneaux coupés en haut** : la hauteur maximale ne comptait pas les marges intérieures, le panneau dépassait de 58 points. Il tient maintenant dans l'écran visible mesuré, sous `safe-area-inset-top` ; en-tête collé ;
   - « Réinitialiser le prototype » masqué pour les joueurs (visible seulement avec `?reset` dans l'adresse) ;
   - en-tête de groupe : nom sur une ligne, deux emblèmes au plus, puis « +N » qui ouvre Mes groupes ;
