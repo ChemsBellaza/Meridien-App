@@ -1,5 +1,6 @@
 # Journal des versions
 
+- **v177 (31 déc. 2026, branche `claude/rattrapage`, demande de Chems, validé) — Les jeux à rattraper de nouveau en vue** (`src/pS_server.js`, `pO_groupe.js`, `pU_news.js`, `src/head.html`, `tests/interface.test.js`) : depuis la v165, il ne restait qu'une étiquette sur l'image du jeu, et les jeux étaient dans la fenêtre de détail. Ils sont maintenant sur la page du groupe, sous le jeu du jour : un, deux ou trois jeux, dans un seul bloc orangé qui rappelle l'ancienne carte (v121) : dessins bord à bord, jour et nom dessous. Un toucher ouvre le jeu. Rien à rattraper : rien ne s'affiche. Aucune règle changée, pas de SQL.
 - **v176 (31 déc. 2026, branche `claude/depart-familiers`, demande de Chems, validé) — Le choix du familier passe avant le jeu** (`src/pV_depart.js`, `pV_retro.js`, `pV_eveil.js`, `pS_server.js`, `pY_reveal.js`, `p5_ui.js`, `pU_news.js`) :
   - constat : un joueur ancien pouvait quitter l'invitation, qui ne s'ouvrait seule qu'une fois, puis jouer chaque jour en montrant son ancien familier au stade 3 ;
   - tant que le compagnon n'est pas choisi, le choix s'ouvre à chaque lancement et passe avant « Jouer » et le rattrapage. La scène ne se joue seule qu'une fois ; ensuite, le choix reprend là où il s'était arrêté ;

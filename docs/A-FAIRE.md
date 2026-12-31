@@ -3,6 +3,7 @@
 > Mis à jour le 19 novembre 2026 (après la v43). Cocher (✅) ou déplacer dans « Fait » à chaque lot. Remplace progressivement `ROADMAP.md` (ancien plan par lots).
 
 ## 1. À faire par Chems (je ne peux pas le faire à sa place)
+- [ ] **v177, jeux à rattraper (branche `claude/rattrapage`)** : validé par Chems le 31 déc. 2026, à fusionner après la PR 53. Pas de SQL.
 - [ ] **v176, choix du familier avant le jeu (branche `claude/depart-familiers`)** : validé par Chems le 31 déc. 2026, à fusionner. Pas de SQL. Ensuite, Chaperché ferme et rouvre l'appli deux fois.
 - [x] **v175, corrections iPhone (PR 52)** : fusionnée et vérifiée par Chems sur son iPhone le 31 déc. 2026.
 - [ ] **Suppression de compte** : « Réinitialiser » était le seul moyen pour un joueur de supprimer son compte. Décider d'un vrai « Supprimer mon compte » dans Réglages, Compte.

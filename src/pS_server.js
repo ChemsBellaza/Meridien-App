@@ -725,9 +725,10 @@ async function playCatchup(day) {
   if (nvAvantJeu()) return;
   entOuvre("vite"); startGame(false, null, day);
 }
-function vCatchup() { // cartes « Jeux à rattraper » de l'accueil
-  const list = SRV.catchup || []; if (!list.length || !srvOn()) return "";
-  return `<section class="catchup" aria-label="Jeux à rattraper"><div class="cuhead"><span class="cubadge" aria-hidden="true">${list.length}</span><span class="cutx"><b>Jeux à rattraper</b><small>1 seul essai chacun</small></span></div><p class="note">Les 3 derniers jeux manqués, un seul essai chacun. Ton score entre dans le même classement que les autres.</p><div class="cgrid">${list.map(x => { const F = FORMATS[x.fmt]; if (!F) return ""; return `<button class="hcard sq" data-act="catchup" data-v="${x.day}" aria-label="Rattraper ${esc(F.name)}, ${longDate(x.day)}">${art(x.fmt, x.day)}${labels(`${shortDate(x.day)} · à rattraper`, F.name)}</button>`; }).join("")}</div></section>`;
+function vCatchup() { // « À rattraper », sur la page du groupe, juste sous le jeu du jour (v177) : un toucher ouvre le jeu manqué
+  const list = (SRV.catchup || []).filter(x => FORMATS[x.fmt]), hier = addDays(today(), -1); if (!list.length || !srvOn()) return "";
+  const jour = d => d === hier ? "Hier" : DOW[parseKey(d).getDay()].replace(/^./, c => c.toUpperCase());
+  return `<section class="rat" aria-label="Jeux à rattraper"><div class="rath"><h2>${list.length} ${list.length > 1 ? "jeux" : "jeu"} à rattraper</h2><p>1 essai${list.length > 1 ? " chacun" : ""}</p></div><div class="ratl n${Math.min(3, list.length)}">${list.map(x => `<button data-act="catchup" data-v="${x.day}" ${ui.busyPlay ? "disabled" : ""} aria-label="Rattraper ${esc(FORMATS[x.fmt].name)}, ${longDate(x.day)}, un seul essai">${art(x.fmt, x.day).replace("xMidYMid", "xMaxYMid")}<span><small>${jour(x.day)}</small><b>${esc(FORMATS[x.fmt].name).replace(/ ([?!])/g, "\u00a0$1")}</b></span></button>`).join("")}</div></section>`;
 }
 // boost : une fois par saison dans chaque groupe, ×1,5 sur le score d'un jeu ; à activer avant le premier essai du jour (affichage : vBoost, pO_interface.js)
 async function srvUseBoost() {

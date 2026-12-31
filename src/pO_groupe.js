@@ -71,9 +71,9 @@ function gpJeuEtat(k) {
 }
 function gpJeu(k) {
   const fmt = fmtOf(k), F = FORMATS[fmt], E = gpJeuEtat(k), nom = esc(F.name), sous = E.mt.used ? `Dernier essai · meilleur : ${fmtNum(E.mt.best)} pts` : E.n > 1 ? `${E.n} essais · le meilleur compte` : "1 seul essai · jeu du dimanche";
-  const plus = [srvOn() && (SRV.catchup || []).length ? `${SRV.catchup.length} à rattraper` : "", srvLost() ? "" : gpInfo()].filter(Boolean).slice(0, 2);
+  const plus = [srvLost() ? "" : gpInfo()].filter(Boolean);
   const go = !E.left ? `<p class="gp-fi">Tes essais sont faits</p>` : ui.busyPlay ? `<button class="btn" disabled>Connexion…</button>` : `<button class="btn${firstRun() ? " pulse" : ""}" data-act="play" aria-label="${E.mot} : ${nom}. ${sous}">${E.mot}<small>${sous}</small></button>`;
-  return `<section class="gp-se gp-in" id="gp-jeu" aria-label="Jeu du jour">${gpAvis(k)}<div class="today gp-j"><button class="cover coverbtn" data-act="jeudet" aria-haspopup="dialog" aria-label="${nom}. ${E.puce.replace(" ›", "")}${plus.length ? ". " + plus.join(", ") : ""}. Voir le détail du jeu">${art(fmt, k)}${labels(E.puce, nom)}${plus.length ? `<span class="gp-pl">${plus.map(x => `<i>${x}</i>`).join("")}</span>` : ""}</button>${E.left ? vBoost() : srvOn() && SRV.boost && SRV.boost.active_today ? vBoost() : ""}${go}<p>${fr(F.sub)}</p></div></section>`;
+  return `<section class="gp-se gp-in" id="gp-jeu" aria-label="Jeu du jour">${gpAvis(k)}<div class="today gp-j"><button class="cover coverbtn" data-act="jeudet" aria-haspopup="dialog" aria-label="${nom}. ${E.puce.replace(" ›", "")}${plus.length ? ". " + plus.join(", ") : ""}. Voir le détail du jeu">${art(fmt, k)}${labels(E.puce, nom)}${plus.length ? `<span class="gp-pl">${plus.map(x => `<i>${x}</i>`).join("")}</span>` : ""}</button>${E.left ? vBoost() : srvOn() && SRV.boost && SRV.boost.active_today ? vBoost() : ""}${go}<p>${fr(F.sub)}</p></div>${vCatchup()}</section>`;
 }
 // « 3 manches › » : tout ce qui entoure le jeu, sans prendre de place sur la page
 function vJeuSheet() {
@@ -84,7 +84,7 @@ function vJeuSheet() {
     <p>${fr(F.sub)}</p><div class="rounds">${manchesAffichees(k, fmt).map((m, i) => roundChip(m, i)).join("")}</div><p class="note">${essais}</p>
     <div class="countdown">Prochain jeu dans <b id="cd" class="num">--:--:--</b>${srvOn() ? ` <small>(à ${String(Math.floor(CONFIG.dayStartMin / 60)).padStart(2, "0")} h ${String(CONFIG.dayStartMin % 60).padStart(2, "0")}, heure de Barcelone)</small>` : ""}</div>
     ${filThread(1 - ((typeof srvSecondsLeft === "function" && srvSecondsLeft() !== null) ? srvSecondsLeft() : 86400 - (new Date().getHours() * 3600 + new Date().getMinutes() * 60)) / 86400, "Le jour avance vers le prochain Appel")}
-    ${vBoost()}${vCatchup()}${notice}${streakStrip()}
+    ${vBoost()}${notice}${streakStrip()}
     <div class="pills">${pill(I.compass(26), fmtNum(me.total), "season", `${fmtNum(me.total)} boussoles`)}${pill(I.trophy(26), "#" + me.rank, "season", `Classement de saison : rang ${me.rank} sur ${st.list.length}`, "Classement")}</div>
     <button class="petline" data-act="gopet" aria-label="Mon familier. ${esc(petDesc(pet))}">${petAv(pet, "md", petName(pet))}<span><b>${esc(petName(pet))}</b> ${fr(petToday(pet, k, E.mt.used, E.left, E.mt.best))}</span></button>${lienInvite(pet)}
     ${srvOn() ? "" : `${vMust()}${notice.includes('data-act="news"') ? "" : vNewsCard()}`}</div></div>`;
