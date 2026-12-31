@@ -9,7 +9,7 @@ const MUST = [
   ["Relie ton e-mail.", "Moi, Réglages, puis Compte. Sans ça, un téléphone perdu, c’est un profil perdu."],
   ["Installe l’appli.", "Ajoute Méridien à l’écran d’accueil : plein écran, un geste pour l’ouvrir."],
   ["Active les notifications.", "Moi, Réglages, puis Notifications. Tu sauras quand le jeu change et quand ton groupe écrit."],
-  ["Joue avant 14 h 30.", "Un jeu par jour, à l’heure de Barcelone. Raté ? Le jeu de la veille se rattrape, un seul essai."],
+  ["Joue avant 14 h 30.", "Un jeu par jour, à l’heure de Barcelone. Raté ? Les trois derniers jeux manqués se rattrapent, un seul essai chacun."],
   ["Pas à jour ?", "Ferme l’appli et rouvre-la, deux fois."]
 ];
 /* Ce qui arrive : une date = une ligne, dans l'ordre. Une ligne disparaît le lendemain de sa date.
@@ -26,6 +26,7 @@ const AGENDA = [
   { d: "2027-02-21", t: "Dézoom", s: "Nouveau mini-jeu du dimanche", f: ["dezoom"] }
 ];
 const NEWS = [
+  { id: "v177", date: "31 déc.", title: "Tes jeux à rattraper, bien en vue", text: "Les jeux que tu as manqués sont de nouveau sur la page du groupe, juste sous le jeu du jour. Touche-en un pour le jouer." },
   { id: "v176", date: "31 déc.", title: "Le choix de ton familier passe en premier", text: "Si tu n’as pas encore choisi ton compagnon du nouveau chapitre, l’appli te le propose dès l’ouverture, avant le jeu du jour. Tes points et ton historique ne changent pas." },
   { id: "v175", date: "31 déc.", title: "Tout ce qui arrive, dans l’ordre", text: "Les prochains jeux sont réunis dans un calendrier, en haut de cette page. Les réglages tiennent en une liste, et le raccourci du chat ne cache plus le podium." },
   { id: "v174", date: "30 déc.", title: "Tout est plus facile à trouver", text: "Ton boost ×1,5 est posé juste au-dessus de « Jouer ». Chaque groupe a son emblème, son historique et son palmarès : touche son nom. Dans le temps, la flèche de droite va toujours vers le plus récent." },
