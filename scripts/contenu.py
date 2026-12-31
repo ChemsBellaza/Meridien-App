@@ -92,6 +92,33 @@ def lot3():  # Sigles : sigle | bonne | faux | faux | faux | anecdote | source. 
     for k, L in rel.items():
         if len(L) != 6 or len({x["t"] for x in L}) != 6: err.append(f"relier {k} : {len(L)} grilles au lieu de 6")
     return sig, rel
+PAR4 = {"quisuisje": 8, "rebus": 12, "intrus": 12, "citations": 8}
+def lot4():  # Quatre jeux ; dans chaque fichier, la bonne réponse vient en premier et la page de preuve en dernier.
+    out = {}
+    for jeu, par in PAR4.items():
+        vus = {}
+        for ou, th, d, c in lire(f"lot4-{jeu}.txt"):
+            c = [x.strip() for x in " | ".join(c).split("|")]
+            n = {"quisuisje": 8, "rebus": 7, "intrus": 3, "citations": 7}[jeu]
+            if len(c) != n: err.append(f"{ou} : {len(c)} colonnes au lieu de {n}"); continue
+            if c[0] in vus: err.append(f"{ou} : déjà écrit en {vus[c[0]]}")
+            vus[c[0]] = ou
+            if jeu == "quisuisje":
+                rep = [c[0]] + [x.strip() for x in c[1].split(";") if x.strip()]; ind = c[2:6]; fact = c[6]
+                for i in ind:
+                    if any(re.search(rf"\b{re.escape(nu(x))}\b", nu(i)) for x in rep if nu(x)): err.append(f"{ou} : l'indice « {i} » donne la réponse")
+                    if len(i) > 95 or i[-1] not in ".!?": err.append(f"{ou} : indice trop long ou sans point")
+                row = [typo(c[0]), rep[1:], [typo(x) for x in ind], typo(fact)]
+            else:
+                o = [c[0]] + c[1].split(" ; ") if jeu == "intrus" else c[1:5]; fact = c[2] if jeu == "intrus" else c[5]
+                if len(o) != 4 or len({nu(x) for x in o}) != 4: err.append(f"{ou} : il faut quatre réponses différentes")
+                if max(map(len, o)) > 60: err.append(f"{ou} : réponse trop longue")
+                row = [*map(typo, o), typo(fact)] if jeu == "intrus" else [typo(c[0]), [typo(x) for x in o], typo(fact)]
+            if not fact or fact[-1] not in ".!?»" or len(fact) > 125 or "—" in fact: err.append(f"{ou} : anecdote sans point ou trop longue ({len(fact)})")
+            out.setdefault((jeu, th, d), []).append(row)
+        for (j, th, d), L in out.items():
+            if j == jeu and len(L) != par: err.append(f"{jeu} {th} {d} : {len(L)} au lieu de {par}")
+    return out
 def retraits():
     out = {}; p = os.path.join(C, "retraits.txt")
     for l in open(p, encoding="utf8") if os.path.exists(p) else []:
@@ -99,7 +126,7 @@ def retraits():
     return out
 J = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 def main():
-    c, q, r, l2 = cap(), quiz(), retraits(), lot2(); sig, rel = lot3()
+    c, q, r, l2 = cap(), quiz(), retraits(), lot2(); sig, rel = lot3(); l4 = lot4()
     n = [len(x) for t in c.values() for x in t]
     if err: print("\n".join(err)); sys.exit(1)
     js = ["/* FICHIER FABRIQUÉ par scripts/contenu.py à partir de contenu/*.txt : ne pas le modifier à la main.\n   Lot 1 (v169) : questions du Cap et de La Mise, questions qui remplacent les doublons. Elles n'existent qu'à partir de TIRAGE_FROM. */"]
@@ -117,6 +144,10 @@ def main():
     for (th, d), rows in sig.items(): j3.append(f"SIGLES.{th}[{d}].push(...lotNeuf(LOT3_FROM, [\n" + ",\n".join("  " + J(x) for x in rows) + "\n]));")
     for (th, d), rows in rel.items(): j3.append(f"relGrilles({J(th)}, {d}).push(...lotNeuf(LOT3_FROM, [\n" + ",\n".join("  " + J(x) for x in rows) + "\n]));")
     if "--verifier" not in sys.argv: open(os.path.join(R, "src/pQ_lot3.js"), "w", encoding="utf8").write("\n".join(j3) + "\n")
+    j4 = ["/* FICHIER FABRIQUÉ par scripts/contenu.py à partir de contenu/lot4-*.txt : ne pas le modifier à la main.\n   Lot 4 des contenus (v180) : Qui suis-je ?, Rébus emoji, L'intrus, Qui a dit ça ? Rien n'existe avant LOT4_FROM (défini dans pJ_tirage.js). */"]
+    for (jeu, th, d), rows in l4.items(): j4.append(f"{dict(quisuisje='CLUES', rebus='REBUS', intrus='INTRUS', citations='QUOTES')[jeu]}.{th}[{d}].push(...lotNeuf(LOT4_FROM, [\n" + ",\n".join("  " + J(x) for x in rows) + "\n]));")
+    if "--verifier" not in sys.argv: open(os.path.join(R, "src/pQ_lot4.js"), "w", encoding="utf8").write("\n".join(j4) + "\n")
+    print("Lot 4 : " + " · ".join(f"{j} +{sum(len(x) for k, x in l4.items() if k[0] == j)}" for j in PAR4))
     print(f"Lot 3 : sigles +{sum(map(len, sig.values()))} · grilles de Relier +{sum(map(len, rel.values()))}")
     print(f"Lot 2 : +{sum(map(len, l2.values()))} · jeux : {', '.join(sorted({k[0] for k in l2}))}")
     print(f"Le Cap et La Mise : +{sum(n)} · remplacements : +{len(q)} · retraits : {sum(map(len, r.values()))}")

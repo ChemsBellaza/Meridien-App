@@ -1,0 +1,109 @@
+# phrase | auteur | faux | faux | faux | anecdote | page qui confirme
+## hist 0
+Ralliez-vous à mon panache blanc ! | Henri IV | Louis XIV | François Ier | Napoléon | La tradition place cette phrase à la bataille d'Ivry, en 1590. | Bataille d'Ivry
+Paris ! Paris outragé ! Paris brisé ! Paris martyrisé ! mais Paris libéré ! | Charles de Gaulle | Jean Moulin | Winston Churchill | Georges Clemenceau | Il parle à l'Hôtel de Ville le 25 août 1944. | Libération de Paris
+Souviens-toi du vase de Soissons ! | Clovis | Charlemagne | Vercingétorix | Attila | Le récit vient de l'évêque Grégoire de Tours. | Vase de Soissons
+Du sublime au ridicule, il n'y a qu'un pas. | Napoléon | Louis XIV | Voltaire | Charles de Gaulle | Il l'aurait dit pendant la retraite de Russie, en 1812. | Dominique Dufour de Pradt
+Je suis venue de par Dieu pour vous bouter hors de toute France. | Jeanne d'Arc | Aliénor d'Aquitaine | Catherine de Médicis | Marie-Antoinette | La phrase, ici modernisée, vient de sa lettre aux Anglais, en 1429. | Lettre aux Anglais
+J'accuse… ! | Émile Zola | Victor Hugo | Jean Jaurès | Georges Clemenceau | Cette lettre ouverte défend le capitaine Dreyfus, en janvier 1898. | J'accuse… !
+Jamais tant de gens n'ont dû autant à si peu. | Winston Churchill | Franklin Roosevelt | Charles de Gaulle | John F. Kennedy | Il rend hommage aux aviateurs de la bataille d'Angleterre, en août 1940. | Bataille d'Angleterre
+Au revoir. | Valéry Giscard d'Estaing | François Mitterrand | Jacques Chirac | Georges Pompidou | En 1981, il se lève après ces mots et laisse à l'écran une chaise vide. | Valéry Giscard d'Estaing
+## hist 1
+Mon centre cède, ma droite recule, situation excellente, j'attaque. | Ferdinand Foch | Philippe Pétain | Joseph Joffre | Napoléon | On lui attribue ce message pendant la bataille de la Marne, en 1914. | Ferdinand Foch
+Politique intérieure, je fais la guerre ; politique extérieure, je fais toujours la guerre. | Georges Clemenceau | Raymond Poincaré | Charles de Gaulle | Léon Gambetta | Il le dit à la Chambre des députés en mars 1918. | Georges Clemenceau
+Tu montreras ma tête au peuple : elle en vaut la peine. | Danton | Louis XVI | Robespierre | Marat | Ce seraient ses derniers mots au bourreau, en avril 1794. | Georges Jacques Danton
+Il faut détruire Carthage. | Caton l'Ancien | Hannibal | Néron | Marc Aurèle | Il aurait fini tous ses discours par ces mots. | Delenda Carthago
+Malheur aux vaincus ! | Brennus | Attila | Alaric | Vercingétorix | Ce chef gaulois avait pris Rome vers 390 av. J.-C. | Vae victis
+L'argent n'a pas d'odeur. | Vespasien | Néron | Auguste | Trajan | Il répondait à son fils, choqué par un impôt sur les urines. | Pecunia non olet
+Encore une victoire comme celle-là, et nous sommes perdus ! | Pyrrhus | Hannibal | Léonidas | Spartacus | D'où l'expression « victoire à la Pyrrhus ». | Victoire à la Pyrrhus
+J'y suis, j'y reste ! | Patrice de Mac Mahon | Napoléon III | Ferdinand Foch | Georges Clemenceau | Il l'aurait dit pendant la guerre de Crimée, en 1855, à la tour Malakoff. | Patrice de Mac Mahon
+## hist 2
+Non, Sire, c'est une révolution. | Le duc de La Rochefoucauld-Liancourt | Necker | La Fayette | Talleyrand | Louis XVI venait de demander, après la prise de la Bastille : « C'est une révolte ? » | François XII de La Rochefoucauld
+Fils de Saint Louis, montez au ciel ! | L'abbé Edgeworth | Robespierre | Le bourreau Sanson | L'abbé Grégoire | Ces mots auraient été adressés à Louis XVI au pied de l'échafaud. | Henri Essex Edgeworth de Firmont
+On ne peut point régner innocemment. | Saint-Just | Mirabeau | Camille Desmoulins | Condorcet | Il demande ainsi la mort du roi, en novembre 1792. | Louis Antoine de Saint-Just
+Qu'ils me haïssent, pourvu qu'ils me craignent. | Caligula | Marc Aurèle | Hadrien | Titus | Selon Suétone, il aimait répéter ce vers du poète Accius. | Caligula
+Varus, rends-moi mes légions ! | Auguste | Tibère | Jules César | Claude | Trois légions avaient été détruites dans la forêt de Teutobourg, en l'an 9. | Bataille de Teutobourg
+Enrichissez-vous ! | François Guizot | Adolphe Thiers | Turgot | Colbert | La formule complète ajoutait : « par le travail et par l'épargne ». | François Guizot
+Le cléricalisme ? Voilà l'ennemi ! | Léon Gambetta | Jules Ferry | Émile Combes | Aristide Briand | Il prononce cette phrase à la Chambre des députés en 1877. | Léon Gambetta
+Si j'avance, suivez-moi ; si je recule, tuez-moi ; si je meurs, vengez-moi. | Henri de La Rochejaquelein | Le général Cambronne | Le maréchal Ney | Bertrand Du Guesclin | Il avait vingt ans quand il prit la tête de paysans vendéens. | Henri de La Rochejaquelein
+## geopo 0
+Vous n'avez pas le monopole du cœur. | Valéry Giscard d'Estaing | Jacques Chirac | François Mitterrand | Nicolas Sarkozy | Il répond à François Mitterrand pendant le débat de 1974. | Débat télévisé du second tour de l'élection présidentielle française de 1974
+Mais vous avez tout à fait raison, monsieur le Premier ministre. | François Mitterrand | Jacques Chirac | Valéry Giscard d'Estaing | Lionel Jospin | Jacques Chirac venait de lui demander d'oublier leurs titres, au débat de 1988. | François Mitterrand
+Abracadabrantesque ! | Jacques Chirac | Nicolas Sarkozy | François Hollande | Lionel Jospin | Le mot vient d'un poème d'Arthur Rimbaud. | Abracadabrantesque
+Make America Great Again. | Donald Trump | Joe Biden | Barack Obama | Bill Clinton | Ronald Reagan avait déjà utilisé une formule proche en 1980. | Make America Great Again
+Parce que c'est notre projet ! | Emmanuel Macron | François Hollande | Nicolas Sarkozy | Édouard Philippe | Il lance ces mots en décembre 2016, lors d'un meeting à Paris. | Emmanuel Macron
+Comment osez-vous ? | Greta Thunberg | Malala Yousafzai | Angela Merkel | Michelle Obama | Elle s'adresse aux dirigeants du monde à l'ONU, en 2019. | Greta Thunberg
+Moi, président de la République… | François Hollande | Nicolas Sarkozy | Emmanuel Macron | Jacques Chirac | Il répète la formule une quinzaine de fois au débat de 2012. | Moi président de la République
+Un enfant, un enseignant, un livre et un stylo peuvent changer le monde. | Malala Yousafzai | Greta Thunberg | Simone Veil | Nelson Mandela | Elle parle à l'ONU en 2013, le jour de ses 16 ans. | Malala Yousafzai
+## geopo 1
+La seule chose dont nous devons avoir peur est la peur elle-même. | Franklin Roosevelt | John F. Kennedy | Winston Churchill | Harry Truman | Il prend ses fonctions en 1933, en pleine crise économique. | Franklin Delano Roosevelt
+C'est un vieux pays, la France, qui vous le dit aujourd'hui. | Dominique de Villepin | Jacques Chirac | Hubert Védrine | Charles de Gaulle | Il s'oppose à la guerre en Irak, à l'ONU, en février 2003. | Discours de Dominique de Villepin au Conseil de sécurité des Nations unies
+Peu importe qu'un chat soit blanc ou noir, s'il attrape la souris, c'est un bon chat. | Deng Xiaoping | Mao Zedong | Hô Chi Minh | Xi Jinping | Il défend ainsi des réformes économiques jugées sur leurs résultats. | Deng Xiaoping
+Je veux qu'on me rende mon argent ! | Margaret Thatcher | Angela Merkel | Boris Johnson | Tony Blair | Elle obtient en 1984 un rabais sur la contribution britannique à l'Europe. | Margaret Thatcher
+C'est un idéal pour lequel je suis prêt à mourir. | Nelson Mandela | Martin Luther King | Che Guevara | Gandhi | Il conclut ainsi sa défense au procès de Rivonia, en 1964. | Procès de Rivonia
+Le gouvernement du peuple, par le peuple, pour le peuple. | Abraham Lincoln | George Washington | Thomas Jefferson | Jean-Jacques Rousseau | La formule vient du discours de Gettysburg, en 1863. | Discours de Gettysburg
+Je ne suis pas un escroc. | Richard Nixon | Bill Clinton | Ronald Reagan | Donald Trump | Il se défend en 1973, en plein scandale du Watergate. | Richard Nixon
+Aucune femme ne recourt de gaieté de cœur à l'avortement. | Simone Veil | Simone de Beauvoir | Gisèle Halimi | Édith Cresson | Elle défend son projet de loi devant l'Assemblée en novembre 1974. | Simone Veil
+## geopo 2
+La BCE est prête à faire tout ce qu'il faudra pour préserver l'euro. | Mario Draghi | Christine Lagarde | Jean-Claude Trichet | Angela Merkel | Cette phrase de 2012, « whatever it takes », a calmé les marchés. | Mario Draghi
+Parlez doucement et portez un gros bâton. | Theodore Roosevelt | Woodrow Wilson | Harry Truman | Dwight Eisenhower | Sa politique étrangère en a pris le nom de « Big Stick ». | Big Stick
+Nous vous enterrerons ! | Nikita Khrouchtchev | Joseph Staline | Mao Zedong | Fidel Castro | Il parle à des ambassadeurs occidentaux à Moscou, en 1956. | Nous vous enterrerons
+C'est par le fer et par le sang que se règlent les grandes questions de notre temps. | Otto von Bismarck | Guillaume II | Napoléon III | Metternich | Il vient de prendre la tête du gouvernement prussien, en 1862. | Otto von Bismarck
+L'Histoire m'acquittera. | Fidel Castro | Che Guevara | Hugo Chávez | Salvador Allende | Il se défend au procès qui suit l'attaque de la caserne Moncada, en 1953. | L'histoire m'acquittera
+Méfions-nous du complexe militaro-industriel. | Dwight Eisenhower | John F. Kennedy | Harry Truman | Jimmy Carter | Phrase résumée de son discours d'adieu, en janvier 1961. Il avait été général. | Complexe militaro-industriel
+Paix impossible, guerre improbable. | Raymond Aron | Jean-Paul Sartre | Henry Kissinger | Robert Schuman | Il décrit ainsi la guerre froide, dès la fin des années 1940. | Raymond Aron
+Osons inventer l'avenir. | Thomas Sankara | Patrice Lumumba | Kwame Nkrumah | Léopold Sédar Senghor | Président du Burkina Faso, il a été assassiné en 1987. | Thomas Sankara
+## arts 0
+Un pour tous, tous pour un ! | Alexandre Dumas | Victor Hugo | Jules Verne | Edmond Rostand | C'est la devise des héros des Trois Mousquetaires. | Un pour tous, tous pour un
+Ô rage ! ô désespoir ! ô vieillesse ennemie ! | Pierre Corneille | Jean Racine | Molière | Victor Hugo | Don Diègue parle ainsi dans Le Cid. | Le Cid
+Demain, dès l'aube, à l'heure où blanchit la campagne… | Victor Hugo | Charles Baudelaire | Arthur Rimbaud | Jacques Prévert | Il écrit ce poème pour sa fille Léopoldine, morte noyée. | Demain dès l'aube
+La raison du plus fort est toujours la meilleure. | Jean de La Fontaine | Ésope | Voltaire | Charles Perrault | C'est le premier vers du Loup et l'Agneau. | Le Loup et l'Agneau (La Fontaine)
+S'il vous plaît… dessine-moi un mouton ! | Antoine de Saint-Exupéry | Jules Verne | Marcel Pagnol | Roald Dahl | C'est la première phrase que prononce le petit prince. | Le Petit Prince
+Mon royaume pour un cheval ! | William Shakespeare | Pierre Corneille | Alexandre Dumas | Miguel de Cervantès | Le roi Richard III, battu, la crie sur le champ de bataille. | Richard III (Shakespeare)
+À l'avenir, chacun aura droit à quinze minutes de célébrité mondiale. | Andy Warhol | Pablo Picasso | Salvador Dalí | John Lennon | Le peintre du pop art a rendu la formule célèbre en 1968. | Quart d'heure de célébrité
+Couvrez ce sein que je ne saurais voir. | Molière | Jean Racine | Beaumarchais | Voltaire | C'est une réplique de Tartuffe, le faux dévot. | Le Tartuffe ou l'Imposteur
+## arts 1
+Aujourd'hui, maman est morte. | Albert Camus | Jean-Paul Sartre | André Gide | Marcel Proust | Ainsi commence L'Étranger, paru en 1942. | L'Étranger
+Les sanglots longs des violons de l'automne… | Paul Verlaine | Arthur Rimbaud | Charles Baudelaire | Guillaume Apollinaire | Radio Londres a utilisé ces vers avant le débarquement de 1944. | Chanson d'automne
+Sous le pont Mirabeau coule la Seine… | Guillaume Apollinaire | Jacques Prévert | Paul Verlaine | Louis Aragon | Le poème évoque sa rupture avec la peintre Marie Laurencin. | Le Pont Mirabeau
+Pour qui sont ces serpents qui sifflent sur vos têtes ? | Jean Racine | Pierre Corneille | Molière | Victor Hugo | Ce vers d'Andromaque imite le sifflement par ses « s ». | Andromaque (Racine)
+On ne naît pas femme : on le devient. | Simone de Beauvoir | Simone Veil | George Sand | Marguerite Duras | La phrase se trouve dans Le Deuxième Sexe, paru en 1949. | Le Deuxième Sexe
+L'avenir de l'homme est la femme. | Louis Aragon | Paul Éluard | Jean Ferrat | Jacques Prévert | Jean Ferrat a repris ce vers, un peu changé, dans une chanson. | La femme est l'avenir de l'homme
+Homme libre, toujours tu chériras la mer ! | Charles Baudelaire | Victor Hugo | Arthur Rimbaud | Alphonse de Lamartine | Le poème L'Homme et la Mer est dans Les Fleurs du mal. | L'Homme et la Mer
+Madame Bovary, c'est moi. | Gustave Flaubert | Honoré de Balzac | Stendhal | Émile Zola | On lui attribue ce mot, mais aucun écrit de sa main ne le confirme. | Madame Bovary
+## arts 2
+Toutes les familles heureuses se ressemblent. | Léon Tolstoï | Fiodor Dostoïevski | Anton Tchekhov | Marcel Proust | Ce sont les premiers mots d'Anna Karénine. | Anna Karénine
+Qu'importe le flacon, pourvu qu'on ait l'ivresse ! | Alfred de Musset | Alphonse de Lamartine | Charles Baudelaire | Gérard de Nerval | Le vers vient de La Coupe et les Lèvres. | La Coupe et les Lèvres
+La beauté sera convulsive ou ne sera pas. | André Breton | Paul Éluard | Salvador Dalí | Antonin Artaud | C'est la dernière phrase de Nadja, paru en 1928. | Nadja (Breton)
+Un coup de dés jamais n'abolira le hasard. | Stéphane Mallarmé | Paul Valéry | Arthur Rimbaud | Paul Verlaine | Dans ce poème, les mots sont dispersés sur la page. | Un coup de dés jamais n'abolira le hasard
+Ce que l'on conçoit bien s'énonce clairement. | Nicolas Boileau | Jean de La Bruyère | Denis Diderot | François de La Rochefoucauld | Le vers se trouve dans L'Art poétique, en 1674. | Nicolas Boileau
+Entre deux mots, il faut choisir le moindre. | Paul Valéry | Jean Cocteau | Jules Renard | Sacha Guitry | Il joue sur l'expression « entre deux maux ». | Paul Valéry
+Moins, c'est plus. | Ludwig Mies van der Rohe | Antoni Gaudí | Le Corbusier | Frank Gehry | Cet architecte allemand aimait les lignes simples, le verre et l'acier. | Ludwig Mies van der Rohe
+Il faut être absolument moderne. | Arthur Rimbaud | Charles Baudelaire | Guillaume Apollinaire | Tristan Tzara | La phrase est à la fin d'Une saison en enfer, en 1873. | Une saison en enfer
+## sciences 0
+L'imagination est plus importante que le savoir. | Albert Einstein | Isaac Newton | Stephen Hawking | Thomas Edison | Il le dit dans un entretien de 1929. | Albert Einstein
+D'abord, ne pas nuire. | Hippocrate | Louis Pasteur | Alexander Fleming | Archimède | Ce principe des médecins lui est attribué. | Primum non nocere
+Regardez les étoiles et non vos pieds. | Stephen Hawking | Galilée | Neil Armstrong | Albert Einstein | Atteint d'une maladie grave, il a passé la plus grande partie de sa vie en fauteuil. | Stephen Hawking
+La science n'a pas de patrie. | Louis Pasteur | Marie Curie | Galilée | Archimède | Il ajoutait que l'homme de science, lui, doit en avoir une. | Louis Pasteur
+Monsieur Watson, venez ici, je veux vous voir. | Alexander Graham Bell | Thomas Edison | Samuel Morse | Sherlock Holmes | Ce sont les premiers mots transmis par téléphone, en 1876. | Alexandre Graham Bell
+Maintenant, je suis devenu la Mort, le destructeur des mondes. | Robert Oppenheimer | Albert Einstein | Alfred Nobel | Marie Curie | Il cite un texte sacré hindou à propos du premier essai atomique. | Robert Oppenheimer
+Ici la base de la Tranquillité. L'Aigle s'est posé. | Neil Armstrong | Youri Gagarine | Jim Lovell | Thomas Pesquet | Le module lunaire d'Apollo 11 s'appelait Eagle, « aigle ». | Apollo 11
+Soyez insatiables, soyez fous. | Steve Jobs | Bill Gates | Elon Musk | Mark Zuckerberg | Il termine ainsi un discours à l'université Stanford, en 2005. | Steve Jobs
+## sciences 1
+La sélection naturelle agit à chaque instant et dans le monde entier. | Charles Darwin | Gregor Mendel | Louis Pasteur | Jean-Baptiste de Lamarck | L'Origine des espèces est paru en 1859. | L'Origine des espèces
+Le moi n'est pas maître dans sa propre maison. | Sigmund Freud | Friedrich Nietzsche | Jean Piaget | René Descartes | Pour lui, l'inconscient nous gouverne en partie. | Sigmund Freud
+L'homme est par nature un animal politique. | Aristote | Platon | Socrate | Épicure | L'idée se trouve dans son livre La Politique. | Politique (Aristote)
+On ne se baigne pas deux fois dans le même fleuve. | Héraclite | Thalès | Archimède | Pythagore | Il pensait que tout change sans cesse. | Héraclite
+Magnifique désolation. | Buzz Aldrin | Neil Armstrong | Youri Gagarine | John Glenn | Il décrit ainsi le paysage de la Lune, en juillet 1969. | Buzz Aldrin
+Le bon sens est la chose du monde la mieux partagée. | René Descartes | Voltaire | Blaise Pascal | Montaigne | C'est la première phrase du Discours de la méthode. | Discours de la méthode
+Une vie sans examen ne vaut pas la peine d'être vécue. | Socrate | Aristote | Épicure | Sénèque | Platon lui prête ces mots pendant son procès. | Apologie de Socrate
+Tout est poison, rien n'est sans poison : seule la dose compte. | Paracelse | Hippocrate | Avicenne | Ambroise Paré | Ce médecin suisse est vu comme un pionnier de la toxicologie. | Paracelse
+## sciences 2
+La géographie, ça sert d'abord à faire la guerre. | Yves Lacoste | Fernand Braudel | Élisée Reclus | Paul Vidal de La Blache | C'est le titre d'un livre paru en 1976. | Yves Lacoste
+Savoir, c'est pouvoir. | Francis Bacon | John Locke | David Hume | Auguste Comte | Ce philosophe anglais défendait la méthode expérimentale. | Francis Bacon (philosophe)
+Aie le courage de te servir de ton propre entendement ! | Emmanuel Kant | Voltaire | Spinoza | Hegel | Il en fait la devise des Lumières, en 1784. | Qu'est-ce que les Lumières ?
+Sur ce dont on ne peut parler, il faut garder le silence. | Ludwig Wittgenstein | Bertrand Russell | Martin Heidegger | Karl Popper | C'est la dernière phrase du Tractatus logico-philosophicus. | Tractatus logico-philosophicus
+Rien n'a de sens en biologie, si ce n'est à la lumière de l'évolution. | Theodosius Dobzhansky | Charles Darwin | Jacques Monod | Francis Crick | Ce généticien en a fait le titre d'un article en 1973. | Theodosius Dobzhansky
+Nous devons savoir, nous saurons. | David Hilbert | Kurt Gödel | Max Planck | Emmy Noether | Ces mots sont gravés sur sa tombe, à Göttingen. | David Hilbert
+Je ne feins pas d'hypothèses. | Isaac Newton | Leibniz | Galilée | Laplace | Il refuse d'imaginer sans preuve la cause de la gravitation. | Hypotheses non fingo
+Des affirmations extraordinaires nécessitent des preuves extraordinaires. | Carl Sagan | Richard Feynman | Stephen Hawking | Isaac Asimov | Cet astronome a popularisé la formule dans sa série Cosmos. | Carl Sagan

@@ -1,0 +1,157 @@
+# intrus | les trois autres | explication
+## hist 0
+Le samouraï | Le gladiateur ; Le légionnaire ; Le centurion | Le samouraï est japonais. Les autres appartiennent à la Rome antique.
+Clovis | Astérix ; Obélix ; Panoramix | Clovis a existé. Les trois autres sont des personnages de bande dessinée.
+Le dinosaure | Le mammouth ; Le tigre à dents de sabre ; Le rhinocéros laineux | Les dinosaures ont disparu bien avant l'apparition des humains. Les autres les ont côtoyés.
+Zeus | Osiris ; Anubis ; Isis | Zeus est un dieu grec. Les autres sont des dieux égyptiens.
+Christophe Colomb | Neil Armstrong ; Buzz Aldrin ; Youri Gagarine | Colomb a voyagé sur mer. Les autres sont allés dans l'espace.
+Le pharaon | Le roi ; Le duc ; Le comte | Le pharaon régnait dans l'Égypte antique. Les autres sont des titres de l'Europe médiévale.
+La guillotine | L'arc ; La lance ; L'épée | La guillotine servait aux exécutions. Les autres sont des armes de combat.
+Versailles | Carcassonne ; Fort Boyard ; Le Haut-Kœnigsbourg | Versailles est un palais. Les autres ont été bâtis pour la défense.
+Notre-Dame de Paris | Le Louvre ; Versailles ; Chambord | Notre-Dame est une cathédrale. Les autres sont d'anciennes résidences royales.
+Athéna | Mars ; Vénus ; Neptune | Athéna est le nom grec d'une déesse. Les autres sont des noms romains.
+La locomotive à vapeur | Le char à bœufs ; La galère ; La diligence | La locomotive a un moteur. Les autres avancent grâce à des animaux ou à des rameurs.
+Pocahontas | Marie-Antoinette ; Anne d'Autriche ; Catherine de Médicis | Pocahontas était amérindienne. Les autres ont été reines de France.
+## hist 1
+Austerlitz | Waterloo ; Vitoria ; Leipzig | Austerlitz est une victoire de Napoléon. Les trois autres sont des défaites françaises.
+Léon Blum | Raymond Poincaré ; René Coty ; Vincent Auriol | Léon Blum a dirigé le gouvernement, mais n'a jamais été président de la République.
+Sparte | Memphis ; Louxor ; Alexandrie | Sparte est en Grèce. Les autres sont des villes d'Égypte.
+Danton | Voltaire ; Diderot ; Montesquieu | Danton est un homme de la Révolution. Les autres sont des philosophes des Lumières.
+Magellan | Pizarro ; Cortés ; Almagro | Magellan était un navigateur portugais. Les autres sont des conquistadors espagnols.
+Le Titanic | La Santa María ; La Niña ; La Pinta | Le Titanic a coulé en 1912. Les autres sont les navires de Christophe Colomb en 1492.
+L'hiéroglyphe | L'alphabet latin ; L'alphabet grec ; L'alphabet cyrillique | Les hiéroglyphes ne forment pas un alphabet au sens strict. Les trois autres en sont un.
+Pasteur | Jean Moulin ; Pierre Brossolette ; Lucie Aubrac | Louis Pasteur était un savant du XIXe siècle. Les autres étaient résistants.
+La livre sterling | Le franc français ; Le mark allemand ; La lire italienne | La livre sterling circule toujours. Les autres ont laissé la place à l'euro.
+Le Mur de Berlin | La Grande Muraille ; Le mur d'Hadrien ; Les remparts de Carcassonne | Le Mur de Berlin date du XXe siècle. Les autres sont antiques ou médiévaux.
+Philippe Auguste | Charlemagne ; Louis le Pieux ; Charles le Chauve | Philippe Auguste est capétien. Les autres sont carolingiens.
+Nelson Mandela | Abraham Lincoln ; John F. Kennedy ; James Garfield | Les trois présidents américains ont été assassinés en fonction. Mandela est mort à 95 ans.
+## hist 2
+Azincourt | Bouvines ; Castillon ; Patay | Azincourt est une défaite française, en 1415. Les autres sont des victoires.
+Tacite | Hérodote ; Thucydide ; Xénophon | Tacite est un historien romain. Les autres sont grecs.
+Marie Stuart | Marie Tudor ; Élisabeth Ire ; Victoria | Marie Stuart fut reine d'Écosse. Les autres ont régné sur l'Angleterre.
+Rosa Luxemburg | Emmeline Pankhurst ; Hubertine Auclert ; Millicent Fawcett | Rosa Luxemburg était une révolutionnaire marxiste. Les autres sont connues pour leur combat pour le vote des femmes.
+Tikal | Machu Picchu ; Cuzco ; Ollantaytambo | Tikal est une cité maya. Les autres sont des sites incas.
+L'OTAN | Le pacte de Varsovie ; Le Comecon ; Le Kominform | L'OTAN réunit le camp occidental. Les autres liaient les pays du bloc soviétique.
+Marengo | Marignan ; Pavie ; Agnadel | Marengo est une bataille de Bonaparte, en 1800. Les autres datent des guerres d'Italie.
+Les Séleucides | Les Omeyyades ; Les Abbassides ; Les Fatimides | Les Séleucides sont une dynastie grecque antique. Les autres sont des dynasties de califes.
+Gustave Ier Vasa | Christian IV ; Knut le Grand ; Frédéric IX | Gustave Vasa fut roi de Suède. Les autres ont régné sur le Danemark.
+Charles de Gaulle | Philippe Leclerc ; Jean de Lattre de Tassigny ; Alphonse Juin | Les trois autres ont été faits maréchaux de France. De Gaulle est resté général.
+La Fronde | La Commune de Paris ; Les Trois Glorieuses ; La révolution de Février | La Fronde date du XVIIe siècle. Les autres soulèvements sont du XIXe siècle.
+Cnossos | Mycènes ; Tirynthe ; Pylos | Cnossos est un palais minoen de Crète. Les autres sont des sites mycéniens du continent.
+## geo 0
+L'Australie | La France ; L'Italie ; L'Allemagne | L'Australie est en Océanie. Les autres sont en Europe.
+New York | Paris ; Londres ; Madrid | New York n'est pas une capitale. Les autres le sont.
+La Corse | La Bretagne ; L'Alsace ; L'Auvergne | La Corse est une île. Les autres sont sur le continent.
+Le Sahara | L'Everest ; Le mont Blanc ; Le Kilimandjaro | Le Sahara est un désert. Les autres sont des montagnes.
+La Loire | Le lac Léman ; Le lac Victoria ; Le lac Baïkal | La Loire est un fleuve. Les autres sont des lacs.
+Le Canada | L'Égypte ; Le Maroc ; Le Sénégal | Le Canada est en Amérique. Les autres sont en Afrique.
+La Chine | Le Brésil ; L'Argentine ; Le Pérou | La Chine est en Asie. Les autres sont en Amérique du Sud.
+Nice | Lille ; Strasbourg ; Grenoble | Nice est au bord de la mer. Les autres villes sont dans les terres.
+La tour Eiffel | La Statue de la Liberté ; L'Empire State Building ; Le pont de Brooklyn | La tour Eiffel est à Paris. Les autres sont à New York.
+Le manchot | L'ours polaire ; Le renne ; Le renard arctique | Le manchot vit dans l'hémisphère Sud. Les autres vivent près du pôle Nord.
+L'Europe | La France ; L'Espagne ; La Belgique | L'Europe est un continent. Les autres sont des pays.
+Rome | Berlin ; Munich ; Hambourg | Rome est en Italie. Les autres sont en Allemagne.
+## geo 1
+L'Islande | L'Allemagne ; La Belgique ; L'Italie | L'Islande n'est pas membre de l'Union européenne.
+Le Danube | La Seine ; Le Rhône ; La Garonne | Le Danube ne traverse pas la France.
+Le Brésil | Le Mexique ; Le Chili ; La Colombie | Au Brésil, on parle portugais. Ailleurs, on parle espagnol.
+Chicago | Los Angeles ; San Francisco ; San Diego | Chicago est au bord du lac Michigan. Les autres sont en Californie.
+L'Etna | Le Mont-Blanc ; Le Cervin ; Le Grand Paradis | L'Etna est un volcan. Les autres sont des sommets des Alpes.
+La Martinique | La Réunion ; Mayotte ; Les îles Éparses | La Martinique est aux Antilles. Les autres sont dans l'océan Indien.
+Le peso | Le yen ; Le yuan ; Le won | Le peso circule surtout en Amérique latine. Les autres sont des monnaies d'Asie de l'Est.
+Liverpool | Édimbourg ; Glasgow ; Aberdeen | Liverpool est en Angleterre. Les autres sont en Écosse.
+Le Japon | La Suisse ; L'Autriche ; La Hongrie | Le Japon est un archipel. Les autres n'ont aucun accès à la mer.
+La Nouvelle-Zélande | Le Danemark ; La Suède ; La Finlande | La Nouvelle-Zélande est en Océanie. Le drapeau des autres porte une croix nordique.
+Le détroit de Gibraltar | Le canal de Suez ; Le canal de Panama ; Le canal du Midi | Le détroit est naturel. Les autres ont été creusés par l'homme.
+Marrakech | Rabat ; Alger ; Tunis | Marrakech n'est pas une capitale. Les autres le sont.
+## geo 2
+Le Suriname | L'Équateur ; Le Pérou ; La Bolivie | Au Suriname, la langue officielle est le néerlandais. Dans les autres, c'est notamment l'espagnol.
+Melbourne | Wellington ; Canberra ; Suva | Melbourne n'est pas une capitale. Les autres le sont.
+La Volga | L'Ob ; L'Ienisseï ; La Léna | La Volga se jette dans la Caspienne. Les autres vont vers l'océan Arctique.
+L'Eswatini | Le Botswana ; La Zambie ; Le Malawi | L'Eswatini est une monarchie. Les autres sont des républiques.
+La Namibie | L'Ouganda ; Le Rwanda ; Le Burundi | La Namibie a une côte. Les autres sont enclavés.
+Bornéo | Hokkaido ; Kyushu ; Shikoku | Bornéo est partagée entre trois pays. Les autres sont des îles du Japon.
+Porto Rico | Haïti ; Cuba ; La Jamaïque | Porto Rico dépend des États-Unis. Les autres sont des pays indépendants.
+L'Atacama | Le Kalahari ; Le Namib ; Le Sahara | L'Atacama est au Chili. Les autres sont des déserts d'Afrique.
+Zagreb | Dubrovnik ; Split ; Zadar | Zagreb est dans les terres. Les autres sont des ports de l'Adriatique.
+Le Belize | Le Costa Rica ; Le Honduras ; Le Nicaragua | Au Belize, la langue officielle est l'anglais. Dans les autres, c'est l'espagnol.
+Le mont Elbrouz | L'Aconcagua ; Le Chimborazo ; Le Huascarán | L'Elbrouz est dans le Caucase. Les autres sont dans les Andes.
+La Moldavie | La Lettonie ; La Lituanie ; L'Estonie | La Moldavie n'est pas un pays balte.
+## sport 0
+Le surf | Le ski ; La luge ; Le snowboard | Le surf se pratique sur les vagues. Les autres se pratiquent sur la neige ou la glace.
+Le ping-pong | Le judo ; La boxe ; Le karaté | Le ping-pong est un sport de raquette. Les autres sont des sports de combat.
+Le gardien | Le demi de mêlée ; Le talonneur ; Le pilier | Le gardien joue au football. Les autres sont des postes du rugby.
+Le vélo | Le cheval ; Le poney ; Le chameau | Le vélo est une machine. Les autres sont des montures vivantes.
+Le sifflet | Le short ; Le maillot ; Les chaussettes | Le sifflet sert à l'arbitre. Les autres font partie de la tenue du joueur.
+Le baseball | Le football ; Le handball ; Le basket-ball | Au baseball, on frappe la balle avec une batte. Les autres se jouent avec un gros ballon.
+Le panier | Le filet ; La raquette ; Le volant | Le panier est au basket. Les autres servent au badminton.
+Le Vendée Globe | Le Tour de France ; Le Giro ; La Vuelta | Le Vendée Globe est une course à la voile. Les autres sont des courses cyclistes.
+Le relais 4 × 100 mètres | Le marathon ; Le saut en longueur ; Le lancer du poids | Le relais se court en équipe. Les autres sont des épreuves individuelles.
+Le crawl | Le salto ; La roue ; L'équilibre | Le crawl est une nage. Les autres sont des figures de gymnastique.
+L'arbitre | L'attaquant ; Le défenseur ; Le milieu | L'arbitre ne joue pas : il fait respecter les règles.
+L'escalade | La natation ; La plongée ; Le water-polo | L'escalade se pratique hors de l'eau.
+## sport 1
+Le biathlon | Le triathlon ; Le pentathlon moderne ; L'heptathlon | Le biathlon est un sport d'hiver. Les autres sont au programme des Jeux d'été.
+L'Olympique de Marseille | L'Inter Milan ; La Juventus ; La Lazio | Marseille est un club français. Les autres sont italiens.
+La Coupe Davis | La Ligue des champions ; L'Euro ; La Copa América | La Coupe Davis se joue au tennis. Les autres se jouent au football.
+Amélie Mauresmo | Laure Manaudou ; Florent Manaudou ; Alain Bernard | Amélie Mauresmo est une joueuse de tennis. Les autres sont des nageurs.
+La poutre | Les anneaux ; Le cheval d'arçons ; Les barres parallèles | Aux Jeux, la poutre est réservée aux femmes. Les autres sont des agrès masculins.
+Les Lakers | Les All Blacks ; Les Springboks ; Les Wallabies | Les Lakers jouent au basket. Les autres sont des équipes nationales de rugby.
+Monaco | Silverstone ; Monza ; Spa-Francorchamps | À Monaco, la Formule 1 court dans les rues. Les autres sont des circuits permanents.
+Jules Rimet | Platini ; Zidane ; Papin | Jules Rimet était un dirigeant du football. Les autres ont reçu le Ballon d'or.
+Le tir à l'arc | Le lancer du disque ; Le lancer du marteau ; Le lancer du javelot | Le tir à l'arc ne fait pas partie de l'athlétisme.
+Le peloton | Le grand chelem ; Le tie-break ; Le service | Le peloton est un mot du cyclisme. Les autres appartiennent au tennis.
+Paris | Albertville ; Chamonix ; Grenoble | Paris a accueilli des Jeux d'été. Les autres ont accueilli des Jeux d'hiver.
+Pelé | Lionel Messi ; Diego Maradona ; Alfredo Di Stéfano | Pelé était brésilien. Les autres sont nés en Argentine.
+## sport 2
+Le triple axel | Le salto arrière ; Le flip-flap ; Le saut de mains | Le triple axel est un saut de patinage. Les autres sont des acrobaties de gymnastique.
+Montréal | Vancouver ; Calgary ; Lake Placid | Montréal a accueilli les Jeux d'été. Les autres ont accueilli les Jeux d'hiver.
+Milan-San Remo | Paris-Nice ; Tirreno-Adriatico ; Le Critérium du Dauphiné | Milan-San Remo se court en un jour. Les autres sont des courses à étapes.
+Le Stade rennais | Le Stade toulousain ; Le Stade français ; Le Stade rochelais | Le Stade rennais est un club de football. Les autres jouent au rugby.
+Fangio | Merckx ; Coppi ; Anquetil | Juan Manuel Fangio était pilote automobile. Les autres étaient cyclistes.
+Le birdie | Le strike ; Le spare ; La quille | Le birdie est un score de golf. Les autres sont des mots du bowling.
+Marcel Cerdan | Alain Mimoun ; Michel Jazy ; Guy Drut | Marcel Cerdan était boxeur. Les autres étaient athlètes sur piste ou sur route.
+La Coupe Stanley | Le Super Bowl ; Le trophée Vince-Lombardi ; La NFL | La Coupe Stanley récompense le hockey sur glace. Les autres concernent le football américain.
+Le steeple | Le saut à la perche ; Le triple saut ; Le saut en hauteur | Le steeple est une course. Les autres sont des concours de saut.
+Garry Kasparov | Rod Laver ; Björn Borg ; Pete Sampras | Kasparov est un champion d'échecs. Les autres sont des joueurs de tennis.
+La Belgique | L'Uruguay ; L'Italie ; L'Angleterre | La Belgique n'a jamais gagné la Coupe du monde de football. Les autres, si.
+Le Spartathlon | Le Vendée Globe ; La Route du Rhum ; La Coupe de l'America | Le Spartathlon est une course à pied. Les autres se courent à la voile.
+## cine 0
+Garfield | Milou ; Idéfix ; Scooby-Doo | Garfield est un chat. Les autres sont des chiens.
+Mario | Elsa ; Mulan ; Raiponce | Mario vient d'un jeu vidéo. Les autres sont des héroïnes de Disney.
+Le roman | La comédie ; Le film d'horreur ; Le western | Le roman est un livre. Les autres sont des genres de films.
+Voldemort | Harry Potter ; Ron Weasley ; Hermione Granger | Voldemort est leur ennemi.
+Batman | Iron Man ; Hulk ; Captain America | Batman appartient à DC Comics. Les autres sont des Avengers de Marvel.
+Totoro | Bart ; Lisa ; Maggie | Totoro vient d'un film japonais. Les autres sont des enfants Simpson.
+Titanic | Nemo ; Cars ; Ratatouille | Titanic est joué par de vrais acteurs. Les autres sont des dessins animés de Pixar.
+Le pop-corn | La caméra ; Le micro ; Le projecteur | Le pop-corn se mange. Les autres servent à tourner un film.
+Yoda | Gandalf ; Legolas ; Gimli | Yoda vient de Star Wars. Les autres viennent du Seigneur des anneaux.
+Gargamel | Le Schtroumpf farceur ; La Schtroumpfette ; Le Grand Schtroumpf | Gargamel est un sorcier. Les autres sont des Schtroumpfs.
+Timon | Scar ; Mufasa ; Nala | Timon est un suricate. Les autres sont des lions.
+Pikachu | Naruto ; Luffy ; Son Goku | Pikachu vient d'un jeu vidéo, Pokémon. Les autres sont des héros de mangas.
+## cine 1
+Hans Zimmer | James Cameron ; Ridley Scott ; Peter Jackson | Hans Zimmer compose des musiques. Les autres sont réalisateurs.
+Le Dîner de cons | Les Bronzés ; Le Père Noël est une ordure ; Papy fait de la résistance | Le Dîner de cons n'est pas un film de la troupe du Splendid.
+Squid Game | Lupin ; Dix pour cent ; Le Bureau des légendes | Squid Game est une série coréenne. Les autres sont françaises.
+Avatar | Jurassic Park ; E.T. ; Les Dents de la mer | Avatar est de James Cameron. Les autres sont de Steven Spielberg.
+Sean Connery | Daniel Radcliffe ; Emma Watson ; Rupert Grint | Sean Connery n'a pas joué dans Harry Potter.
+La Haine | Bienvenue chez les Ch'tis ; Intouchables ; La Grande Vadrouille | La Haine est un drame. Les autres sont des comédies.
+Audrey Tautou | Emma Stone ; Natalie Portman ; Jennifer Lawrence | Audrey Tautou est la seule à ne pas avoir reçu l'Oscar de la meilleure actrice.
+Walter White | Jon Snow ; Daenerys Targaryen ; Tyrion Lannister | Walter White vient de Breaking Bad. Les autres viennent de Game of Thrones.
+Gravity | Le Bon, la Brute et le Truand ; Django Unchained ; Il était une fois dans l'Ouest | Gravity se passe dans l'espace. Les autres sont des westerns.
+Obi-Wan Kenobi | Spock ; Le capitaine Kirk ; Uhura | Obi-Wan vient de Star Wars. Les autres viennent de Star Trek.
+Le Voyage de Chihiro | Your Name ; Suzume ; Les Enfants du temps | Le Voyage de Chihiro est de Hayao Miyazaki. Les autres sont de Makoto Shinkai.
+Les Visiteurs | Fantômas ; Le Gendarme de Saint-Tropez ; La Grande Vadrouille | Louis de Funès joue dans les trois autres films.
+## cine 2
+Nosferatu | Les Enfants du paradis ; Quai des brumes ; Hôtel du Nord | Nosferatu est un film allemand de Murnau. Les autres sont de Marcel Carné.
+Il faut sauver le soldat Ryan | Barry Lyndon ; Les Sentiers de la gloire ; Full Metal Jacket | Le film est de Steven Spielberg. Les autres sont de Stanley Kubrick.
+Andreï Tarkovski | Michael Haneke ; Fritz Lang ; Otto Preminger | Tarkovski était russe. Les autres sont autrichiens ou d'origine autrichienne.
+Agnès Varda | Jane Campion ; Kathryn Bigelow ; Chloé Zhao | Agnès Varda n'a pas reçu l'Oscar du meilleur réalisateur.
+Barton Fink | Mean Streets ; Casino ; Raging Bull | Barton Fink est des frères Coen. Les autres sont de Martin Scorsese.
+Cléo de 5 à 7 | À bout de souffle ; Pierrot le Fou ; Le Mépris | Cléo de 5 à 7 est d'Agnès Varda. Les autres sont de Jean-Luc Godard.
+Nino Rota | Maurice Jarre ; Georges Delerue ; Francis Lai | Nino Rota était italien. Les autres sont des compositeurs français.
+Le Voleur de bicyclette | Rome, ville ouverte ; Païsa ; Allemagne année zéro | Le Voleur de bicyclette est de Vittorio De Sica. Les autres sont de Roberto Rossellini.
+Jeanne Moreau | Liv Ullmann ; Bibi Andersson ; Ingrid Thulin | Jeanne Moreau était française. Les autres sont des actrices de Bergman.
+Mulholland Drive | Chinatown ; Le Pianiste ; Rosemary's Baby | Mulholland Drive est de David Lynch. Les autres sont de Roman Polanski.
+M le maudit | Le Cuirassé Potemkine ; La Grève ; Octobre | M le maudit est de Fritz Lang. Les autres sont de Sergueï Eisenstein.
+Peaky Blinders | Borgen ; Bron ; The Killing | Peaky Blinders est une série britannique. Les autres viennent de Scandinavie.
