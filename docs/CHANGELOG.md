@@ -1,6 +1,6 @@
 # Journal des versions
 
-- **v181 (31 déc. 2026, branche `claude/reserves-5`, lot 5 des réserves, troisième partie, à relire par Chems) — cinq jeux** (`contenu/lot5-*.txt`, `src/pQ_lot5.js`, `src/pN_fleuve.js`, `scripts/contenu.py`, `tests/tirage.test.js`) :
+- **v181 (31 déc. 2026, branche `claude/reserves-5`, lot 5 des réserves, troisième partie, validé par Chems) — cinq jeux** (`contenu/lot5-*.txt`, `src/pQ_lot5.js`, `src/pN_fleuve.js`, `scripts/contenu.py`, `tests/tirage.test.js`) :
   - Connexions : 42 grilles (14 par niveau, le double) ; Top 10 : 36 listes (12 par niveau) ; Voisins : 36 pays (12 par niveau) ; La Carte : 108 lieux en histoire, sport et cinéma (12 par case) ; Le Fleuve : 8 cours d'eau ;
   - Le Fleuve accepte aussi des rivières : les textes à l'écran disent « son cours », plus « le fleuve » ;
   - entrée en jeu le 22 février 2027. Règles, points et calendrier inchangés ;
