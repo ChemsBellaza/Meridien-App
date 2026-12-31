@@ -10,8 +10,9 @@ Israël n'est pas dans le jeu (décision de Chems) : ni question, ni réponse. `
 - `contenu/lot2-<jeu>.txt` : jeux de culture, 16 questions de plus par case. Même format que le quiz ; `=` en dernière colonne veut dire « la page de la bonne réponse », et `wikt:` une page du Wiktionnaire (Langues, Expressions).
 - `contenu/lot3-sigles.txt` : `sigle | bonne | faux | faux | faux | anecdote | page`. `contenu/lot3-relier.txt` : une grille par ligne, `titre / titre | a = b ; …`, cinq paires.
 - `contenu/lot4-quisuisje.txt`, `lot4-rebus.txt`, `lot4-intrus.txt`, `lot4-citations.txt` : le format est écrit en tête de chaque fichier. La bonne réponse vient toujours en premier.
+- `contenu/lot5-carte.txt`, `lot5-top.txt`, `lot5-voisins.txt`, `lot5-connexions.txt`, `lot5-fleuve.txt` : le format est écrit en tête de chaque fichier.
 - `contenu/retraits.txt` : questions qui ne sont plus posées, avec le double qui reste. Rien n'est effacé de `src/`.
-- `src/pQ_lot1.js`, `src/pQ_lot2.js`, `src/pQ_lot3.js`, `src/pQ_lot4.js` : **générés**, ne pas modifier à la main.
+- `src/pQ_lot1.js`, `src/pQ_lot2.js`, `src/pQ_lot3.js`, `src/pQ_lot4.js`, `src/pQ_lot5.js` : **générés**, ne pas modifier à la main.
 
 ## Les quatre étapes
 1. **Écrire** dans `contenu/`, avec une page source par question. On vérifie un fait sur la page, on ne recopie jamais son texte.

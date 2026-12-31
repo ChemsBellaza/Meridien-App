@@ -119,6 +119,41 @@ def lot4():  # Quatre jeux ; dans chaque fichier, la bonne réponse vient en pre
         for (j, th, d), L in out.items():
             if j == jeu and len(L) != par: err.append(f"{jeu} {th} {d} : {len(L)} au lieu de {par}")
     return out
+PAR5 = {"carte": 12, "top": 12, "vois": 12, "cx": 14}
+def lot5():  # La Carte, Top 10, Voisins, Le Fleuve, Connexions. Les frontières sont recoupées avec la carte du jeu dans tests/tirage.test.js.
+    out = {"carte": {}, "top": {}, "vois": {}, "cx": {}, "fleuve": {}}; vus = {}
+    def ligne(jeu, cle, ou, row, nom):
+        if (jeu, nom) in vus: err.append(f"{ou} : déjà écrit en {vus[(jeu, nom)]}")
+        vus[(jeu, nom)] = ou; out[jeu].setdefault(cle, []).append(row)
+    def anec(ou, f):
+        if f[-1] not in ".!?»" or len(f) > 135 or "—" in f: err.append(f"{ou} : anecdote sans point ou trop longue ({len(f)})")
+        return typo(f)
+    for ou, th, d, c in lire("lot5-carte.txt"):
+        if len(c) != 6: err.append(f"{ou} : {len(c)} colonnes au lieu de 6"); continue
+        la, lo = map(float, c[5].split(", ")); b = {"europe": (-12, 45, 34, 62), "africa": (-20, 62, -36, 40), "asia": (25, 150, -12, 56), "americas": (-130, -30, -56, 60), "world": (-170, 180, -50, 72), "france": (-5.5, 9.8, 41.2, 51.3)}[c[2]]
+        if not (b[0] < lo < b[1] and b[2] < la < b[3]): err.append(f"{ou} : hors de la carte {c[2]}")
+        ligne("carte", (th, d), ou, [typo(c[0]), typo(c[1]), la, lo, c[2], anec(ou, c[3])], c[0])
+    for ou, th, d, c in lire("lot5-top.txt"):
+        it = [x.strip() for x in c[1].split(" ; ")]; n = re.search(r"\d+", c[0])
+        if len(c) != 3 or not n or int(n[0]) != len(it): err.append(f"{ou} : le titre annonce {n and n[0]}, il y a {len(it)} réponses")
+        ligne("top", ("", d), ou, {"t": typo(c[0]), "items": [typo(x).replace("/", "|") for x in it], "f": anec(ou, c[2])}, c[0])
+    for ou, th, d, c in lire("lot5-voisins.txt"): ligne("vois", ("", d), ou, {"id": c[0], "n": c[1].split(), "f": anec(ou, c[2])}, c[0])
+    for ou, th, d, c in lire("lot5-connexions.txt"):
+        g = [(a.strip(), [x.strip() for x in b.split(",")]) for a, b in (x.split(" : ") for x in " | ".join(c).split(" / "))]
+        mots = [nu(x) for _, m in g for x in m]
+        if len(g) != 4 or any(len(m) != 4 for _, m in g) or len(set(mots)) != 16: err.append(f"{ou} : il faut quatre familles de quatre mots différents")
+        if max(len(x) for _, m in g for x in m) > 28: err.append(f"{ou} : mot trop long")
+        ligne("cx", ("", d), ou, [[typo(a), [typo(x) for x in m]] for a, m in g], g[0][1][0] + g[1][1][0])
+    p = os.path.join(C, "lot5-fleuve.txt"); th = ""
+    for i, l in enumerate(open(p, encoding="utf8"), 1):
+        l = l.strip()
+        if l.startswith("## "): th = l[3:]
+        if not l or l[0] == "#": continue
+        c = [x.strip() for x in l.split(" | ")]; ligne("fleuve", th, f"lot5-fleuve.txt:{i}", [typo(c[0]), c[1], c[2], "" if c[3] == "-" else c[3], anec(f"lot5-fleuve.txt:{i}", c[4])], c[0])
+    for j, n in PAR5.items():
+        for k, L in out[j].items():
+            if len(L) != n: err.append(f"{j} {k} : {len(L)} au lieu de {n}")
+    return out
 def retraits():
     out = {}; p = os.path.join(C, "retraits.txt")
     for l in open(p, encoding="utf8") if os.path.exists(p) else []:
@@ -126,7 +161,7 @@ def retraits():
     return out
 J = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 def main():
-    c, q, r, l2 = cap(), quiz(), retraits(), lot2(); sig, rel = lot3(); l4 = lot4()
+    c, q, r, l2 = cap(), quiz(), retraits(), lot2(); sig, rel = lot3(); l4 = lot4(); l5 = lot5()
     n = [len(x) for t in c.values() for x in t]
     if err: print("\n".join(err)); sys.exit(1)
     js = ["/* FICHIER FABRIQUÉ par scripts/contenu.py à partir de contenu/*.txt : ne pas le modifier à la main.\n   Lot 1 (v169) : questions du Cap et de La Mise, questions qui remplacent les doublons. Elles n'existent qu'à partir de TIRAGE_FROM. */"]
@@ -147,6 +182,12 @@ def main():
     j4 = ["/* FICHIER FABRIQUÉ par scripts/contenu.py à partir de contenu/lot4-*.txt : ne pas le modifier à la main.\n   Lot 4 des contenus (v180) : Qui suis-je ?, Rébus emoji, L'intrus, Qui a dit ça ? Rien n'existe avant LOT4_FROM (défini dans pJ_tirage.js). */"]
     for (jeu, th, d), rows in l4.items(): j4.append(f"{dict(quisuisje='CLUES', rebus='REBUS', intrus='INTRUS', citations='QUOTES')[jeu]}.{th}[{d}].push(...lotNeuf(LOT4_FROM, [\n" + ",\n".join("  " + J(x) for x in rows) + "\n]));")
     if "--verifier" not in sys.argv: open(os.path.join(R, "src/pQ_lot4.js"), "w", encoding="utf8").write("\n".join(j4) + "\n")
+    ou5 = {"carte": lambda k: f"CARTE_MORE.{k[0]}[{k[1]}]", "top": lambda k: f"TOPS[{k[1]}]", "vois": lambda k: f"NEIGHBORS[{k[1]}]", "cx": lambda k: f"CONNEX[{k[1]}]", "fleuve": lambda k: f"FLEUVES.{k}"}
+    j5 = ["/* FICHIER FABRIQUÉ par scripts/contenu.py à partir de contenu/lot5-*.txt : ne pas le modifier à la main.\n   Lot 5 des contenus (v181) : La Carte, Top 10, Voisins, Connexions, Le Fleuve. Rien n'existe avant LOT5_FROM (défini dans pJ_tirage.js). */\n[\"hist\", \"sport\", \"cine\"].forEach(t => { CARTE_MORE[t] = CARTE_MORE[t] || [[], [], []]; });"]
+    for j, T in l5.items():
+        for k, rows in T.items(): j5.append(f"{ou5[j](k)}.push(...lotNeuf(LOT5_FROM, [\n" + ",\n".join("  " + J(x) for x in rows) + "\n]));")
+    if "--verifier" not in sys.argv: open(os.path.join(R, "src/pQ_lot5.js"), "w", encoding="utf8").write("\n".join(j5) + "\n")
+    print("Lot 5 : " + " · ".join(f"{j} +{sum(map(len, T.values()))}" for j, T in l5.items()))
     print("Lot 4 : " + " · ".join(f"{j} +{sum(len(x) for k, x in l4.items() if k[0] == j)}" for j in PAR4))
     print(f"Lot 3 : sigles +{sum(map(len, sig.values()))} · grilles de Relier +{sum(map(len, rel.values()))}")
     print(f"Lot 2 : +{sum(map(len, l2.values()))} · jeux : {', '.join(sorted({k[0] for k in l2}))}")

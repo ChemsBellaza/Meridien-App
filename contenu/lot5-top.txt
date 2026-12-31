@@ -1,0 +1,40 @@
+# titre | éléments (« @FRA » = un pays ; « a/b » = variantes acceptées) | anecdote
+## top 0
+Les 6 pièces du jeu d'échecs | Roi ; Dame/Reine ; Tour ; Fou ; Cavalier/Cheval ; Pion | La dame est la pièce la plus puissante.
+Les 5 doigts de la main | Pouce ; Index ; Majeur ; Annulaire ; Auriculaire/Petit doigt | L'annulaire doit son nom à l'anneau que l'on y porte.
+Les 6 suspects du Cluedo | Mademoiselle Rose/Rose ; Colonel Moutarde/Moutarde ; Madame Pervenche/Pervenche ; Docteur Olive/Olive/Révérend Olive ; Professeur Violet/Violet ; Madame Leblanc/Leblanc/Blanche | Le jeu a été inventé par un Anglais, Anthony Pratt, pendant la guerre.
+Les 6 amis de la série Friends | Rachel ; Monica ; Phoebe ; Joey ; Chandler ; Ross | La série a duré dix saisons, de 1994 à 2004.
+Les 5 membres de la famille Simpson | Homer ; Marge ; Bart ; Lisa ; Maggie | Leur créateur leur a donné les prénoms de sa propre famille, sauf Bart.
+Les 6 équipes du Tournoi des Six Nations | @FRA ; Angleterre ; Écosse ; Pays de Galles ; @IRL ; @ITA | L'Italie a rejoint le tournoi en 2000.
+Les 5 départements français d'outre-mer | Guadeloupe ; Martinique ; Guyane/Guyane française ; La Réunion ; Mayotte | Mayotte est devenue un département en 2011.
+Les 13 régions de France métropolitaine | Auvergne-Rhône-Alpes ; Bourgogne-Franche-Comté ; Bretagne ; Centre-Val de Loire/Centre ; Corse ; Grand Est ; Hauts-de-France ; Île-de-France ; Normandie ; Nouvelle-Aquitaine ; Occitanie ; Pays de la Loire ; Provence-Alpes-Côte d'Azur/PACA | Il y en avait 22 avant la réforme de 2016.
+Les 6 couleurs primaires et secondaires du peintre | Rouge ; Jaune ; Bleu ; Orange ; Vert ; Violet | Chaque couleur secondaire mélange deux primaires.
+Les 5 planètes visibles à l'œil nu depuis la Terre | Mercure ; Vénus ; Mars ; Jupiter ; Saturne | Vénus est la plus brillante : on l'appelle l'étoile du berger.
+Les 5 pays africains au bord de la Méditerranée | @MAR ; @DZA ; @TUN ; @LBY ; @EGY | La Libye a la plus longue côte des cinq.
+Les 5 grands groupes classiques de vertébrés | Mammifères ; Oiseaux ; Reptiles ; Amphibiens/Batraciens ; Poissons | Les scientifiques d'aujourd'hui les classent autrement.
+## top 1
+Les 9 rennes du père Noël | Tornade ; Danseuse/Danseur ; Furie ; Fringant ; Comète ; Cupidon ; Éclair ; Tonnerre ; Rudolph/Rodolphe | Rudolph et son nez rouge ne sont apparus qu'en 1939.
+Les 5 arrondissements de New York | Manhattan ; Brooklyn ; Queens ; Bronx/Le Bronx ; Staten Island | Brooklyn est le plus peuplé des cinq.
+Les 6 pays au bord de la mer Noire | @TUR ; @BGR ; @ROU ; @UKR ; @RUS ; @GEO | La mer Noire communique avec la Méditerranée par le Bosphore.
+Les 7 pays au bord de la mer du Nord | @GBR ; @FRA ; @BEL ; @NLD ; @DEU ; @DNK ; @NOR | Autrefois, une plaine appelée Doggerland reliait l'Angleterre au continent.
+Les 6 républiques de l'ancienne Yougoslavie | @SVN ; @HRV ; @BIH ; @SRB ; @MNE ; @MKD | La Slovénie et la Croatie ont proclamé leur indépendance en 1991.
+Les 7 unités de base du système international | Mètre ; Kilogramme/Kilo ; Seconde ; Ampère ; Kelvin ; Mole ; Candela | Le kilogramme a été redéfini en 2019.
+Les 8 départements d'Île-de-France | Paris ; Seine-et-Marne ; Yvelines ; Essonne ; Hauts-de-Seine ; Seine-Saint-Denis ; Val-de-Marne ; Val-d'Oise | La Seine-et-Marne occupe près de la moitié de la région.
+Les 6 acteurs de la série officielle des James Bond (jusqu'en 2021) | Sean Connery/Connery ; George Lazenby/Lazenby ; Roger Moore/Moore ; Timothy Dalton/Dalton ; Pierce Brosnan/Brosnan ; Daniel Craig/Craig | George Lazenby n'a joué le rôle qu'une seule fois.
+Les 5 premiers pays des BRICS | @BRA ; @RUS ; @IND ; @CHN ; @ZAF | L'Afrique du Sud a rejoint les quatre autres en 2011.
+Les 5 anciennes colonies portugaises d'Afrique | @AGO ; @MOZ ; @CPV ; @GNB ; @STP | Elles sont devenues indépendantes entre 1973 et 1975.
+Les 8 pays des Alpes | @FRA ; @MCO ; @ITA ; @CHE ; @LIE ; @AUT ; @DEU ; @SVN | Tous ont signé la Convention alpine, qui protège ces montagnes.
+Les 5 piliers de l'islam | Profession de foi/Chahada/Foi ; Prière/Salat ; Aumône/Zakat ; Jeûne/Ramadan ; Pèlerinage/Hajj/Pèlerinage à La Mecque | Le pèlerinage à La Mecque se fait si on en a les moyens.
+## top 2
+Les 10 pays de l'ASEAN en 2024 | @BRN ; @KHM ; @IDN ; @LAO ; @MYS ; @MMR ; @PHL ; @SGP ; @THA ; @VNM | Cette association d'Asie du Sud-Est est née à Bangkok en 1967.
+Les 6 épouses d'Henri VIII | Catherine d'Aragon ; Anne Boleyn/Boleyn ; Jeanne Seymour/Jane Seymour/Seymour ; Anne de Clèves ; Catherine Howard/Howard ; Catherine Parr/Parr | Il en a fait exécuter deux : Anne Boleyn et Catherine Howard.
+Les 7 Émirats arabes unis | Abou Dabi ; Dubaï ; Charjah/Sharjah ; Ajman ; Oumm al Qaïwaïn/Umm al Quwain ; Ras el Khaïmah/Ras al Khaimah ; Fujaïrah/Fujairah/Foujeyra | Six se sont unis en 1971, le septième en 1972.
+Les 6 États d'Australie | Nouvelle-Galles du Sud ; Victoria ; Queensland ; Tasmanie ; Australie-Méridionale/Australie du Sud ; Australie-Occidentale/Australie de l'Ouest | Canberra n'est dans aucun de ces États : elle a son propre territoire.
+Les 10 provinces du Canada | Ontario ; Québec ; Colombie-Britannique ; Alberta ; Manitoba ; Saskatchewan ; Nouvelle-Écosse ; Nouveau-Brunswick ; Terre-Neuve-et-Labrador/Terre-Neuve ; Île-du-Prince-Édouard | Le pays compte aussi trois territoires, dans le Nord.
+Les 6 quarks | Up/Haut ; Down/Bas ; Strange/Étrange ; Charm/Charme ; Top/Vérité ; Bottom/Beauté | Leur nom vient d'un roman de James Joyce.
+Les 5 solides de Platon | Tétraèdre ; Cube/Hexaèdre ; Octaèdre ; Dodécaèdre ; Icosaèdre | Platon associait chacun à un élément du monde.
+Les 6 gaz nobles naturels | Hélium ; Néon ; Argon ; Krypton ; Xénon ; Radon | On les appelle nobles car ils réagissent très peu.
+Les 5 fleuves des Enfers grecs | Styx ; Achéron ; Cocyte ; Phlégéthon/Pyriphlégéthon ; Léthé | Boire l'eau du Léthé faisait tout oublier.
+Les 7 pays d'Afrique que traverse l'équateur | @GAB ; @COG ; @COD ; @UGA ; @KEN ; @SOM ; @STP | La Guinée équatoriale, malgré son nom, n'est pas dans la liste.
+Les 6 pays du franc CFA d'Afrique centrale | @CMR ; @CAF ; @TCD ; @COG ; @GAB ; @GNQ | Leur banque centrale est à Yaoundé, au Cameroun.
+Les 8 pays du franc CFA d'Afrique de l'Ouest | @BEN ; @BFA ; @CIV ; @GNB ; @MLI ; @NER ; @SEN ; @TGO | La Guinée-Bissau, ancienne colonie portugaise, les a rejoints en 1997.

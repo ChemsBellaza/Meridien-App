@@ -4,7 +4,7 @@
    permises baisse avec la difficulté (4, 3, 2) et, en Difficile, le nombre de pays à trouver n'est pas donné. Données écrites à la main (pays traversés
    dans l'ordre = req ; pays longés = also). Jeu réservé au dimanche (hors rotation). */
 FORMATS.fleuve = { name: "Le Fleuve", color: "#2A7FA8", eng: "fleuve", per: 3, max: 300, man: "conts", conts: ["eu", "af", "as"], map: true, special: true,
-  sub: "Suis le cours d'un fleuve : touche, dans l'ordre, les pays qu'il traverse, de sa source à son embouchure." };
+  sub: "Suis un fleuve ou une rivière : touche, dans l'ordre, les pays qu'il traverse, depuis sa source." };
 CHRONO.fleuve = 90;
 // de la montagne à la mer, un bateau de papier sur le courant
 ART2.fleuve = (r, rot) => bgr("#2A7FA8", "#3A8DB6", rot) + `
@@ -48,7 +48,7 @@ function rivEnd(g, why) {
   const q = g.qs[g.qi], st = g.st, n = st.found.length, tot = q.req.length;
   st.over = why;
   award(Math.round(unitOf(g) * (n / tot) * Math.max(.4, 1 - .1 * st.err)), {
-    ans: `${why === "full" ? "Fleuve suivi jusqu’au bout" : why === "time" ? "Temps écoulé" : "Trop d’erreurs"} : ${n} pays sur ${tot}.`,
+    ans: `${why === "full" ? "Suivi jusqu’au bout" : why === "time" ? "Temps écoulé" : "Trop d’erreurs"} : ${n} pays sur ${tot}.`,
     fact: q.fact, learn: [{ t: `${q.name} : ${[q.src, ...q.req].map(i => CBY[i].name).join(", ")}`, f: q.fact }]
   });
 }
@@ -63,7 +63,7 @@ ENG.fleuve = {
     const q = g.qs[g.qi], st = g.st, rev = g.phase === "reveal", d = g.diffs[g.round];
     if (!MAP.ready) return `<div class="mapwrap"><div class="mapfail">${MAP.failed ? `La carte n'a pas pu se charger.<br><br><button class="smallbtn" data-g="rvend">Passer ce fleuve (0 pt)</button>` : "Chargement de la carte…"}</div></div>`;
     const fill = id => id === q.src ? "itfrom" : st.found.includes(id) ? "itway" : rev && q.req.includes(id) ? "itbest" : st.seen && st.seen.includes(id) ? "rvalso" : "";
-    return `<div><div class="mono muted" style="margin-bottom:4px">${rev ? "Le cours du fleuve" : `Source : ${rivName(q.src)}`}</div><h2 class="qtitle">${esc(q.name)}</h2></div>
+    return `<div><div class="mono muted" style="margin-bottom:4px">${rev ? "Son cours" : `Source : ${rivName(q.src)}`}</div><h2 class="qtitle">${esc(q.name)}</h2></div>
       <div class="mapwrap sprint itmap">${countriesSVG(CONTS[q.cont].box, "map", g.view, fill, "Carte : " + CONTS[q.cont].label)}${zoomCtl()}</div>
       ${rev ? `<p class="note center">${[q.src, ...q.req].map(i => esc(CBY[i].name)).join(" → ")}</p>`
         : `<p class="itchain" id="rvstat" aria-live="polite">${rivStat(g, d)}</p><p class="typemsg" id="typemsg" role="status"></p>
@@ -79,9 +79,9 @@ ENG.fleuve = {
       if (st.found.length === q.req.length) { rivEnd(g, "full"); return; }
       rivDraw(g); return;
     }
-    if (q.also.includes(id)) { (st.seen = st.seen || []).push(id); document.querySelectorAll(`#map path[data-id="${id}"]`).forEach(el => el.classList.add("rvalso")); flashMsg("typemsg", `${esc(CBY[id].name)} : le fleuve ne fait que longer ce pays, il continue ailleurs`, ""); return; }
+    if (q.also.includes(id)) { (st.seen = st.seen || []).push(id); document.querySelectorAll(`#map path[data-id="${id}"]`).forEach(el => el.classList.add("rvalso")); flashMsg("typemsg", `${esc(CBY[id].name)} : le cours d’eau ne fait que longer ce pays, il continue ailleurs`, ""); return; }
     st.err++; buzz([30, 40, 30]);
-    flashMsg("typemsg", `${koIco} ${q.req.includes(id) ? "Pas encore : le fleuve passe d’abord ailleurs" : esc(CBY[id].name) + " : le fleuve n’y passe pas"}`, "bad");
+    flashMsg("typemsg", `${koIco} ${q.req.includes(id) ? "Pas encore : il passe d’abord ailleurs" : esc(CBY[id].name) + " : il n’y passe pas"}`, "bad");
     if (st.err >= RIV_ERR[g.diffs[g.round]]) { rivEnd(g, "err"); return; }
     rivDraw(g);
   },
